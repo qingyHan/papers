@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A-Mem: Agentic Memory for LLM Agents 完整英文原文与中文逐段对照翻译">
+<title>A-Mem · 完整双语对照翻译</title>
+
+<!-- MathJax 配置与异步加载 -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true,
+    tags:'ams'
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+  startup: { typeset: false }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<!-- 公共统一阅读器与翻译规范样式 -->
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<script src="../../../_shared/js/toc-tree.js"></script>
+<link rel="stylesheet" href="../../../_shared/css/translation-page.css?v=20261119-5">
+<style>
+@media (max-width: 1050px) { main { min-width: 0; } }
+/* A-Mem 复杂学术表格多级表头定制样式 */
+.group-head th { background: #e2e8f0; text-align: center; font-weight: 700; }
+.group-subhead th { background: #edf2f7; text-align: center; }
+.metric-head th { background: #f8fafc; text-align: center; }
+.model-group-cell, .memory-group-cell { vertical-align: middle; text-align: center !important; background: #f8fafc; font-weight: 700; }
+.model-group-row th { text-align: left !important; background: #e2e8f0; }
+.table-wrap tr.highlight td { background: #eff6ff; font-weight: 600; }
+.figure-images { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 auto 12px; }
+.figure-images img { display: block; max-width: min(100%, 1050px); max-height: 700px; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.figure-images img.multi { max-width: min(49%, 520px); }
+.missing-asset { width: 100%; padding: 16px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; color: var(--ink-muted); text-align: center; font-size: 12px; }
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="eyebrow">Agent Memory Paper Library · Bilingual Translation</div>
+  <h1>A-Mem: Agentic Memory for LLM Agents</h1>
+  <p class="subtitle">面向大语言模型智能体的智能体式记忆 · 完整英文原文与中文逐段对照</p>
+  
+  <div class="meta">
+    Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, Yongfeng Zhang · NeurIPS 2025<br>
+    arXiv:2502.12110v11 · 2025-10-08 · 28 pages · 227 blocks
+  </div>
+  
+  <div class="paper-delivery-status" data-paper-id="a-mem-2502.12110" data-block-count="227" role="group" aria-label="统一交付状态">
+    <span class="paper-status-pill"><strong>原文身份与版本</strong>：已核验</span>
+    <span class="paper-status-pill"><strong>深度解读</strong>：全文报告完成（cross_checked）</span>
+    <span class="paper-status-pill"><strong>双语翻译</strong>：227/227 内容块原文核验完成（cross_checked）</span>
+    <span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span>
+    <span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：已通过（2026-11-19）</span>
+  </div>
+
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+    <a href="../source/original.pdf">原始 PDF</a>
+    <a href="../translation/index.html">完整双语翻译</a>
+    <a href="../analysis/index.html">深度解读报告</a>
+    <a href="../translation/QA_REPORT.md">质量审查报告</a>
+    <a href="../../../index.html">返回论文库</a>
+  </nav>
+
+  <div class="paper-external-links" aria-label="外部资源链接">
+    <a href="https://arxiv.org/abs/2502.12110" target="_blank" rel="noopener noreferrer">arXiv 摘要 (2502.12110)</a>
+    <a href="https://arxiv.org/html/2502.12110v1" target="_blank" rel="noopener noreferrer">arXiv v1 HTML 原文</a>
+    <a href="https://github.com/WujiangXu/A-mem" target="_blank" rel="noopener noreferrer">GitHub 开源代码</a>
+  </div>
+</header>
+
+<div class="wrap" id="reader-layout">
+  <aside class="sidebar" aria-label="章节目录">
+    <div class="sidebar-head">
+      <span class="side-title">CONTENTS / 目录</span>
+      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="折叠或展开目录" type="button" aria-expanded="true">
+        <span class="toggle-label">收起目录</span> <span aria-hidden="true">‹</span>
+      </button>
+    </div>
+    <nav class="sidebar-nav"><ul id="toc"></ul></nav>
+  </aside>
+
+  <main id="paper-main">
+    <div id="content">
+      <div class="loading">正在加载逐段双语内容……</div>
+    </div>
+  </main>
+</div>
+
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel"><span aria-hidden="true">☷</span><span>目录</span></button>
+<aside id="floating-toc-panel" class="floating-toc-panel" hidden aria-label="浮动章节目录">
+  <div class="floating-toc-head">
+    <strong>页面目录</strong>
+    <button id="toc-close" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <nav><ul id="floating-toc"></ul></nav>
+</aside>
+
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部"><svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle><circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle></svg><span id="progress-label" class="progress-label">↑</span></button>
+
+<script>
+(function() {
+  "use strict";
+
+  const files = [
+    "01-frontmatter-introduction.json",
+    "02-related-work.json",
+    "03-methodology.json",
+    "04-experiment-dataset-table1.json",
+    "05-main-experiments.json",
+    "08-references.json",
+    "06-appendix-a-metrics.json",
+    "07-appendix-a-results-tables.json",
+    "09-appendix-b-prompts.json",
+    "10-neurips-checklist.json"
+  ];
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function groupLabel(g) {
+    const zh = g.title_zh ? ' <small>(' + esc(g.title_zh) + ')</small>' : '';
+    return esc(g.title_en || g.name || "") + zh;
+  }
+
+  function tableCells(row, t) {
+    if (Array.isArray(row.values)) {
+      const vals = row.values;
+      if ("model_family" in row) return [String(row.model_family) + " " + String(row.model_variant), row.method, ...vals];
+      if ("model" in row) return ("method" in row) ? [row.model, row.method, ...vals] : [row.model, ...vals];
+      if ("method" in row) return [row.method, ...vals];
+      return vals;
+    }
+    if (Array.isArray(row)) return row;
+    return (t.columns || []).map(c => {
+      const k = c.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+      const aliases = {"memory_size": "memory_size", "memory_usage_mb": "memory_usage", "retrieval_time_s": "retrieval_time", "retrieval_time": "retrieval_time", "training_time_min": "training_time", "training_time": "training_time"};
+      const prop = aliases[k] || k;
+      return row[prop] ?? row[k] ?? row[c] ?? "";
+    });
+  }
+
+  function contiguousGroupSize(rows, startIdx, keyFn) {
+    const key = keyFn(rows[startIdx]);
+    let count = 0;
+    for (let i = startIdx; i < rows.length; i++) {
+      if (keyFn(rows[i]) === key) count++;
+      else break;
+    }
+    return count;
+  }
+
+  function inlineMath(text) {
+    return esc(text).replace(/M=\{m_1,m_2,\.\.\.,m_N\}|L_i = \{m_i, \.\.\., m_k\}|[A-Za-z]_[A-Za-z0-9]+(?:\^[A-Za-z0-9]+|\*)?/g, function(match) {
+      const latex = match.replace(/\{/g, "\\{").replace(/\}/g, "\\}")
+        .replace(/_([A-Za-z0-9]+)/g, "_{$1}").replace(/\^([A-Za-z0-9]+)/g, "^{$1}");
+      return "\\(" + latex + "\\)";
+    });
+  }
+
+  function pairBlock(b, extraClass) {
+    const isCode = extraClass === "code-pair";
+    const srcText = isCode ? esc(b.source.text) : inlineMath(b.source.text);
+    const trnText = isCode ? esc(b.translation.text) : inlineMath(b.translation.text);
+    const src = isCode ? '<pre>' + srcText + '</pre>' : '<p>' + srcText + '</p>';
+    const trn = isCode ? '<pre>' + trnText + '</pre>' : '<p>' + trnText + '</p>';
+    return '<div class="pair ' + (b.kind === "ref" ? "reference " : "") + (extraClass || "") + '" id="' + esc(b.id) + '">' +
+      '<div class="cell' + (b.kind === "ref" ? "" : " source") + '">' + src + '</div>' +
+      '<div class="cell' + (b.kind === "ref" ? "" : " translation") + '">' + trn + '</div>' +
+      '</div>';
+  }
+
+  function figureBlock(b) {
+    const images = b.asset_refs && b.asset_refs.length ?
+      b.asset_refs.map(r => '<img class="' + (b.asset_refs.length > 1 ? 'multi' : '') + '" src="../' + esc(r) + '" alt="' + esc(b.source.text) + '" loading="lazy">').join("") :
+      '<div class="missing-asset">原始图示已在原版 PDF 第 ' + esc(b.pdf_page) + ' 页核验。</div>';
+    
+    let labelEn = "FIGURE · ORIGINAL CAPTION";
+    if (b.pdf_page) labelEn += " (PDF p. " + esc(b.pdf_page) + ")";
+
+    return '<figure class="figure-block" id="' + esc(b.id) + '">' +
+      '<div class="figure-images">' + images + '</div>' +
+      '<div class="figure-captions">' +
+      '<div><div class="figure-label">' + labelEn + '</div><p>' + esc(b.source.text) + '</p></div>' +
+      '<div><div class="figure-label">图 · 中文图注</div><p>' + esc(b.translation.text) + '</p></div>' +
+      '</div></figure>';
+  }
+
+  function renderTableHead(t, cols) {
+    const groups = t.column_groups || [];
+    if (groups.some(g => Array.isArray(g.subgroups))) {
+      const leafCount = groups.reduce((n, g) => n + (g.subgroups || []).reduce((m, s) => m + Math.max(1, (s.subcols || []).length), 0), 0);
+      const fixed = Math.max(0, cols.length - leafCount);
+      const top = '<tr class="group-head">' + cols.slice(0, fixed).map((c, i) => '<th rowspan="3">' + esc(c) + (t.columns?.[i] && t.columns[i] !== c ? '<br><small>' + esc(t.columns[i]) + '</small>' : '') + '</th>').join("") +
+        groups.map(g => '<th colspan="' + (g.subgroups || []).reduce((n, s) => n + Math.max(1, (s.subcols || []).length), 0) + '">' + groupLabel(g) + '</th>').join("") + '</tr>';
+      const middle = '<tr class="group-subhead">' + groups.flatMap(g => g.subgroups || []).map(s => {
+        const n = (s.subcols || []).length, label = groupLabel(s);
+        return n ? '<th colspan="' + n + '">' + label + '</th>' : '<th rowspan="2">' + label + '</th>';
+      }).join("") + '</tr>';
+      const bottom = '<tr class="metric-head">' + groups.flatMap(g => g.subgroups || []).flatMap(s => s.subcols || []).map(v => '<th>' + esc(v) + '</th>').join("") + '</tr>';
+      return top + middle + bottom;
+    }
+    if (groups.length) {
+      const grouped = groups.reduce((n, g) => n + (g.subcols || []).length, 0), fixed = Math.max(0, cols.length - grouped);
+      return '<tr class="group-head">' + cols.slice(0, fixed).map((c, i) => '<th rowspan="2">' + esc(c) + (t.columns?.[i] && t.columns[i] !== c ? '<br><small>' + esc(t.columns[i]) + '</small>' : '') + '</th>').join("") +
+        groups.map(g => '<th colspan="' + g.subcols.length + '">' + groupLabel(g) + '</th>').join("") + '</tr><tr class="metric-head">' + groups.flatMap(g => g.subcols || []).map(v => '<th>' + esc(v) + '</th>').join("") + '</tr>';
+    }
+    return '<tr>' + cols.map((c, i) => '<th>' + esc(c) + (t.columns?.[i] && t.columns[i] !== c ? '<br><small>' + esc(t.columns[i]) + '</small>' : '') + '</th>').join("") + '</tr>';
+  }
+
+  function renderTable(b) {
+    const t = b.table;
+    const cols = t.columns_zh || t.columns || [];
+    const headHtml = renderTableHead(t, cols);
+    const rows = t.rows || [];
+    const bodyParts = [];
+
+    rows.forEach((r, i) => {
+      let cells = [...tableCells(r, t)];
+      let prefixHtml = "";
+      let metricOffset = 0;
+      if (t.group_rows_by_model) {
+        const isStart = i === 0 || rows[i - 1].model !== r.model;
+        if (isStart) bodyParts.push('<tr class="model-group-row"><th colspan="' + cols.length + '">' + esc(r.model) + '</th></tr>');
+        cells.shift(); metricOffset = 1;
+      } else if (t.group_rows_by_memory_size) {
+        const key = x => String(x.memory_size);
+        const isStart = i === 0 || key(rows[i - 1]) !== key(r);
+        if (isStart) {
+          const span = contiguousGroupSize(rows, i, key);
+          prefixHtml = '<td rowspan="' + span + '" class="memory-group-cell">' + esc(r.memory_size) + '</td>';
+        }
+        cells.shift(); metricOffset = 1;
+      } else {
+        if (Array.isArray(r.values)) {
+          if ("model" in r && "method" in r) metricOffset = 2;
+          else if ("model" in r || "method" in r) metricOffset = 1;
+        }
+      }
+      const bold = new Set(r.bold_indices || []);
+      const cellHtml = cells.map((v, idx) => {
+        const valueIndex = idx - metricOffset, content = esc(v);
+        return '<td>' + (valueIndex >= 0 && bold.has(valueIndex) ? '<strong>' + content + '</strong>' : content) + '</td>';
+      }).join("");
+      bodyParts.push('<tr class="' + (r.highlighted ? "highlight" : "") + '">' + prefixHtml + cellHtml + '</tr>');
+    });
+
+    let labelEn = "TABLE · ORIGINAL CAPTION";
+    if (b.pdf_page) labelEn += " (PDF p. " + esc(b.pdf_page) + ")";
+
+    return '<div class="table-block" id="' + esc(b.id) + '">' +
+      '<div class="table-captions">' +
+      '<div><div class="figure-label">' + labelEn + '</div><p>' + esc(b.source.text) + '</p></div>' +
+      '<div><div class="figure-label">表 · 中文表注</div><p>' + esc(b.translation.text) + '</p></div>' +
+      '</div>' +
+      '<div class="table-single-display"><div class="table-scroll"><table><thead>' + headHtml + '</thead><tbody>' + bodyParts.join("") + '</tbody></table></div></div>' +
+      '<div class="table-note" style="margin-top:6px;font-size:11px;color:var(--ink-muted);">表格数据按原文记录；灰底表示原表中的 A-Mem 行。模型、任务类别和指标采用原表分组结构。</div>' +
+      '</div>';
+  }
+
+  function equationBlock(b) {
+    const latex = esc(b.math_latex || "");
+    return '<div class="equation-block" id="' + esc(b.id) + '">' +
+      '<div class="math-display" data-latex="' + latex + '">\\[' + latex + '\\]</div></div>';
+  }
+
+  async function typesetMath(root) {
+    if (!window.MathJax?.typesetPromise) {
+      const started = Date.now();
+      while (!window.MathJax?.typesetPromise && Date.now() - started < 8000) {
+        await new Promise(resolve => setTimeout(resolve, 50));
+      }
+    }
+    if (window.MathJax?.typesetPromise) {
+      try {
+        await window.MathJax.typesetPromise([root]);
+      } catch (err) {
+        console.warn("MathJax typeset failed:", err);
+      }
+    }
+  }
+
+  function blockHtml(b) {
+    if (b.kind === "h") {
+      let left = esc(b.source.text);
+      if (b.pdf_page) left += ' <span class="heading-page-ref">PDF p. ' + esc(b.pdf_page) + '</span>';
+      return '<h3 class="heading-pair" id="' + esc(b.id) + '" aria-label="' + esc(b.source.text) + ' / ' + esc(b.translation.text) + '">' +
+        '<div class="heading-en">' + left + '</div>' +
+        '<div class="heading-zh">' + esc(b.translation.text) + '</div>' +
+        '</h3>';
+    }
+    if (b.kind === "fig") return figureBlock(b);
+    if (b.kind === "table") return renderTable(b);
+    if (b.kind === "eq") return equationBlock(b);
+    if (b.kind === "prompt" || b.kind === "code") return pairBlock(b, "code-pair");
+    return pairBlock(b);
+  }
+
+  function initNav() {
+    const side = document.getElementById("toc");
+    const floating = document.getElementById("floating-toc");
+    const panel = document.getElementById("floating-toc-panel");
+    const fab = document.getElementById("toc-fab");
+    const close = document.getElementById("toc-close");
+    const toggle = document.getElementById("sidebar-toggle");
+    const layout = document.getElementById("reader-layout");
+    const top = document.getElementById("backtop");
+
+    var heads = [].slice.call(document.querySelectorAll("#paper-main h2, #paper-main .heading-pair"));
+    if (window.buildReaderToc) window.buildReaderToc(side, floating, heads);
+
+    function setActive(id) {
+      [side, floating].forEach(l => {
+        l.querySelectorAll("a").forEach(a => {
+          if (a.getAttribute("href") === "#" + id) {
+            a.setAttribute("aria-current", "location");
+          } else {
+            a.removeAttribute("aria-current");
+          }
+        });
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => {
+        es.forEach(e => {
+          if (e.isIntersecting) {
+            setActive(e.target.tagName === "H2" ? e.target.closest("section").id : e.target.id);
+          }
+        });
+      }, { rootMargin: "-12% 0px -78% 0px" });
+      heads.forEach(h => { io.observe(h); });
+    }
+
+    fab.addEventListener("click", e => {
+      e.stopPropagation();
+      panel.hidden = !panel.hidden;
+      fab.setAttribute("aria-expanded", String(!panel.hidden));
+      if (!panel.hidden && close) close.focus();
+    });
+
+    close.addEventListener("click", () => {
+      panel.hidden = true;
+      fab.setAttribute("aria-expanded", "false");
+      fab.focus();
+    });
+
+    panel.addEventListener("click", e => {
+      if (e.target.closest("a")) {
+        panel.hidden = true;
+        fab.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("click", e => {
+      if (!panel.hidden && !panel.contains(e.target) && !fab.contains(e.target)) {
+        panel.hidden = true;
+        fab.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !panel.hidden) {
+        panel.hidden = true;
+        fab.setAttribute("aria-expanded", "false");
+        fab.focus();
+      }
+    });
+
+    toggle.addEventListener("click", () => {
+      const c = layout.classList.toggle("toc-collapsed");
+      toggle.setAttribute("aria-expanded", String(!c));
+      const label = toggle.querySelector(".toggle-label") || toggle;
+      label.textContent = c ? "展开目录" : "收起目录";
+      const icon = toggle.querySelector("span:last-child");
+      if (icon) icon.textContent = c ? "›" : "‹";
+    });
+
+    if (top) {
+      const label = document.getElementById("progress-label");
+      const ring = top.querySelector(".progress-ring-fill");
+      if (label && ring) {
+        const radius = 28, circumference = 2 * Math.PI * radius;
+        let hovering = false, idleTimer = null;
+        ring.style.strokeDasharray = circumference + " " + circumference;
+
+        function progress() {
+          const rootEl = document.documentElement;
+          const max = Math.max(1, rootEl.scrollHeight - window.innerHeight);
+          return Math.max(0, Math.min(100, Math.round((window.scrollY || rootEl.scrollTop) / max * 100)));
+        }
+
+        function renderProgress() {
+          const pct = progress();
+          ring.style.strokeDashoffset = String(circumference - (pct / 100) * circumference);
+          if (top.classList.contains("show-percent")) label.textContent = pct + "%";
+          else label.textContent = "↑";
+        }
+
+        function showPercentTemporarily() {
+          top.classList.add("show-percent");
+          renderProgress();
+          clearTimeout(idleTimer);
+          idleTimer = setTimeout(() => {
+            if (!hovering) {
+              top.classList.remove("show-percent");
+              renderProgress();
+            }
+          }, 900);
+        }
+
+        window.addEventListener("scroll", () => {
+          top.style.display = window.scrollY > 300 ? "grid" : "none";
+          renderProgress();
+          showPercentTemporarily();
+        }, { passive: true });
+
+        top.addEventListener("mouseenter", () => {
+          hovering = true;
+          top.classList.add("show-percent");
+          renderProgress();
+        });
+
+        top.addEventListener("mouseleave", () => {
+          hovering = false;
+          top.classList.remove("show-percent");
+          renderProgress();
+        });
+
+        top.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        renderProgress();
+      }
+    }
+  }
+
+  async function render(blocks) {
+    const main = document.getElementById("content");
+    main.innerHTML = "";
+    let section = null;
+
+    blocks.forEach(b => {
+      const secId = b.section_id || "main";
+      if (!section || section.dataset.section !== secId) {
+        section = document.createElement("section");
+        section.className = "paper-section";
+        section.dataset.section = secId;
+        section.id = "section-" + secId;
+        main.appendChild(section);
+      }
+      section.insertAdjacentHTML("beforeend", blockHtml(b));
+    });
+
+    initNav();
+    await typesetMath(main);
+  }
+
+  async function load() {
+    try {
+      const loaded = await Promise.all(files.map(async f => {
+        const r = await fetch("./blocks/" + f);
+        if (!r.ok) throw new Error(f + " HTTP " + r.status);
+        return r.json();
+      }));
+      const blocks = loaded.flatMap(x => x.blocks || []);
+      const ids = blocks.map(x => x.id);
+      if (new Set(ids).size !== ids.length) throw new Error("检测到重复 block ID");
+      await render(blocks);
+    } catch (e) {
+      document.getElementById("content").innerHTML = '<div class="error">双语内容加载失败：' + esc(e.message) + '。请在仓库根目录运行 <code>python -m http.server 8000</code> 后通过 HTTP 地址打开本页。</div>';
+    }
+  }
+
+  load();
+})();
+</script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+<script defer src="../../../_shared/js/citation-links.js"></script>
+</body>
+</html>

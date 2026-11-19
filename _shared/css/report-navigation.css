@@ -1,0 +1,23 @@
+:root{--reader-nav-z:1000}html{scroll-padding-top:28px}main h2,main h3{scroll-margin-top:24px}.sidebar,.layout>aside,.layout>.toc,.shell>aside{min-width:0;align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:hidden}.sidebar-nav,#toc,.layout>aside nav,.layout>.toc ol,.shell>aside ol{max-height:calc(100vh - 150px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}.sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.sidebar-toggle{border:1px solid var(--line,#dce3e9);background:#f7f9fb;color:#38536a;border-radius:7px;padding:5px 8px;font:inherit;font-size:11px;cursor:pointer}.wrap.toc-collapsed,.layout.toc-collapsed,.shell.toc-collapsed{grid-template-columns:58px minmax(0,1fr)!important;gap:14px!important}.wrap.toc-collapsed .sidebar,.layout.toc-collapsed .sidebar,.layout.toc-collapsed>aside,.layout.toc-collapsed>.toc,.shell.toc-collapsed>aside{padding:12px 8px;overflow:hidden}.wrap.toc-collapsed .side-title,.wrap.toc-collapsed .sidebar-nav,.wrap.toc-collapsed #toc,.layout.toc-collapsed>aside nav,.layout.toc-collapsed>.toc ol,.shell.toc-collapsed>aside ol{display:none!important}#toc a[aria-current="location"],#floating-toc a[aria-current="location"]{background:#e7eff5;color:#173e5c;font-weight:700;box-shadow:inset 3px 0 #315f83}.toc-fab{position:fixed;right:20px;bottom:82px;z-index:1001;display:none;align-items:center;gap:8px;border:1px solid #244b68;border-radius:999px;padding:11px 16px;background:#183b56;color:#fff;font:600 13px/1.2 inherit;box-shadow:0 5px 18px #0f23343d;cursor:pointer}.floating-toc-panel{position:fixed;right:20px;bottom:142px;z-index:1000;width:min(390px,calc(100vw - 32px));max-height:min(72vh,720px);display:flex;flex-direction:column;overflow:hidden;background:#fff;color:var(--ink,#202a35);border:1px solid var(--line,#dce3e9);border-radius:14px;box-shadow:0 14px 42px #1223323d}.floating-toc-panel[hidden]{display:none!important}.floating-toc-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #e2e7ed;background:#f7f9fb}.floating-toc-head button{border:0;background:transparent;color:#536575;width:32px;height:32px;font-size:22px;cursor:pointer}#floating-toc{list-style:none;padding:10px 12px 14px;margin:0;overflow:auto;overscroll-behavior:contain}#floating-toc li{margin:2px 0}#floating-toc a{display:block;padding:7px 9px;border-radius:7px;color:#455463;font-size:12px;line-height:1.5;text-decoration:none}#floating-toc .toc-h3 a{padding-left:22px;color:#657381;font-size:11px}@media(max-width:1050px){.wrap,.layout,.shell,.wrap.toc-collapsed,.layout.toc-collapsed,.shell.toc-collapsed{grid-template-columns:minmax(0,1fr)!important}.sidebar,.layout>aside,.layout>.toc,.shell>aside{display:none!important}.toc-fab{display:flex;right:16px;bottom:78px}.floating-toc-panel{right:16px;bottom:136px}}@media(max-width:650px){.toc-fab{right:12px;bottom:74px;padding:10px 14px}.floating-toc-panel{right:10px;bottom:130px;width:calc(100vw - 20px);max-height:68vh}}@media print{.sidebar,.layout>aside,.layout>.toc,.shell>aside,.toc-fab,.floating-toc-panel{display:none!important}.wrap,.layout,.shell{display:block!important}}
+/* Prevent fixed navigation controls or wide descendants from creating a viewport-level horizontal scrollbar. */
+html,body{max-width:100%;overflow-x:clip}main{min-width:0;max-width:100%}img,svg,video,canvas{max-width:100%}
+
+/* 统一目录：只显示中文标签，二级条目用轻微缩进表达层级，不加竖线与额外间距。 */
+#toc ul.toc-sub,#floating-toc ul.toc-sub,#floating-list ul.toc-sub{
+  list-style:none;margin:0;padding:0 0 0 12px;
+}
+#toc ul.toc-sub>li,#floating-toc ul.toc-sub>li,#floating-list ul.toc-sub>li{margin:1px 0}
+#toc ul.toc-sub .toc-h3 a,#floating-toc ul.toc-sub .toc-h3 a,#floating-list ul.toc-sub .toc-h3 a{
+  padding:3px 6px 3px 6px;font-size:11.5px;
+}
+#floating-toc-panel{font-size:14px}
+
+/* 侧栏收起后只保留一个紧凑的展开按钮，避免文字在窄栏中竖排折行。 */
+.wrap.toc-collapsed .sidebar-toggle,.layout.toc-collapsed .sidebar-toggle,.shell.toc-collapsed .sidebar-toggle{
+  padding:6px;justify-content:center;width:100%;
+}
+.wrap.toc-collapsed .sidebar-toggle .toggle-label,.layout.toc-collapsed .sidebar-toggle .toggle-label,.shell.toc-collapsed .sidebar-toggle .toggle-label{
+  display:none;
+}
+
+@media(min-width:1051px){.toc-fab,.floating-toc-panel{display:none!important}}

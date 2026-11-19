@@ -1,0 +1,31 @@
+{
+  "paper_id": "simplemem-2601.02553",
+  "source_version": "arXiv:2601.02553v3",
+  "figures": [
+    {
+      "id": "figure-1",
+      "paper_label": "Figure 1",
+      "pdf_page": 1,
+      "description": "Performance vs. Efficiency Trade-off",
+      "url": "https://arxiv.org/html/2601.02553v3/fig1.png",
+      "storage": "remote-official-source"
+    },
+    {
+      "id": "figure-2",
+      "paper_label": "Figure 2",
+      "pdf_page": 2,
+      "description": "The SimpleMem Architecture",
+      "url": "https://arxiv.org/html/2601.02553v3/Fig_framework_v2.png",
+      "storage": "remote-official-source"
+    },
+    {
+      "id": "figure-3",
+      "paper_label": "Figure 3",
+      "pdf_page": 8,
+      "description": "A Case of SimpleMem for Long-Term Multi-Session Dialogues",
+      "url": "https://arxiv.org/html/2601.02553v3/Fig_example.png",
+      "storage": "remote-official-source"
+    }
+  ],
+  "note": "Original figures are linked from the official arXiv HTML version. No local binary copies are bundled."
+}

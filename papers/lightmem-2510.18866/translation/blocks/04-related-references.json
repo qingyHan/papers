@@ -1,0 +1,521 @@
+{
+  "paper_id": "lightmem-2510.18866",
+  "source_version": "ICLR 2026 proceedings PDF; cross-reference arXiv:2510.18866v4",
+  "reference_count": 53,
+  "sections": [
+    {
+      "id": "related-conclusion",
+      "title_en": "6 Related Work and 7 Conclusion",
+      "title_zh": "6 相关工作与 7 结论",
+      "pdf_pages": "10–11",
+      "blocks": [
+        {
+          "id": "sec6-heading",
+          "kind": "heading",
+          "pdf_page": "10",
+          "en": "6 Related Work",
+          "zh": "6 相关工作"
+        },
+        {
+          "id": "sec6-p1",
+          "kind": "paragraph",
+          "pdf_page": "10",
+          "en": "Hard Prompt Compression for LLMs. Hard prompt compression improves LLM efficiency by removing redundant content from prompts (Li et al., 2025c). Methods recently have evolved from using smaller language models (Jiang et al., 2023; Li et al., 2023; Chuang et al., 2024) to query-aware approaches that preserve task-relevant information (Weston & Sukhbaatar, 2023; Creswell et al., 2023; Jiang et al., 2024).",
+          "zh": "面向 LLM 的硬提示词压缩。硬提示词压缩通过从提示词中移除冗余内容来提高 LLM 的效率（Li et al., 2025c）。近年来，这类方法已经从使用较小语言模型的方案（Jiang et al., 2023；Li et al., 2023；Chuang et al., 2024），发展到能够保留任务相关信息的查询感知方法（Weston & Sukhbaatar, 2023；Creswell et al., 2023；Jiang et al., 2024）。"
+        },
+        {
+          "id": "sec6-p2",
+          "kind": "paragraph",
+          "pdf_page": "10",
+          "en": "Additionally, lightweight bidirectional encoders have demonstrated strong effectiveness and efficiency (Pan et al., 2024a; Liskavets et al., 2025).",
+          "zh": "此外，轻量级双向编码器也展现出较强的效果与效率（Pan et al., 2024a；Liskavets et al., 2025）。"
+        },
+        {
+          "id": "sec6-p3",
+          "kind": "paragraph",
+          "pdf_page": "10",
+          "en": "Chunking Strategies in RAG Systems. Retrieval-Augmented Generation (RAG) systems rely on chunking external documents into smaller units for retrieval (Lewis et al., 2020; Gao et al., 2023). Existing chunking strategies include rule-based methods creating fixed-size segments (Lewis et al., 2020; Sarthi et al., 2024; Edge et al., 2024; Gutierrez et al., 2024), semantic-based methods grouping content by topic (Qu et al., 2025), and LLM-driven methods leveraging model knowledge for splitting (Pan et al., 2025; Duarte et al., 2024; Zhao et al., 2024; Liu et al., 2025b). However, all of these chunking strategies for RAG systems are tailored to static scenarios, not applicable to dynamic and open-ended environments.",
+          "zh": "RAG 系统中的分块策略。检索增强生成（RAG）系统依赖将外部文档切分为较小单元，以便进行检索（Lewis et al., 2020；Gao et al., 2023）。现有分块策略包括：创建固定大小片段的规则方法（Lewis et al., 2020；Sarthi et al., 2024；Edge et al., 2024；Gutierrez et al., 2024）、按主题对内容分组的语义方法（Qu et al., 2025），以及利用模型知识进行切分的 LLM 驱动方法（Pan et al., 2025；Duarte et al., 2024；Zhao et al., 2024；Liu et al., 2025b）。然而，这些面向 RAG 系统的分块策略都是为静态场景设计的，并不适用于动态、开放式环境。"
+        },
+        {
+          "id": "sec6-p4",
+          "kind": "paragraph",
+          "pdf_page": "10–11",
+          "en": "Memory Systems for LLM Agents. Memory systems help LLM agents move beyond stateless interactions to support flexible reasoning and adaptation in complex and changing environments (Liu et al., 2025a; Mei et al., 2025). The earliest and most straightforward approaches store experiences as linear or sequential streams, sometimes enhanced with hierarchical structures (Liang et al., 2023; Park et al., 2023; Packer et al., 2023; Zhong et al., 2024; Salama et al., 2025; Fang et al., 2025).",
+          "zh": "面向 LLM 智能体的记忆系统。记忆系统帮助 LLM 智能体摆脱无状态交互，以支持其在复杂且不断变化的环境中进行灵活推理和自适应（Liu et al., 2025a；Mei et al., 2025）。最早、最直接的方法将经验存储为线性或顺序数据流，有时会通过层次结构加以增强（Liang et al., 2023；Park et al., 2023；Packer et al., 2023；Zhong et al., 2024；Salama et al., 2025；Fang et al., 2025）。"
+        },
+        {
+          "id": "sec6-p5",
+          "kind": "paragraph",
+          "pdf_page": "11",
+          "en": "A more structured class of methods represents memories as nodes and their relationships as edges, using trees, graphs, or temporal knowledge structures to support retrieval and update (Rezazadeh et al., 2025; Chhikara et al., 2025; Rasmussen et al., 2025; Xu et al., 2025; Zhang et al., 2025). The latest trend integrates various types of memory, allowing them to interact and synergistically improve overall performance (Kang et al., 2025; Li et al., 2025b; Wang & Chen, 2025; Nan et al., 2025).",
+          "zh": "另一类结构化程度更高的方法将记忆表示为节点、将它们之间的关系表示为边，并使用树、图或时序知识结构支持检索和更新（Rezazadeh et al., 2025；Chhikara et al., 2025；Rasmussen et al., 2025；Xu et al., 2025；Zhang et al., 2025）。最新趋势则是整合多种类型的记忆，使它们能够相互作用并协同提升整体性能（Kang et al., 2025；Li et al., 2025b；Wang & Chen, 2025；Nan et al., 2025）。"
+        },
+        {
+          "id": "sec6-p6",
+          "kind": "paragraph",
+          "pdf_page": "11",
+          "en": "Overall, existing memory systems for LLM agents have become increasingly complex and capable, leveraging hierarchical, structured, and multi-type memories. However, most focus on maximizing effectiveness, with limited consideration of efficiency. While some recent works (Guo et al., 2024; Zhao et al., 2025; Dong et al., 2025) share a similar motivation with our work, they focus on lightweight adaptations of GraphRAG where the corpus is predefined and static.",
+          "zh": "总体而言，现有 LLM 智能体记忆系统日益复杂且能力更强，采用了层次化、结构化和多类型记忆。然而，大多数工作侧重于最大化效果，对效率的考虑相对有限。尽管近期有一些研究（Guo et al., 2024；Zhao et al., 2025；Dong et al., 2025）与本文具有相似动机，但它们关注的是 GraphRAG 的轻量化改造，其语料库是预先定义且静态的。"
+        },
+        {
+          "id": "sec7-heading",
+          "kind": "heading",
+          "pdf_page": "11",
+          "en": "7 Conclusion",
+          "zh": "7 结论"
+        },
+        {
+          "id": "sec7-p1",
+          "kind": "paragraph",
+          "pdf_page": "11",
+          "en": "In this work, we introduced LightMem, a lightweight and efficient memory framework designed to address the significant overhead of memory systems for LLM agents. Inspired by the multi-stage Atkinson-Shiffrin human memory model, LightMem’s architecture effectively filters, organizes, and consolidates information. Our empirical evaluation demonstrates that this approach maintains strong task performance while sharply reducing computational costs.",
+          "zh": "在本文中，我们提出了 LightMem，这是一种轻量且高效的记忆框架，旨在解决 LLM 智能体记忆系统开销过大的问题。受 Atkinson–Shiffrin 人类多阶段记忆模型启发，LightMem 的架构能够有效过滤、组织和整合信息。我们的实证评估表明，该方法在显著降低计算成本的同时，仍能保持较强的任务性能。"
+        },
+        {
+          "id": "sec7-p2",
+          "kind": "paragraph",
+          "pdf_page": "11",
+          "en": "In the near future, we plan to accelerate LightMem’s update phase via offline pre-computed KV caches, reducing runtime overhead. We aim to integrate a lightweight knowledge graph memory for explicit multi-hop reasoning and structured retrieval. A multimodal memory extension will enable adaptation to visual, auditory, and textual inputs in embodied and real-world scenarios.",
+          "zh": "在不久的将来，我们计划通过离线预计算 KV Cache 来加速 LightMem 的更新阶段，从而降低运行时开销。我们还计划集成轻量级知识图谱记忆，以支持显式多跳推理和结构化检索。多模态记忆扩展则将使系统能够适应具身和现实场景中的视觉、听觉及文本输入。"
+        }
+      ]
+    },
+    {
+      "id": "ethics-repro",
+      "title_en": "Ethics, Reproducibility and Acknowledgments",
+      "title_zh": "伦理声明、可复现性声明与致谢",
+      "pdf_pages": "11",
+      "blocks": [
+        {
+          "id": "ethics-heading",
+          "kind": "heading",
+          "pdf_page": "11",
+          "en": "Ethics Statement",
+          "zh": "伦理声明"
+        },
+        {
+          "id": "ethics-p1",
+          "kind": "paragraph",
+          "pdf_page": "11",
+          "en": "LightMem enhances LLM agents by creating an external memory of user interactions. While this improves agent coherence, it introduces critical ethical challenges. Storing dialogue histories poses inherent risks to user privacy, as conversations may contain sensitive data. The memory can also absorb and perpetuate biases or misinformation from user input, potentially leading to bad agent behavior. Therefore, any deployment of this technology must prioritize robust safeguards.",
+          "zh": "LightMem 通过为用户交互创建外部记忆来增强 LLM 智能体。尽管这能够提升智能体的连贯性，但也带来了重要的伦理挑战。存储对话历史本身就会对用户隐私构成风险，因为对话中可能包含敏感数据。记忆还可能吸收并延续用户输入中的偏见或错误信息，进而导致智能体产生不良行为。因此，部署这项技术时必须优先考虑完善的安全防护措施。"
+        },
+        {
+          "id": "ethics-p2",
+          "kind": "paragraph",
+          "pdf_page": "11",
+          "en": "We strongly advocate for strict privacy protocols, such as data anonymization and user consent, as well as mechanisms to mitigate the effects of biased or false memories. Responsible development is essential to ensure these memory-augmented systems are used in a safe and trustworthy manner.",
+          "zh": "我们强烈倡导实施严格的隐私协议，例如数据匿名化和用户知情同意，并建立相应机制以减轻偏见记忆或虚假记忆造成的影响。只有坚持负责任的开发，才能确保这些记忆增强系统以安全、可信的方式使用。"
+        },
+        {
+          "id": "repro-heading",
+          "kind": "heading",
+          "pdf_page": "11",
+          "en": "Reproducibility Statement",
+          "zh": "可复现性声明"
+        },
+        {
+          "id": "repro-p1",
+          "kind": "paragraph",
+          "pdf_page": "11",
+          "en": "To ensure the reproducibility of this work, we introduce the detailed implementations for LightMem are provided in in Section 3, Appendix C. Additionally, we plan to release our source code in the future to further support reproducibility. These measures are intended to facilitate the verification and replication of our results by other researchers in the field.",
+          "zh": "为确保本研究的可复现性，我们在第 3 节和附录 C 中提供了 LightMem 的详细实现。此外，我们计划在未来发布源代码，以进一步支持可复现性。这些措施旨在帮助该领域的其他研究人员验证并复现我们的结果。"
+        },
+        {
+          "id": "ack-heading",
+          "kind": "heading",
+          "pdf_page": "11",
+          "en": "Acknowledgments",
+          "zh": "致谢"
+        },
+        {
+          "id": "ack-p1",
+          "kind": "paragraph",
+          "pdf_page": "11",
+          "en": "We would like to express our sincere gratitude to the anonymous reviewers for their thoughtful and constructive feedback. This work was supported by the National Natural Science Foundation of China (No. 62576307, No. NSFCU23B2055, No. NSFCU19B2027), the Fundamental Research Funds for the Central Universities (226-2023-00138), the 2025 Zhejiang Provincial Center for Disease Control and Prevention Science and Technology Talent Incubation Project (No. 2025-A-04), the 2025 Zhejiang Health Informatics Association Scientific Research Program (Key Project, No. 2025XHZN-Z01), titled “Research on Monitoring and Early Warning Methods of AI Large Model and Infectious Disease Epidemic Data Fusion”, undertaken by the Zhejiang Provincial Center for Disease Control and Prevention, Yongjiang Talent Introduction Programme (2021A-156-G), and Information Technology Center and State Key Lab of CAD&CG, Zhejiang University.",
+          "zh": "我们衷心感谢匿名审稿人提出的深思熟虑且富有建设性的反馈。本研究得到以下项目支持：中国国家自然科学基金（项目编号 62576307、NSFCU23B2055、NSFCU19B2027）、中央高校基本科研业务费专项资金（226-2023-00138）、2025 年浙江省疾病预防控制中心科技人才孵化项目（编号 2025-A-04）、2025 年浙江省卫生信息学会科研项目重点项目（编号 2025XHZN-Z01，项目名称为“人工智能大模型与传染病疫情数据融合监测预警方法研究”，由浙江省疾病预防控制中心承担）、甬江人才引进计划（2021A-156-G），以及浙江大学信息技术中心和 CAD&CG 国家重点实验室。"
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title_en": "References",
+      "title_zh": "参考文献",
+      "pdf_pages": "11–15",
+      "blocks": [
+        {
+          "id": "ref-01",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, Janko Anil, Daniel M. Balsam, Sam Altman, Shyam Anadkat, et al. Gpt-4 technical report. arXiv preprint arXiv:2303.08774, 2023.",
+          "zh": "题名译文：《GPT-4 技术报告》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-02",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "Ali Behrouz, Peilin Zhong, and Vahab Mirrokni. Titans: Learning to memorize at test time. arXiv preprint arXiv:2501.00663, 2024.",
+          "zh": "题名译文：《Titans：在测试时学习记忆》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-03",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh, and Deshraj Yadav. Mem0: Building production-ready ai agents with scalable long-term memory. ArXiv, abs/2504.19413, 2025. URL https://api.semanticscholar.org/CorpusID:278165315.",
+          "zh": "题名译文：《Mem0：构建具有可扩展长期记忆的生产级 AI 智能体》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-04",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "Yu-Neng Chuang, Tianwei Xing, Chia-Yuan Chang, Zirui Liu, Xun Chen, and Xia Ben Hu. Learning to compress prompt in natural language formats. In Kevin Duh, Helena Gómez-Adorno, and Steven Bethard (eds.), Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers), NAACL 2024, Mexico City, Mexico, June 16-21, 2024, pp. 7756–7767. Association for Computational Linguistics, 2024. doi: 10.18653/V1/2024.NAACL-LONG.429. URL https://doi.org/10.18653/v1/2024.naacl-long.429.",
+          "zh": "题名译文：《学习以自然语言格式压缩提示词》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-05",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "Antonia Creswell, Murray Shanahan, and Irina Higgins. Selection-inference: Exploiting large language models for interpretable logical reasoning. In The Eleventh International Conference on Learning Representations, ICLR 2023, Kigali, Rwanda, May 1-5, 2023. OpenReview.net, 2023. URL https://openreview.net/forum?id=3Pf3Wg6o-A4.",
+          "zh": "题名译文：《选择—推断：利用大语言模型实现可解释的逻辑推理》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-06",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "DeepSeek-AI, Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Ruoyu Zhang, Runxin Xu, Qihao Zhu, Shirong Ma, Peiyi Wang, Xiao Bi, Xiaokang Zhang, Xingkai Yu, Yu Wu, Z. F. Wu, Zhibin Gou, Zhihong Shao, Zhuoshu Li, Ziyi Gao, Aixin Liu, Bing Xue, Bingxuan Wang, Bochao Wu, Bei Feng, Chengda Lu, Chenggang Zhao, Chengqi Deng, Chenyu Zhang, Chong Ruan, Damai Dai, Deli Chen, Dongjie Ji, Erhang Li, Fangyun Lin, Fucong Dai, Fuli Luo, Guangbo Hao, Guanting Chen, Guowei Li, H. Zhang, Han Bao, Hanwei Xu, Haocheng Wang, Honghui Ding, Huajian Xin, Huazuo Gao, Hui Qu, Hui Li, Jianzhong Guo, Jiashi Li, Jiawei Wang, Jingchang Chen, Jingyang Yuan, Junjie Qiu, Junlong Li, J. L. Cai, Jiaqi Ni, Jian Liang, Jin Chen, Kai Dong, Kai Hu, Kaige Gao, Kang Guan, Kexin Huang, Kuai Yu, Lean Wang, Lecong Zhang, Liang Zhao, Litong Wang, Liyue Zhang, Lei Xu, Leyi Xia, Mingchuan Zhang, Minghua Zhang, Minghui Tang, Meng Li, Miaojun Wang, Mingming Li, Ning Tian, Panpan Huang, Peng Zhang, Qiancheng Wang, Qinyu Chen, Qiushi Du, Ruiqi Ge, Ruisong Zhang, Ruizhe Pan, Runji Wang, R. J. Chen, R. L. Jin, Ruyi Chen, Shanghao Lu, Shangyan Zhou, Shanhuang Chen, Shengfeng Ye, Shiyu Wang, Shuiping Yu, Shunfeng Zhou, Shuting Pan, and S. S. Li. Deepseek-r1: Incentivizing reasoning capability in llms via reinforcement learning. CoRR, abs/2501.12948, 2025. doi: 10.48550/ARXIV.2501.12948. URL https://doi.org/10.48550/arXiv.2501.12948.",
+          "zh": "题名译文：《DeepSeek-R1：通过强化学习激励 LLM 的推理能力》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-07",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "Junnan Dong, Siyu An, Yifei Yu, Qian-Wen Zhang, Linhao Luo, Xiao Huang, Yunsheng Wu, Di Yin, and Xing Sun. Youtu-graphrag: Vertically unified agents for graph retrieval-augmented complex reasoning. arXiv preprint arXiv:2508.19855, 2025.",
+          "zh": "题名译文：《YouTu-GraphRAG：面向图检索增强复杂推理的垂直统一智能体》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-08",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "Yiming Du, Wenyu Huang, Danna Zheng, Zhaowei Wang, Sebastien Montella, Mirella Lapata, Kam-Fai Wong, and Jeff Z Pan. Rethinking memory in ai: Taxonomy, operations, topics, and future directions. arXiv preprint arXiv:2505.00675, 2025.",
+          "zh": "题名译文：《重新思考 AI 中的记忆：分类、操作、主题与未来方向》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-09",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "André V. Duarte, João Marques, Miguel Graça, Miguel Freire, Lei Li, and Arlindo L. Oliveira. Lumberchunker: Long-form narrative document segmentation. In Findings of the Association for Computational Linguistics: EMNLP 2024, Miami, Florida, USA, November 12-16, 2024, pp. 6473–6486. Association for Computational Linguistics, 2024. doi: 10.18653/V1/2024.FINDINGS-EMNLP.377. URL https://doi.org/10.18653/v1/2024.findings-emnlp.377.",
+          "zh": "题名译文：《LumberChunker：长篇叙事文档分割》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-10",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "Darren Edge, Ha Trinh, Newman Cheng, Joshua Bradley, Alex Chao, Apurva Mody, Steven Truitt, and Jonathan Larson. From local to global: A graph rag approach to query-focused summarization. ArXiv, abs/2404.16130, 2024. URL https://api.semanticscholar.org/CorpusID:269363075.",
+          "zh": "题名译文：《从局部到全局：一种面向查询摘要的图 RAG 方法》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-11",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "Runnan Fang, Yuan Liang, Xiaobin Wang, Jialong Wu, Shuofei Qiao, Pengjun Xie, Fei Huang, Huajun Chen, and Ningyu Zhang. Memp: Exploring agent procedural memory, 2025. URL https://arxiv.org/abs/2508.06433.",
+          "zh": "题名译文：《MEMP：探索智能体程序性记忆》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-12",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "Yunfan Gao, Yun Xiong, Xinyu Gao, Kangxiang Jia, Jinliu Pan, Yuxi Bi, Yi Dai, Jiawei Sun, Meng Wang, and Haofen Wang. Retrieval-augmented generation for large language models: A survey. arXiv preprint arXiv:2312.10997, 2023.",
+          "zh": "题名译文：《大语言模型的检索增强生成综述》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-13",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "Zirui Guo, Lianghao Xia, Yanhua Yu, Tu Ao, and Chao Huang. Lightrag: Simple and fast retrieval-augmented generation. arXiv preprint arXiv:2410.05779, 2024.",
+          "zh": "题名译文：《LightRAG：简单快速的检索增强生成》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-14",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "Bernal Jimenez Gutierrez, Yiheng Shu, Yu Gu, Michihiro Yasunaga, and Yu Su. Hipporag: Neurobiologically inspired long-term memory for large language models. In Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024, Vancouver, BC, Canada, December 10-15, 2024, 2024. URL http://papers.nips.cc/paper_files/paper/2024/hash/6ddc001d07ca4f319af96a3024f6dbd1-Abstract-Conference.html.",
+          "zh": "题名译文：《HippoRAG：受神经生物学启发的大语言模型长期记忆》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-15",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "Yuanzhe Hu, Yu Wang, and Julian McAuley. Evaluating memory in llm agents via incremental multi-turn interactions, 2025. URL https://arxiv.org/abs/2507.05257.",
+          "zh": "题名译文：《通过增量式多轮交互评估 LLM 智能体的记忆》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-16",
+          "kind": "reference",
+          "pdf_page": "12",
+          "en": "Huiqiang Jiang, Qianhui Wu, Chin-Yew Lin, Yuqing Yang, and Lili Qiu. Llmlingua: Compressing prompts for accelerated inference of large language models. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, EMNLP 2023, Singapore, December 6-10, 2023, pp. 13358–13376. Association for Computational Linguistics, 2023. doi: 10.18653/V1/2023.EMNLP-MAIN.825. URL https://doi.org/10.18653/v1/2023.emnlp-main.825.",
+          "zh": "题名译文：《LLMLingua：通过压缩提示词加速大语言模型推理》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-17",
+          "kind": "reference",
+          "pdf_page": "12",
+          "en": "Huiqiang Jiang, Qianhui Wu, Xufang Luo, Dongsheng Li, Chin-Yew Lin, Yuqing Yang, and Lili Qiu. Longllmlingua: Accelerating and enhancing llms in long context scenarios via prompt compression. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), ACL 2024, Bangkok, Thailand, August 11-16, 2024, pp. 1658–1677. Association for Computational Linguistics, 2024. doi: 10.18653/V1/2024.ACL-LONG.91. URL https://doi.org/10.18653/v1/2024.acl-long.91.",
+          "zh": "题名译文：《LongLLMLingua：通过提示词压缩加速并增强 LLM 的长上下文处理》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-18",
+          "kind": "reference",
+          "pdf_page": "12",
+          "en": "Jiazheng Kang, Mingming Ji, Zhe Zhao, and Ting Bai. Memory os of ai agent. ArXiv, abs/2506.06326, 2025. URL https://api.semanticscholar.org/CorpusID:279250574.",
+          "zh": "题名译文：《AI 智能体的记忆操作系统》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-19",
+          "kind": "reference",
+          "pdf_page": "12",
+          "en": "LangChain. Langmem sdk for agent long-term memory, 2025. URL https://blog.langchain.com/langmem-sdk-launch/.",
+          "zh": "题名译文：《面向智能体长期记忆的 LangMem SDK》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-20",
+          "kind": "reference",
+          "pdf_page": "12",
+          "en": "Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, Sebastian Riedel, and Douwe Kiela. Retrieval-augmented generation for knowledge-intensive NLP tasks. In Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual, 2020. URL https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html.",
+          "zh": "题名译文：《面向知识密集型 NLP 任务的检索增强生成》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-21",
+          "kind": "reference",
+          "pdf_page": "12",
+          "en": "Hao Li, Chenghao Yang, An Zhang, Yang Deng, Xiang Wang, and Tat-Seng Chua. Hello again! llm-powered personalized agent for long-term dialogue, 2025a. URL https://arxiv.org/abs/2406.05925.",
+          "zh": "题名译文：《Hello Again!：面向长期对话的 LLM 驱动个性化智能体》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-22",
+          "kind": "reference",
+          "pdf_page": "12",
+          "en": "Yucheng Li, Bo Dong, Frank Guerin, and Chenghua Lin. Compressing context to enhance inference efficiency of large language models. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, EMNLP 2023, Singapore, December 6-10, 2023, pp. 6342–6353. Association for Computational Linguistics, 2023. doi: 10.18653/V1/2023.EMNLP-MAIN.391. URL https://doi.org/10.18653/v1/2023.emnlp-main.391.",
+          "zh": "题名译文：《压缩上下文以提升大语言模型推理效率》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-23",
+          "kind": "reference",
+          "pdf_page": "12",
+          "en": "Zhiyu Li, Shichao Song, Hanyu Wang, Simin Niu, Ding Chen, Jiawei Yang, Chenyang Xi, Huayi Lai, Jihao Zhao, Yezhaohui Wang, Yunpeng Ren, Zehao Lin, Jiahao Huo, Tianyi Chen, Kai Chen, Ke-Rong Li, Zhiqiang Yin, Qingchen Yu, Bo Tang, Hongkang Yang, Zhiyang Xu, and Feiyu Xiong. Memos: An operating system for memory-augmented generation (mag) in large language models. ArXiv, abs/2505.22101, 2025b. URL https://api.semanticscholar.org/CorpusID:278960153.",
+          "zh": "题名译文：《MemOS：面向大语言模型记忆增强生成（MAG）的操作系统》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-24",
+          "kind": "reference",
+          "pdf_page": "12",
+          "en": "Zongqian Li, Yinhong Liu, Yixuan Su, and Nigel Collier. Prompt compression for large language models: A survey. In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies, NAACL 2025 - Volume 1: Long Papers, Albuquerque, New Mexico, USA, April 29 - May 4, 2025, pp. 7182–7195. Association for Computational Linguistics, 2025c. doi: 10.18653/V1/2025.NAACL-LONG.368. URL https://doi.org/10.18653/v1/2025.naacl-long.368.",
+          "zh": "题名译文：《大语言模型提示词压缩综述》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-25",
+          "kind": "reference",
+          "pdf_page": "12",
+          "en": "Xinnian Liang, Bing Wang, Huijia Huang, Shuangzhi Wu, Peihao Wu, Lu Lu, Zejun Ma, and Zhoujun Li. Scm: Enhancing large language model with self-controlled memory framework. 2023. URL https://api.semanticscholar.org/CorpusID:258331553.",
+          "zh": "题名译文：《SCM：通过自控记忆框架增强大语言模型》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-26",
+          "kind": "reference",
+          "pdf_page": "12",
+          "en": "Barys Liskavets, Maxim Ushakov, Shuvendu Roy, Mark Klibanov, Ali Etemad, and Shane K. Luke. Prompt compression with context-aware sentence encoding for fast and improved LLM inference. In AAAI-25, Sponsored by the Association for the Advancement of Artificial Intelligence, February 25 - March 4, 2025, Philadelphia, PA, USA, pp. 24595–24604. AAAI Press, 2025. doi: 10.1609/aaai.v39i23.34639. URL https://doi.org/10.1609/aaai.v39i23.34639.",
+          "zh": "题名译文：《通过上下文感知句子编码实现快速且更优的 LLM 推理提示词压缩》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-27",
+          "kind": "reference",
+          "pdf_page": "13",
+          "en": "Bang Liu, Xinfeng Li, Jiayi Zhang, Jinlin Wang, Tanjin He, Sirui Hong, Hongzhang Liu, Shaokun Zhang, Kaitao Song, Kunlun Zhu, et al. Advances and challenges in foundation agents: From brain-inspired intelligence to evolutionary, collaborative, and safe systems. arXiv preprint arXiv:2504.01990, 2025a.",
+          "zh": "题名译文：《基础智能体的进展与挑战：从类脑智能到进化、协作与安全系统》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-28",
+          "kind": "reference",
+          "pdf_page": "13",
+          "en": "Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, and Percy Liang. Lost in the middle: How language models use long contexts, 2023. URL https://arxiv.org/abs/2307.03172.",
+          "zh": "题名译文：《中间信息遗失：语言模型如何使用长上下文》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-29",
+          "kind": "reference",
+          "pdf_page": "13",
+          "en": "Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, and Percy Liang. Lost in the middle: How language models use long contexts. Transactions of the Association for Computational Linguistics, 12:157–173, 2024. doi: 10.1162/TACL_A_00638. URL https://doi.org/10.1162/tacl_a_00638.",
+          "zh": "题名译文：《中间信息遗失：语言模型如何使用长上下文》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-30",
+          "kind": "reference",
+          "pdf_page": "13",
+          "en": "Zuhong Liu, Charles-Elie Simon, and Fabien Caspani. Passage segmentation of documents for extractive question answering. In Advances in Information Retrieval - 47th European Conference on Information Retrieval, ECIR 2025, Lucca, Italy, April 6-10, 2025, Proceedings, Part III, volume 15574 of Lecture Notes in Computer Science, pp. 345–352. Springer, 2025b. doi: 10.1007/978-3-031-88714-7_33. URL https://doi.org/10.1007/978-3-031-88714-7_33.",
+          "zh": "题名译文：《面向抽取式问答的文档段落分割》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-31",
+          "kind": "reference",
+          "pdf_page": "13",
+          "en": "Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, Mohit Bansal, Francesco Barbieri, and Yuwei Fang. Evaluating very long-term conversational memory of llm agents, 2024. URL https://arxiv.org/abs/2402.17753.",
+          "zh": "题名译文：《评估 LLM 智能体的超长期对话记忆》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-32",
+          "kind": "reference",
+          "pdf_page": "13",
+          "en": "Lingrui Mei, Jiayu Yao, Yuyao Ge, Yiwei Wang, Baolong Bi, Yujun Cai, Jiazhi Liu, Mingyu Li, Zhong-Zhi Li, Duzhen Zhang, et al. A survey of context engineering for large language models. arXiv preprint arXiv:2507.13334, 2025.",
+          "zh": "题名译文：《大语言模型上下文工程综述》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-33",
+          "kind": "reference",
+          "pdf_page": "13",
+          "en": "Jiayan Nan, Wenquan Ma, Wenlong Wu, and Yize Chen. Nemori: Self-organizing agent memory inspired by cognitive science. arXiv preprint arXiv:2508.03341, 2025.",
+          "zh": "题名译文：《Nemori：受认知科学启发的自组织智能体记忆》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-34",
+          "kind": "reference",
+          "pdf_page": "13",
+          "en": "Charles Packer, Vivian Fang, Shishir G. Patil, Kevin Lin, Sarah Wooders, and Joseph Gonzalez. MemGPT: Towards llms as operating systems. ArXiv, abs/2310.08560, 2023. URL https://api.semanticscholar.org/CorpusID:263909014.",
+          "zh": "题名译文：《MemGPT：迈向将 LLM 视为操作系统》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-35",
+          "kind": "reference",
+          "pdf_page": "14",
+          "en": "Zhuoshi Pan, Qianhui Wu, Huiqiang Jiang, Menglin Xia, Xufang Luo, Jue Zhang, Qingwei Lin, Victor Rühle, Yuqing Yang, Chin-Yew Lin, H. Vicky Zhao, Lili Qiu, and Dongmei Zhang. Llmlingua-2: Data distillation for efficient and faithful task-agnostic prompt compression. In Findings of the Association for Computational Linguistics, ACL 2024, Bangkok, Thailand and virtual meeting, August 11-16, 2024, pp. 963–981. Association for Computational Linguistics, 2024a. doi: 10.18653/V1/2024.FINDINGS-ACL.57. URL https://doi.org/10.18653/v1/2024.findings-acl.57.",
+          "zh": "题名译文：《LLMLingua-2：通过数据蒸馏实现高效且忠实的任务无关提示词压缩》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-36",
+          "kind": "reference",
+          "pdf_page": "14",
+          "en": "Zhuoshi Pan, Qianhui Wu, Huiqiang Jiang, Menglin Xia, Xufang Luo, Jue Zhang, Qingwei Lin, Victor Rühle, Yuqing Yang, Chin-Yew Lin, et al. Llmlingua-2: Data distillation for efficient and faithful task-agnostic prompt compression. arXiv preprint arXiv:2403.12968, 2024b.",
+          "zh": "题名译文：《LLMLingua-2：通过数据蒸馏实现高效且忠实的任务无关提示词压缩》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-37",
+          "kind": "reference",
+          "pdf_page": "14",
+          "en": "Zhuoshi Pan, Qianhui Wu, Huiqiang Jiang, Xufang Luo, Hao Cheng, Dongsheng Li, Yuqing Yang, Chin-Yew Lin, H. Vicky Zhao, Lili Qiu, and Jianfeng Gao. Secom: On memory construction and retrieval for personalized conversational agents. In The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025. OpenReview.net, 2025. URL https://openreview.net/forum?id=xKDZAW0He3.",
+          "zh": "题名译文：《SeCom：面向个性化对话智能体的记忆构建与检索》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-38",
+          "kind": "reference",
+          "pdf_page": "14",
+          "en": "Joon Sung Park, Joseph C. O’Brien, Carrie Jun Cai, Meredith Ringel Morris, Percy Liang, and Michael S. Bernstein. Generative agents: Interactive simulacra of human behavior. In Proceedings of the 36th Annual ACM Symposium on User Interface Software and Technology, UIST 2023, San Francisco, CA, USA, 29 October 2023 - 1 November 2023, pp. 2:1–2:22. ACM, 2023. doi: 10.1145/3586183.3606763. URL https://doi.org/10.1145/3586183.3606763.",
+          "zh": "题名译文：《生成式智能体：人类行为的交互式模拟》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-39",
+          "kind": "reference",
+          "pdf_page": "14–15",
+          "en": "Renyi Qu, Ruixuan Tu, and Forrest Sheng Bao. Is semantic chunking worth the computational cost? In Findings of the Association for Computational Linguistics: NAACL 2025, Albuquerque, New Mexico, USA, April 29 - May 4, 2025, pp. 2155–2177. Association for Computational Linguistics, 2025. doi: 10.18653/V1/2025.FINDINGS-NAACL.114. URL https://doi.org/10.18653/v1/2025.findings-naacl.114.",
+          "zh": "题名译文：《语义分块是否值得其计算成本？》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-40",
+          "kind": "reference",
+          "pdf_page": "14–15",
+          "en": "Preston Rasmussen, Pavlo Paliychuk, Travis Beauvais, Jack Ryan, and Daniel Chalef. Zep: A temporal knowledge graph architecture for agent memory. arXiv preprint arXiv:2501.13956, 2025.",
+          "zh": "题名译文：《Zep：面向智能体记忆的时序知识图谱架构》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-41",
+          "kind": "reference",
+          "pdf_page": "14–15",
+          "en": "Alireza Rezazadeh, Zichao Li, Wei Wei, and Yujia Bao. From isolated conversations to hierarchical schemas: Dynamic tree memory representation for llms. In The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025. OpenReview.net, 2025. URL https://openreview.net/forum?id=moXtEmCleY.",
+          "zh": "题名译文：《从孤立对话到层次化模式：面向 LLM 的动态树形记忆表示》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-42",
+          "kind": "reference",
+          "pdf_page": "14–15",
+          "en": "Rana Salama, Jason Cai, Michelle Yuan, Anna Currey, Monica Sunkara, Yi Zhang, and Yassine Benajiba. Meminsight: Autonomous memory augmentation for llm agents. ArXiv, abs/2503.21760, 2025. URL https://api.semanticscholar.org/CorpusID:277349587.",
+          "zh": "题名译文：《MemInsight：面向 LLM 智能体的自主记忆增强》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-43",
+          "kind": "reference",
+          "pdf_page": "14–15",
+          "en": "Parth Sarthi, Salman Abdullah, Aditi Tuli, Shubh Khanna, Anna Goldie, and Christopher D. Manning. RAPTOR: Recursive abstractive processing for tree-organized retrieval. In The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, Austria, May 7-11, 2024. OpenReview.net, 2024. URL https://openreview.net/forum?id=GN921JHCRw.",
+          "zh": "题名译文：《RAPTOR：面向树组织检索的递归抽象处理》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-44",
+          "kind": "reference",
+          "pdf_page": "14–15",
+          "en": "Zhen Tan, Jun Yan, I-Hung Hsu, Rujun Han, Zifeng Wang, Long T. Le, Yiwen Song, Yanfei Chen, Hamid Palangi, George Lee, Anand Iyer, Tianlong Chen, Huan Liu, Chen-Yu Lee, and Tomas Pfister. In prospect and retrospect: Reflective memory management for long-term personalized dialogue agents, 2025. URL https://arxiv.org/abs/2503.08026.",
+          "zh": "题名译文：《前瞻与回顾：面向长期个性化对话智能体的反思式记忆管理》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-45",
+          "kind": "reference",
+          "pdf_page": "14–15",
+          "en": "Yu Wang and Xi Chen. Mirix: Multi-agent memory system for llm-based agents. arXiv preprint arXiv:2507.07957, 2025.",
+          "zh": "题名译文：《MIRIX：面向基于 LLM 智能体的多智能体记忆系统》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-46",
+          "kind": "reference",
+          "pdf_page": "14–15",
+          "en": "Yu Wang, Chi Han, Tongtong Wu, Xiaoxin He, Wangchunshu Zhou, Nafis Sadeq, Xiusi Chen, Zexue He, Wei Wang, Gholamreza Haffari, et al. Towards lifespan cognitive systems. arXiv preprint arXiv:2409.13265, 2024.",
+          "zh": "题名译文：《迈向全生命周期认知系统》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-47",
+          "kind": "reference",
+          "pdf_page": "14–15",
+          "en": "Jason Weston and Sainbayar Sukhbaatar. System 2 attention (is something you might need too). arXiv preprint arXiv:2311.11829, 2023.",
+          "zh": "题名译文：《System 2 注意力（你可能也需要这种机制）》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-48",
+          "kind": "reference",
+          "pdf_page": "14–15",
+          "en": "Di Wu, Hongwei Wang, Wenhao Yu, Yuwei Zhang, Kai-Wei Chang, and Dong Yu. Longmemeval: Benchmarking chat assistants on long-term interactive memory. In The Thirteenth International Conference on Learning Representations, ICLR 2025, Singapore, April 24-28, 2025. OpenReview.net, 2025. URL https://openreview.net/forum?id=pZiyCaVuti.",
+          "zh": "题名译文：《LongMemEval：面向长期交互记忆的聊天助手基准测试》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-49",
+          "kind": "reference",
+          "pdf_page": "14–15",
+          "en": "Heming Xia, Chak Tou Leong, Wenjie Wang, Yongqi Li, and Wenjie Li. Tokenskip: Controllable chain-of-thought compression in llms. arXiv preprint arXiv:2502.12067, 2025.",
+          "zh": "题名译文：《TokenSkip：LLM 中可控的思维链压缩》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-50",
+          "kind": "reference",
+          "pdf_page": "15",
+          "en": "Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, and Yongfeng Zhang. A-mem: Agentic memory for llm agents. ArXiv, abs/2502.12110, 2025. URL https://api.semanticscholar.org/CorpusID:276421617.",
+          "zh": "题名译文：《A-Mem：面向 LLM 智能体的智能体式记忆》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-51",
+          "kind": "reference",
+          "pdf_page": "15",
+          "en": "Hongkang Yang, Zehao Lin, Wenjin Wang, Hao Wu, Zhiyu Li, Bo Tang, Wenqiang Wei, Jinbo Wang, Zeyun Tang, Shichao Song, Chenyang Xi, Yu Yu, Kai Chen, Feiyu Xiong, Linpeng Tang, and Weinan E. Memory^3: Language modeling with explicit memory. CoRR, abs/2407.01178, 2024. doi: 10.48550/ARXIV.2407.01178. URL https://doi.org/10.48550/arXiv.2407.01178.",
+          "zh": "题名译文：《Memory³：带有显式记忆的语言建模》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-52",
+          "kind": "reference",
+          "pdf_page": "15",
+          "en": "Guibin Zhang, Muxin Fu, Guancheng Wan, Miao Yu, Kun Wang, and Shuicheng Yan. G-memory: Tracing hierarchical memory for multi-agent systems. arXiv preprint arXiv:2506.07398, 2025.",
+          "zh": "题名译文：《G-Memory：面向多智能体系统的层次化记忆追踪》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        },
+        {
+          "id": "ref-53",
+          "kind": "reference",
+          "pdf_page": "15",
+          "en": "Zeyu Zhang, Xiaohe Bo, Chen Ma, Rui Li, Xu Chen, Quanyu Dai, Jieming Zhu, Zhenhua Dong, and Ji-Rong Wen. A survey on the memory mechanism of large language model based agents, 2024. URL https://arxiv.org/abs/2404.13501.",
+          "zh": "题名译文：《基于大语言模型的智能体记忆机制综述》。作者、出版载体、年份、卷期页码、DOI 与 URL 等书目信息以左侧英文原文为准，保留原样。"
+        }
+      ]
+    }
+  ]
+}

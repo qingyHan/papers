@@ -1,0 +1,159 @@
+{
+  "paper_id": "a-mem-2502.12110",
+  "version": "2502.12110v11",
+  "blocks": [
+    {
+      "id": "app-b-h-001",
+      "kind": "h",
+      "section_id": "appendix_b",
+      "pdf_page": 18,
+      "source": {
+        "language": "en",
+        "text": "Appendix B Prompt Templates and Examples"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "附录 B 提示词模板与示例"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 第 18 页核对 Appendix B 标题及层级。"
+    },
+    {
+      "id": "app-b-1-h-001",
+      "kind": "h",
+      "section_id": "appendix_b",
+      "pdf_page": 19,
+      "source": {
+        "language": "en",
+        "text": "B.1 Prompt Template of Note Construction"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "B.1 笔记构建提示词模板"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 第 19 页核对 B.1 标题及层级。"
+    },
+    {
+      "id": "app-b-prompt-001",
+      "kind": "prompt",
+      "section_id": "appendix_b",
+      "pdf_page": 19,
+      "source": {
+        "language": "en",
+        "text": "The prompt template in Note Construction: P_s1\nGenerate a structured analysis of the following content by:\n1. Identifying the most salient keywords (focus on nouns, verbs, and key concepts)\n2. Extracting core themes and contextual elements\n3. Creating relevant categorical tags\nFormat the response as a JSON object:\n{\n\"keywords\": [ // several specific, distinct keywords that capture key concepts and terminology // Order from most to least important // Don’t include keywords that are the name of the speaker or time // At least three keywords, but don’t be too redundant. ],\n\"context\": // one sentence summarizing: // - Main topic/domain // - Key arguments/points // - Intended audience/purpose ,\n\"tags\": [ // several broad categories/themes for classification // Include domain, format, and type tags // At least three tags, but don’t be too redundant. ]\n}\nContent for analysis:"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "笔记构建提示词模板：P_s1\n请按照以下步骤，对给定内容进行结构化分析：\n1. 识别最重要的关键词（重点关注名词、动词和关键概念）。\n2. 提取核心主题和上下文要素。\n3. 创建相关的类别标签。\n请将回答格式化为 JSON 对象：\n{\n\"keywords\": [ // 若干具体且彼此不同的关键词，用于捕获关键概念和术语 // 按重要性从高到低排序 // 不要将说话者姓名或时间作为关键词 // 至少包含三个关键词，但不要过度重复。 ],\n\"context\": // 用一句话总结：// - 主要主题／领域 // - 关键论点／要点 // - 目标受众／目的 ,\n\"tags\": [ // 若干用于分类的宽泛类别／主题 // 包含领域、格式和类型标签 // 至少包含三个标签，但不要过度重复。 ]\n}\n待分析内容："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已逐行对照锁定 arXiv v11 PDF 第 19–21 页检查 Prompt / 示例文本、占位符、JSON key、操作词、角色方向与时间戳；保留原文自身的不一致，不擅自修正。"
+    },
+    {
+      "id": "app-b-2-h-001",
+      "kind": "h",
+      "section_id": "appendix_b",
+      "pdf_page": 19,
+      "source": {
+        "language": "en",
+        "text": "B.2 Prompt Template of Link Generation"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "B.2 链接生成提示词模板"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 第 19 页核对 B.2 标题及层级。"
+    },
+    {
+      "id": "app-b-prompt-002",
+      "kind": "prompt",
+      "section_id": "appendix_b",
+      "pdf_page": 19,
+      "source": {
+        "language": "en",
+        "text": "The prompt template in Link Generation: P_s2\nYou are an AI memory evolution agent responsible for managing and evolving a knowledge base.\nAnalyze the the new memory note according to keywords and context, also with their several nearest neighbors memory.\nThe new memory context:\n{context} content: {content}\nkeywords: {keywords}\nThe nearest neighbors memories: {nearest_neighbors_memories}\nBased on this information, determine:\nShould this memory be evolved? Consider its relationships with other memories."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "链接生成提示词模板：P_s2\n你是一个 AI 记忆演化智能体，负责管理和演化一个知识库。\n请根据关键词和上下文，并结合若干条最近邻记忆，对这条新记忆笔记进行分析。\n新记忆的上下文：\n{context} content: {content}\nkeywords: {keywords}\n最近邻记忆：{nearest_neighbors_memories}\n根据以上信息，判断：\n这条记忆是否应该演化？请考虑它与其他记忆之间的关系。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已逐行对照锁定 arXiv v11 PDF 第 19–21 页检查 Prompt / 示例文本、占位符、JSON key、操作词、角色方向与时间戳；保留原文自身的不一致，不擅自修正。"
+    },
+    {
+      "id": "app-b-3-h-001",
+      "kind": "h",
+      "section_id": "appendix_b",
+      "pdf_page": 20,
+      "source": {
+        "language": "en",
+        "text": "B.3 Prompt Template of Memory Evolution"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "B.3 记忆演化提示词模板"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 第 20 页核对 B.3 标题及层级。"
+    },
+    {
+      "id": "app-b-prompt-003",
+      "kind": "prompt",
+      "section_id": "appendix_b",
+      "pdf_page": 20,
+      "source": {
+        "language": "en",
+        "text": "The prompt template in Memory Evolution: P_s3\nYou are an AI memory evolution agent responsible for managing and evolving a knowledge base.\nAnalyze the the new memory note according to keywords and context, also with their several nearest neighbors memory.\nMake decisions about its evolution.\nThe new memory context:{context}\ncontent: {content}\nkeywords: {keywords}\nThe nearest neighbors memories:{nearest_neighbors_memories}\nBased on this information, determine:\n1. What specific actions should be taken (strengthen, update_neighbor)?\n1.1 If choose to strengthen the connection, which memory should it be connected to? Can you give the updated tags of this memory?\n1.2 If choose to update neighbor, you can update the context and tags of these memories based on the understanding of these memories.\nTags should be determined by the content of these characteristic of these memories, which can be used to retrieve them later and categorize them.\nAll the above information should be returned in a list format according to the sequence: [[new_memory],[neighbor_memory_1], ...[neighbor_memory_n]]\nThese actions can be combined.\nReturn your decision in JSON format with the following structure: {{\n\"should_evolve\": true/false,\n\"actions\": [\"strengthen\", \"merge\", \"prune\"],\n\"suggested_connections\": [\"neighbor_memory_ids\"],\n\"tags_to_update\": [\"tag_1\",...\"tag_n\"],\n\"new_context_neighborhood\": [\"new context\",...,\"new context\"],\n\"new_tags_neighborhood\": [[\"tag_1\",...,\"tag_n\"],...[\"tag_1\",...,\"tag_n\"]],\n}}"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "记忆演化提示词模板：P_s3\n你是一个 AI 记忆演化智能体，负责管理和演化一个知识库。\n请根据关键词和上下文，并结合若干条最近邻记忆，对这条新记忆笔记进行分析。\n请对其演化方式作出决策。\n新记忆的上下文：{context}\n内容：{content}\n关键词：{keywords}\n最近邻记忆：{nearest_neighbors_memories}\n根据以上信息，判断：\n1. 应采取哪些具体操作（strengthen：加强连接；update_neighbor：更新邻居记忆）？\n1.1 如果选择加强连接，应将其连接到哪条记忆？能否给出这条记忆更新后的标签？\n1.2 如果选择更新邻居记忆，可以根据对这些记忆的理解，更新它们的上下文和标签。\n标签应根据这些记忆的特征内容确定，以便之后能够检索和分类这些记忆。\n以上所有信息都应按照以下顺序以列表形式返回：[[new_memory],[neighbor_memory_1], ...[neighbor_memory_n]]\n这些操作可以组合使用。\n请按照以下结构，以 JSON 格式返回决策：{{\n\"should_evolve\": true/false,\n\"actions\": [\"strengthen\", \"merge\", \"prune\"],\n\"suggested_connections\": [\"neighbor_memory_ids\"],\n\"tags_to_update\": [\"tag_1\",...\"tag_n\"],\n\"new_context_neighborhood\": [\"new context\",...,\"new context\"],\n\"new_tags_neighborhood\": [[\"tag_1\",...,\"tag_n\"],...[\"tag_1\",...,\"tag_n\"]],\n}}"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已逐行对照锁定 arXiv v11 PDF 第 19–21 页检查 Prompt / 示例文本、占位符、JSON key、操作词、角色方向与时间戳；保留原文自身的不一致，不擅自修正。"
+    },
+    {
+      "id": "app-b-4-h-001",
+      "kind": "h",
+      "section_id": "appendix_b",
+      "pdf_page": 20,
+      "source": {
+        "language": "en",
+        "text": "B.4 Examples of Q/A with A-MEM"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "B.4 A-Mem 问答示例"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 第 20 页核对 B.4 标题及层级。"
+    },
+    {
+      "id": "app-b-example-001",
+      "kind": "code",
+      "section_id": "appendix_b",
+      "pdf_page": 21,
+      "source": {
+        "language": "en",
+        "text": "Example:\nQuestion 686: Which hobby did Dave pick up in October 2023?\nPrediction: photography\nReference: photography\ntalk start time:10:54 am on 17 November, 2023\nmemory content: Speaker Davesays : Hey Calvin, long time no talk! A lot has happened. I’ve taken up photography and it’s been great - been taking pics of the scenery around here which is really cool.\nmemory context: The main topic is the speaker’s new hobby of photography, highlighting their enjoyment of capturing local scenery, aimed at engaging a friend in conversation about personal experiences.\nmemory keywords: [’photography’, ’scenery’, ’conversation’, ’experience’, ’hobby’]\nmemory tags: [’hobby’, ’photography’, ’personal development’, ’conversation’, ’leisure’]\ntalk start time:6:38 pm on 21 July, 2023\nmemory content: Speaker Calvinsays : Thanks, Dave! It feels great having my own space to work in. I’ve been experimenting with different genres lately, pushing myself out of my comfort zone. Adding electronic elements to my songs gives them a fresh vibe. It’s been an exciting process of self-discovery and growth!\nmemory context: The speaker discusses their creative process in music, highlighting experimentation with genres and the incorporation of electronic elements for personal growth and artistic evolution.\nmemory keywords: [’space’, ’experimentation’, ’genres’, ’electronic’, ’self-discovery’, ’growth’]\nmemory tags: [’music’, ’creativity’, ’self-improvement’, ’artistic expression’]"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "示例：\n问题 686：Dave 在 2023 年 10 月开始培养了什么爱好？\n预测答案：photography（摄影）\n参考答案：photography（摄影）\n对话开始时间：2023 年 11 月 17 日上午 10:54\n记忆内容：说话者 Dave：嘿，Calvin，好久不见！发生了很多事情。我开始摄影了，感觉很棒——一直在拍摄周围的风景照片，这真的很有意思。\n记忆上下文：主要主题是说话者的新爱好——摄影，重点介绍了他享受拍摄当地风景的过程，目的是与朋友交流个人经历。\n记忆关键词：[’photography’, ’scenery’, ’conversation’, ’experience’, ’hobby’]\n记忆标签：[’hobby’, ’photography’, ’personal development’, ’conversation’, ’leisure’]\n对话开始时间：2023 年 7 月 21 日下午 6:38\n记忆内容：说话者 Calvin：谢谢你，Dave！拥有自己的工作空间感觉真好。最近我一直在尝试不同的音乐流派，努力走出自己的舒适区。在歌曲中加入电子元素，让音乐有了新鲜的感觉。这是一个令人兴奋的自我探索和成长过程！\n记忆上下文：说话者讨论了自己的音乐创作过程，重点介绍了对不同音乐流派的尝试，以及加入电子元素如何促进个人成长和艺术演进。\n记忆关键词：[’space’, ’experimentation’, ’genres’, ’electronic’, ’self-discovery’, ’growth’]\n记忆标签：[’music’, ’creativity’, ’self-improvement’, ’artistic expression’]"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已逐行对照锁定 arXiv v11 PDF 第 19–21 页检查 Prompt / 示例文本、占位符、JSON key、操作词、角色方向与时间戳；保留原文自身的不一致，不擅自修正。"
+    }
+  ]
+}

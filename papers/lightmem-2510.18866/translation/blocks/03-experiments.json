@@ -1,0 +1,1660 @@
+{
+  "paper_id": "lightmem-2510.18866",
+  "source_version": "ICLR 2026 proceedings PDF; cross-reference arXiv:2510.18866v4",
+  "sections": [
+    {
+      "id": "complexity",
+      "title_en": "4 Complexity Analysis about LightMem",
+      "title_zh": "4 LightMem 的复杂度分析",
+      "pdf_pages": "5–6",
+      "blocks": [
+        {
+          "id": "sec4-intro",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "As shown in Table 4, we consider a dialogue with N turns, each containing on average T tokens. In conventional memory systems, each turn triggers a summarization call, consuming L_sum-in + T + L_sum-out tokens and totaling N(L_sum-in + T + L_sum-out) tokens with N API calls.",
+          "zh": "如表 4 所示，我们考虑一个包含 N 轮对话的场景，每轮平均包含 T 个 token。在传统记忆系统中，每一轮都会触发一次摘要调用，消耗 L_sum-in + T + L_sum-out 个 token；总计消耗 N(L_sum-in + T + L_sum-out) 个 token，并产生 N 次 API 调用。"
+        },
+        {
+          "id": "sec4-table1",
+          "kind": "table",
+          "pdf_page": "5",
+          "title_en": "Table 1: Complexity comparison between LightMem and other memory systems. The specific definitions of each symbol are provided in Appendix A.2.",
+          "title_zh": "表 1：LightMem 与其他记忆系统的复杂度比较。各符号的具体定义见附录 A.2。",
+          "headers_en": [
+            "Method",
+            "Summary Tokens",
+            "Update Tokens",
+            "API Calls",
+            "Runtime"
+          ],
+          "headers_zh": [
+            "方法",
+            "摘要 Token",
+            "更新 Token",
+            "API 调用次数",
+            "运行时间"
+          ],
+          "rows_en": [
+            [
+              "Baselines",
+              "N(L_sum-in + T + L_sum-out)",
+              "N M₁ R₁(L_up-in + L_up-out)",
+              "N",
+              "O(N)"
+            ],
+            [
+              "LightMem",
+              "(N rˣ T / th)(L_sum-in + th + L_sum-out)",
+              "(N rˣ T / th) M₂ R₂(L_up-in + L_up-out)",
+              "N rˣ T / th",
+              "O(N rˣ T / th)"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "基线方法",
+              "N(L_sum-in + T + L_sum-out)",
+              "N M₁ R₁(L_up-in + L_up-out)",
+              "N",
+              "O(N)"
+            ],
+            [
+              "LightMem",
+              "(N rˣ T / th)(L_sum-in + th + L_sum-out)",
+              "(N rˣ T / th) M₂ R₂(L_up-in + L_up-out)",
+              "N rˣ T / th",
+              "O(N rˣ T / th)"
+            ]
+          ],
+          "src": "../assets/tables/f05T1.png"
+        },
+        {
+          "id": "sec4-p1",
+          "kind": "paragraph",
+          "pdf_page": "5–6",
+          "en": "Each summarization produces M₁ memory entries, a fraction R₁ of which retrieve at least one relevant neighbor and trigger an update, resulting in an update-token cost of N M₁ R₁(L_up-in + L_up-out).",
+          "zh": "每次摘要会生成 M₁ 个记忆条目，其中比例为 R₁ 的条目能够检索到至少一个相关邻居并触发更新，因此更新阶段的 token 成本为 N M₁ R₁(L_up-in + L_up-out)。"
+        },
+        {
+          "id": "sec4-p2",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "In LightMem, each turn is first passed through iterative pre-compression submodule, retaining only rˣT tokens after x iterations, and appended to a short-term memory (STM) buffer of capacity th. Summarization is triggered only when the buffer reaches capacity, yielding N rˣT/th summarization calls, each consuming L_sum-in + th + L_sum-out tokens.",
+          "zh": "在 LightMem 中，每轮对话首先经过迭代式预压缩子模块；经过 x 次迭代后，仅保留 rˣT 个 token，并将其追加到容量为 th 的短期记忆（STM）缓冲区中。只有当缓冲区达到容量时才会触发摘要，因此摘要调用次数为 N rˣT/th，每次调用消耗 L_sum-in + th + L_sum-out 个 token。"
+        },
+        {
+          "id": "sec4-p3",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "Each summarization produces M₂ memory entries, but stricter retrieval constraints, including semantic similarity and timestamp filtering, reduce the fraction R₂ that trigger updates. Hence, the update phase involves N rˣT/th × M₂R₂ calls, with a total token cost of N rˣT/th × M₂R₂(L_up-in + L_up-out).",
+          "zh": "每次摘要会生成 M₂ 个记忆条目，但更严格的检索约束（包括语义相似度和时间戳过滤）降低了会触发更新的条目比例 R₂。因此，更新阶段涉及 N rˣT/th × M₂R₂ 次调用，总 token 成本为 N rˣT/th × M₂R₂(L_up-in + L_up-out)。"
+        },
+        {
+          "id": "sec4-p4",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "Overall, LightMem requires only N rˣT/th API calls for both summarization operations, substantially reducing token usage and call frequency compared to other systems. Correspondingly, the runtime complexity of other memory systems is O(N), while LightMem achieves a reduced runtime of O(N rˣT/th), reflecting the efficiency gain from compressed summarization and selective updates.",
+          "zh": "总体而言，LightMem 对两类摘要操作仅需要 N rˣT/th 次 API 调用，与其他系统相比，显著降低了 token 用量和调用频率。相应地，其他记忆系统的运行时间复杂度为 O(N)，而 LightMem 将其降低为 O(N rˣT/th)，体现了压缩摘要和选择性更新带来的效率收益。"
+        }
+      ]
+    },
+    {
+      "id": "experiments",
+      "title_en": "5 Experiments",
+      "title_zh": "5 实验",
+      "pdf_pages": "6–10",
+      "blocks": [
+        {
+          "id": "sec5-1-heading",
+          "kind": "heading",
+          "pdf_page": "6",
+          "en": "5.1 Experimental Setup",
+          "zh": "5.1 实验设置"
+        },
+        {
+          "id": "sec5-1-p1",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "Experimental Details. (1) Our experiments adopt a realistic Incremental Dialogue Turn Feeding setting, where the entire dialogue history is fed and processed at the turn level, one turn at a time. This reflects practical scenarios where interactions between user and model are incrementally formed turn by turn (Hu et al., 2025). (2) For considerations of both efficiency and effectiveness, we employ LLMLingua-2 as our pre-compressor throughout all subsequent experiments. (3) The attention scores for topic segmentation are also obtained using LLMLingua-2; the size of the sensory memory buffer is 512 tokens. All specific models used in this paper can be found in Table 5.",
+          "zh": "实验细节。（1）我们的实验采用一种符合现实情况的“增量式对话轮次输入”（Incremental Dialogue Turn Feeding）设置：将完整对话历史按轮次粒度输入并处理，每次输入一轮。这反映了用户与模型之间的交互逐轮逐步形成的实际场景（Hu et al., 2025）。（2）综合考虑效率与效果，在后续所有实验中，我们均使用 LLMLingua-2 作为预压缩模型。（3）主题分割所使用的注意力分数同样由 LLMLingua-2 提供；感觉记忆缓冲区的大小为 512 个 token。本文使用的所有具体模型见表 5。"
+        },
+        {
+          "id": "sec5-1-p2",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "Datasets & Baseline Methods. We use two well-known datasets, LongMemEval (Wu et al., 2025), specifically the LongMemEval-S split, and LoCoMo (Maharana et al., 2024) to evaluate memory ability. We compare LightMem against several representative baselines of conversational memory modeling: ① Full Text, ② Naive RAG, ③ LangMem (LangChain, 2025), ④ A-MEM (Xu et al., 2025), ⑤ MemoryOS (Kang et al., 2025), and ⑥ Mem0 (Chhikara et al., 2025).",
+          "zh": "数据集与基线方法。我们使用两个广为人知的数据集评估记忆能力：LongMemEval（Wu et al., 2025），具体采用 LongMemEval-S 划分；以及 LoCoMo（Maharana et al., 2024）。我们将 LightMem 与若干具有代表性的对话记忆建模基线进行比较：① Full Text；② Naive RAG；③ LangMem（LangChain, 2025）；④ A-MEM（Xu et al., 2025）；⑤ MemoryOS（Kang et al., 2025）；⑥ Mem0（Chhikara et al., 2025）。"
+        },
+        {
+          "id": "sec5-1-p3",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "In addition, all methods use GPT-4o-mini, Qwen3-30B-A3B-Instruct-2507, and GLM-4.6 as the LLM backbones. Details on datasets, baselines, and experimental settings are provided in Appendix D.",
+          "zh": "此外，所有方法均使用 GPT-4o-mini、Qwen3-30B-A3B-Instruct-2507 和 GLM-4.6 作为 LLM 骨干模型。有关数据集、基线和实验设置的详细信息见附录 D。"
+        },
+        {
+          "id": "sec5-1-p4",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "Metrics. We evaluate these methods using both effectiveness and efficiency metrics. For effectiveness, we report Accuracy (ACC), defined as the proportion of correctly answered questions. The evaluation is conducted with GPT-4o-mini as an LLM judge, guided by a detailed evaluation prompt (see Appendix E.1).",
+          "zh": "评估指标。我们使用效果和效率两类指标评估这些方法。对于效果，我们报告准确率（Accuracy，ACC），定义为正确回答的问题所占比例。评估由 GPT-4o-mini 作为 LLM 评审器执行，并由详细的评估提示词提供指导（见附录 E.1）。"
+        },
+        {
+          "id": "sec5-1-p5",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "For efficiency, we focus on tracking the computational costs of LLM invocations in the memory bank construction stage (see Section 2.1), averaged across the entire dataset, as this is tied to the design and implementation differences of memory systems. The retrieval and usage stage is not our focus because, for fair comparison, f_retrieve(), f_chat(), and the number of retrieved entries are the same among all methods. As a result, their costs exhibit only minor differences, and this stage is largely orthogonal to the design of memory systems.",
+          "zh": "对于效率，我们重点跟踪记忆库构建阶段（见第 2.1 节）中 LLM 调用的计算成本，并在整个数据集上取平均，因为这些成本与不同记忆系统的设计和实现差异直接相关。检索与使用阶段不是我们的重点，因为为了公平比较，所有方法使用相同的 f_retrieve()、f_chat() 以及相同数量的检索条目。因此，该阶段的成本差异很小，而且在很大程度上与记忆系统的设计相互独立。"
+        },
+        {
+          "id": "sec5-1-p6",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "Within the memory bank construction stage, only the two sub-processes Summary and Update involve the use of LLMs, f_sum/extract() and f_update(). So for both processes, we report the token consumption from LLM calls, including input tokens, output tokens, and total token usage (in thousands). Additionally, we track API Calls, counting the total number of LLM invocations, and Runtime, recording the overall execution time for the memory bank construction stage.",
+          "zh": "在记忆库构建阶段，只有摘要（Summary）和更新（Update）这两个子过程会使用 LLM，即 f_sum/extract() 和 f_update()。因此，对于这两个过程，我们报告 LLM 调用所消耗的 token 数，包括输入 token、输出 token 和总 token 用量（单位为千）。此外，我们还统计 API Calls（LLM 调用总次数）和 Runtime（记忆库构建阶段的总执行时间）。"
+        },
+        {
+          "id": "sec5-2-heading",
+          "kind": "heading",
+          "pdf_page": "6",
+          "en": "5.2 Main Results",
+          "zh": "5.2 主要结果"
+        },
+        {
+          "id": "sec5-2-p1",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "As shown in Table 2 and Table 3, LightMem demonstrates superior effectiveness and efficiency on both datasets across both GPT and Qwen backbones. For a fair comparison, all efficiency metrics for LightMem in the following analysis refer to the combined online and offline costs.",
+          "zh": "如表 2 和表 3 所示，在 GPT 和 Qwen 两种骨干模型下，LightMem 在两个数据集上均展现出更优的效果与效率。为保证比较公平，以下分析中 LightMem 的所有效率指标均指在线与离线成本的合计。"
+        },
+        {
+          "id": "sec5-2-p2",
+          "kind": "paragraph",
+          "pdf_page": "6–7",
+          "en": "LongMemEval. On the LongMemEval benchmark, LightMem consistently outperforms the strongest baseline, A-MEM, in the ACC metric, improving accuracy by 2.09%–6.40% with GPT and up to 7.67% with Qwen. In terms of efficiency, for GPT, LightMem reduces total token consumption by 10×–38× and API calls by 3.6×–30×; for Qwen, it reduces total tokens by 6.9×–21.8× and API calls by 3.3×–17.1×. Regarding runtime, LightMem achieves 2.9×–12.4× speedup for GPT and 1.6×–6.3× for Qwen over other memory baselines.",
+          "zh": "LongMemEval。在 LongMemEval 基准上，LightMem 在 ACC 指标上持续优于最强基线 A-MEM：使用 GPT 时准确率提升 2.09%–6.40%，使用 Qwen 时最高提升 7.67%。在效率方面，使用 GPT 时，LightMem 将总 token 消耗降低 10–38 倍、API 调用次数降低 3.6–30 倍；使用 Qwen 时，总 token 消耗降低 6.9–21.8 倍、API 调用次数降低 3.3–17.1 倍。在运行时间方面，相较其他记忆基线，LightMem 使用 GPT 时加速 2.9–12.4 倍，使用 Qwen 时加速 1.6–6.3 倍。"
+        },
+        {
+          "id": "sec5-2-p3",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "If considering only online test-time cost, LightMem shows an even larger efficiency advantage. For GPT, LightMem reduces total token consumption by 31.4×–105.9× and API calls by 17.1×–159.4×; for Qwen, it reduces total tokens by 30.1×–117.1× and API calls by 24.8×–309.9×.",
+          "zh": "如果只考虑在线测试时成本，LightMem 的效率优势会更加明显。使用 GPT 时，LightMem 将总 token 消耗降低 31.4–105.9 倍，API 调用次数降低 17.1–159.4 倍；使用 Qwen 时，总 token 消耗降低 30.1–117.1 倍，API 调用次数降低 24.8–309.9 倍。"
+        },
+        {
+          "id": "sec5-2-p4",
+          "kind": "paragraph",
+          "pdf_page": "7–8",
+          "en": "LoCoMo. On the LoCoMo dataset, LightMem also demonstrates superior performance over other memory baselines. For the GPT backbone, it improves ACC by 6.10%–18.12%, achieves a 2.87×–20.92× improvement in total token efficiency, reduces API calls by 13.29×–39.78×, and accelerates runtime by 2.63×–8.21×. On the Qwen backbone, LightMem maintains its advantage in both effectiveness and efficiency, with 4.41%–29.29% higher ACC, 3.33×–18.02× reduction in total token consumption, 12.96×–55.48× fewer API calls, and 1.18×–5.57× faster runtime.",
+          "zh": "LoCoMo。在 LoCoMo 数据集上，LightMem 相较其他记忆基线同样展现出更优性能。对于 GPT 骨干模型，其 ACC 提高 6.10%–18.12%，总 token 效率提高 2.87–20.92 倍，API 调用次数减少 13.29–39.78 倍，运行时间加速 2.63–8.21 倍。对于 Qwen 骨干模型，LightMem 在效果和效率方面均保持优势：ACC 高出 4.41%–29.29%，总 token 消耗降低 3.33–18.02 倍，API 调用次数减少 12.96–55.48 倍，运行时间加速 1.18–5.57 倍。"
+        },
+        {
+          "id": "sec5-2-p5",
+          "kind": "paragraph",
+          "pdf_page": "8",
+          "en": "LightMem achieves superior performance on nearly all metrics and both LLM backbones, while demonstrating robust performance and efficiency on both LongMemEval and LoCoMo, highlighting its generalizability across different models and scenarios.",
+          "zh": "LightMem 在几乎所有指标以及两种 LLM 骨干模型上都取得了更优表现，并且在 LongMemEval 和 LoCoMo 两个数据集上均展现出稳健的性能与效率，体现了其在不同模型和场景中的泛化能力。"
+        },
+        {
+          "id": "sec5-table2",
+          "kind": "table",
+          "pdf_page": "7",
+          "title_en": "Table 2: Effectiveness and efficiency comparison on LongMemEval-S. The token usage is in thousands. – indicates no value for the metric. Bold denotes the best result, underline the second-best. r denotes the compression rate. th denotes the capacity threshold of the STM buffer, measured in tokens. Each pair of r and th corresponds to two rows: one for online soft update and one for offline update. OP-update denotes the offline parallel update process of LightMem.",
+          "title_zh": "表 2：LongMemEval-S 上的效果与效率比较。Token 用量以千为单位；“–”表示该指标无数值；粗体表示最佳结果，下划线表示次佳结果。r 表示压缩率，th 表示以 token 计量的 STM 缓冲区容量阈值。每组 r 与 th 参数对应两行：一行为在线软更新，另一行为离线更新。OP-update 表示 LightMem 的离线并行更新过程。",
+          "headers_en": [
+            "Method",
+            "ACC (%)",
+            "Summary Tokens In (k)",
+            "Summary Tokens Out (k)",
+            "Update Tokens In (k)",
+            "Update Tokens Out (k)",
+            "Total (k)",
+            "Calls",
+            "Runtime (s)"
+          ],
+          "headers_zh": [
+            "方法",
+            "准确率（%）",
+            "摘要输入 Token（千）",
+            "摘要输出 Token（千）",
+            "更新输入 Token（千）",
+            "更新输出 Token（千）",
+            "总 Token（千）",
+            "调用次数",
+            "运行时间（秒）"
+          ],
+          "src": "../assets/tables/f07T2.png",
+          "rows_en": [
+            [
+              "GPT-4o-mini",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "FullText",
+              "56.80",
+              "–",
+              "–",
+              "–",
+              "–",
+              "105.07",
+              "–",
+              "–"
+            ],
+            [
+              "NaiveRAG",
+              "61.00",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "867.38"
+            ],
+            [
+              "LangMem",
+              "37.20",
+              "–",
+              "–",
+              "982.68",
+              "119.48",
+              "1,102.16",
+              "520.62",
+              "2,293.70"
+            ],
+            [
+              "A-MEM",
+              "62.60",
+              "214.66",
+              "42.82",
+              "1,157.52",
+              "190.81",
+              "1,605.81",
+              "986.55",
+              "5,132.06"
+            ],
+            [
+              "MemoryOS",
+              "44.80",
+              "2,302.35",
+              "304.18",
+              "350.02",
+              "35.19",
+              "2,991.75",
+              "2,938.41",
+              "8,030.04"
+            ],
+            [
+              "Mem0",
+              "53.61",
+              "424.13",
+              "17.76",
+              "560.17",
+              "150.56",
+              "1,152.62",
+              "811.57",
+              "4,248.49"
+            ],
+            [
+              "LightMem",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "r=0.5, th=256 (OP-update)",
+              "64.29",
+              "20.80",
+              "10.01",
+              "–",
+              "–",
+              "30.81",
+              "25.67",
+              "302.69"
+            ],
+            [
+              "",
+              "64.69",
+              "–",
+              "–",
+              "44.46",
+              "2.56",
+              "47.02",
+              "70.23",
+              "342.63"
+            ],
+            [
+              "r=0.6, th=256 (OP-update)",
+              "67.78",
+              "24.58",
+              "10.53",
+              "–",
+              "–",
+              "35.11",
+              "30.47",
+              "329.61"
+            ],
+            [
+              "",
+              "65.39",
+              "–",
+              "–",
+              "53.98",
+              "3.18",
+              "57.16",
+              "85.07",
+              "411.56"
+            ],
+            [
+              "r=0.7, th=512 (OP-update)",
+              "68.64",
+              "18.88",
+              "9.37",
+              "–",
+              "–",
+              "28.25",
+              "18.43",
+              "283.76"
+            ],
+            [
+              "",
+              "67.07",
+              "–",
+              "–",
+              "79.38",
+              "4.06",
+              "83.44",
+              "125.47",
+              "496.03"
+            ],
+            [
+              "Qwen3-30B-A3B-Instruct-2507",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "FullText",
+              "54.80",
+              "–",
+              "–",
+              "–",
+              "–",
+              "105.07",
+              "–",
+              "–"
+            ],
+            [
+              "NaiveRAG",
+              "60.80",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "659.09"
+            ],
+            [
+              "LangMem",
+              "50.80",
+              "–",
+              "–",
+              "1,311.96",
+              "118.06",
+              "1,430.02",
+              "495.12",
+              "3,237.16"
+            ],
+            [
+              "A-MEM",
+              "65.20",
+              "219.21",
+              "66.98",
+              "1,260.54",
+              "318.20",
+              "1,864.93",
+              "989.30",
+              "5,367.51"
+            ],
+            [
+              "MemoryOS",
+              "49.60",
+              "2,101.54",
+              "510.88",
+              "305.12",
+              "27.43",
+              "2,944.97",
+              "2,922.28",
+              "8,721.78"
+            ],
+            [
+              "Mem0",
+              "39.51",
+              "424.20",
+              "15.34",
+              "411.50",
+              "111.35",
+              "1,001.90",
+              "722.76",
+              "2,239.94"
+            ],
+            [
+              "LightMem",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "r=0.4, th=768 (OP-update)",
+              "61.95",
+              "9.01",
+              "16.14",
+              "–",
+              "–",
+              "25.15",
+              "16.54",
+              "357.13"
+            ],
+            [
+              "",
+              "62.34",
+              "–",
+              "–",
+              "111.13",
+              "7.88",
+              "119.01",
+              "176.02",
+              "1,036.47"
+            ],
+            [
+              "r=0.6, th=768 (OP-update)",
+              "70.20",
+              "13.19",
+              "19.21",
+              "–",
+              "–",
+              "32.40",
+              "19.97",
+              "417.13"
+            ],
+            [
+              "",
+              "65.14",
+              "–",
+              "–",
+              "97.11",
+              "5.92",
+              "103.03",
+              "152.93",
+              "1,023.56"
+            ],
+            [
+              "r=0.8, th=1024 (OP-update)",
+              "68.69",
+              "14.82",
+              "18.49",
+              "–",
+              "–",
+              "33.31",
+              "9.43",
+              "355.71"
+            ],
+            [
+              "",
+              "67.34",
+              "–",
+              "–",
+              "106.91",
+              "6.20",
+              "113.11",
+              "168.37",
+              "1,026.90"
+            ],
+            [
+              "GLM-4.6",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "FullText",
+              "36.71",
+              "–",
+              "–",
+              "–",
+              "–",
+              "103.38",
+              "–",
+              "–"
+            ],
+            [
+              "NaiveRAG",
+              "73.20",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "53,725.15"
+            ],
+            [
+              "LangMem",
+              "49.20",
+              "–",
+              "–",
+              "3,052.42",
+              "7.03",
+              "3,059.45",
+              "314.61",
+              "5,577.91"
+            ],
+            [
+              "A-MEM",
+              "70.60",
+              "444.95",
+              "63.40",
+              "1,992.04",
+              "403.39",
+              "2,903.78",
+              "450.40",
+              "8,068.80"
+            ],
+            [
+              "LightMem",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "r=0.5, th=256",
+              "73.00",
+              "16.55",
+              "14.06",
+              "–",
+              "–",
+              "30.61",
+              "10.78",
+              "1,014.37"
+            ],
+            [
+              "r=0.6, th=256",
+              "73.20",
+              "16.55",
+              "13.99",
+              "–",
+              "–",
+              "30.54",
+              "10.78",
+              "1,077.69"
+            ],
+            [
+              "r=0.7, th=512",
+              "72.80",
+              "16.55",
+              "13.91",
+              "–",
+              "–",
+              "30.46",
+              "10.78",
+              "1,038.19"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "GPT-4o-mini",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "FullText",
+              "56.80",
+              "–",
+              "–",
+              "–",
+              "–",
+              "105.07",
+              "–",
+              "–"
+            ],
+            [
+              "NaiveRAG",
+              "61.00",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "867.38"
+            ],
+            [
+              "LangMem",
+              "37.20",
+              "–",
+              "–",
+              "982.68",
+              "119.48",
+              "1,102.16",
+              "520.62",
+              "2,293.70"
+            ],
+            [
+              "A-MEM",
+              "62.60",
+              "214.66",
+              "42.82",
+              "1,157.52",
+              "190.81",
+              "1,605.81",
+              "986.55",
+              "5,132.06"
+            ],
+            [
+              "MemoryOS",
+              "44.80",
+              "2,302.35",
+              "304.18",
+              "350.02",
+              "35.19",
+              "2,991.75",
+              "2,938.41",
+              "8,030.04"
+            ],
+            [
+              "Mem0",
+              "53.61",
+              "424.13",
+              "17.76",
+              "560.17",
+              "150.56",
+              "1,152.62",
+              "811.57",
+              "4,248.49"
+            ],
+            [
+              "LightMem",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "r=0.5, th=256（OP-update）",
+              "64.29",
+              "20.80",
+              "10.01",
+              "–",
+              "–",
+              "30.81",
+              "25.67",
+              "302.69"
+            ],
+            [
+              "",
+              "64.69",
+              "–",
+              "–",
+              "44.46",
+              "2.56",
+              "47.02",
+              "70.23",
+              "342.63"
+            ],
+            [
+              "r=0.6, th=256（OP-update）",
+              "67.78",
+              "24.58",
+              "10.53",
+              "–",
+              "–",
+              "35.11",
+              "30.47",
+              "329.61"
+            ],
+            [
+              "",
+              "65.39",
+              "–",
+              "–",
+              "53.98",
+              "3.18",
+              "57.16",
+              "85.07",
+              "411.56"
+            ],
+            [
+              "r=0.7, th=512（OP-update）",
+              "68.64",
+              "18.88",
+              "9.37",
+              "–",
+              "–",
+              "28.25",
+              "18.43",
+              "283.76"
+            ],
+            [
+              "",
+              "67.07",
+              "–",
+              "–",
+              "79.38",
+              "4.06",
+              "83.44",
+              "125.47",
+              "496.03"
+            ],
+            [
+              "Qwen3-30B-A3B-Instruct-2507",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "FullText",
+              "54.80",
+              "–",
+              "–",
+              "–",
+              "–",
+              "105.07",
+              "–",
+              "–"
+            ],
+            [
+              "NaiveRAG",
+              "60.80",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "659.09"
+            ],
+            [
+              "LangMem",
+              "50.80",
+              "–",
+              "–",
+              "1,311.96",
+              "118.06",
+              "1,430.02",
+              "495.12",
+              "3,237.16"
+            ],
+            [
+              "A-MEM",
+              "65.20",
+              "219.21",
+              "66.98",
+              "1,260.54",
+              "318.20",
+              "1,864.93",
+              "989.30",
+              "5,367.51"
+            ],
+            [
+              "MemoryOS",
+              "49.60",
+              "2,101.54",
+              "510.88",
+              "305.12",
+              "27.43",
+              "2,944.97",
+              "2,922.28",
+              "8,721.78"
+            ],
+            [
+              "Mem0",
+              "39.51",
+              "424.20",
+              "15.34",
+              "411.50",
+              "111.35",
+              "1,001.90",
+              "722.76",
+              "2,239.94"
+            ],
+            [
+              "LightMem",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "r=0.4, th=768（OP-update）",
+              "61.95",
+              "9.01",
+              "16.14",
+              "–",
+              "–",
+              "25.15",
+              "16.54",
+              "357.13"
+            ],
+            [
+              "",
+              "62.34",
+              "–",
+              "–",
+              "111.13",
+              "7.88",
+              "119.01",
+              "176.02",
+              "1,036.47"
+            ],
+            [
+              "r=0.6, th=768（OP-update）",
+              "70.20",
+              "13.19",
+              "19.21",
+              "–",
+              "–",
+              "32.40",
+              "19.97",
+              "417.13"
+            ],
+            [
+              "",
+              "65.14",
+              "–",
+              "–",
+              "97.11",
+              "5.92",
+              "103.03",
+              "152.93",
+              "1,023.56"
+            ],
+            [
+              "r=0.8, th=1024（OP-update）",
+              "68.69",
+              "14.82",
+              "18.49",
+              "–",
+              "–",
+              "33.31",
+              "9.43",
+              "355.71"
+            ],
+            [
+              "",
+              "67.34",
+              "–",
+              "–",
+              "106.91",
+              "6.20",
+              "113.11",
+              "168.37",
+              "1,026.90"
+            ],
+            [
+              "GLM-4.6",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "FullText",
+              "36.71",
+              "–",
+              "–",
+              "–",
+              "–",
+              "103.38",
+              "–",
+              "–"
+            ],
+            [
+              "NaiveRAG",
+              "73.20",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "53,725.15"
+            ],
+            [
+              "LangMem",
+              "49.20",
+              "–",
+              "–",
+              "3,052.42",
+              "7.03",
+              "3,059.45",
+              "314.61",
+              "5,577.91"
+            ],
+            [
+              "A-MEM",
+              "70.60",
+              "444.95",
+              "63.40",
+              "1,992.04",
+              "403.39",
+              "2,903.78",
+              "450.40",
+              "8,068.80"
+            ],
+            [
+              "LightMem",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "r=0.5, th=256",
+              "73.00",
+              "16.55",
+              "14.06",
+              "–",
+              "–",
+              "30.61",
+              "10.78",
+              "1,014.37"
+            ],
+            [
+              "r=0.6, th=256",
+              "73.20",
+              "16.55",
+              "13.99",
+              "–",
+              "–",
+              "30.54",
+              "10.78",
+              "1,077.69"
+            ],
+            [
+              "r=0.7, th=512",
+              "72.80",
+              "16.55",
+              "13.91",
+              "–",
+              "–",
+              "30.46",
+              "10.78",
+              "1,038.19"
+            ]
+          ]
+        },
+        {
+          "id": "sec5-table3",
+          "kind": "table",
+          "pdf_page": "8",
+          "title_en": "Table 3: Effectiveness and efficiency comparison on LoCoMo. Due to space limitations and for ease of comparison, we merge the results before and after LightMem’s offline update into a single row. The ACC reported corresponds to the performance after the offline update.",
+          "title_zh": "表 3：LoCoMo 上的效果与效率比较。由于篇幅限制并为便于比较，我们将 LightMem 离线更新前后的结果合并为一行。所报告的 ACC 对应离线更新后的性能。",
+          "headers_en": [
+            "Method",
+            "ACC (%)",
+            "Summary Tokens In (k)",
+            "Summary Tokens Out (k)",
+            "Update Tokens In (k)",
+            "Update Tokens Out (k)",
+            "Total (k)",
+            "Calls",
+            "Runtime (s)"
+          ],
+          "headers_zh": [
+            "方法",
+            "准确率（%）",
+            "摘要输入 Token（千）",
+            "摘要输出 Token（千）",
+            "更新输入 Token（千）",
+            "更新输出 Token（千）",
+            "总 Token（千）",
+            "调用次数",
+            "运行时间（秒）"
+          ],
+          "src": "../assets/tables/f08T3.png",
+          "rows_en": [
+            [
+              "GPT-4o-mini",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "FullText",
+              "71.83",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–"
+            ],
+            [
+              "NaiveRAG",
+              "63.64",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–"
+            ],
+            [
+              "LangMem",
+              "57.20",
+              "–",
+              "–",
+              "898.27",
+              "111.95",
+              "1,010.22",
+              "920.62",
+              "2,229.37"
+            ],
+            [
+              "A-MEM",
+              "64.16",
+              "182.74",
+              "49.29",
+              "729.89",
+              "187.52",
+              "1,149.43",
+              "1,175.47",
+              "6,060.73"
+            ],
+            [
+              "MemoryOS(locomo)¹",
+              "58.25",
+              "110.98",
+              "33.40",
+              "78.08",
+              "64.54",
+              "287.00",
+              "553.45",
+              "2,422.05"
+            ],
+            [
+              "MemoryOS(regular)",
+              "54.87",
+              "226.86",
+              "46.61",
+              "177.66",
+              "75.34",
+              "526.48",
+              "1,016.06",
+              "3,332.59"
+            ],
+            [
+              "Memo",
+              "61.69",
+              "851.32",
+              "20.53",
+              "632.12",
+              "189.42",
+              "1,693.39",
+              "1,602.20",
+              "4,432.87"
+            ],
+            [
+              "LightMem(0.7,512)",
+              "71.95",
+              "73.19",
+              "20.13",
+              "6.05",
+              "0.40",
+              "99.76",
+              "41.65",
+              "848.49"
+            ],
+            [
+              "LightMem(0.7,768)",
+              "70.26",
+              "57.54",
+              "18.92",
+              "3.79",
+              "0.23",
+              "80.48",
+              "29.55",
+              "737.80"
+            ],
+            [
+              "LightMem(0.8,768)",
+              "72.99",
+              "62.82",
+              "17.95",
+              "4.14",
+              "0.28",
+              "85.19",
+              "29.83",
+              "815.32"
+            ],
+            [
+              "Qwen3-30B-A3B-Instruct-2507",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "FullText",
+              "74.87",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–"
+            ],
+            [
+              "NaiveRAG",
+              "66.95",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–"
+            ],
+            [
+              "LangMem",
+              "60.53",
+              "–",
+              "–",
+              "1,004.35",
+              "138.02",
+              "1,142.37",
+              "1,005.37",
+              "2,268.57"
+            ],
+            [
+              "A-MEM",
+              "56.10",
+              "158.29",
+              "60.85",
+              "924.19",
+              "483.51",
+              "1,626.80",
+              "1,175.40",
+              "5,543.90"
+            ],
+            [
+              "MemoryOS(locomo)¹",
+              "61.04",
+              "122.21",
+              "53.12",
+              "104.43",
+              "81.75",
+              "361.51",
+              "414.70",
+              "1,269.70"
+            ],
+            [
+              "MemoryOS(regular)",
+              "51.30",
+              "228.85",
+              "51.60",
+              "242.27",
+              "143.63",
+              "666.35",
+              "1,004.60",
+              "1,982.20"
+            ],
+            [
+              "Memo",
+              "43.31",
+              "827.09",
+              "18.64",
+              "763.88",
+              "189.80",
+              "1,799.47",
+              "1,614.50",
+              "4,540.70"
+            ],
+            [
+              "LightMem(0.6,768)",
+              "71.36",
+              "56.68",
+              "34.14",
+              "8.31",
+              "0.74",
+              "99.87",
+              "29.10",
+              "815.70"
+            ],
+            [
+              "LightMem(0.8,1024)",
+              "72.60",
+              "61.38",
+              "36.33",
+              "9.86",
+              "0.88",
+              "108.45",
+              "32.00",
+              "1,079.40"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "GPT-4o-mini",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "FullText",
+              "71.83",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–"
+            ],
+            [
+              "NaiveRAG",
+              "63.64",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–"
+            ],
+            [
+              "LangMem",
+              "57.20",
+              "–",
+              "–",
+              "898.27",
+              "111.95",
+              "1,010.22",
+              "920.62",
+              "2,229.37"
+            ],
+            [
+              "A-MEM",
+              "64.16",
+              "182.74",
+              "49.29",
+              "729.89",
+              "187.52",
+              "1,149.43",
+              "1,175.47",
+              "6,060.73"
+            ],
+            [
+              "MemoryOS(locomo)¹",
+              "58.25",
+              "110.98",
+              "33.40",
+              "78.08",
+              "64.54",
+              "287.00",
+              "553.45",
+              "2,422.05"
+            ],
+            [
+              "MemoryOS(regular)",
+              "54.87",
+              "226.86",
+              "46.61",
+              "177.66",
+              "75.34",
+              "526.48",
+              "1,016.06",
+              "3,332.59"
+            ],
+            [
+              "Memo",
+              "61.69",
+              "851.32",
+              "20.53",
+              "632.12",
+              "189.42",
+              "1,693.39",
+              "1,602.20",
+              "4,432.87"
+            ],
+            [
+              "LightMem(0.7,512)",
+              "71.95",
+              "73.19",
+              "20.13",
+              "6.05",
+              "0.40",
+              "99.76",
+              "41.65",
+              "848.49"
+            ],
+            [
+              "LightMem(0.7,768)",
+              "70.26",
+              "57.54",
+              "18.92",
+              "3.79",
+              "0.23",
+              "80.48",
+              "29.55",
+              "737.80"
+            ],
+            [
+              "LightMem(0.8,768)",
+              "72.99",
+              "62.82",
+              "17.95",
+              "4.14",
+              "0.28",
+              "85.19",
+              "29.83",
+              "815.32"
+            ],
+            [
+              "Qwen3-30B-A3B-Instruct-2507",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "FullText",
+              "74.87",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–"
+            ],
+            [
+              "NaiveRAG",
+              "66.95",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–",
+              "–"
+            ],
+            [
+              "LangMem",
+              "60.53",
+              "–",
+              "–",
+              "1,004.35",
+              "138.02",
+              "1,142.37",
+              "1,005.37",
+              "2,268.57"
+            ],
+            [
+              "A-MEM",
+              "56.10",
+              "158.29",
+              "60.85",
+              "924.19",
+              "483.51",
+              "1,626.80",
+              "1,175.40",
+              "5,543.90"
+            ],
+            [
+              "MemoryOS(locomo)¹",
+              "61.04",
+              "122.21",
+              "53.12",
+              "104.43",
+              "81.75",
+              "361.51",
+              "414.70",
+              "1,269.70"
+            ],
+            [
+              "MemoryOS(regular)",
+              "51.30",
+              "228.85",
+              "51.60",
+              "242.27",
+              "143.63",
+              "666.35",
+              "1,004.60",
+              "1,982.20"
+            ],
+            [
+              "Memo",
+              "43.31",
+              "827.09",
+              "18.64",
+              "763.88",
+              "189.80",
+              "1,799.47",
+              "1,614.50",
+              "4,540.70"
+            ],
+            [
+              "LightMem(0.6,768)",
+              "71.36",
+              "56.68",
+              "34.14",
+              "8.31",
+              "0.74",
+              "99.87",
+              "29.10",
+              "815.70"
+            ],
+            [
+              "LightMem(0.8,1024)",
+              "72.60",
+              "61.38",
+              "36.33",
+              "9.86",
+              "0.88",
+              "108.45",
+              "32.00",
+              "1,079.40"
+            ]
+          ]
+        },
+        {
+          "id": "sec5-3-heading",
+          "kind": "heading",
+          "pdf_page": "8",
+          "en": "5.3 Analysis of Pre-compressing Submodule",
+          "zh": "5.3 预压缩子模块分析"
+        },
+        {
+          "id": "sec5-3-p1",
+          "kind": "paragraph",
+          "pdf_page": "8",
+          "en": "Performance and Overhead. LightMem uses an additional model (Pan et al., 2024b; Xia et al., 2025) for pre-compression. We evaluate its performance by randomly sampling 1/5 of LongMemEval and compressing it at ratios shown in Figure 3(a), then prompting LLMs for in-context QA. When compression ratio r ranges from 50%–80%, compressed and uncompressed performance are comparable, demonstrating that LLMs can effectively understand compressed content and validating LightMem’s approach.",
+          "zh": "性能与开销。LightMem 使用一个额外模型（Pan et al., 2024b；Xia et al., 2025）执行预压缩。我们从 LongMemEval 中随机抽取五分之一的数据，按照 Figure 3(a) 所示的比例进行压缩，然后提示 LLM 执行上下文问答（in-context QA），以评估其性能。当压缩率 r 处于 50%–80% 时，压缩内容与未压缩内容的性能相近，这表明 LLM 能够有效理解压缩后的内容，也验证了 LightMem 方法的可行性。"
+        },
+        {
+          "id": "sec5-3-p2",
+          "kind": "paragraph",
+          "pdf_page": "8",
+          "en": "The submodule is highly efficient, consuming under 2GB of GPU memory with negligible impact on overall runtime.",
+          "zh": "该子模块具有很高的效率，GPU 显存消耗低于 2 GB，对整体运行时间的影响可以忽略不计。"
+        },
+        {
+          "id": "sec5-3-p3",
+          "kind": "paragraph",
+          "pdf_page": "8",
+          "en": "Impact of r on Performance. As shown in Tables 8 and 9, the optimal r for ACC depends on the STM buffer threshold th. For smaller thresholds (th ∈ {0, 256}), an r of 0.6 achieves the highest ACC. In contrast, for larger thresholds (th ∈ {512, 1024}), a higher retention rate of r = 0.7 performs best. This suggests that greater buffer capacity enables effective use of richer, less-compressed information, leveraging LLMs’ advanced long-context processing to mitigate the “lost in the middle” phenomenon.",
+          "zh": "r 对性能的影响。如表 8 和表 9 所示，ACC 的最优 r 取决于 STM 缓冲区阈值 th。对于较小阈值（th ∈ {0, 256}），r=0.6 能够取得最高 ACC。相反，对于较大阈值（th ∈ {512, 1024}），更高的保留率 r=0.7 表现最佳。这表明，较大的缓冲区容量能够有效利用信息更丰富、压缩程度更低的内容，并借助 LLM 先进的长上下文处理能力缓解“中间信息遗失”（lost in the middle）现象。"
+        },
+        {
+          "id": "sec5-3-p4",
+          "kind": "paragraph",
+          "pdf_page": "8",
+          "en": "On average, the optimal r for ACC is 0.6, reflecting a trade-off between information compression rate and the quantity of information in the STM buffer. In terms of efficiency, a lower r generally leads to higher efficiency, as it triggers the buffer threshold less frequently under the same th, resulting in fewer API calls and lower token consumption.",
+          "zh": "平均而言，ACC 的最优 r 为 0.6，这反映了信息压缩率与 STM 缓冲区中信息量之间的权衡。从效率角度看，较低的 r 通常会带来更高效率，因为在相同 th 下，它会更少触发缓冲区阈值，从而减少 API 调用次数和 token 消耗。"
+        },
+        {
+          "id": "sec5-3-fig3",
+          "kind": "figure",
+          "pdf_page": "9",
+          "number": 3,
+          "src": "../assets/figures/figure-03-artwork-p9.png",
+          "caption_en": "Figure 3: Analysis and Ablation Study of Key Modules. Fig. (a) depicts the QA accuracy when using prompts compressed at different ratios (r) as in-contexts to query the LLM directly. Fig. (b) compares the accuracy of different topic segmentation methods under these varying compression ratios. Fig. (c1) and Fig. (c2) present the ablation study for the topic segmentation module, evaluating its impact on both performance and efficiency for the GPT and Qwen models.",
+          "caption_zh": "图 3：关键模块的分析与消融研究。子图（a）展示使用不同压缩比例（r）压缩后的提示词作为上下文，直接向 LLM 提问时的 QA 准确率。子图（b）比较不同压缩比例下各主题分割方法的准确率。子图（c1）和（c2）展示主题分割模块的消融研究，评估其对 GPT 和 Qwen 模型效果与效率的影响。"
+        },
+        {
+          "id": "sec5-4-heading",
+          "kind": "heading",
+          "pdf_page": "9",
+          "en": "5.4 Analysis of Topic Segmentation Submodule",
+          "zh": "5.4 主题分割子模块分析"
+        },
+        {
+          "id": "sec5-4-p1",
+          "kind": "paragraph",
+          "pdf_page": "9",
+          "en": "Segmentation Accuracy. To validate the accuracy of our proposed hybrid topic segmentation method, we compare it with segmentation using only a single granularity: attention-only-based and similarity-only-based segmentation. Since the construction process of LongMemEval indicates that different sessions naturally serve as topic boundaries, we directly use them as ground-truth labels.",
+          "zh": "分割准确率。为了验证所提出的混合主题分割方法的准确性，我们将其与仅使用单一粒度信号的方法进行比较，即仅基于注意力的分割和仅基于相似度的分割。由于 LongMemEval 的构建过程表明，不同会话天然构成主题边界，因此我们直接将会话边界用作真实标签（ground-truth labels）。"
+        },
+        {
+          "id": "sec5-4-p2",
+          "kind": "paragraph",
+          "pdf_page": "9",
+          "en": "The final accuracy is calculated as the number of correctly identified segmentation points divided by the total number of labels. The results in Figure 3(b) validate the effectiveness of our method: it achieves higher accuracy than both individual segmentation methods across all compression ratios, with an absolute accuracy exceeding 80%.",
+          "zh": "最终准确率通过“正确识别的分割点数量 / 标签总数”计算。Figure 3(b) 的结果验证了该方法的有效性：在所有压缩比例下，该方法的准确率均高于两种单独分割方法，且绝对准确率超过 80%。"
+        },
+        {
+          "id": "sec5-4-p3",
+          "kind": "paragraph",
+          "pdf_page": "9",
+          "en": "Ablation Study. As shown in Figure 3(c), removing the topic segmentation submodule slightly improves efficiency but significantly harms accuracy, causing a 6.3% drop for GPT and 5.4% for Qwen. This indicates that the submodule effectively enables models to perceive semantic units in the input, facilitating subsequent memory unit generation.",
+          "zh": "消融研究。如 Figure 3(c) 所示，移除主题分割子模块会略微提高效率，但会显著损害准确率：GPT 下降 6.3%，Qwen 下降 5.4%。这表明，该子模块能够有效帮助模型感知输入中的语义单元，从而促进后续记忆单元的生成。"
+        },
+        {
+          "id": "sec5-5-heading",
+          "kind": "heading",
+          "pdf_page": "9",
+          "en": "5.5 Analysis of the STM Threshold’s Impact",
+          "zh": "5.5 STM 阈值影响分析"
+        },
+        {
+          "id": "sec5-5-p1",
+          "kind": "paragraph",
+          "pdf_page": "9",
+          "en": "As illustrated in Figure 4, the STM buffer threshold (th) has a distinct but significant impact on both efficiency and performance metrics. A consistent trend is: as th increases, there is a marked improvement in efficiency. In contrast, the effect on QA accuracy is non-monotonic. The optimal threshold for accuracy varies depending on the model and the compression ratio (r), indicating that a larger buffer does not always yield better performance.",
+          "zh": "如 Figure 4 所示，STM 缓冲区阈值（th）对效率指标和性能指标均具有明显且显著的影响。一个一致的趋势是：随着 th 增大，效率会显著提高。相比之下，th 对 QA 准确率的影响并非单调变化。准确率的最优阈值取决于模型和压缩率（r），这表明更大的缓冲区并不总能带来更好的性能。"
+        },
+        {
+          "id": "sec5-5-p2",
+          "kind": "paragraph",
+          "pdf_page": "9",
+          "en": "This highlights a crucial trade-off: while a larger STM threshold is consistently better for reducing computational cost, the ideal setting for maximizing task accuracy requires careful tuning.",
+          "zh": "这凸显了一个关键权衡：较大的 STM 阈值始终更有利于降低计算成本，但若要最大化任务准确率，则需要仔细调节这一参数。"
+        },
+        {
+          "id": "sec5-6-heading",
+          "kind": "heading",
+          "pdf_page": "9–10",
+          "en": "5.6 Analysis of Sleep-time Update",
+          "zh": "5.6 睡眠时段更新分析"
+        },
+        {
+          "id": "sec5-6-p1",
+          "kind": "paragraph",
+          "pdf_page": "9–10",
+          "en": "Why Soft Updates Work. A primary challenge in designing memory systems is handling updates. While powerful, LLMs can be unreliable when tasked with complex real-time update operations. For instance, when presented with two related but not contradictory pieces of information, an LLM might incorrectly interpret them as a conflict and delete the older memory entry, leading to irreversible information loss. Instead, the optimal operations might be to merge the information or simply add the new entry. In contrast, LightMem performs only incremental additions through soft updates during test time, which preserves global information and complete semantics.",
+          "zh": "软更新为何有效。设计记忆系统时，一个主要挑战是如何处理更新。尽管 LLM 能力强大，但当它被要求执行复杂的实时更新操作时，仍可能表现得不可靠。例如，当面对两条相关但并不矛盾的信息时，LLM 可能错误地将其解释为冲突，并删除较早的记忆条目，从而造成不可逆的信息丢失。实际上，更合适的操作可能是合并这些信息，或者仅仅添加新的条目。相比之下，LightMem 在测试时只通过软更新执行增量添加，从而保留全局信息和完整语义。"
+        },
+        {
+          "id": "sec5-6-case-study",
+          "kind": "paragraph",
+          "pdf_page": "10",
+          "en": "Case Study: Memory Update Mechanism Comparison. History 1: Monday, 2 PM — User is planning a trip to Tokyo. History 2: Monday, 4 PM — User asks about trains to Kyoto. Hard Update: overwrites memory as “User plans Kyoto trip,” losing the Tokyo context. LightMem Soft Update: appends the information as “Tokyo trip + Kyoto inquiry,” preserving the full context.",
+          "zh": "案例研究：记忆更新机制比较。历史 1：周一下午 2 点——用户计划去东京旅行。历史 2：周一下午 4 点——用户询问前往京都的列车。硬更新：将记忆覆盖为“用户计划去京都旅行”，从而丢失东京的上下文。LightMem 软更新：追加信息，形成“东京旅行 + 京都列车咨询”，保留完整上下文。"
+        }
+      ]
+    }
+  ]
+}

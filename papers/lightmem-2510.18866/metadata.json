@@ -1,0 +1,127 @@
+{
+  "paper_id": "lightmem-2510.18866",
+  "short_title": "LightMem",
+  "title": "LIGHTMEM: LIGHTWEIGHT AND EFFICIENT MEMORY-AUGMENTED GENERATION",
+  "display_title": "LightMem: Lightweight and Efficient Memory-Augmented Generation",
+  "authors": [
+    "Jizhan Fang",
+    "Xinle Deng",
+    "Haoming Xu",
+    "Ziyan Jiang",
+    "Yuqi Tang",
+    "Ziwen Xu",
+    "Shumin Deng",
+    "Yunzhi Yao",
+    "Mengru Wang",
+    "Shuofei Qiao",
+    "Huajun Chen",
+    "Ningyu Zhang"
+  ],
+  "affiliations": {
+    "♠": "Zhejiang University",
+    "◇": "National University of Singapore",
+    "♣": "State Key Lab. for Novel Software Technology, Nanjing University, P.R. China"
+  },
+  "corresponding_author": "Ningyu Zhang",
+  "corresponding_email": "{fangjizhan, zhangningyu}@zju.edu.cn",
+  "venue": "ICLR 2026",
+  "arxiv": {
+    "id": "2510.18866",
+    "version": "v4",
+    "url": "https://arxiv.org/abs/2510.18866"
+  },
+  "source_version": "ICLR 2026 proceedings PDF; OpenReview and arXiv v4 used for secondary cross-checking",
+  "source_pdf": "source/original.pdf",
+  "source_pdf_pages": 24,
+  "source_pdf_bytes": 4604558,
+  "source_pdf_git_blob_sha": "59e62440ac071e27002c6379e891cba29d7b3cc4",
+  "source_pdf_matches_root_archive": "papers_pdf/LightMem.pdf",
+  "public_resources": {
+    "conference_pdf": "https://openreview.net/pdf?id=dyJ0GWpjJB",
+    "arxiv": "https://arxiv.org/abs/2510.18866",
+    "code": "https://github.com/zjunlp/LightMem"
+  },
+  "experiment_context": {
+    "datasets": [
+      "LongMemEval-S",
+      "LoCoMo"
+    ],
+    "backbones": [
+      "GPT-4o-mini",
+      "Qwen3-30B-A3B-Instruct-2507",
+      "GLM-4.6"
+    ],
+    "embedding_model": "all-MiniLM-L6-v2",
+    "precompression_model": "LLMLingua-2",
+    "judge": "GPT-4o-mini",
+    "hardware": "4× NVIDIA RTX 3090; dual Intel Xeon Gold 6133; 256 GB RAM"
+  },
+  "deliverables": {
+    "analysis": "analysis/index.html",
+    "analysis_qa": "analysis/QA_REPORT.md",
+    "translation": "translation/index.html",
+    "translation_readme": "translation/README.md",
+    "translation_qa": "translation/QA_REPORT.md",
+    "translation_blocks": [
+      "translation/blocks/01-frontmatter.json",
+      "translation/blocks/02-method.json",
+      "translation/blocks/03-experiments.json",
+      "translation/blocks/04-related-references.json",
+      "translation/blocks/05-appendix-ab.json",
+      "translation/blocks/06-appendix-c.json",
+      "translation/blocks/07-appendix-de.json"
+    ]
+  },
+  "assets": {
+    "figures": 5,
+    "tables": 9,
+    "original_table_crops": 6,
+    "page_renders": 9
+  },
+  "bibliography_count": 53,
+  "status": {
+    "analysis": "cross_checked",
+    "translation": "cross_checked",
+    "overall": "published",
+    "review": "ai_assisted_cross_checked"
+  },
+  "metadata_status": "verified_from_source_pdf_and_public_record",
+  "review_notes": [
+    "AI-assisted paragraph-level source comparison and cross-check completed.",
+    "Not marked human_reviewed; no human academic reviewer is claimed.",
+    "Original-paper internal cross-reference, table-value, figure-caption and bibliography issues are documented in the QA reports.",
+    "No independent reproduction of the paper's experiments is claimed."
+  ],
+  "workflow_status": {
+    "schema_version": 2,
+    "source_identity": {
+      "state": "verified"
+    },
+    "analysis": {
+      "completion": "complete",
+      "evidence_review": "cross_checked"
+    },
+    "translation": {
+      "completion": "complete",
+      "total_blocks": 209,
+      "reviewed_blocks": 209,
+      "review_level": "cross_checked"
+    },
+    "human_academic_review": {
+      "state": "pending_independent_signoff",
+      "scope": "AI-assisted cross-check only; no independent human sign-off claimed."
+    },
+    "browser_acceptance": {
+      "state": "passed",
+      "workflow": "paper-library-acceptance"
+    },
+    "benchmark_reproduction": "not_run",
+    "display": {
+      "source": "已核验",
+      "analysis": "全文报告完成（cross_checked）",
+      "translation": "209/209 内容块原文核验完成（cross_checked）",
+      "human_review": "待独立学术签字",
+      "browser": "Chromium 桌面／窄屏通过（2026-11-19）"
+    }
+  }
+}

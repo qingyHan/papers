@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mem0 论文深度阅读报告：方法机制、系统架构、实验设计、结果复核、局限与研究价值">
+<title>Mem0 · 深度阅读报告</title>
+<script>window.MathJax={tex:{packages:{'[+]':['ams']},inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<link rel="stylesheet" href="../../../_shared/css/analysis-page.css?v=20261119-4">
+<style id="paper-library-standard">
+@media(max-width:640px){.paper-delivery-status{gap:6px;margin:10px 0 16px}.paper-status-pill{font-size:11px;padding:5px 9px}}
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css?v=20261119-2">
+</head>
+<body>
+<div class="wrap" id="reader-layout">
+<aside class="sidebar" id="sidebar-toc" aria-label="章节目录">
+  <div class="sidebar-head">
+    <p class="side-title">CONTENTS / 目录</p>
+    <button class="sidebar-toggle" aria-label="折叠或展开目录" id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="toc">
+      <span class="toggle-label">收起目录</span><span aria-hidden="true">‹</span>
+    </button>
+  </div>
+  <nav class="sidebar-nav" aria-label="章节目录"><ul id="toc"></ul></nav>
+</aside>
+<main id="report">
+<header class="cover" id="top">
+  <div class="kicker">Agent Memory Paper Library · Deep Dive</div>
+  <h1>Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory</h1>
+  <p class="cn-title">Mem0：构建具备可扩展长期记忆能力、面向生产环境的 AI 智能体</p>
+  <p class="authors">Prateek Chhikara · Dev Khant · Saket Aryan · Taranjeet Singh · Deshraj Yadav</p>
+  <div class="cover-grid">
+    <div class="cover-meta"><b>ARXIV ID</b><span>2504.19413v1</span></div>
+    <div class="cover-meta"><b>VENUE</b><span>ECAI 2025</span></div>
+    <div class="cover-meta"><b>PDF LENGTH</b><span>23 pages</span></div>
+    <div class="cover-meta"><b>PAPER TYPE</b><span>Production Agent Memory</span></div>
+  </div>
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+    <a href="../source/original.pdf">原始 PDF</a>
+    <a href="../translation/index.html">完整双语翻译</a>
+    <a href="../analysis/index.html">深度解读报告</a>
+    <a href="../translation/QA_REPORT.md">质量审查报告</a>
+    <a href="../../../index.html">返回论文库</a>
+  </nav>
+  <div class="paper-external-links" aria-label="外部资源">
+    <a href="https://arxiv.org/abs/2504.19413" target="_blank" rel="noopener">arXiv 页面</a>
+    <a href="https://doi.org/10.3233/FAIA251160" target="_blank" rel="noopener">ECAI DOI</a>
+    <a href="https://mem0.ai/research" target="_blank" rel="noopener">官方入口</a>
+  </div>
+</header>
+<div class="paper-delivery-status" data-paper-id="mem0-2504.19413" data-block-count="125" role="group" aria-label="统一交付状态"><span class="paper-status-pill"><strong>原文身份与版本</strong>：已核验</span><span class="paper-status-pill"><strong>深度解读</strong>：全文报告完成（cross_checked）</span><span class="paper-status-pill"><strong>双语翻译</strong>：125/125 内容块原文核验完成（cross_checked）</span><span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span><span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：已通过（2026-11-19）</span></div>
+
+<section class="report-section" id="executive">
+<h2>0. 论文档案与核心结论</h2>
+<div class="grid2">
+  <div class="metric"><strong>23 页</strong><span>锁定的 arXiv v1 PDF</span></div>
+  <div class="metric"><strong>10 段</strong><span>LOCOMO 多会话对话</span></div>
+  <div class="metric"><strong>66.88</strong><span>Mem0 总体 LLM-as-a-Judge 分数</span></div>
+  <div class="metric"><strong>68.44</strong><span>Mem0g 总体 LLM-as-a-Judge 分数</span></div>
+</div>
+<p class="lead">一句话定位：Mem0 将跨会话对话中的重要信息抽取为可更新的自然语言记忆，并通过相似记忆检索与 LLM 决策操作来维护记忆库；Mem0g 在此基础上增加实体—关系图，以改善需要显式关系和时间线索的任务。</p>
+<div class="fact"><b>论文事实：</b>论文提出两种互补架构：Mem0（自然语言记忆）和 Mem0g（图增强记忆），在 LOCOMO 上评估回答质量、token 消耗与检索／端到端延迟。主要技术不是训练一个新的基础模型，而是围绕 LLM、向量检索、记忆更新和图数据库组织系统。</div>
+<div class="interpret"><b>研究者解读：</b>这篇论文的核心贡献更接近“让 LLM 参与记忆的写入与维护”，而不是单纯把历史对话存进向量数据库。关键问题从“怎样检索相关文本”前移到“哪些信息值得成为记忆、与已有记忆是什么关系、应该怎样更新”。</div>
+<p><span class="tag">Agent Memory</span><span class="tag">Memory Extraction</span><span class="tag">Memory Update</span><span class="tag">Vector Retrieval</span><span class="tag">Knowledge Graph</span><span class="tag">LOCOMO</span></p>
+<p class="small">作者：Prateek Chhikara、Dev Khant、Saket Aryan、Taranjeet Singh、Deshraj Yadav。论文首页给出代码入口：<a href="https://mem0.ai/research" target="_blank" rel="noopener">mem0.ai/research</a>。</p>
+</section>
+
+<section class="report-section" id="background">
+<h2>1. 研究背景：为什么长上下文并不等于长期记忆</h2>
+<h3>1.1 固定上下文窗口带来的问题</h3>
+<p>LLM 的上下文窗口决定了一次推理中能够直接参与计算的信息范围。跨越多个会话的对话历史可能远超这个范围；即使窗口很大，重要信息也可能被大量无关对话淹没。论文举例说明：用户先声明自己是素食者且不食用乳制品，数小时后讨论编程，再开启新会话询问晚餐推荐。只把完整历史拼接进上下文，既可能超出窗口，也要求模型在大量无关内容中重新找到关键偏好。</p>
+<h3>1.2 论文所针对的系统能力缺口</h3>
+<ul class="list-tight">
+<li><b>跨会话持久性：</b>会话结束或上下文溢出后，系统仍应保留关键事实。</li>
+<li><b>选择性存储：</b>不是所有对话 token 都值得长期保存，需要抽取重要事实。</li>
+<li><b>记忆整合：</b>新信息可能补充、重复或否定旧信息，记忆库需要持续维护。</li>
+<li><b>按需检索：</b>回答问题时应取回少量相关记忆，而不是每次重新处理全部历史。</li>
+<li><b>关系与时间推理：</b>部分问题依赖多个实体之间的关系、事件先后和时间信息。</li>
+</ul>
+<div class="caution"><b>边界：</b>论文讨论的是面向对话智能体的长期记忆系统，并未证明它能解决任意任务中的通用长期规划、程序性技能学习或模型参数层面的持续学习。</div>
+<h3>1.3 与相关路线的差别</h3>
+<div class="table-wrap"><table><thead><tr><th>路线</th><th>主要处理对象</th><th>核心操作</th><th>与 Mem0 的区别</th></tr></thead><tbody>
+<tr><td>长上下文</td><td>更大的 token 序列</td><td>扩大单次可见范围</td><td>不自动解决筛选、整合和跨会话更新问题</td></tr>
+<tr><td>传统 RAG</td><td>原始对话文本块</td><td>切块、向量化、检索</td><td>Mem0 先把对话压缩为记忆事实，再维护记忆之间的一致性</td></tr>
+<tr><td>MemGPT</td><td>上下文窗口与外部存储</td><td>分页式上下文管理、函数调用</td><td>Mem0 聚焦事实记忆抽取、合并和冲突更新</td></tr>
+<tr><td>A-Mem</td><td>带属性且相互连接的记忆笔记</td><td>笔记生成、链接和演化</td><td>Mem0 以 ADD / UPDATE / DELETE / NOOP 操作管理事实；Mem0g 再显式引入实体关系图</td></tr>
+<tr><td>Zep</td><td>带时间信息的知识图谱</td><td>图构建与时序检索</td><td>Mem0g 也用图表示，但论文强调较轻量的增量更新</td></tr>
+</tbody></table></div>
+<p class="small">上表是对论文相关背景及基线的概念归纳，不表示这些系统在所有实现版本中只有表列出的功能。</p>
+</section>
+
+<section class="report-section" id="problem">
+<h2>2. 问题定义与设计目标</h2>
+<p>可以把论文的目标抽象为：给定一个持续增长的对话流，系统需要将其中具有长期价值的信息转化为外部记忆，并在后续查询到来时检索足以支持回答的相关信息，同时控制存储 token、检索延迟和更新成本。</p>
+<div class="formula-pairs">
+<p class="formula-caption">对话流</p>
+<div class="formula">\[
+C=(m_1,m_2,\dots,m_t)
+\]</div>
+<p class="formula-caption">记忆库</p>
+<div class="formula">\[
+M_t
+\]</div>
+<p class="formula-caption">新交互</p>
+<div class="formula">\[
+x_t=(m_{t-1},m_t)
+\]</div>
+</div>
+<p>这里的形式化记号是帮助理解的研究者抽象，并非论文给出的完整优化目标。论文没有定义一个可直接求解的全局损失函数，也没有给出记忆效用、遗忘成本和检索质量之间的统一数学优化式。</p>
+<h3>2.1 输入、输出与约束</h3>
+<ul class="list-tight">
+<li><b>输入：</b>新消息对、历史对话摘要、近期消息、已有记忆库；Mem0g 还维护实体节点和关系边。</li>
+<li><b>写入输出：</b>候选事实，以及对已有记忆执行的 ADD、UPDATE、DELETE 或 NOOP 操作；图版本还会更新实体与关系。</li>
+<li><b>查询输出：</b>检索出的相关记忆／关系，作为 LLM 回答问题的上下文。</li>
+<li><b>资源约束：</b>有限上下文窗口、检索 token 数、数据库访问成本、LLM 推理延迟和图操作开销。</li>
+<li><b>一致性约束：</b>避免重复事实，处理补充信息与相互矛盾的信息，并尽可能保留时间线索。</li>
+</ul>
+<h3>2.2 论文没有形式化的部分</h3>
+<p>作者没有给出记忆“重要性”的可计算定义，没有明确规定哪些事实必须写入、多久过期、如何根据用户纠错进行回滚，也没有形式化定义用户级隐私边界。因此，Mem0 更像一个由提示词和 LLM 决策驱动的记忆管理流程，而不是一套具有完整理论保证的记忆优化算法。</p>
+</section>
+
+<section class="report-section" id="method">
+<h2>3. 方法与系统架构</h2>
+<h3>3.1 Mem0：抽取阶段与更新阶段</h3>
+<p>Mem0 采用增量处理方式。系统不必等到整段会话结束才构建记忆，而是在新的消息对进入后，利用全局摘要和近期上下文抽取候选事实，再将其与记忆库中的相似事实比较。</p>
+<div class="pipeline">
+<div class="step"><b>① 新消息对</b><span>接收当前消息 mₜ 与前一条消息 mₜ₋₁，形成一个交互单元。</span></div>
+<div class="step"><b>② 上下文组装</b><span>读取全局摘要 S 和近期消息窗口，补足主题与局部时间信息。</span></div>
+<div class="step"><b>③ LLM 抽取</b><span>抽取函数 φ 生成候选记忆集合 Ω。</span></div>
+<div class="step"><b>④ 相似记忆检索</b><span>使用向量嵌入从数据库取回 top-s 相似记忆。</span></div>
+<div class="step"><b>⑤ LLM 选择操作</b><span>依据候选事实与已有记忆的语义关系选择四种操作之一。</span></div>
+<div class="step"><b>⑥ 执行并持久化</b><span>更新记忆库，为后续会话和查询提供上下文。</span></div>
+<div class="step"><b>并行摘要刷新</b><span>异步摘要模块定期刷新整个对话的摘要，不阻塞主处理流水线。</span></div>
+<div class="step"><b>实验配置</b><span>\(m=10\)，\(s=10\)；LLM 推理引擎为 GPT-4o-mini。</span></div>
+</div>
+<h4>上下文构造</h4>
+<div class="formula">\[
+P=(S,\{m_{t-m},\dots,m_{t-2}\},m_{t-1},m_t)
+\]
+\[
+\Omega=\varphi(P)=\{\omega_1,\omega_2,\dots,\omega_n\}
+\]</div>
+<p>其中 \(S\) 是从数据库读取的对话摘要，用于表达整个对话的全局主题；\(\{m_{t-m},\dots,m_{t-2}\}\) 是近期消息序列，补充摘要中可能尚未固化的细粒度时间信息；\(m_{t-1}\) 与 \(m_t\) 是最新消息对。抽取函数 \(\varphi\) 由 LLM 实现，输出候选记忆 \(\Omega\)。</p>
+<div class="interpret"><b>机制理解：</b>全局摘要和近期消息承担不同角色：摘要提供“长期主题”，近期窗口提供“局部细节”。这是一种以压缩上下文为代价的分层输入策略，减少每次都读取完整历史的需求。</div>
+<h4>四种记忆更新操作</h4>
+<div class="table-wrap"><table><thead><tr><th>操作</th><th>触发条件</th><th>系统行为</th><th>典型例子</th></tr></thead><tbody>
+<tr><td><b>ADD</b></td><td>找不到语义等价的已有记忆</td><td>创建一条新记忆</td><td>首次得知用户偏好素食</td></tr>
+<tr><td><b>UPDATE</b></td><td>新事实补充已有记忆</td><td>增强或替换已有记忆</td><td>已有“住在台北”，新信息补充具体区域</td></tr>
+<tr><td><b>DELETE</b></td><td>新信息与已有记忆冲突</td><td>删除被否定的旧记忆</td><td>用户明确纠正旧住址</td></tr>
+<tr><td><b>NOOP</b></td><td>信息已存在或无需改变知识库</td><td>不做修改</td><td>重复提及同一偏好</td></tr>
+</tbody></table></div>
+<p>系统先用向量嵌入检索 top-s 相似记忆，再将候选事实和检索结果交给 LLM，通过 function calling 选择操作。作者强调没有单独训练或部署一个分类器，而是直接使用 LLM 的语义推理能力完成操作选择。</p>
+<div class="caution"><b>重要边界：</b>正文明确给出 m=10、s=10 和 GPT-4o-mini，但没有完整披露基础 Mem0 使用的具体嵌入模型、向量数据库产品、相似度阈值、操作提示词全文及冲突边界测试。因此，不能仅凭论文描述就声称能够逐参数复现其线上实现。</div>
+<h3>3.2 Mem0g：图记忆扩展</h3>
+<p>Mem0g 将记忆从自然语言事实进一步结构化为实体和关系。作者把记忆图表示为：</p>
+<div class="formula-pairs">
+<p class="formula-caption">记忆图</p>
+<div class="formula">\[
+G=(V,E,L)
+\]</div>
+<p class="formula-caption">关系三元组</p>
+<div class="formula">\[
+(v_s,r,v_d)
+\]</div>
+</div>
+<ul class="list-tight">
+<li><b>V（节点）：</b>对话中的实体，例如 Alice、San_Francisco。</li>
+<li><b>E（边）：</b>实体之间的关系，例如 lives_in。</li>
+<li><b>L（标签）：</b>实体的语义类型，例如 Person、City。</li>
+<li><b>节点属性：</b>实体类型、语义嵌入向量 \(e_v\)，以及包括创建时间戳 \(t_v\) 在内的元数据。</li>
+<li><b>关系三元组：</b>源节点 \(v_s\)、关系标签 \(r\)、目标节点 \(v_d\)。</li>
+</ul>
+<h4>图构建流程</h4>
+<div class="pipeline">
+<div class="step"><b>① 实体抽取</b><span>LLM 识别人物、地点、物体、概念、事件和属性，并确定类型。</span></div>
+<div class="step"><b>② 关系生成</b><span>LLM 结合语言模式、上下文和领域知识生成关系三元组。</span></div>
+<div class="step"><b>③ 节点对齐</b><span>计算源、目标实体嵌入，按语义相似度阈值 t 搜索已有节点。</span></div>
+<div class="step"><b>④ 图更新</b><span>创建缺失节点或复用已有节点，再建立带元数据的关系。</span></div>
+<div class="step"><b>⑤ 冲突检测</b><span>检查新关系与图中已有关系是否冲突。</span></div>
+<div class="step"><b>⑥ 更新解析</b><span>由 LLM 判断旧关系是否应失效，并标记为无效以保留时间推理线索。</span></div>
+</div>
+<p>图构建使用实体抽取器和关系生成器将非结构化对话转化为图结构。新关系到来时，系统分别计算源实体和目标实体的嵌入，并依据阈值 t 判断是否存在语义相近的节点；随后创建缺失节点或复用已有节点，并建立关系。若新信息与已有关系可能冲突，则由基于 LLM 的更新解析器判断旧关系是否应被标记为无效，而不是直接物理删除。</p>
+<h4>双路径检索</h4>
+<ol class="list-tight">
+<li><b>实体中心检索：</b>从查询中识别关键实体，利用语义相似度定位图节点，再沿锚点节点的入边和出边扩展，形成相关子图。</li>
+<li><b>语义三元组检索：</b>将整个查询编码为稠密向量，与图中每条关系三元组的文本编码比较，按相关性阈值筛选并排序。</li>
+</ol>
+<p>论文报告图数据库使用 Neo4j，LLM 抽取器和更新模块使用 GPT-4o-mini 的函数调用能力。图记忆旨在为关系复杂、时间敏感的查询提供显式结构，而不只是增加更多自然语言摘要。</p>
+<div class="caution"><b>不能过度推断：</b>论文没有报告阈值 t 的具体数值，也没有给出实体消歧、关系规范化、图去重、冲突解析提示词、图检索深度和相关性阈值的完整配置。Mem0g 的工程复现仍需要补充这些实现细节。</div>
+<h3>3.3 两种架构的本质差别</h3>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th>Mem0</th><th>Mem0g</th></tr></thead><tbody>
+<tr><td>基本表示</td><td>自然语言形式的记忆事实</td><td>实体节点、关系边和属性</td></tr>
+<tr><td>主要优势</td><td>结构简单、记忆紧凑、检索延迟低</td><td>关系路径显式化，适合时间和关系推理</td></tr>
+<tr><td>更新机制</td><td>ADD / UPDATE / DELETE / NOOP</td><td>节点匹配、关系建立、冲突检测和失效标记</td></tr>
+<tr><td>检索机制</td><td>论文对基础版本的查询检索细节披露较少</td><td>实体中心与语义三元组双路径检索</td></tr>
+<tr><td>代价</td><td>关系结构主要隐含在文本中</td><td>图构建、节点对齐和关系检索增加开销</td></tr>
+</tbody></table></div>
+<p>从实验结果看，图结构并非越复杂越好。它对时间推理有明显帮助，但在单跳和多跳问题上，Mem0 的自然语言记忆反而更好。这说明显式结构的价值取决于问题是否真正需要关系路径，而不是“图数据库”本身天然优于向量记忆。</p>
+</section>
+
+<section class="report-section" id="experiments">
+<h2>4. 实验设计：作者究竟验证了什么</h2>
+<h3>4.1 数据集：LOCOMO</h3>
+<div class="fact"><b>论文报告：</b>LOCOMO 包含 10 段长对话；每段平均约 600 轮对话、约 26,000 token，分布在多个会话中；每段对话平均约有 200 个带标准答案的问题。评估类别包括 single-hop、multi-hop、temporal 和 open-domain。</div>
+<p>原始数据还包含用于检测不可回答问题的 adversarial 类别，但作者因缺少标准答案而将其排除。按“10 段对话 × 每段约 200 个问题”粗略估算，评估规模约为 2,000 个问题；这是根据论文平均数计算的估计，不应误写成精确样本数。</p>
+<h3>4.2 基线体系：六类比较对象</h3>
+<ol class="list-tight">
+<li><b>已有 LOCOMO 基准：</b>LoCoMo、ReadAgent、MemoryBank、MemGPT、A-Mem。作者选择使用 gpt-4o-mini 评估的可比指标。</li>
+<li><b>开源记忆方案：</b>LangMem Hot Path；作者使用 gpt-4o-mini，并以 text-embedding-small-3 作为嵌入模型。</li>
+<li><b>RAG：</b>将整段对话视为文档集合，测试 128、256、512、1024、2048、4096、8192 token 的块大小；k 取 1 或 2；嵌入模型为 text-embedding-small-3。</li>
+<li><b>全上下文：</b>每次直接把约 26,000 token 的完整对话历史交给 LLM，不做额外记忆抽取或检索。</li>
+<li><b>专有模型：</b>ChatGPT 的记忆功能，使用 gpt-4o-mini 将整段 LOCOMO 对话输入单一聊天会话，先生成记忆，再把生成的全部记忆作为回答上下文。</li>
+<li><b>记忆服务平台：</b>Zep，保留时间戳与对话内容，以支持时间敏感型检索。</li>
+</ol>
+<h3>4.3 指标体系</h3>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>含义</th><th>论文用途</th><th>注意事项</th></tr></thead><tbody>
+<tr><td>F1</td><td>回答与标准答案之间的词汇级重叠指标</td><td>衡量答案内容匹配</td><td>词面重叠不等于事实正确</td></tr>
+<tr><td>BLEU-1</td><td>单词级 n-gram 精确率指标</td><td>补充衡量词汇相似度</td><td>对语义等价表达与事实错误均不够敏感</td></tr>
+<tr><td>LLM-as-a-Judge（J）</td><td>独立 LLM 判断回答是否正确</td><td>评估事实准确性、相关性、完整性和上下文适切性</td><td>评审模型身份未明确；有随机性</td></tr>
+<tr><td>Token Consumption</td><td>检索到的记忆或文本块 token 数</td><td>估算上下文和运行成本</td><td>记忆 token 与原始文本块 token 的语义并不完全相同</td></tr>
+<tr><td>Search Latency</td><td>取回记忆或文本块的时间</td><td>衡量检索效率</td><td>不包含完整回答生成</td></tr>
+<tr><td>Total Latency</td><td>检索时间加 LLM 回答生成时间</td><td>衡量端到端响应效率</td><td>不同基线可能存在计时边界差异</td></tr>
+</tbody></table></div>
+<p>作者使用 tiktoken 的 cl100k_base 编码统计检索 token。延迟报告 p50（中位数）和 p95（第 95 百分位）。由于 LLM-as-a-Judge 具有随机性，每种方法在整个数据集上独立运行 10 次，报告均值 ±1 个标准差。除非另有说明，适用的实验将 temperature 设为 0。</p>
+<p><b>Judge 提示词的实际判定口径（附录 A 核验）：</b>正文将 J 描述为覆盖事实准确性、相关性、完整性和上下文适切性的评估，但附录 A 给出的实际提示词是二分类 CORRECT／WRONG，并明确要求宽松评分：只要生成答案触及与标准答案相同的主题即可判为正确；时间问题只要指向相同日期或时间段也可判正确。因此，J 不是逐维度分项量表，宽松规则也可能对答案细节错误、遗漏或过度补充不够敏感。解读 J 分数时应结合这一操作口径，而不能将其等同于严格的人类多维评分。</p>
+<h3>4.4 实验执行过程（依据论文描述整理）</h3>
+<div class="pipeline">
+<div class="step"><b>阶段 A · 对话输入</b><span>按 LOCOMO 的多会话对话组织历史、参与者与时间戳。</span></div>
+<div class="step"><b>阶段 B · 记忆构建</b><span>Mem0 使用 GPT-4o-mini，读取摘要与近期消息，按 m=10 抽取候选记忆。</span></div>
+<div class="step"><b>阶段 C · 记忆更新</b><span>每条候选事实检索 s=10 条相似记忆，由 LLM 选择更新操作。</span></div>
+<div class="step"><b>阶段 D · 图记忆</b><span>Mem0g 额外抽取实体和关系，构建 Neo4j 图并处理冲突。</span></div>
+<div class="step"><b>阶段 E · 问题回答</b><span>各系统按自身检索方式提供上下文，生成 LOCOMO 问题的答案。</span></div>
+<div class="step"><b>阶段 F · 结果评估</b><span>计算 F1、BLEU-1、J、token 数、搜索延迟和总延迟。</span></div>
+</div>
+<p class="small">这是根据论文的系统描述和评估设置整理出的实验逻辑图，不是作者原始实验流程图；论文没有完整公开所有运行脚本和每一步的 API 调用细节。</p>
+<h3>4.5 比较公平性需要特别注意的地方</h3>
+<ul class="list-tight">
+<li><b>OpenAI 基线的计时边界：</b>作者先在 Playground 中生成记忆，再把全部记忆作为回答上下文；论文承认预先抽取记忆的时间没有反映在表 2 的延迟中。因此它的 0.466s / 0.889s 不是完整的端到端记忆构建加查询成本。</li>
+<li><b>全上下文基线：</b>不进行检索，直接处理约 26k token 的完整历史；它是回答质量上限参照，但计算代价较高。</li>
+<li><b>RAG 搜索空间：</b>测试多个块大小与 k 值，属于较系统的参数扫描；但论文没有给出所有基线的相同调参预算。</li>
+<li><b>已有基准结果：</b>作者说明选择 gpt-4o-mini 评估的已有指标，并对 A-Mem 重新运行以补充 J 分数；不同基线的执行路径和可比性仍需谨慎解释。</li>
+<li><b>Zep 的即时可用性：</b>关于加入记忆后立即检索失败、数小时后结果改善的观察属于作者报告的工程现象，论文未提供足以独立复核的完整测量协议。</li>
+</ul>
+</section>
+
+<section class="report-section" id="results">
+<h2>5. 实验结果：数据支持什么结论</h2>
+<h3>5.1 LOCOMO 分类结果（Table 1）</h3>
+<p>下表摘录各问题类型中最值得关注的结果。完整 11 行、12 个指标列的原始数值见<a href="../translation/index.html#evaluation-results">双语翻译中的 Table 1</a>，原表位于 PDF 第 9 页。</p>
+<div class="table-wrap"><table><thead><tr><th>问题类型</th><th>关键指标</th><th>Mem0</th><th>Mem0g</th><th>最强对照／观察</th></tr></thead><tbody>
+<tr><td>单跳</td><td>F1 / J</td><td class="num">38.72 / 67.13</td><td class="num">38.09 / 65.71</td><td>Mem0 在 F1、B1、J 上均领先</td></tr>
+<tr><td>多跳</td><td>F1 / J</td><td class="num">28.64 / 51.15</td><td class="num">24.32 / 47.19</td><td>Mem0 的 F1、J 领先；LangMem 的 B1 为 22.32，高于 Mem0 的 21.58</td></tr>
+<tr><td>开放领域</td><td>F1 / J</td><td class="num">47.65 / 72.93</td><td class="num">49.27 / 75.71</td><td>Zep 的 F1=49.56、J=76.60 仍是最高</td></tr>
+<tr><td>时间推理</td><td>F1 / J</td><td class="num">48.93 / 55.51</td><td class="num">51.55 / 58.13</td><td>Mem0g 在 F1、J 上领先；Mem0 的 B1=40.51 略高于 Mem0g 的 40.28</td></tr>
+</tbody></table></div>
+<div class="fact"><b>可由表格直接支持：</b>Mem0 对单跳和多跳更有优势；Mem0g 在时间推理上更强；开放领域任务中 Zep 仍领先于两种 Mem0 变体。图记忆并没有在所有类别上全面提高分数。</div>
+<div class="interpret"><b>解释：</b>单跳事实定位不一定需要显式关系图；自然语言事实记忆已足够。时间推理需要事件顺序、关系和时间锚点，图结构因此更有价值。多跳结果则说明“图结构更丰富”并不自动等于“跨多条事实的综合推理更好”，图检索和关系组织本身也可能带来噪声或额外负担。</div>
+<h3>5.2 总体质量与延迟（Table 2）</h3>
+<div class="table-wrap"><table><thead><tr><th>方法</th><th>检索 token／块大小</th><th>Search p50 / p95（秒）</th><th>Total p50 / p95（秒）</th><th>总体 J</th></tr></thead><tbody>
+<tr><td>最佳 RAG（k=2, chunk=256）</td><td class="num">256</td><td class="num">0.255 / 0.699</td><td class="num">0.802 / 1.907</td><td class="num">60.97 ± 0.20%</td></tr>
+<tr><td>Full-context</td><td class="num">26031</td><td class="num">— / —</td><td class="num">9.870 / 17.117</td><td class="num">72.90 ± 0.19%</td></tr>
+<tr><td>A-Mem</td><td class="num">2520</td><td class="num">0.668 / 1.485</td><td class="num">1.410 / 4.374</td><td class="num">48.38 ± 0.15%</td></tr>
+<tr><td>LangMem</td><td class="num">127</td><td class="num">17.99 / 59.82</td><td class="num">18.53 / 60.40</td><td class="num">58.10 ± 0.21%</td></tr>
+<tr><td>Zep</td><td class="num">3911</td><td class="num">0.513 / 0.778</td><td class="num">1.292 / 2.926</td><td class="num">65.99 ± 0.16%</td></tr>
+<tr><td>OpenAI</td><td class="num">4437</td><td class="num">— / —</td><td class="num">0.466 / 0.889</td><td class="num">52.90 ± 0.14%</td></tr>
+<tr><td>Mem0</td><td class="num">1764</td><td class="num">0.148 / 0.200</td><td class="num">0.708 / 1.440</td><td class="num">66.88 ± 0.15%</td></tr>
+<tr><td>Mem0g</td><td class="num">3616</td><td class="num">0.476 / 0.657</td><td class="num">1.091 / 2.590</td><td class="num">68.44 ± 0.17%</td></tr>
+</tbody></table></div>
+<p class="small">表中数值来自论文 Table 2（PDF 第 11 页）。RAG 的最佳配置按总体 J 选择；Full-context 和 OpenAI 的搜索延迟未报告／不适用。完整 RAG k=1、k=2 的全部分块设置见双语翻译。</p>
+<h3>5.3 关键派生比较</h3>
+<div class="grid2">
+<div class="metric"><strong>91.59%</strong><span>Mem0 相对 Full-context 的总 p95 延迟降低：(17.117−1.440) / 17.117</span></div>
+<div class="metric"><strong>84.87%</strong><span>Mem0g 相对 Full-context 的总 p95 延迟降低：(17.117−2.590) / 17.117</span></div>
+<div class="metric"><strong>26.43%</strong><span>Mem0 相对 OpenAI 的总体 J 相对提升：(66.88−52.90) / 52.90</span></div>
+<div class="metric"><strong>2.33%</strong><span>Mem0g 相对 Mem0 的总体 J 相对提升：(68.44−66.88) / 66.88</span></div>
+</div>
+<p>上述百分比是根据表 2 原始数值进行的算术计算，不是额外实验结果。论文摘要所称 Mem0 相较 OpenAI 的 26% 相对提升，与总体 J 的计算基本一致；Mem0g 相较 Mem0 约 2% 的相对提升也与表格一致。</p>
+<h3>5.4 质量—效率权衡</h3>
+<ul class="list-tight">
+<li><b>Full-context 的质量上限：</b>总体 J=72.90，为表 2 最高；但总 p95 延迟为 17.117 秒，远高于 Mem0 和 Mem0g。</li>
+<li><b>Mem0 的速度优势：</b>搜索 p95 为 0.200 秒，总 p95 为 1.440 秒，且总体 J=66.88。它牺牲部分回答质量，换取较低延迟和较少的检索上下文。</li>
+<li><b>Mem0g 的折中：</b>总体 J=68.44，高于 Mem0，但总 p95 延迟增加至 2.590 秒。图结构带来质量增益，但也带来额外检索开销。</li>
+<li><b>RAG 的参数影响：</b>k=2、chunk=256 的总体 J=60.97，是 RAG 配置中的最佳值；增大 chunk 或 k 并不保证质量持续上升，且大块检索可能增加延迟。</li>
+</ul>
+<h3>5.5 记忆规模与构建时间</h3>
+<p>第 4.5 节另行报告：Mem0 每段对话的记忆存储平均约 7k token；Mem0g 约 14k token；Zep 的记忆图超过 600k token；原始对话平均约 26k token。作者将 Zep 的高开销归因于在每个节点缓存完整抽象摘要，同时又在连接边存储事实，造成重复。</p>
+<p>构建时间方面，作者另称“Mem0 graph construction”即使在最坏情况下也能在一分钟内完成。这里按原文保留 Mem0 的称呼；但论文前文将图增强版本称为 Mem0g，因此这句话究竟指基础 Mem0 还是图增强版本并不清楚。作者也未报告“最坏情况”的定义、重复次数、硬件／API 版本或计时分布，不能把该表述当作独立复核的构建延迟统计。</p>
+<div class="caution"><b>重要口径区别：</b>Table 2 的“chunk size / memory tokens”列中，Mem0=1764、Mem0g=3616、Zep=3911；第 4.5 节正文却报告每段对话记忆存储约 7k、14k 和超过 600k token。论文没有在这两处之间给出足够清晰的口径映射。它们不应被直接当成同一个统计量；可能分别对应检索上下文 token 与完整记忆库规模，但这一解释需要原始实现或作者补充材料确认。</div>
+</section>
+
+<section class="report-section" id="critique">
+<h2>6. 批判性分析：结果的证据强度与论文局限</h2>
+<h3>6.1 实验能够支持的结论</h3>
+<ul class="list-tight">
+<li>在作者报告的 LOCOMO 设置下，Mem0 的自然语言记忆管线能够以明显低于全上下文的延迟，取得具有竞争力的总体 J 分数。</li>
+<li>Mem0g 在时间推理类别中优于基础 Mem0，说明显式关系表示对部分时间敏感任务具有潜在价值。</li>
+<li>Mem0g 的总体 J 比 Mem0 高 1.56 个百分点，但 p95 总延迟高 1.15 秒，图增强存在可量化的质量—效率权衡。</li>
+<li>RAG 的块大小和 k 值对质量与延迟有明显影响；单纯扩大检索文本量并不保证效果更好。</li>
+</ul>
+<h3>6.2 不应从实验中推出的结论</h3>
+<ul class="list-tight">
+<li>不能说 Mem0g 在所有问题类型上都优于 Mem0；Table 1 的单跳和多跳结果并不支持这一说法。</li>
+<li>不能说 Mem0 在开放领域全面领先；Zep 的 F1=49.56、J=76.60 高于 Mem0 和 Mem0g。</li>
+<li>不能将基准上的延迟直接等同于生产环境吞吐量、并发扩展能力或服务等级目标。</li>
+<li>不能把“每段对话记忆库规模”与“单次检索上下文 token 数”混为一谈。</li>
+<li>不能把作者对 Zep 数小时延迟的观察视为经严格控制的普遍结论。</li>
+<li>不能认为 10 次 LLM judge 运行的均值 ± 标准差已经证明统计显著性；论文没有报告显著性检验。</li>
+</ul>
+<h3>6.3 关键威胁与未报告细节</h3>
+<div class="table-wrap"><table><thead><tr><th>问题</th><th>论文披露情况</th><th>对结论的影响</th></tr></thead><tbody>
+<tr><td>数据集规模</td><td>10 段长对话，每段平均约 200 问题</td><td>样本场景有限，跨领域泛化仍不确定</td></tr>
+<tr><td>不可回答问题</td><td>adversarial 类别因无标准答案而排除</td><td>没有验证拒答、证据不足识别和抗诱导能力</td></tr>
+<tr><td>Judge 模型</td><td>称为更强的独立 LLM，但未明确型号／版本</td><td>评估可复现性与评审偏差难以判断</td></tr>
+<tr><td>Judge 实际判定规则</td><td>附录 A 使用 CORRECT／WRONG 二分类，并明确采用“触及同一主题即可判正确”的宽松规则</td><td>可能对细节错误、遗漏和过度回答不够敏感，J 不等于严格的多维分项评分</td></tr>
+<tr><td>统计检验</td><td>报告 10 次运行的均值 ±1 SD</td><td>未提供显著性检验、置信区间或配对差异分析</td></tr>
+<tr><td>Mem0 嵌入模型</td><td>只说明使用 dense embeddings</td><td>无法精确复现相似记忆召回质量</td></tr>
+<tr><td>向量数据库</td><td>基础 Mem0 未明确产品与索引参数</td><td>检索延迟与结果可能受实现影响</td></tr>
+<tr><td>图阈值与冲突规则</td><td>给出阈值 t 的概念，但未报告具体值和完整策略</td><td>图节点对齐和关系失效机制难以复现</td></tr>
+<tr><td>硬件与 API</td><td>未完整报告硬件、API 版本、并发、随机种子和调用成本</td><td>延迟与成本结论的可迁移性受限</td></tr>
+<tr><td>消融实验</td><td>没有系统隔离摘要、近期窗口、四种更新操作和两种图检索路径</td><td>难以归因每个模块的独立贡献</td></tr>
+<tr><td>安全与隐私</td><td>未系统评估注入、错误记忆、越权读取、删除和数据保留策略</td><td>“生产就绪”不能据此视为完整安全性证明</td></tr>
+</tbody></table></div>
+<h3>6.4 论文内部需要读者留意的表述</h3>
+<ol class="list-tight">
+<li><b>摘要中的广义优势表述：</b>摘要称方法在四类问题上持续优于已有记忆系统，但 Table 1 的开放领域 J 和 F1 最佳值来自 Zep。更准确的结论应是 Mem0 系列在多数类别或指标上有优势，而非每一类都领先。</li>
+<li><b>结论中的 5%、11%、7%：</b>作者称单跳、时间和多跳分别相对提升 5%、11%、7%，但没有在结论中明确指出这些百分比对应哪一项指标。用 Table 1 中不同类别的 F1 或 J 逐项计算，无法得到一组清晰一致的 5/11/7 数值。应保留为作者报告的概括，不把它当作可独立复核的精确统计。</li>
+<li><b>Token 统计口径：</b>Table 2 的记忆 token 数与第 4.5 节完整记忆存储规模的数字明显不同，论文没有充分解释二者关系。</li>
+<li><b>Judge 提示词的宽松规则：</b>附录 A 实际采用 CORRECT／WRONG 二分类，且只要答案涉及与 gold 相同主题即可判正确；这可能使 J 对答案细节错误和遗漏不够敏感。</li>
+<li><b>Figure 4(a) 标注不一致：</b>子图标题和图注称其展示 search latency，但右侧纵轴及图例写作 Total Latency；图中数值（如 Mem0 的 0.15／0.20 秒）与 Table 2 的 Search p50／p95 一致，而非 Total p50／p95。另，子图横轴将 RAG 标为 k=2、chunk=8192，但柱高 J≈61.0、搜索延迟≈0.255／0.699 秒、总延迟≈0.802／1.907 秒，均对应 Table 2 的 k=2、chunk=256 配置；8192 配置的数据并不匹配。原图保持不改，相关比较以 Table 2 为准。</li>
+<li><b>记忆构建时间表述：</b>第 4.5 节称“Mem0 graph construction”在最坏情况下少于一分钟，但前文将图增强版本称为 Mem0g；原文未澄清这一名称指代，也未提供计时协议。</li>
+<li><b>“指数增长”措辞：</b>论文将全上下文方法的计算开销描述为随对话长度指数增长，但表 2 展示的是有限配置下的延迟比较，并未提供足以拟合复杂度增长阶的系统规模扫描。</li>
+</ol>
+<div class="interpret"><b>综合判断：</b>论文最有说服力的证据是“压缩成记忆后，查询延迟明显下降，同时保持较高回答质量”。对图记忆的证据更具任务依赖性：时间推理有明显收益，但整体 J 的增益有限，且延迟增加。对“生产就绪”的论断，现有实验仍缺少真实负载、并发、可靠性和安全性评估。</div>
+</section>
+
+<section class="report-section" id="reproducibility">
+<h2>7. 可复现性与实现复核清单</h2>
+<h3>7.1 论文明确给出的信息</h3>
+<ul class="list-tight">
+<li>基础 Mem0：上下文近期窗口 m=10；相似记忆数量 s=10；LLM 推理引擎 GPT-4o-mini；使用稠密嵌入和向量数据库。</li>
+<li>Mem0g：Neo4j 图数据库；LLM 抽取与更新模块使用 GPT-4o-mini 的函数调用能力。</li>
+<li>LangMem：gpt-4o-mini 与 text-embedding-small-3。</li>
+<li>RAG：text-embedding-small-3；块大小 128 至 8192；k ∈ {1,2}。</li>
+<li>适用实验 temperature=0；J 指标对每种方法独立运行 10 次。</li>
+<li>Judge prompt、Mem0／Mem0g 回答提示词、OpenAI 记忆提示词见附录 A；更新伪代码见附录 B。</li>
+</ul>
+<h3>7.2 复现时必须补齐的信息</h3>
+<ul class="list-tight">
+<li>锁定 GPT-4o-mini 的模型快照／API 版本、Judge 模型和每个 prompt 的实际版本。</li>
+<li>确认基础 Mem0 的 embedding 模型、向量数据库、索引类型、距离度量和检索参数。</li>
+<li>明确对话摘要的生成频率、摘要长度、触发条件和异步失败恢复策略。</li>
+<li>明确每次输入的消息边界、候选事实粒度、记忆 ID 规则，以及 UPDATE 时保留旧版本的策略。</li>
+<li>明确 Mem0g 的实体类型体系、节点去重阈值 t、关系规范化、冲突检测规则、图查询深度和失效标记生命周期。</li>
+<li>记录硬件、区域、网络、并发度、缓存状态、API 重试、限流、批量大小和完整计时边界。</li>
+<li>使用相同的数据划分、问题顺序、评审提示词和重复运行设置，记录逐样本输出，重新计算均值、标准差和显著性。</li>
+</ul>
+<h3>7.3 建议的最小复现实验</h3>
+<ol class="list-tight">
+<li>先复现基础 Mem0：固定 LOCOMO 对话、GPT-4o-mini 和 m=s=10，记录每次抽取的候选事实、top-s 检索结果及最终操作。</li>
+<li>再复现 Mem0g：记录实体、关系三元组、节点合并、冲突处理和失效边，分别保存实体检索与三元组检索结果。</li>
+<li>按单跳、多跳、开放领域和时间推理分组评估，报告 F1、BLEU-1、Judge 结果与逐样本错误类型。</li>
+<li>分别测量记忆构建时间、索引更新时间、搜索时间、答案生成时间、检索 token、存储 token 和端到端成本。</li>
+<li>做消融：去掉全局摘要、改变 m 与 s、关闭 UPDATE／DELETE、关闭图关系、分别关闭实体检索和三元组检索。</li>
+<li>补充 adversarial／不可回答问题、错误事实纠正、时间冲突、跨用户隔离、记忆删除和提示注入测试。</li>
+</ol>
+<div class="caution"><b>复现状态：</b>本档案没有执行 LOCOMO 基准重跑，也没有调用 Mem0 API 或搭建 Neo4j 实验环境。以上是依据论文信息整理的可复现路径，不是复现实验结果。</div>
+</section>
+
+<section class="report-section" id="research-value">
+<h2>8. 研究价值与后续研究方向</h2>
+<h3>8.1 对 Agent Memory 研究的价值</h3>
+<ul class="list-tight">
+<li><b>把记忆维护纳入 Agent 的推理控制：</b>LLM 不只负责回答，也参与判断新信息应新增、补充、删除还是忽略。</li>
+<li><b>将摘要上下文与近期消息结合：</b>尝试兼顾长期主题与局部细节，减少单一摘要造成的信息损失。</li>
+<li><b>区分文本事实与关系结构：</b>Mem0 与 Mem0g 的对比说明，图结构的价值应按任务类型评估，而非一味追求更复杂的表示。</li>
+<li><b>把质量与部署效率放在同一评估框架：</b>不仅比较答案分数，也比较检索 token、搜索延迟和端到端延迟。</li>
+</ul>
+<h3>8.2 值得继续研究的问题</h3>
+<ol class="list-tight">
+<li><b>可验证的记忆更新：</b>如何让 ADD／UPDATE／DELETE 决策有来源证据、置信度和可回滚历史，避免 LLM 误删或错误合并。</li>
+<li><b>时间感知记忆：</b>把事实有效期、事件时间、记录时间和用户纠正时间分开建模，解决“旧事实曾经正确、现在已过期”的问题。</li>
+<li><b>自适应记忆预算：</b>根据查询频率、未来效用、置信度和存储成本动态决定记忆粒度与保留周期。</li>
+<li><b>向量与图的混合检索：</b>根据问题类型动态选择语义检索、实体扩展、关系路径和原文回溯，而不是固定使用单一路径。</li>
+<li><b>记忆评估基准：</b>加入不可回答问题、矛盾纠正、长时间间隔、跨用户隔离、事实来源追踪和对抗性记忆注入。</li>
+<li><b>生产系统可靠性：</b>系统评估并发、缓存、异步更新、索引一致性、故障恢复、权限控制和删除合规。</li>
+</ol>
+<h3>8.3 适合开展的后续实验</h3>
+<p>一个可操作的研究切入点是：为每条记忆附加来源片段、时间戳、置信度和版本链，设计“证据约束的记忆更新器”，比较纯 LLM 操作选择、规则约束选择和带验证器的选择。评估不仅看回答准确率，还应测量错误记忆写入率、冲突修复率、误删除率、可追溯率、检索成本和更新延迟。</p>
+</section>
+
+<section class="report-section" id="takeaways">
+<h2>9. 阅读总结</h2>
+<p class="lead">Mem0 的核心并不是“给 LLM 接一个向量数据库”，而是构建一个由 LLM 驱动的记忆生命周期：从对话中抽取事实，与已有记忆比较，选择更新操作，并在后续查询时提供精简上下文。</p>
+<ul class="list-tight">
+<li>理解基础架构时，先抓住“摘要 + 近期消息 → 候选记忆 → top-s 相似记忆 → 四种更新操作”。</li>
+<li>理解图增强时，抓住“实体抽取 → 关系三元组 → 节点对齐与冲突处理 → 实体中心／三元组双检索”。</li>
+<li>理解实验结论时，不要只看总体 J：Mem0 偏向低延迟和单跳／多跳，Mem0g 在时间推理上更有优势，Zep 在开放领域仍然领先，全上下文在总体 Judge 分数上最高。</li>
+<li>理解局限时，重点关注 Judge 模型未明确、数据集规模有限、不可回答问题被排除、缺少模块消融和关键实现参数未报告。</li>
+</ul>
+<p><b>建议阅读顺序：</b>先读第 2.1 节理解记忆抽取和更新，再读第 2.2 节理解图记忆；随后精读第 3 节实验设置和第 4 节两张表格；最后对照附录 A 的提示词、附录 B 的算法和附录 C 的基线说明。</p>
+<div class="figure-ref">
+<a href="../source/original.pdf#page=4" target="_blank" rel="noopener">PDF 第 4 页 · Figure 2</a>
+<a href="../source/original.pdf#page=5" target="_blank" rel="noopener">PDF 第 5 页 · Figure 3</a>
+<a href="../source/original.pdf#page=9" target="_blank" rel="noopener">PDF 第 9 页 · Table 1</a>
+<a href="../source/original.pdf#page=11" target="_blank" rel="noopener">PDF 第 11 页 · Table 2</a>
+<a href="../source/original.pdf#page=12" target="_blank" rel="noopener">PDF 第 12 页 · Figure 4</a>
+</div>
+<p class="footnote">本报告区分论文事实、研究者解释和批判性评价；没有把论文未报告的实现细节补写成事实。报告未声称完成代码级复现、生产负载测试或独立人工审稿。</p>
+</section>
+</main>
+</div>
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel"><span aria-hidden="true">☷</span><span>目录</span></button>
+<aside id="floating-toc-panel" class="floating-toc-panel" aria-label="浮动章节目录" hidden>
+  <div class="floating-toc-head"><strong>页面目录</strong><button id="toc-close" type="button" aria-label="关闭目录">×</button></div>
+  <nav aria-label="浮动章节目录"><ul id="floating-toc"></ul></nav>
+</aside>
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部">
+  <svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true">
+    <circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle>
+    <circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle>
+  </svg>
+  <span id="progress-label" class="progress-label">↑</span>
+</button>
+<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/report-navigation.js"></script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Memory Papers · 论文档案库</title>
+<meta name="description" content="六篇 Agent Memory 论文的原始文献、完整双语翻译、深度解读与质量审查档案。">
+<style>
+:root {
+  --ink: #1d2935;
+  --navy: #193c57;
+  --blue: #2563eb;
+  --line: #dce3e9;
+  --line-soft: #edf0f3;
+  --wash: #f3f6f8;
+  --paper: #ffffff;
+  --shadow-sm: 0 1px 3px rgba(27, 47, 64, 0.05);
+  --shadow-md: 0 5px 20px rgba(27, 47, 64, 0.06);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--wash);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #2d6287; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+  width: min(1180px, calc(100% - 32px));
+  margin: auto;
+  padding: 42px 0 60px;
+}
+header {
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 25px;
+}
+.eyebrow {
+  color: #778695;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 750;
+}
+h1 {
+  margin: 10px 0;
+  color: var(--navy);
+  font: 700 clamp(27px, 4vw, 38px)/1.2 Georgia, serif;
+}
+.subtitle {
+  color: #637181;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.stat {
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #edf5f0;
+  border: 1px solid #dce5e9;
+  color: #2b5f45;
+}
+
+h2 {
+  color: var(--navy);
+  font-size: 19px;
+  margin: 28px 0 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.card {
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 750;
+}
+.title {
+  margin: 6px 0 8px;
+  color: #465666;
+  font: 14.5px/1.5 Georgia, serif;
+}
+.desc {
+  color: #637181;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+  margin: 0 0 14px;
+}
+
+/* 统一核心状态指示药丸：纯粹三色语义，由色彩直接传递状态 */
+.statusline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.paper-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: normal;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+.paper-status-pill::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* 1. 未开始 (中性冷灰色) */
+.pill-not-started {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+}
+
+/* 2. 进行中 (暖金琥珀色) */
+.pill-in-progress {
+  background: #fefce8;
+  border: 1px solid #fef08a;
+  color: #a16207;
+}
+
+/* 3. 彻底完成通过 (清新学术绿) */
+.pill-completed {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+}
+
+/* 统一四大交付操作按钮 */
+.paper-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  margin-top: auto;
+}
+.paper-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border: 1px solid #dce3e9;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #244b68;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: all 0.15s ease;
+}
+.paper-nav-links a:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #1e3a8a;
+  text-decoration: none;
+}
+
+.foot {
+  margin-top: 32px;
+  color: #7b8792;
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+@media (max-width: 820px) {
+  .container { padding: 26px 0 44px; }
+  .grid { grid-template-columns: 1fr; }
+  .desc { min-height: 0; }
+}
+@media print {
+  body { background: #fff; }
+  .container { width: 100%; padding: 0; }
+  .card { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<main class="container">
+<header>
+  <div class="eyebrow">Research Library · Agent Memory</div>
+  <h1>Agent Memory 论文档案库</h1>
+  <p class="subtitle">收录已核验的论文档案，提供实际可用的原始文献、双语翻译、深度解读和质量审查入口；各项状态以论文档案记录为准。</p>
+  <div class="stats" aria-label="档案统计">
+    <span class="stat" data-count="papers">6 篇论文档案</span>
+    <span class="stat" data-count="translation">6 份双语翻译</span>
+    <span class="stat" data-count="analysis">6 份深度解读报告</span>
+    <span class="stat" data-count="qa">6 份质量审查报告</span>
+  </div>
+</header>
+
+<h2>论文列表</h2>
+<div class="grid">
+  <!-- 1. A-Mem -->
+  <article class="card paper-card" data-paper-id="a-mem-2502.12110">
+    <h3>A-Mem</h3>
+    <p class="title">A-Mem: Agentic Memory for LLM Agents</p>
+    <p class="desc">Zettelkasten 式动态记忆组织、笔记连接和记忆演化。</p>
+    <div class="statusline" aria-label="论文交付状态">
+      <span class="paper-status-pill pill-completed" data-status="analysis" title="深度解读：全文报告完成（cross_checked）">深度解读</span>
+      <span class="paper-status-pill pill-completed" data-status="translation" title="双语翻译：227/227 内容块原文核验完成（cross_checked）">双语翻译</span>
+      <span class="paper-status-pill pill-in-progress" data-status="review" title="审查检验：待独立学术签字">审查检验</span>
+    </div>
+    <nav class="paper-nav-links" aria-label="A-Mem 交付入口">
+      <a href="papers/a-mem-2502.12110/source/original.pdf">原始文献</a>
+      <a href="papers/a-mem-2502.12110/translation/index.html">双语翻译</a>
+      <a href="papers/a-mem-2502.12110/analysis/index.html">深度解读</a>
+      <a href="papers/a-mem-2502.12110/qa.html">质量审查</a>
+      <a href="papers/a-mem-2502.12110/translation/QA_REPORT.md" style="display:none;" aria-hidden="true">原始 Markdown 审查报告</a>
+    </nav>
+  </article>
+
+  <!-- 2. LightMem -->
+  <article class="card paper-card" data-paper-id="lightmem-2510.18866">
+    <h3>LightMem</h3>
+    <p class="title">LightMem: Lightweight and Efficient Memory-Augmented Generation</p>
+    <p class="desc">轻量三阶段记忆架构：预压缩、主题感知短期记忆与离线长期整合。</p>
+    <div class="statusline" aria-label="论文交付状态">
+      <span class="paper-status-pill pill-completed" data-status="analysis" title="深度解读：全文报告完成（cross_checked）">深度解读</span>
+      <span class="paper-status-pill pill-completed" data-status="translation" title="双语翻译：209/209 内容块原文核验完成（cross_checked）">双语翻译</span>
+      <span class="paper-status-pill pill-in-progress" data-status="review" title="审查检验：待独立学术签字">审查检验</span>
+    </div>
+    <nav class="paper-nav-links" aria-label="LightMem 交付入口">
+      <a href="papers/lightmem-2510.18866/source/original.pdf">原始文献</a>
+      <a href="papers/lightmem-2510.18866/translation/index.html">双语翻译</a>
+      <a href="papers/lightmem-2510.18866/analysis/index.html">深度解读</a>
+      <a href="papers/lightmem-2510.18866/qa.html">质量审查</a>
+      <a href="papers/lightmem-2510.18866/translation/QA_REPORT.md" style="display:none;" aria-hidden="true">原始 Markdown 审查报告</a>
+    </nav>
+  </article>
+
+  <!-- 3. Mem0 -->
+  <article class="card paper-card" data-paper-id="mem0-2504.19413">
+    <h3>Mem0</h3>
+    <p class="title">Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory</p>
+    <p class="desc">面向生产环境的可扩展长期记忆抽取、整合与检索。</p>
+    <div class="statusline" aria-label="论文交付状态">
+      <span class="paper-status-pill pill-completed" data-status="analysis" title="深度解读：全文报告完成（cross_checked）">深度解读</span>
+      <span class="paper-status-pill pill-completed" data-status="translation" title="双语翻译：125/125 内容块原文核验完成（cross_checked）">双语翻译</span>
+      <span class="paper-status-pill pill-in-progress" data-status="review" title="审查检验：待独立学术签字">审查检验</span>
+    </div>
+    <nav class="paper-nav-links" aria-label="Mem0 交付入口">
+      <a href="papers/mem0-2504.19413/source/original.pdf">原始文献</a>
+      <a href="papers/mem0-2504.19413/translation/index.html">双语翻译</a>
+      <a href="papers/mem0-2504.19413/analysis/index.html">深度解读</a>
+      <a href="papers/mem0-2504.19413/qa.html">质量审查</a>
+      <a href="papers/mem0-2504.19413/translation/QA_REPORT.md" style="display:none;" aria-hidden="true">原始 Markdown 审查报告</a>
+    </nav>
+  </article>
+
+  <!-- 4. MemGPT -->
+  <article class="card paper-card" data-paper-id="memgpt-2310.08560">
+    <h3>MemGPT</h3>
+    <p class="title">MemGPT: Towards LLMs as Operating Systems</p>
+    <p class="desc">虚拟上下文管理、分层记忆、函数调用与操作系统式分页机制。</p>
+    <div class="statusline" aria-label="论文交付状态">
+      <span class="paper-status-pill pill-completed" data-status="analysis" title="深度解读：全文报告完成（cross_checked）">深度解读</span>
+      <span class="paper-status-pill pill-completed" data-status="translation" title="双语翻译：131/131 内容块原文核验完成（human_reviewed）">双语翻译</span>
+      <span class="paper-status-pill pill-in-progress" data-status="review" title="审查检验：部分完成（仅翻译已审）">审查检验</span>
+    </div>
+    <nav class="paper-nav-links" aria-label="MemGPT 交付入口">
+      <a href="papers/memgpt-2310.08560/source/original.pdf">原始文献</a>
+      <a href="papers/memgpt-2310.08560/translation/index.html">双语翻译</a>
+      <a href="papers/memgpt-2310.08560/analysis/index.html">深度解读</a>
+      <a href="papers/memgpt-2310.08560/qa.html">质量审查</a>
+      <a href="papers/memgpt-2310.08560/translation/QA_REPORT.md" style="display:none;" aria-hidden="true">原始 Markdown 审查报告</a>
+    </nav>
+  </article>
+
+  <!-- 5. MemoryOS -->
+  <article class="card paper-card" data-paper-id="memoryos-2506.06326">
+    <h3>MemoryOS</h3>
+    <p class="title">Memory OS of AI Agent</p>
+    <p class="desc">面向 AI 智能体的三层记忆管理、分段分页与长期人格记忆。</p>
+    <div class="statusline" aria-label="论文交付状态">
+      <span class="paper-status-pill pill-completed" data-status="analysis" title="深度解读：全文报告完成（cross_checked）">深度解读</span>
+      <span class="paper-status-pill pill-completed" data-status="translation" title="双语翻译：122/122 内容块原文核验完成（cross_checked）">双语翻译</span>
+      <span class="paper-status-pill pill-in-progress" data-status="review" title="审查检验：待独立学术签字">审查检验</span>
+    </div>
+    <nav class="paper-nav-links" aria-label="MemoryOS 交付入口">
+      <a href="papers/memoryos-2506.06326/source/original.pdf">原始文献</a>
+      <a href="papers/memoryos-2506.06326/translation/index.html">双语翻译</a>
+      <a href="papers/memoryos-2506.06326/analysis/index.html">深度解读</a>
+      <a href="papers/memoryos-2506.06326/qa.html">质量审查</a>
+      <a href="papers/memoryos-2506.06326/translation/QA_REPORT.md" style="display:none;" aria-hidden="true">原始 Markdown 审查报告</a>
+    </nav>
+  </article>
+
+  <!-- 6. SimpleMem -->
+  <article class="card paper-card" data-paper-id="simplemem-2601.02553">
+    <h3>SimpleMem</h3>
+    <p class="title">SimpleMem: Efficient Lifelong Memory for LLM Agents</p>
+    <p class="desc">语义结构化压缩、会话内综合与意图感知多视图检索。</p>
+    <div class="statusline" aria-label="论文交付状态">
+      <span class="paper-status-pill pill-completed" data-status="analysis" title="深度解读：全文报告完成（cross_checked）">深度解读</span>
+      <span class="paper-status-pill pill-completed" data-status="translation" title="双语翻译：127/127 内容块原文核验完成（cross_checked）">双语翻译</span>
+      <span class="paper-status-pill pill-in-progress" data-status="review" title="审查检验：待独立学术签字">审查检验</span>
+    </div>
+    <nav class="paper-nav-links" aria-label="SimpleMem 交付入口">
+      <a href="papers/simplemem-2601.02553/source/original.pdf">原始文献</a>
+      <a href="papers/simplemem-2601.02553/translation/index.html">双语翻译</a>
+      <a href="papers/simplemem-2601.02553/analysis/index.html">深度解读</a>
+      <a href="papers/simplemem-2601.02553/qa.html">质量审查</a>
+      <a href="papers/simplemem-2601.02553/translation/QA_REPORT.md" style="display:none;" aria-hidden="true">原始 Markdown 审查报告</a>
+    </nav>
+  </article>
+</div>
+
+<footer class="foot">
+  核心状态说明：深度解读、双语翻译、审查检验三项直接由颜色表达进度（灰色：未开始；黄色：进行中；绿色：彻底完成）。<br>
+  严格事实准则：只有当原文身份、双语翻译、深度解读、人工学术审校与多端验收全部彻底通过时，审查检验才亮起绿色；任何一项未完成均保持黄色进行中。点击“质量审查”可查看完整审查与核验详情。
+</footer>
+</main>
+<script defer src="_shared/js/catalog-status.js?v=20261119-2"></script>
+</body>
+</html>

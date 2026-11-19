@@ -1,0 +1,44 @@
+{
+  "source_pdf": "../../source/original.pdf",
+  "figures": [
+    {
+      "id": "figure-001",
+      "pdf_page": 2,
+      "clip_rect_points": [
+        54,
+        65,
+        296,
+        184
+      ],
+      "dpi": 216,
+      "file": "figure-01-p2.png",
+      "sha256": "694602d66a15185d172b973f05809ffa4170e1e628edf2889fa79a6953bfb667"
+    },
+    {
+      "id": "figure-002",
+      "pdf_page": 3,
+      "clip_rect_points": [
+        54,
+        65,
+        543,
+        188
+      ],
+      "dpi": 216,
+      "file": "figure-02-p3.png",
+      "sha256": "926515ad57c091d113cd1eb1821a6b9540d30fb8f2d3003e53dd051401198017"
+    },
+    {
+      "id": "figure-003",
+      "pdf_page": 8,
+      "clip_rect_points": [
+        54,
+        170,
+        543,
+        373
+      ],
+      "dpi": 216,
+      "file": "figure-03-p8.png",
+      "sha256": "ac647161efd3698ea88e31c982b64633961fdd467676140118d1284e19b56be6"
+    }
+  ]
+}

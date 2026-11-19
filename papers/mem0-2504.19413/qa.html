@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mem0 · 质量审查报告</title>
+<meta name="description" content="Mem0 学术论文双语翻译与解读质量审查报告，包含来源核验、数据覆盖与一致性审查。">
+<link rel="stylesheet" href="../../_shared/css/report-navigation.css">
+<style>
+:root {
+  --ink: #0f172a;
+  --ink-body: #334155;
+  --ink-muted: #64748b;
+  --paper: #ffffff;
+  --wash: #f8fafc;
+  --navy: #183b56;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --line: #e2e8f0;
+  --line-soft: #f1f5f9;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+  --warning: #b45309;
+  --warning-bg: #fefce8;
+  --warning-border: #fef08a;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--wash);
+  color: var(--ink-body);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.75;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.page-head {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 24px 20px;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 750;
+  background: var(--blue-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+h1.report-title {
+  margin: 8px 0 12px;
+  color: var(--navy);
+  font: 750 clamp(24px, 3.2vw, 34px)/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+.report-meta {
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 16px;
+}
+
+.paper-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+.paper-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: #fff;
+  color: #2b5273;
+  font-size: 12.5px;
+  font-weight: 650;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s ease;
+}
+.paper-nav-links a:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  text-decoration: none;
+}
+.paper-nav-links a.active {
+  background: var(--blue-soft);
+  border-color: #bfdbfe;
+  color: var(--blue);
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 24px 60px;
+}
+.report-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 32px 36px;
+  box-shadow: var(--shadow-md);
+}
+@media (max-width: 768px) {
+  .report-card { padding: 22px 18px; }
+  .page-head { padding: 24px 16px 14px; }
+  .container { padding: 10px 16px 40px; }
+}
+
+.report-content h1 {
+  color: var(--navy);
+  font-size: 24px;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--line);
+}
+.report-content h2 {
+  color: var(--navy);
+  font-size: 20px;
+  margin: 28px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.report-content h3 {
+  color: #1e3a8a;
+  font-size: 16px;
+  margin: 20px 0 10px;
+}
+.report-content p, .report-content ul, .report-content ol {
+  margin: 10px 0 16px;
+}
+.report-content li {
+  margin: 6px 0;
+}
+.report-content blockquote {
+  margin: 14px 0;
+  padding: 10px 16px;
+  background: #f8fafc;
+  border-left: 4px solid #cbd5e1;
+  color: #475569;
+  font-size: 13.5px;
+}
+.report-content code {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+}
+.report-content pre {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 14px 18px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.report-content pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+/* 表格优雅美化 */
+.report-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0 24px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.report-content th, .report-content td {
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  text-align: left;
+}
+.report-content th {
+  background: #f1f5f9;
+  color: var(--navy);
+  font-weight: 700;
+}
+.report-content tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+/* 复选框美化 */
+.qa-checkbox {
+  accent-color: var(--blue);
+  margin-right: 6px;
+  transform: translateY(1px);
+}
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="eyebrow">Agent Memory Paper Library · QA Report</div>
+  <h1 class="report-title">Mem0 · 质量审查报告</h1>
+  <div class="report-meta">
+    论文标识：<code>mem0-2504.19413</code> · 审查依据文件：<code>translation/QA_REPORT.md</code>
+  </div>
+
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+    <a href="source/original.pdf">原始文献</a>
+    <a href="translation/index.html">双语翻译</a>
+    <a href="analysis/index.html">深度解读</a>
+    <a href="qa.html" class="active" aria-current="page">质量审查</a>
+    <a href="translation/QA_REPORT.md" target="_blank" title="查看原始 Markdown 源文件">原始 Markdown</a>
+    <a href="../../index.html">返回论文库</a>
+  </nav>
+</header>
+
+<main class="container">
+  <article class="report-card">
+    <div class="report-content">
+      <h1>Mem0 双语翻译与内容审查报告</h1>
+<ul>
+<li>原文版本：arXiv:2504.19413v1；PDF 23 页</li>
+<li>审查状态：<code>cross_checked</code></li>
+<li>覆盖：125 个结构化内容块</li>
+<li>审查基准：仓库锁定的 <code>source/original.pdf</code>，与用户本轮上传 PDF 的 Git Blob SHA 完全一致</li>
+</ul>
+<h2>1. 审查结论</h2>
+<p>完成 arXiv v1 全文结构化双语翻译、独立深度解读，以及公式、表格、实验数据、Prompt、算法、脚注、参考文献和原始 Figure 的交叉检查。翻译与解读均标记为 <code>cross_checked</code>，没有标记为 <code>human_reviewed</code> 或 <code>published</code>。</p>
+<p>本轮独立审查修复了若干中文表述和内容块 PDF 页码定位问题，并补充记录了论文 Figure 4(a) 的图内标注不一致、Judge 实际二分类宽松评分规则，以及第 4.5 节记忆构建时间表述的指代歧义。原始 Figure 保持不改，原文中的不一致通过解读和审查记录透明说明。</p>
+<table>
+<thead>
+<tr>
+<th>内容类型</th>
+<th style="text-align: right;">数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标题／小节标题</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>正文与说明段落（含 3 条脚注）</td>
+<td style="text-align: right;">63</td>
+</tr>
+<tr>
+<td>双语列表块</td>
+<td style="text-align: right;">1（含 3 项）</td>
+</tr>
+<tr>
+<td>Figure 及双语图注</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Table</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>参考文献</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>Prompt／算法代码块</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><strong>总计</strong></td>
+<td style="text-align: right;"><strong>125</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>2. 原文版本与证据边界</h2>
+<ol>
+<li>用户本轮上传的 <code>Mem0(2).pdf</code>、仓库根目录 <code>papers_pdf/Mem0.pdf</code> 与档案 <code>source/original.pdf</code> 对应同一 PDF；Git Blob SHA 为 <code>d5cd7e7bd9afc684cc09f6b7531a6aaa61ade3fa</code>，文件大小为 1,144,031 bytes。</li>
+<li>PDF SHA-256：<code>bec870b657aa73405275a6d8fe27bcd4271799e028bc62986ab9c4cd27a3712d</code>；首页标识 arXiv:2504.19413v1，日期为 2025-04-28；共 23 页。</li>
+<li>论文另有 ECAI 2025 正式出版记录，DOI 为 10.3233/FAIA251160，页码 2993–3000。该出版版本正文结构与 arXiv v1 不同。本次翻译和分析以仓库锁定的 arXiv v1 为准，未从出版版补写或替换原文。</li>
+<li>论文首页列出代码入口 https://mem0.ai/research；本次未执行代码级复现。</li>
+</ol>
+<h2>3. 页面覆盖与页码定位</h2>
+<p>以下均为原始 PDF 的物理页码（1-based），所有 block 的 <code>pdf_page</code> 字段已按 PDF 页面重新核对；跨页段落记录页码范围。</p>
+<ul>
+<li>PDF 第 1 页：标题、作者、版本信息、摘要、代码入口；引言首段从本页开始并延续至第 2 页。</li>
+<li>PDF 第 2–3 页：引言、研究动机与贡献；图 1 位于第 2 页。</li>
+<li>PDF 第 3–6 页：Proposed Methods、Mem0 抽取／更新、Mem0g 图记忆与检索、Neo4j 脚注；图 2、图 3 分别位于第 4、5 页。</li>
+<li>PDF 第 6–7 页：LOCOMO 数据集与跨页段落。</li>
+<li>PDF 第 7 页：评估指标。</li>
+<li>PDF 第 7–9 页：六类基线、LangMem 与 OpenAI 脚注，以及基线段落跨页内容。</li>
+<li>PDF 第 9–10 页：Table 1、单跳／多跳／开放领域／时间问题分类结果。</li>
+<li>PDF 第 10–12 页：跨类别分析、Table 2（第 11 页）和 Figure 4（第 12 页）。</li>
+<li>PDF 第 13–14 页：RAG 与全上下文比较、延迟分析、记忆规模与构建时间。</li>
+<li>PDF 第 14–15 页：结论、未来工作和致谢。</li>
+<li>PDF 第 15–17 页：30 条参考文献。</li>
+<li>PDF 第 18–20 页：Appendix A 提示词。</li>
+<li>PDF 第 21 页：Appendix B 记忆更新算法。</li>
+<li>PDF 第 21–23 页：Appendix C 基线方法说明。</li>
+</ul>
+<p>此前部分 Appendix 与跨页内容块的页码存在偏移或范围不完整；本轮已按 PDF 页面图像和文本重新校正。翻译页面显示的页码现在与原始 PDF 页面一致。</p>
+<h2>4. 公式、算法与 Prompt 核验</h2>
+<ul>
+<li>Mem0 上下文构造：<code>P = (S, {m_{t-m}, ..., m_{t-2}}, m_{t-1}, m_t)</code>。</li>
+<li>候选记忆抽取：<code>Ω = φ(P) = {ω₁, ω₂, ..., ωₙ}</code>。</li>
+<li>Mem0 更新操作：ADD、UPDATE、DELETE、NOOP。</li>
+<li>Mem0g 图结构：<code>G = (V, E, L)</code>；关系三元组：<code>(v_s, r, v_d)</code>。</li>
+<li>节点字段：实体类型、嵌入向量 <code>e_v</code>、创建时间戳 <code>t_v</code>。</li>
+<li>Appendix B 的 Algorithm 1 保留输入、输出、过程、条件分支、函数名、变量和操作符。</li>
+<li>Appendix A 的 Judge、Mem0、Mem0g、OpenAI ChatGPT prompts 保留英文原文结构、角色占位符和输出约束；OpenAI 示例原文的省略号也予以保留。</li>
+<li>原文脚注 1–3（Neo4j、LangMem、OpenAI ChatGPT memory 功能链接）已保留，并在正文对应位置标注。</li>
+</ul>
+<h2>5. 图表与实验数据核验</h2>
+<p>Figure 1–4 分别来自原始 PDF 第 2、4、5、12 页。图片由 <code>tools/extract_mem0_figures.py</code> 直接从 <code>source/original.pdf</code> 裁剪渲染；裁剪框、渲染倍率、源 PDF SHA-256、像素尺寸和每张图片 SHA-256 记录在 <code>assets/figures/manifest.json</code>。本轮再次按 manifest 的裁剪框和 2.5 倍渲染设置从上传原件重建四幅图，四张图片 SHA-256 均与 manifest 完全一致。未使用重绘或生成图替代原图。</p>
+<ul>
+<li>Table 1：11 个方法行、13 列（方法列 + 12 个指标列）；包括 F1、BLEU-1、J 和 ± 标准差，与 PDF 第 9 页核对。</li>
+<li>Table 2：21 个数据行、8 列；包括 RAG 的 k=1、k=2 与七种 chunk size，以及 Full-context、A-Mem、LangMem、Zep、OpenAI、Mem0、Mem0g；延迟单位为秒，与 PDF 第 11 页核对。</li>
+<li>重点数值：Table 1 的 LangMem 时间推理 J 为 23.43 ± 0.39；Zep 开放领域 J 为 76.60 ± 0.13；Mem0g 时间推理 J 为 58.13 ± 0.44。</li>
+<li>Table 2 的 Mem0 总 p95 为 1.440 秒、Mem0g 为 2.590 秒、Full-context 为 17.117 秒；总体 J 分别为 66.88 ± 0.15%、68.44 ± 0.17%、72.90 ± 0.19%。</li>
+</ul>
+<h3>Figure 4(a) 的原文标注问题</h3>
+<p>原始 Figure 4(a) 的标题和图注称该子图展示 search latency，但右侧纵轴与图例写作 “Total Latency”。图中 Mem0 的 0.15／0.20 秒等数值与 Table 2 的 Search p50／p95 一致，而非 Total p50／p95。另，图中 RAG 横轴标签写作 k=2、chunk=8192，但柱高 J≈61.0、Search≈0.255／0.699 秒、Total≈0.802／1.907 秒均对应 Table 2 的 k=2、chunk=256 配置；8192 配置的数据并不匹配。原图为证据源，保持原样不改；解读时以 Table 2 的数据和图注意图为准，并明确提示该标注不一致。</p>
+<h2>6. 实验结论与解释边界</h2>
+<ol>
+<li>Table 1 显示 Zep 的开放领域 F1=49.56、J=76.60，高于 Mem0 与 Mem0g；摘要对整体优势的概括不能解释为 Mem0 系列在每一类问题上都领先。</li>
+<li>Mem0g 在时间推理上更好，但单跳和多跳 J 分数低于 Mem0；开放领域也未超过 Zep。</li>
+<li>结论中的 5%／11%／7% 未明确对应哪项指标；仅凭 Table 1 无法将其还原为口径一致的一组计算。</li>
+<li>Table 2 的 memory tokens 列与第 4.5 节每段对话记忆库规模（Mem0 约 7k、Mem0g 约 14k、Zep 超过 600k）并不相同，论文未充分解释映射，不能混为同一统计量。</li>
+<li>正文将 J 描述为多维质量评估，但 Appendix A 的实际 Judge prompt 是 CORRECT／WRONG 二分类，并明确规定只要生成答案触及与 gold 相同主题即可判正确；时间问题只要指向相同日期或时间段也可判正确。这种宽松判定可能对答案细节错误、遗漏或过度补充不够敏感，J 不应被解释为严格的多维分项评分。</li>
+<li>第 4.5 节称“Mem0 graph construction”在最坏情况下少于一分钟，但前文将图增强版本称为 Mem0g；原文没有澄清这一名称指代，也没有给出计时协议。</li>
+<li>延迟数据只支持 LOCOMO 实验设置下的比较，不能直接推出生产吞吐量、并发能力或服务等级。</li>
+<li>不能把作者对 Zep 数小时后检索改善的观察视为经严格控制的普遍结论。</li>
+<li>10 次 Judge 运行的均值 ± 标准差不等于统计显著性检验；论文没有报告显著性检验。</li>
+<li>基础 Mem0 的嵌入模型、向量数据库产品与索引参数、图阈值 t 的具体值、API 版本、硬件、随机种子、并发度及完整成本核算未充分披露。</li>
+<li>LOCOMO 仅含 10 段长对话；adversarial／不可回答类别被排除；没有系统消融来隔离摘要、近期窗口、四种更新操作和图检索路径的独立贡献。</li>
+</ol>
+<h2>7. 工程检查</h2>
+<ul>
+<li><input type="checkbox" checked disabled class="qa-checkbox">三份 JSON block 文件可解析。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">125 个 block ID 全部唯一。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">所有文本 block 均具有英文原文、中文译文和 PDF 页码；Figure、Table、列表字段完整。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">所有 block 页码及跨页范围已按原始 PDF 物理页码核对；Appendix A/B/C 已修正。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">Table 1 每行 13 列；Table 2 每行 8 列。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">4 个 Figure block 均有图号、双语图注、原始图片路径和 PDF 页码。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">翻译页引用的三个 block JSON 文件路径与档案结构一致。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">PDF 第 1–23 页均在结构化内容覆盖范围内。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">Figure 1–4 再次独立裁剪核验，SHA-256 与 manifest 完全一致。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">PDF 第 1、2、4、5、9、11、12、18、21、23 页已进行页面视觉核对；Table 1、Table 2 与 Figure 4 进行了专门数据／图像检查。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">GitHub Actions run 41993954113 通过：原始 Figure 提取、Playwright 桌面端 1440×1000 与移动端 390×844 验收、9 个翻译章节、10 个解读章节、4 幅 Figure、2 张表格（11／21 行）、浏览器错误数 0，以及 <code>git diff --check</code> 均成功。运行记录：https://github.com/qingyHan/paper/actions/runs/41993954113；测试提交：<code>2b97e23f8e9439ecf430f0126263df59b50df183</code>。</li>
+<li><input type="checkbox" disabled class="qa-checkbox">未执行 LOCOMO 代码级基准复现。</li>
+<li><input type="checkbox" disabled class="qa-checkbox">未获得独立人类学术审校签核。</li>
+</ul>
+<p>本报告只记录实际完成的翻译、原文对照、资源复核和工程检查，不将未执行的人工审校或实验复现写成已完成。</p>
+    </div>
+  </article>
+</main>
+
+</body>
+</html>

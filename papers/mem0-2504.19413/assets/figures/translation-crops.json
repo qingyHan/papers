@@ -1,0 +1,18 @@
+{
+  "source_pdf": "../../source/original.pdf",
+  "figures": [
+    {
+      "id": "results-42-003",
+      "pdf_page": 12,
+      "clip_rect_points": [
+        53,
+        80,
+        559,
+        581
+      ],
+      "dpi": 216,
+      "file": "figure-04-artwork-p12.png",
+      "sha256": "3966e8923baff2954d813d1bef2fb63a21cd8a2f30923f194abbe396a2f944c3"
+    }
+  ]
+}

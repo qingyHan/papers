@@ -1,0 +1,100 @@
+{
+  "paper_id": "mem0-2504.19413",
+  "source_version": "arXiv:2504.19413v1",
+  "source_pdf": "source/original.pdf",
+  "source_pdf_sha256": "bec870b657aa73405275a6d8fe27bcd4271799e028bc62986ab9c4cd27a3712d",
+  "source_pdf_bytes": 1144031,
+  "source_pdf_pages": 23,
+  "render_scale": 2.5,
+  "pymupdf_version": "1.26.7",
+  "figures": [
+    {
+      "number": 1,
+      "pdf_page": 2,
+      "page_index_zero_based": 1,
+      "file": "figure-01.png",
+      "clip_normalized": [
+        0.075,
+        0.105,
+        0.625,
+        0.315
+      ],
+      "clip_points": [
+        45.9,
+        83.16,
+        382.5,
+        249.48
+      ],
+      "width_px": 843,
+      "height_px": 417,
+      "sha256": "7c3426fe0e87d09ea93aa3840ae6efabae13eb4e5eea71cf69aecad108b91326",
+      "bytes": 64197
+    },
+    {
+      "number": 2,
+      "pdf_page": 4,
+      "page_index_zero_based": 3,
+      "file": "figure-02.png",
+      "clip_normalized": [
+        0.075,
+        0.095,
+        0.93,
+        0.365
+      ],
+      "clip_points": [
+        45.9,
+        75.24,
+        569.16,
+        289.08
+      ],
+      "width_px": 1309,
+      "height_px": 535,
+      "sha256": "d23241174579b67fa57ee8a6fb7076a4a9fadc4d227f5409cd6299b2484590dc",
+      "bytes": 91726
+    },
+    {
+      "number": 3,
+      "pdf_page": 5,
+      "page_index_zero_based": 4,
+      "file": "figure-03.png",
+      "clip_normalized": [
+        0.075,
+        0.09,
+        0.93,
+        0.31
+      ],
+      "clip_points": [
+        45.9,
+        71.28,
+        569.16,
+        245.52
+      ],
+      "width_px": 1309,
+      "height_px": 436,
+      "sha256": "e3cb055d5f736ce85efd3895cd1eca8063ee1861a919d037dfde28ee52c305c1",
+      "bytes": 69280
+    },
+    {
+      "number": 4,
+      "pdf_page": 12,
+      "page_index_zero_based": 11,
+      "file": "figure-04.png",
+      "clip_normalized": [
+        0.02,
+        0.09,
+        0.98,
+        0.81
+      ],
+      "clip_points": [
+        12.24,
+        71.28,
+        599.76,
+        641.52
+      ],
+      "width_px": 1470,
+      "height_px": 1426,
+      "sha256": "1421e1c1b1c1898552db121d9fea207f7ffad4a7454d20253bbb50a64b6469e1",
+      "bytes": 375373
+    }
+  ]
+}

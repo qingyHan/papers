@@ -1,0 +1,152 @@
+[
+  {
+    "id": "appendix-a-heading-001",
+    "kind": "heading",
+    "section_id": "appendix-a",
+    "pdf_page": 11,
+    "source": {
+      "language": "en",
+      "text": "A Detailed System Prompts"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "附录 A 详细系统提示词"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-a-intro-001",
+    "kind": "paragraph",
+    "section_id": "appendix-a",
+    "pdf_page": 11,
+    "source": {
+      "language": "en",
+      "text": "To ensure full reproducibility of the SimpleMem pipeline, we provide the exact system prompts used in the key processing stages. All prompts are designed to be model-agnostic but were optimized for GPT-4o-mini in our experiments to ensure cognitive economy."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "为确保 SimpleMem 流水线能够被完整复现，我们提供了关键处理阶段使用的确切系统提示词。所有提示词均按模型无关方式设计，但在实验中针对 GPT-4o-mini 进行了优化，以提高认知经济性。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-a1-heading-001",
+    "kind": "heading",
+    "section_id": "appendix-a1",
+    "pdf_page": 11,
+    "source": {
+      "language": "en",
+      "text": "A.1 Stage 1: Semantic Structured Compression Prompt"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "A.1 阶段 1：语义结构化压缩提示词"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-a1-prompt-001",
+    "kind": "prompt",
+    "section_id": "appendix-a1",
+    "pdf_page": 11,
+    "source": {
+      "language": "en",
+      "text": "Prompt for Semantic Structured Compression and Normalization.\n\nThis prompt performs entropy-aware filtering and context normalization. Its goal is to transform raw dialogue windows into compact, context-independent memory units while excluding low-information interaction content.\n\nYou are a memory encoder in a long-term memory system. Your task is to transform raw conversational input into compact, self-contained memory units.\n\nINPUT METADATA:\nWindow Start Time: {window_start_time} (ISO 8601)\nParticipants: {speakers_list}\n\nINSTRUCTIONS:\n1. Information Filtering:\n- Discard social filler, acknowledgements, and conversational routines that introduce no new factual or semantic information.\n- Discard redundant confirmations unless they modify or finalize a decision.\n- If no informative content is present, output an empty list.\n\n2. Context Normalization:\n- Resolve all pronouns and implicit references into explicit entity names.\n- Ensure each memory unit is interpretable without access to prior dialogue.\n\n3. Temporal Normalization:\n- Convert relative temporal expressions (e.g., \"tomorrow\", \"last week\") into absolute ISO 8601 timestamps using the window start time.\n\n4. Memory Unit Extraction:\n- Decompose complex utterances into minimal, indivisible factual statements.\n\nINPUT DIALOGUE:\n{dialogue_window}\n\nOUTPUT FORMAT (JSON):\n{\n  \"memory_units\": [\n    {\n      \"content\": \"Alice agreed to meet Bob at the Starbucks on 5 th Avenue on 2025-11-20 T14:00:00.\",\n      \"entities\": [\"Alice\", \"Bob\", \"Starbucks\", \"5 th Avenue\"],\n      \"topic\": \"Meeting Planning\",\n      \"timestamp\": \"2025-11-20 T14:00:00\",\n      \"salience\": \"high\"\n    }\n  ]\n}"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "Prompt for Semantic Structured Compression and Normalization.\n\n该提示词执行熵感知过滤和上下文规范化。其目标是将原始对话窗口转换为紧凑、独立于上下文的记忆单元，同时排除低信息量交互内容。\n\n你是一个长期记忆系统中的记忆编码器。你的任务是将原始对话输入转换为紧凑、自包含的记忆单元。\n\n输入元数据：\n窗口开始时间：{window_start_time}（ISO 8601）\n参与者：{speakers_list}\n\n指令：\n1. 信息过滤：\n- 丢弃不引入新事实或语义信息的社交填充语、确认语和惯常对话。\n- 丢弃冗余确认，除非它们会修改或最终确定某项决定。\n- 如果不存在任何有信息量的内容，则输出空列表。\n\n2. 上下文规范化：\n- 将所有代词和隐含指代解析为明确的实体名称。\n- 确保每个记忆单元无需访问先前对话也能被理解。\n\n3. 时间规范化：\n- 使用窗口开始时间，将相对时间表达（例如“明天”“上周”）转换为绝对 ISO 8601 时间戳。\n\n4. 记忆单元抽取：\n- 将复杂话语拆分为最小、不可再分的事实陈述。\n\n输入对话：\n{dialogue_window}\n\n输出格式（JSON）：\n{\n  \"memory_units\": [\n    {\n      \"content\": \"Alice agreed to meet Bob at the Starbucks on 5 th Avenue on 2025-11-20 T14:00:00.\",\n      \"entities\": [\"Alice\", \"Bob\", \"Starbucks\", \"5 th Avenue\"],\n      \"topic\": \"Meeting Planning\",\n      \"timestamp\": \"2025-11-20 T14:00:00\",\n      \"salience\": \"high\"\n    }\n  ]\n}"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-a2-heading-001",
+    "kind": "heading",
+    "section_id": "appendix-a2",
+    "pdf_page": 11,
+    "source": {
+      "language": "en",
+      "text": "A.2 Stage 2: Adaptive Retrieval Planning Prompt"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "A.2 阶段 2：自适应检索规划提示词"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-a2-prompt-001",
+    "kind": "prompt",
+    "section_id": "appendix-a2",
+    "pdf_page": 12,
+    "source": {
+      "language": "en",
+      "text": "Prompt for Query Analysis and Adaptive Retrieval Planning.\n\nThis prompt analyzes the user query prior to retrieval. Its purpose is to estimate query complexity and generate a structured retrieval plan that adapts retrieval scope accordingly.\n\nAnalyze the following user query and generate a retrieval plan. Your objective is to retrieve sufficient information while minimizing unnecessary context usage.\n\nUSER QUERY:\n{user_query}\n\nINSTRUCTIONS:\n1. Query Complexity Estimation:\n- Assign \"LOW\" if the query can be answered via direct fact lookup or a single memory unit.\n- Assign \"HIGH\" if the query requires aggregation across multiple events, temporal comparison, or synthesis of patterns.\n\n2. Retrieval Signals:\n- Lexical layer: extract exact keywords or entity names.\n- Temporal layer: infer absolute time ranges if relevant.\n- Semantic layer: rewrite the query into a declarative form suitable for semantic matching.\n\nOUTPUT FORMAT (JSON):\n{\n  \"complexity\": \"HIGH\",\n  \"retrieval_rationale\": \"The query requires reasoning over multiple temporally separated events.\",\n  \"lexical_keywords\": [\"Starbucks\", \"Bob\"],\n  \"temporal_constraints\": {\n    \"start\": \"2025-11-01 T00:00:00\",\n    \"end\": \"2025-11-30 T23:59:59\"\n  },\n  \"semantic_query\": \"The user is asking about the scheduled meeting with Bob, including location and time.\"\n}"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "Prompt for Query Analysis and Adaptive Retrieval Planning.\n\n该提示词在检索前分析用户查询，旨在估计查询复杂度并生成结构化检索计划，以便相应调整检索范围。\n\n分析下面的用户查询并生成检索计划。你的目标是在尽量减少不必要上下文使用的同时，检索到足够的信息。\n\n用户查询：\n{user_query}\n\n指令：\n1. 查询复杂度估计：\n- 如果查询可以通过直接事实查找或单个记忆单元回答，则将复杂度指定为 \"LOW\"。\n- 如果查询需要跨多个事件聚合信息、进行时间比较或综合模式，则将复杂度指定为 \"HIGH\"。\n\n2. 检索信号：\n- 词法层：提取精确关键词或实体名称。\n- 时间层：如果相关，推断绝对时间范围。\n- 语义层：将查询改写为适合语义匹配的陈述形式。\n\n输出格式（JSON）：\n{\n  \"complexity\": \"HIGH\",\n  \"retrieval_rationale\": \"该查询需要对多个时间上分离的事件进行推理。\",\n  \"lexical_keywords\": [\"Starbucks\", \"Bob\"],\n  \"temporal_constraints\": {\n    \"start\": \"2025-11-01 T00:00:00\",\n    \"end\": \"2025-11-30 T23:59:59\"\n  },\n  \"semantic_query\": \"用户询问与 Bob 约定的会面安排，包括地点和时间。\"\n}"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-a3-heading-001",
+    "kind": "heading",
+    "section_id": "appendix-a3",
+    "pdf_page": 12,
+    "source": {
+      "language": "en",
+      "text": "A.3 Stage 3: Reconstructive Synthesis Prompt"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "A.3 阶段 3：重构式综合提示词"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-a3-prompt-001",
+    "kind": "prompt",
+    "section_id": "appendix-a3",
+    "pdf_page": 12,
+    "source": {
+      "language": "en",
+      "text": "Prompt for Reconstructive Synthesis (Answer Generation).\n\nThis prompt guides the final answer generation using retrieved memory. It combines high-level abstract representations with fine-grained factual details to produce a grounded response.\n\nYou are an assistant with access to a structured long-term memory.\n\nUSER QUERY:\n{user_query}\n\nRETRIEVED MEMORY (Ordered by Relevance):\n[ABSTRACT REPRESENTATIONS]:\n{retrieved_abstracts}\n\n[DETAILED MEMORY UNITS]:\n{retrieved_units}\n\nINSTRUCTIONS:\n1. Hierarchical Reasoning:\n- Use abstract representations to capture recurring patterns or general user preferences.\n- Use detailed memory units to ground the response with specific facts.\n\n2. Conflict Handling:\n- If inconsistencies arise, prioritize the most recent memory unit.\n- Optionally reference abstract patterns when relevant.\n\n3. Temporal Consistency:\n- Ensure all statements respect the timestamps provided in memory.\n\n4. Faithfulness:\n- Base the answer strictly on the retrieved memory.\n- If required information is missing, respond with: \"I do not have enough information in my memory.\"\n\nFINAL ANSWER:"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "Prompt for Reconstructive Synthesis (Answer Generation).\n\n该提示词指导系统利用检索到的记忆生成最终答案。它将高层抽象表示与细粒度事实细节结合起来，以生成有依据的回答。\n\n你是一名能够访问结构化长期记忆的助手。\n\n用户查询：\n{user_query}\n\n检索到的记忆（按相关性排序）：\n[抽象表示]：\n{retrieved_abstracts}\n\n[详细记忆单元]：\n{retrieved_units}\n\n指令：\n1. 层次化推理：\n- 使用抽象表示捕捉重复出现的模式或一般用户偏好。\n- 使用详细记忆单元，以具体事实为回答提供依据。\n\n2. 冲突处理：\n- 如果出现不一致，优先采用时间上最新的记忆单元。\n- 在相关时，可以引用抽象模式。\n\n3. 时间一致性：\n- 确保所有陈述都遵循记忆中提供的时间戳。\n\n4. 忠实性：\n- 严格依据检索到的记忆作答。\n- 如果缺少必要信息，则回答：“我的记忆中没有足够的信息。”\n\n最终答案："
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-a4-heading-001",
+    "kind": "heading",
+    "section_id": "appendix-a4",
+    "pdf_page": 13,
+    "source": {
+      "language": "en",
+      "text": "A.4 LongMemEval Evaluation Prompt"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "A.4 LongMemEval 评估提示词"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-a4-prompt-001",
+    "kind": "prompt",
+    "section_id": "appendix-a4",
+    "pdf_page": 13,
+    "source": {
+      "language": "en",
+      "text": "LLM-as-a-Judge Evaluation Prompt.\n\nFor the LongMemEval benchmark, we employed gpt-4.1-mini as the judge to evaluate the correctness of the agent’s responses. The prompt strictly instructs the judge to focus on semantic and temporal consistency rather than exact string matching. The specific prompt template used is provided below:\n\nYour task is to label an answer to a question as ’CORRECT’ or ’WRONG’.\nYou will be given the following data:\n(1) a question (posed by one user to another user),\n(2) a ’gold’ (ground truth) answer,\n(3) a generated answer\nwhich you will score as CORRECT/WRONG.\n\nThe point of the question is to ask about something one user should know about the other user based on their prior conversations.\nThe gold answer will usually be a concise and short answer that includes the referenced topic, for example:\nQuestion: Do you remember what I got the last time I went to Hawaii?\nGold answer: A shell necklace\n\nThe generated answer might be much longer, but you should be generous with your grading - as long as it touches on the same topic as the gold answer, it should be counted as CORRECT.\n\nFor time related questions, the gold answer will be a specific date, month, year, etc. The generated answer might be much longer or use relative time references (like \"last Tuesday\" or \"next month\"), but you should be generous with your grading - as long as it refers to the same date or time period as the gold answer. Even if the format differs (e.g., \"May 7th\" vs \"7 May\"), consider it CORRECT if it’s the same date.\n\nNow it’s time for the real question:\nQuestion: {question}\nGold answer: {gold_answer}\nGenerated answer: {generated_answer}\n\nFirst, provide a short (one sentence) explanation of your reasoning, then finish with CORRECT or WRONG.\nDo NOT include both CORRECT and WRONG in your response, or it will break the evaluation script.\nJust return the label CORRECT or WRONG in a json format with the key as \"label\"."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "LLM-as-a-Judge Evaluation Prompt.\n\n对于 LongMemEval 基准，我们使用 gpt-4.1-mini 作为评判器评估智能体回答的正确性。该提示词严格要求评判器关注语义和时间一致性，而不是精确字符串匹配。具体提示词模板如下：\n\n你的任务是将问题的回答标记为“CORRECT”（正确）或“WRONG”（错误）。\n你将获得以下数据：\n（1）一个问题（由一位用户向另一位用户提出）；\n（2）一个“gold”（真实标准答案）；\n（3）一个生成的回答；\n你需要将生成的回答评定为 CORRECT 或 WRONG。\n\n问题旨在询问：根据双方此前的对话，一位用户应该知道关于另一位用户的什么信息。\n标准答案通常是一个简洁、简短且包含所指主题的回答，例如：\n问题：你还记得我上次去夏威夷时买到了什么吗？\n标准答案：一个贝壳项链。\n\n生成的回答可能长得多，但评分时应保持宽容——只要它涉及与标准答案相同的主题，就应计为 CORRECT。\n\n对于与时间相关的问题，标准答案将是一个具体日期、月份、年份等。生成的回答可能更长，也可能使用相对时间表达（例如“上周二”或“下个月”），但评分时应保持宽容——只要它指向相同的日期或时间段，就应计为 CORRECT。即使格式不同（例如“May 7th”与“7 May”），只要表示同一日期，也应视为 CORRECT。\n\n现在开始处理实际问题：\n问题：{question}\n标准答案：{gold_answer}\n生成的回答：{generated_answer}\n\n首先，用一句简短的话解释你的推理，然后以 CORRECT 或 WRONG 结束。\n不要在回答中同时包含 CORRECT 和 WRONG，否则会破坏评估脚本。\n只需以 JSON 格式返回 CORRECT 或 WRONG 标签，键名为 \"label\"。"
+    },
+    "review_status": "cross_checked"
+  }
+]

@@ -1,0 +1,207 @@
+{
+  "paper_id": "memoryos-2506.06326",
+  "source_version": "arXiv:2506.06326v1",
+  "source_pdf_pages": 9,
+  "sections": [
+    {
+      "id": "conclusion",
+      "title_en": "5 Conclusion",
+      "title_zh": "5 结论",
+      "pdf_pages": "8",
+      "blocks": [
+        {
+          "id": "concl-001",
+          "kind": "paragraph",
+          "pdf_page": "8",
+          "en": "Inspired by memory management mechanisms in operating systems, we pioneers propose a novel memory management system, MemoryOS, for AI agents. Implemented by a hierarchical memory storage architecture, MemoryOS addresses the fixed context window limitations in long conversations. By adapting OS-style segment-paging storage for dialogue history, MemoryOS enables efficient memory storage, updating, and semantic retrieval using heat-driven eviction to dynamically prioritize critical information across memory tiers.",
+          "zh": "受到操作系统内存管理机制的启发，我们率先为 AI 智能体提出一种新型记忆管理系统 MemoryOS。MemoryOS 通过层级化记忆存储架构实现，旨在解决长对话中固定上下文窗口的限制。通过将操作系统式的段页式存储应用于对话历史，MemoryOS 能够实现高效的记忆存储、更新和语义检索，并利用基于热度的驱逐机制，在不同记忆层级之间动态优先保留关键信息。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "concl-002",
+          "kind": "paragraph",
+          "pdf_page": "8",
+          "en": "The integrated persona module captures evolving user preferences via personalized trait extraction, ensuring responses align with long conversation contexts. By bridging OS principles with AI memory management, MemoryOS empowers LLMs to sustain coherent, personalized conversations over extended interactions, enhancing human-like dialogue capabilities in real-world applications.",
+          "zh": "集成的人格模块通过个性化特征提取捕获不断变化的用户偏好，确保回答与长期对话上下文保持一致。通过将操作系统原理与 AI 记忆管理结合起来，MemoryOS 使 LLM 能够在长期交互中维持连贯且个性化的对话，从而增强其在现实应用中的类人对话能力。",
+          "review_status": "cross_checked"
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title_en": "References",
+      "title_zh": "参考文献",
+      "pdf_pages": "9",
+      "blocks": [
+        {
+          "id": "ref-001",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "André Bensoussan, C. T. Clingen, and R. C. Daley. 1972. The multics virtual memory: Concepts and design. Communications of the ACM, 15(5):308–318.",
+          "zh": "André Bensoussan、C. T. Clingen 和 R. C. Daley。1972。《Multics 虚拟内存：概念与设计》。《Communications of the ACM》，15(5)：308–318。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-002",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh, and Deshraj Yadav. 2025. Mem0: Building production-ready ai agents with scalable long-term memory. arXiv preprint arXiv:2504.19413.",
+          "zh": "Prateek Chhikara、Dev Khant、Saket Aryan、Taranjeet Singh 和 Deshraj Yadav。2025。《Mem0：构建具备可扩展长期记忆能力、可用于生产环境的 AI 智能体》。arXiv 预印本，arXiv:2504.19413。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-003",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "DeepSeek-AI, Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Ruoyu Zhang, Runxin Xu, Qihao Zhu, Shirong Ma, Peiyi Wang, Xiao Bi, Xiaokang Zhang, Xingkai Yu, Yu Wu, Z. F. Wu, Zhibin Gou, Zhihong Shao, Zhuoshu Li, Ziyi Gao, and 5 others. 2025. Deepseek-r1: Incentivizing reasoning capability in llms via reinforcement learning. Preprint, arXiv:2501.12948.",
+          "zh": "DeepSeek-AI、Daya Guo、Dejian Yang、Haowei Zhang、Junxiao Song、Ruoyu Zhang、Runxin Xu、Qihao Zhu、Shirong Ma、Peiyi Wang、Xiao Bi、Xiaokang Zhang、Xingkai Yu、Yu Wu、Z. F. Wu、Zhibin Gou、Zhihong Shao、Zhuoshu Li、Ziyi Gao 等（另有 5 位作者）。2025。《DeepSeek-R1：通过强化学习激励大语言模型的推理能力》。预印本，arXiv:2501.12948。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-004",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Peter J. Denning. 1970. Virtual memory. ACM Computing Surveys, 2(3):153–189.",
+          "zh": "Peter J. Denning。1970。《虚拟内存》。《ACM Computing Surveys》，2(3)：153–189。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-005",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Yiming Du, Wenyu Huang, Danna Zheng, Zhaowei Wang, Sebastien Montella, Mirella Lapata, Kam-Fai Wong, and Jeff Z Pan. 2025. Rethinking memory in ai: Taxonomy, operations, topics, and future directions. arXiv preprint arXiv:2505.00675.",
+          "zh": "Yiming Du、Wenyu Huang、Danna Zheng、Zhaowei Wang、Sebastien Montella、Mirella Lapata、Kam-Fai Wong 和 Jeff Z Pan。2025。《重新思考 AI 中的记忆：分类体系、操作、主题与未来方向》。arXiv 预印本，arXiv:2505.00675。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-006",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Le Huang, Hengzhi Lan, Zijun Sun, Chuan Shi, and Ting Bai. 2024. Emotional rag: Enhancing role-playing agents through emotional retrieval. In 2024 IEEE International Conference on Knowledge Graph (ICKG), pages 120–127.",
+          "zh": "Le Huang、Hengzhi Lan、Zijun Sun、Chuan Shi 和 Ting Bai。2024。《Emotional RAG：通过情绪检索增强角色扮演智能体》。载于 2024 IEEE International Conference on Knowledge Graph（ICKG），第 120–127 页。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-007",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Hao Li, Chenghao Yang, An Zhang, Yang Deng, Xiang Wang, and Tat-Seng Chua. 2024. Hello again! llm-powered personalized agent for long-term dialogue. arXiv preprint arXiv:2406.05925.",
+          "zh": "Hao Li、Chenghao Yang、An Zhang、Yang Deng、Xiang Wang 和 Tat-Seng Chua。2024。《又见面了！面向长期对话的 LLM 驱动个性化智能体》。arXiv 预印本，arXiv:2406.05925。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-008",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Jia-Nan Li, Jian Guan, Songhao Wu, Wei Wu, and Rui Yan. 2025. From 1,000,000 users to every user: Scaling up personalized preference for user-level alignment. Preprint, arXiv:2503.15463.",
+          "zh": "Jia-Nan Li、Jian Guan、Songhao Wu、Wei Wu 和 Rui Yan。2025。《从 100 万用户到每一位用户：面向用户级对齐的个性化偏好扩展》。预印本，arXiv:2503.15463。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-009",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Lei Liu, Xiaoyan Yang, Yue Shen, Binbin Hu, Zhiqiang Zhang, Jinjie Gu, and Guannan Zhang. 2023. Think-in-memory: Recalling and post-thinking enable llms with long-term memory. arXiv preprint arXiv:2311.08719.",
+          "zh": "Lei Liu、Xiaoyan Yang、Yue Shen、Binbin Hu、Zhiqiang Zhang、Jinjie Gu 和 Guannan Zhang。2023。《思维内存：通过回忆与事后思考赋予 LLM 长期记忆能力》。arXiv 预印本，arXiv:2311.08719。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-010",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, Mohit Bansal, Francesco Barbieri, and Yuwei Fang. 2024. Evaluating very long-term conversational memory of LLM agents. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 13851–13870, Bangkok, Thailand. Association for Computational Linguistics.",
+          "zh": "Adyasha Maharana、Dong-Ho Lee、Sergey Tulyakov、Mohit Bansal、Francesco Barbieri 和 Yuwei Fang。2024。《评估 LLM 智能体的超长期对话记忆》。载于第 62 届计算语言学协会年会论文集（第 1 卷：长篇论文），第 13851–13870 页，泰国曼谷。计算语言学协会。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-011",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Felix Ocker, Jörg Deigmöller, Pavel Smirnov, and Julian Eggert. 2025. A grounded memory system for smart personal assistants. Preprint, arXiv:2505.06328.",
+          "zh": "Felix Ocker、Jörg Deigmöller、Pavel Smirnov 和 Julian Eggert。2025。《面向智能个人助理的有依据记忆系统》。预印本，arXiv:2505.06328。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-012",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Charles Packer, Vivian Fang, Shishir_G Patil, Kevin Lin, Sarah Wooders, and Joseph_E Gonzalez. 2023. Memgpt: Towards llms as operating systems.",
+          "zh": "Charles Packer、Vivian Fang、Shishir_G Patil、Kevin Lin、Sarah Wooders 和 Joseph_E Gonzalez。2023。《MemGPT：迈向将大语言模型视为操作系统》。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-013",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Kishore Papineni, Salim Roukos, Todd Ward, and Wei-Jing Zhu. 2002. Bleu: a method for automatic evaluation of machine translation. In Proceedings of the 40th annual meeting of the Association for Computational Linguistics, pages 311–318.",
+          "zh": "Kishore Papineni、Salim Roukos、Todd Ward 和 Wei-Jing Zhu。2002。《BLEU：一种机器翻译自动评估方法》。载于第 40 届计算语言学协会年会论文集，第 311–318 页。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-014",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Joon Sung Park, Joseph O’Brien, Carrie Jun Cai, Meredith Ringel Morris, Percy Liang, and Michael S Bernstein. 2023. Generative agents: Interactive simulacra of human behavior. In Proceedings of the 36th annual acm symposium on user interface software and technology, pages 1–22.",
+          "zh": "Joon Sung Park、Joseph O’Brien、Carrie Jun Cai、Meredith Ringel Morris、Percy Liang 和 Michael S Bernstein。2023。《生成式智能体：人类行为的交互式模拟体》。载于第 36 届 ACM 用户界面软件与技术年度研讨会论文集，第 1–22 页。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-015",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Bing Wang, Xinnian Liang, Jian Yang, Hui Huang, Shuangzhi Wu, Peihao Wu, Lu Lu, Zejun Ma, and Zhoujun Li. 2025. Scm: Enhancing large language model with self-controlled memory framework. Preprint, arXiv:2304.13343.",
+          "zh": "Bing Wang、Xinnian Liang、Jian Yang、Hui Huang、Shuangzhi Wu、Peihao Wu、Lu Lu、Zejun Ma 和 Zhoujun Li。2025。《SCM：通过自控记忆框架增强大语言模型》。预印本，arXiv:2304.13343。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-016",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Yaxiong Wu, Sheng Liang, Chen Zhang, Yichao Wang, Yongyue Zhang, Huifeng Guo, Ruiming Tang, and Yong Liu. 2025. From human memory to ai memory: A survey on memory mechanisms in the era of llms. arXiv preprint arXiv:2504.15965.",
+          "zh": "Yaxiong Wu、Sheng Liang、Chen Zhang、Yichao Wang、Yongyue Zhang、Huifeng Guo、Ruiming Tang 和 Yong Liu。2025。《从人类记忆到 AI 记忆：大语言模型时代记忆机制综述》。arXiv 预印本，arXiv:2504.15965。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-017",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, and Yongfeng Zhang. 2025. A-mem: Agentic memory for llm agents. arXiv preprint arXiv:2502.12110.",
+          "zh": "Wujiang Xu、Zujie Liang、Kai Mei、Hang Gao、Juntao Tan 和 Yongfeng Zhang。2025。《A-Mem：面向 LLM 智能体的智能体式记忆》。arXiv 预印本，arXiv:2502.12110。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-018",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Peiwen Yuan, Xinglin Wang, Shaoxiong Feng, Boyuan Pan, Yiwei Li, Heda Wang, Xupeng Miao, and Kan Li. 2024. Generative dense retrieval: Memory can be a burden. In Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers), St. Julian’s, Malta. Association for Computational Linguistics.",
+          "zh": "Peiwen Yuan、Xinglin Wang、Shaoxiong Feng、Boyuan Pan、Yiwei Li、Heda Wang、Xupeng Miao 和 Kan Li。2024。《生成式稠密检索：记忆也可能成为负担》。载于第 18 届欧洲计算语言学协会分会会议论文集（第 1 卷：长篇论文），马耳他圣朱利安斯。计算语言学协会。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-019",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Zeyu Zhang, Xiaohe Bo, Chen Ma, Rui Li, Xu Chen, Quanyu Dai, Jieming Zhu, Zhenhua Dong, and Ji-Rong Wen. 2024. A survey on the memory mechanism of large language model-based agents. arXiv preprint arXiv:2404.13501.",
+          "zh": "Zeyu Zhang、Xiaohe Bo、Chen Ma、Rui Li、Xu Chen、Quanyu Dai、Jieming Zhu、Zhenhua Dong 和 Ji-Rong Wen。2024。《基于大语言模型的智能体记忆机制综述》。arXiv 预印本，arXiv:2404.13501。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-020",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Yan Zheng, Tong Zou, and Xingyan Wang. 2020. Segment-page-combined memory management technology based on a homegrown many-core processor. CCF Transactions on High Performance Computing, 2(4):376–381.",
+          "zh": "Yan Zheng、Tong Zou 和 Xingyan Wang。2020。《基于国产众核处理器的段页结合内存管理技术》。《CCF Transactions on High Performance Computing》，2(4)：376–381。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "ref-021",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Wanjun Zhong, Lianghong Guo, Qiqi Gao, He Ye, and Yanlin Wang. 2024. Memorybank: Enhancing large language models with long-term memory. In Proceedings of the AAAI Conference on Artificial Intelligence, volume 38, pages 19724–19731.",
+          "zh": "Wanjun Zhong、Lianghong Guo、Qiqi Gao、He Ye 和 Yanlin Wang。2024。《MemoryBank：通过长期记忆增强大语言模型》。载于 AAAI 人工智能会议论文集，第 38 卷，第 19724–19731 页。",
+          "review_status": "cross_checked"
+        }
+      ]
+    }
+  ]
+}

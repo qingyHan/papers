@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-Mem · 质量审查报告</title>
+<meta name="description" content="A-Mem 学术论文双语翻译与解读质量审查报告，包含来源核验、数据覆盖与一致性审查。">
+<link rel="stylesheet" href="../../_shared/css/report-navigation.css">
+<style>
+:root {
+  --ink: #0f172a;
+  --ink-body: #334155;
+  --ink-muted: #64748b;
+  --paper: #ffffff;
+  --wash: #f8fafc;
+  --navy: #183b56;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --line: #e2e8f0;
+  --line-soft: #f1f5f9;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+  --warning: #b45309;
+  --warning-bg: #fefce8;
+  --warning-border: #fef08a;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--wash);
+  color: var(--ink-body);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.75;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.page-head {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 24px 20px;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 750;
+  background: var(--blue-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+h1.report-title {
+  margin: 8px 0 12px;
+  color: var(--navy);
+  font: 750 clamp(24px, 3.2vw, 34px)/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+.report-meta {
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 16px;
+}
+
+.paper-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+.paper-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: #fff;
+  color: #2b5273;
+  font-size: 12.5px;
+  font-weight: 650;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s ease;
+}
+.paper-nav-links a:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  text-decoration: none;
+}
+.paper-nav-links a.active {
+  background: var(--blue-soft);
+  border-color: #bfdbfe;
+  color: var(--blue);
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 24px 60px;
+}
+.report-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 32px 36px;
+  box-shadow: var(--shadow-md);
+}
+@media (max-width: 768px) {
+  .report-card { padding: 22px 18px; }
+  .page-head { padding: 24px 16px 14px; }
+  .container { padding: 10px 16px 40px; }
+}
+
+.report-content h1 {
+  color: var(--navy);
+  font-size: 24px;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--line);
+}
+.report-content h2 {
+  color: var(--navy);
+  font-size: 20px;
+  margin: 28px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.report-content h3 {
+  color: #1e3a8a;
+  font-size: 16px;
+  margin: 20px 0 10px;
+}
+.report-content p, .report-content ul, .report-content ol {
+  margin: 10px 0 16px;
+}
+.report-content li {
+  margin: 6px 0;
+}
+.report-content blockquote {
+  margin: 14px 0;
+  padding: 10px 16px;
+  background: #f8fafc;
+  border-left: 4px solid #cbd5e1;
+  color: #475569;
+  font-size: 13.5px;
+}
+.report-content code {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+}
+.report-content pre {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 14px 18px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.report-content pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+/* 表格优雅美化 */
+.report-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0 24px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.report-content th, .report-content td {
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  text-align: left;
+}
+.report-content th {
+  background: #f1f5f9;
+  color: var(--navy);
+  font-weight: 700;
+}
+.report-content tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+/* 复选框美化 */
+.qa-checkbox {
+  accent-color: var(--blue);
+  margin-right: 6px;
+  transform: translateY(1px);
+}
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="eyebrow">Agent Memory Paper Library · QA Report</div>
+  <h1 class="report-title">A-Mem · 质量审查报告</h1>
+  <div class="report-meta">
+    论文标识：<code>a-mem-2502.12110</code> · 审查依据文件：<code>translation/QA_REPORT.md</code>
+  </div>
+
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+    <a href="source/original.pdf">原始文献</a>
+    <a href="translation/index.html">双语翻译</a>
+    <a href="analysis/index.html">深度解读</a>
+    <a href="qa.html" class="active" aria-current="page">质量审查</a>
+    <a href="translation/QA_REPORT.md" target="_blank" title="查看原始 Markdown 源文件">原始 Markdown</a>
+    <a href="../../index.html">返回论文库</a>
+  </nav>
+</header>
+
+<main class="container">
+  <article class="report-card">
+    <div class="report-content">
+      <h1>A-Mem 交付质量审查与最终证据核验报告</h1>
+<ul>
+<li>论文：<strong>A-Mem: Agentic Memory for LLM Agents</strong></li>
+<li>锁定原文：arXiv:2502.12110v11（2025-10-08），28 页</li>
+<li>复核日期：2026-11-05</li>
+<li>分支：<code>feat/a-mem-deep-study</code></li>
+<li>复核依据：档案锁定的 <code>source/original.pdf</code>；10 个翻译 JSON；双语 HTML；深度解读 HTML；Figure 提取 manifest。</li>
+<li>本报告区分结构与证据核验、浏览器自动化验收和独立人工签字，不把其中任何一项冒充另一项。</li>
+</ul>
+<h2>1. 最终结论</h2>
+<p><strong>A-Mem 的完整双语内容、图表资源、实验数据结构和深度解读证据复核已经完成，交付候选稿达到 <code>cross_checked</code>。</strong></p>
+<p>本轮补齐了此前遗漏的公式编号语法、表格多级表头和模型/规模分组还原，并对深度解读中的关键实验结论进行再次核对。页面验收由新增的 Playwright GitHub Actions 工作流执行，结果以 PR #1 的实际检查状态为准。</p>
+<p>质量状态边界：</p>
+<ul>
+<li>翻译：<code>cross_checked</code>（227/227）。</li>
+<li>深度解读：<code>cross_checked</code>（关键论断均回指 PDF 页码、公式或图表）。</li>
+<li>资源：Figure 1–5 已归档；Table 1–8 和 Equation (1)–(25) 已结构化。</li>
+<li>独立人工学术签字：未声明，仍由论文维护者最终确认。</li>
+<li>发布：不提前标记为 <code>published</code>；当前交付候选稿可供维护者最终审阅。</li>
+</ul>
+<p>2026-11-19 修订：删除 5 个额外的图内标注块，Figure 1、3、4 重新从锁定 PDF 裁取，保留子图标题。</p>
+<h2>2. 全文覆盖与结构检查</h2>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th style="text-align: right;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>双语 JSON 文件</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>内容块</td>
+<td style="text-align: right;">227</td>
+</tr>
+<tr>
+<td>唯一 block ID</td>
+<td style="text-align: right;">227</td>
+</tr>
+<tr>
+<td>缺少英文原文 / 中文译文 / PDF 页码</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>cross_checked</code> 内容块</td>
+<td style="text-align: right;">227</td>
+</tr>
+<tr>
+<td><code>draft</code> 内容块</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>编号公式</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>表格</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Figure 结构块</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>参考文献</td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr>
+<td>Checklist 内容块</td>
+<td style="text-align: right;">17（含总说明块）</td>
+</tr>
+<tr>
+<td>Checklist 问题</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table>
+<p>以上统计由自动化结构检查脚本复核。每个 block 均保留稳定 ID、英文源文、中文译文、PDF 页码和 review 状态。</p>
+<h2>3. 公式与数学排版</h2>
+<ul>
+<li>Equation (1)–(25) 均存在独立内容块，变量、运算符、上下标和编号按锁定 PDF 核对。</li>
+<li>修正了此前部分公式使用的 <code>\\tag(n)</code> 写法，统一为 MathJax 兼容的 <code>\\tag{n}</code>。</li>
+<li>MathJax 3 配置启用 AMS tag 支持；双语页面每个公式只渲染一次。</li>
+<li>渲染失败时保留源公式文本并显示降级提示，不再因单个公式失败而清空整页内容。</li>
+<li>公式语义与原式一致；公式 (6) 中作者使用 <code>L_i</code> 而新记忆索引为 <code>n</code> 的不一致仍忠实保留，并在解读中说明，不擅自改写为 <code>L_n</code>。</li>
+</ul>
+<h2>4. 表格结构与数值核验</h2>
+<p>Table 1–8 的数据值、单位、精度、脚注、粗体最佳值和 A-Mem 灰底标记已回到 PDF 页面核验。阅读页现按原表还原分组：</p>
+<table>
+<thead>
+<tr>
+<th>表格</th>
+<th>原表结构还原</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 1</td>
+<td>Category / Average 两层分组；模型系列与规格合并呈现；每个模型组跨 5 个方法行</td>
+</tr>
+<tr>
+<td>Table 2</td>
+<td>保留方法与六项指标的单层表头</td>
+</tr>
+<tr>
+<td>Table 3</td>
+<td>Category 分组及五类任务的 F1 / BLEU-1 子表头</td>
+</tr>
+<tr>
+<td>Table 4</td>
+<td>每个记忆规模对应 A-Mem、MemoryBank、ReadAgent 三行，规模单元格合并</td>
+</tr>
+<tr>
+<td>Table 5</td>
+<td>Category 分组、ROUGE-2 / ROUGE-L 子表头、模型分组</td>
+</tr>
+<tr>
+<td>Table 6</td>
+<td>Category 分组、METEOR / SBERT 子表头、模型分组</td>
+</tr>
+<tr>
+<td>Table 7</td>
+<td>Category 分组、F1 / BLEU-1 子表头；模型名称作为跨列分组行</td>
+</tr>
+<tr>
+<td>Table 8</td>
+<td>模型与五类任务的 k 值单层表头</td>
+</tr>
+</tbody>
+</table>
+<h3>Table 4 的解释修正</h3>
+<ul>
+<li>三种方法在四个规模点的内存占用数值完全相同：1.46、14.65、146.48、1,464.84 MB。因此该表没有展示 A-Mem 相对另外两种方法的内存占用优势。</li>
+<li>A-Mem 的平均检索时间在四个规模点均慢于 MemoryBank。按均值计算，A-Mem / MemoryBank 时延比分别约为 1.29×、1.46×、1.79×、1.94×。</li>
+<li>A-Mem 仍明显快于 ReadAgent，但不能据此称 A-Mem 是该表中检索最快的方法。</li>
+<li>单位按原 PDF 保留为 μs；这些数据只表示检索环节，不等同于包含 LLM 调用的端到端记忆写入或问答时延。</li>
+<li>论文报告的 O(N) 是其规模实验结论，不将四个采样点误说成渐近复杂度证明。</li>
+</ul>
+<h2>5. Figure 资源核验</h2>
+<ul>
+<li>Figure 1 从锁定 PDF 裁取并保留子图标题；Figure 2 使用作者公开仓库的原始图像。</li>
+<li>Figure 3–5：从锁定 PDF 第 8、9、18 页直接裁切，300 DPI；不使用生成式重绘。</li>
+<li><code>extraction-manifest.json</code> 记录源 PDF SHA-256、页码、裁切矩形、像素尺寸和 PNG SHA-256。</li>
+<li>翻译和解读页面使用本地资源，不依赖远程图片 URL。</li>
+<li>Figure 3 包含五个任务子图；Figure 4 包含 Dialogue 1–2；Figure 5 包含 Dialogue 3–10 八个子图。图注在 HTML 中独立呈现。</li>
+</ul>
+<h2>6. 深度解读的证据复核</h2>
+<h3>6.1 方法与系统架构</h3>
+<ul>
+<li>Note Construction：原始交互、时间戳、LLM 生成的 keywords / tags / context 与 embedding 的关系对应公式 (1)–(3)。</li>
+<li>Link Generation：余弦近邻、Top-k 候选与 LLM 关系判断对应公式 (4)–(6)。</li>
+<li>Memory Evolution：新记忆触发近邻记忆属性更新，对应公式 (7)。</li>
+<li>Retrieve Relative Memory：查询向量、相似度和 Top-k 结果对应公式 (8)–(10)。</li>
+<li>Memory Box 的解释保持论文边界：相关记忆可通过上下文描述和链接组织；不把它误说成预定义的固定 schema 图数据库。</li>
+</ul>
+<h3>6.2 实验设计与结果</h3>
+<ul>
+<li>数据集：LoCoMo（7,512 个问答对）与 DialSim（约 1,300 个 sessions、跨 5 年、约 350,000 tokens）。</li>
+<li>基线：LoCoMo、ReadAgent、MemoryBank、MemGPT。</li>
+<li>六种主要基础模型及附加模型、Ollama / LiteLLM / structured output 和 all-minilm-l6-v2 的实现信息均与原文对应。</li>
+<li>指标：F1、BLEU-1、ROUGE-L、ROUGE-2、METEOR、SBERT Similarity；公式 (11)–(25) 与 Appendix A.2 对应。</li>
+<li>主结果、DialSim、LG/ME 消融、k 参数敏感性、规模/检索耗时和附录扩展指标均已回查对应表格或图。</li>
+</ul>
+<h3>6.3 必须保留的原文内部问题</h3>
+<p>以下是论文原文或论文文字与表格之间的差异，译文忠实保留，解读单独说明：</p>
+<ol>
+<li>Appendix A.3 将 GPT-4o-mini 的 ROUGE-L 44.27、METEOR 23.43、SBERT 70.49 描述为 Multi-Hop；Table 5/6 中它们位于 Temporal 列。表格中 Multi-Hop 对应值为 25.86、16.36、49.46。</li>
+<li>Appendix A.3 写作 Qwen2.5-15b 并把 ROUGE-L 27.23 描述为 Multi-Hop；Table 5 的模型行是 Qwen2.5-1.5b，27.23 实际位于 Temporal 列。</li>
+<li>公式 (6) 在新记忆索引为 n 的语境中写作 L_i，索引不一致。</li>
+<li>Appendix A.4 先说明 Figure 5 是正文前两个对话之外的额外可视化，随后又写“analysis of two dialogues”；但 Figure 5 图面包含 Dialogue 3–10 八个面板，文字所指样本范围不完全清楚。</li>
+<li>Appendix B.3 自然语言动作说明列出 strengthen、update_neighbor，而 JSON <code>actions</code> 列表列出 strengthen、merge、prune。</li>
+<li>Checklist 第 16 项回答 NA，但其指南将 NA 定义为核心方法没有把 LLM 作为重要、原创或非标准组成部分；A-Mem 的 Note Construction、Link Generation 和 Memory Evolution 均依赖 LLM。</li>
+<li>Checklist 第 8 项回答 Yes，但论文没有充分列出所有实验的 CPU/GPU、内存、运行时间和总计算预算；第 12 项回答 Yes，但理由主要说明署名，未逐项说明资源许可证。</li>
+<li>正文第 4.1 节使用 “instruction-aware recommendation” 描述 LoCoMo 评估目标，与长期对话 QA 的语境存在张力；报告保留为疑似原文编辑残留，不静默修正。</li>
+</ol>
+<h3>6.4 证据边界与批判性评价</h3>
+<ul>
+<li>t-SNE 可视化属于定性结构证据，不直接证明事实准确率或检索质量。</li>
+<li>消融只比较移除 LG 与 ME 的组合及仅移除 ME 的设置；不能把收益单独归因于 keywords、tags 或 context 的某个字段。</li>
+<li>Checklist 未报告统计显著性；不把单次分数差异表述为统计显著。</li>
+<li>写入路径依赖 LLM 判断；冲突解决、来源追踪、置信度、回滚和版本历史并未被论文充分说明。</li>
+<li>论文未完整报告模型 API 版本、随机种子、重复次数、完整硬件规格、数据划分和各阶段耗时拆分；复现清单明确保留这些缺口。</li>
+</ul>
+<h2>7. 页面与自动化验收</h2>
+<p>新增 <code>.github/workflows/a-mem-acceptance.yml</code>，由 GitHub Actions 执行：</p>
+<ol>
+<li>Python 静态交付检查：JSON、block 状态、公式编号、表格列宽/分组、PDF 与图像 SHA-256、PNG 尺寸和本地资源路径。</li>
+<li>Playwright Chromium 桌面视口与窄屏视口验收。</li>
+<li>双语页验证 8 张表、6 个图像资源、50 个双栏公式渲染节点、目录交互、PDF 链接、无横向页面溢出。</li>
+<li>解读页验证 MathJax、图像加载和窄屏布局。</li>
+<li>浏览器截图在 CI 失败时作为 artifact 保留。</li>
+</ol>
+<p>工作流执行结果以 PR #1 的最新检查为准；不得仅凭静态代码存在就声称浏览器验收通过。</p>
+<h2>8. 最终状态</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整双语翻译</td>
+<td><code>cross_checked</code>，227/227</td>
+</tr>
+<tr>
+<td>深度解读</td>
+<td><code>cross_checked</code>，关键证据可回指原 PDF</td>
+</tr>
+<tr>
+<td>Figure 1–5</td>
+<td>已归档</td>
+</tr>
+<tr>
+<td>Table 1–8</td>
+<td>数据和结构已核验</td>
+</tr>
+<tr>
+<td>Equation (1)–(25)</td>
+<td>已核验，MathJax 标签已规范化</td>
+</tr>
+<tr>
+<td>HTML / 资源</td>
+<td>静态检查和 Playwright CI 已建立</td>
+</tr>
+<tr>
+<td>独立人工学术签字</td>
+<td>待维护者最终确认</td>
+</tr>
+<tr>
+<td>正式发布</td>
+<td>待维护者审阅与 PR 合并</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最终结论：A-Mem 的翻译、实验数据整理、原图归档和深度解读已达到全文对照核验交付标准。当前不将其夸大为独立人工专家签字或已发布版本。</strong></p>
+    </div>
+  </article>
+</main>
+
+</body>
+</html>

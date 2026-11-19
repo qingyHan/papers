@@ -1,0 +1,418 @@
+{
+  "paper_id": "memoryos-2506.06326",
+  "source_version": "arXiv:2506.06326v1",
+  "source_pdf_pages": 9,
+  "sections": [
+    {
+      "id": "method-overview",
+      "title_en": "3 MemoryOS",
+      "title_zh": "3 MemoryOS",
+      "pdf_pages": "3",
+      "blocks": [
+        {
+          "id": "method-001",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "MemoryOS is a comprehensive memory management system for AI agents that dynamically updates memory and retrieves semantically relevant context, ensuring coherent and personalized interactions in long conversations.",
+          "zh": "MemoryOS 是一种面向 AI 智能体的综合记忆管理系统。它能够动态更新记忆，并检索语义相关的上下文，从而确保长对话中的交互保持连贯且具有个性化特征。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-002",
+          "kind": "heading",
+          "pdf_page": "3",
+          "en": "3.1 Overview Architecture",
+          "zh": "3.1 总体架构",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-003",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "The overview architecture of MemoryOS is illustrated in Fig. 1. It consists of four modules: memory storage, update, retrieval, and generation.",
+          "zh": "MemoryOS 的总体架构如图 1 所示，由四个模块组成：记忆存储、记忆更新、记忆检索和响应生成。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "fig-001",
+          "kind": "figure",
+          "pdf_page": "3",
+          "en": "Figure 1: The overview architecture of MemoryOS, including memory Store, Updating, Retrieval, Response.",
+          "zh": "图 1：MemoryOS 的总体架构，包括记忆存储、记忆更新、记忆检索和响应生成。",
+          "review_status": "cross_checked",
+          "number": 1,
+          "src": "../assets/figures/figure-01-p3.png",
+          "caption_en": "The overview architecture of MemoryOS, including memory Store, Updating, Retrieval, Response.",
+          "caption_zh": "MemoryOS 的总体架构，包括记忆存储、记忆更新、记忆检索和响应生成。"
+        },
+        {
+          "id": "method-004",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "Memory Storage: This module is responsible for organizing and storing memory information by a three-tier hierarchical structure: Short-Term Memory (STM) for timely conversations, Mid-Term Memory (MTM) for recurring topic summaries, and Long-term Personal Memory (LPM) for user or agent preferences, ensuring memory integrity and effective utilization.",
+          "zh": "记忆存储：该模块负责通过三层级结构组织和保存记忆信息：短期记忆（Short-Term Memory，STM）用于存储近期对话；中期记忆（Mid-Term Memory，MTM）用于保存反复出现的主题摘要；长期个人记忆（Long-term Personal Memory，LPM）用于保存用户或智能体的偏好，以确保记忆完整性和有效利用。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-005",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "Memory Updating: This module manages dynamic memory refreshing, including STM-to-MTM updates via dialogue-chain FIFO and MTM-to-LPM updates using a segmented page strategy with heat-based replacement.",
+          "zh": "记忆更新：该模块负责动态刷新记忆，包括通过对话链 FIFO 机制将 STM 更新至 MTM，以及采用带有热度驱逐机制的分段分页策略将 MTM 更新至 LPM。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-006",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "Memory Retrieval: This module retrieves relevant memory via specific queries, employing a two-tiered approach in MTM: semantic relevance identifies segments first, followed by retrieving pertinent dialogue pages. Finally, it combines persona attributes from LPM and contextual information from STM to generate responses, integrating all relevant memories for response generation.",
+          "zh": "记忆检索：该模块根据特定查询检索相关记忆。在 MTM 中采用两阶段方法：首先依据语义相关性识别记忆段，然后检索其中相关的对话页。最后，将 LPM 中的人格属性与 STM 中的上下文信息结合起来，整合所有相关记忆以生成回答。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-007",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "Response Generation: It processes the data and generates appropriate responses. It integrates retrieval outcomes from STM, MTM, and LPM into a coherent prompt, enabling the generation of contextually coherent and personalized responses.",
+          "zh": "响应生成：该模块处理数据并生成适当的回答。它将来自 STM、MTM 和 LPM 的检索结果整合到一个连贯的提示词中，从而生成上下文连贯且具有个性化特征的回答。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-008",
+          "kind": "heading",
+          "pdf_page": "3",
+          "en": "3.2 Memory Storage Module",
+          "zh": "3.2 记忆存储模块",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-009",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "Memory storage module is implemented via a hierarchical structure consisting of three type store units, i.e., Short-Term Memory (STM), Mid-Term Memory (MTM), and Long-term Personal Memory (LPM) store units.",
+          "zh": "记忆存储模块通过层级结构实现，该结构由三种类型的存储单元组成，即短期记忆（STM）、中期记忆（MTM）和长期个人记忆（LPM）。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-010",
+          "kind": "heading",
+          "pdf_page": "3",
+          "en": "Short-Term Memory (STM):",
+          "zh": "短期记忆（STM）：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-011",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "It stores real-time conversation data in units called dialogue pages. Each dialogue page contains the user’s query Q, the model’s response R, and the timestamp T, structured as page_i = {Q_i, R_i, T_i}. To ensure contextual coherence, a dialogue chain is constructed for each page to maintain contextual information in short-term continuous dialogue exchanges and ensure consistent context tracking. A dialogue page is defined as:",
+          "zh": "该模块以称为“对话页”（dialogue page）的单元存储实时对话数据。每个对话页包含用户查询 Q、模型回答 R 和时间戳 T，其结构为 page_i = {Q_i, R_i, T_i}。为确保上下文连贯性，系统为每个页面构建一条对话链，以在短期连续对话交互中维护上下文信息，并确保上下文跟踪的一致性。对话页定义为：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "eq-001",
+          "kind": "equation",
+          "pdf_page": "4",
+          "en": "page_i^chain = {Q_i, R_i, T_i, meta_i^chain}, (1)",
+          "zh": "page_i^chain = {Q_i, R_i, T_i, meta_i^chain}, (1)",
+          "review_status": "cross_checked",
+          "latex": "page_i^{chain}=\\{Q_i,R_i,T_i,meta_i^{chain}\\}\\tag{1}",
+          "explanation_en": "The dialogue page is augmented with chain metadata.",
+          "explanation_zh": "对话页增加了对话链元信息。"
+        },
+        {
+          "id": "method-012",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "where the meta information is generated by an LLM in two steps: first, evaluating a new page’s contextual relevance to prior pages to determine chain linkage or resetting to the current page if semantically discontinuous; second, summarizing all chain pages into meta_i^chain.",
+          "zh": "其中，元信息由 LLM 分两步生成：首先评估新页面与先前页面在上下文上的相关性，以决定是否将其连接到现有对话链；如果语义上不连续，则将链重置为当前页面。其次，对对话链中的所有页面进行摘要，生成 meta_i^chain。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-013",
+          "kind": "heading",
+          "pdf_page": "3",
+          "en": "Mid-Term Memory (MTM):",
+          "zh": "中期记忆（MTM）：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-014",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "Inspired by the memory management principles in Operating Systems, it adopts a Segmented Paging storage architecture. Dialogue pages with the same topic are grouped into segments, each containing multiple pages for a unique topic. The segment in MTM is defined as:",
+          "zh": "受到操作系统内存管理原理的启发，该模块采用分段分页（Segmented Paging）存储架构。相同主题的对话页被归入同一个记忆段，每个记忆段包含某一特定主题的多个页面。MTM 中的记忆段定义为：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "eq-002",
+          "kind": "equation",
+          "pdf_page": "4",
+          "en": "segment_i = {page_i | F_score(page_i, segment_i) > θ}, (2)",
+          "zh": "segment_i = {page_i | F_score(page_i, segment_i) > θ}, (2)",
+          "review_status": "cross_checked",
+          "latex": "segment_i=\\{page_i\\mid \\mathcal{F}_{score}(page_i,segment_i)>\\theta\\}\\tag{2}",
+          "explanation_en": "A page is assigned to a segment when its matching score exceeds θ.",
+          "explanation_zh": "当页面与记忆段的匹配分数超过阈值 θ 时，该页面被归入该记忆段。"
+        },
+        {
+          "id": "method-015",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "where the content of a segment is summarized by an LLM based on the related dialogue pages. F_score measures the similarity between the dialogue page and the segment based on both semantic and keyword similarities, defined as:",
+          "zh": "其中，记忆段的内容由 LLM 根据相关对话页进行摘要。F_score 同时依据语义相似度和关键词相似度衡量对话页与记忆段之间的相似程度，定义如下：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "eq-003",
+          "kind": "equation",
+          "pdf_page": "4",
+          "en": "F_score = cos(e_s, e_p) + F_Jacard(K_s, K_p), (3)",
+          "zh": "F_score = cos(e_s, e_p) + F_Jacard(K_s, K_p), (3)",
+          "review_status": "cross_checked",
+          "latex": "\\mathcal{F}_{score}=\\cos(\\mathbf{e}_s,\\mathbf{e}_p)+\\mathcal{F}_{Jacard}(K_s,K_p)\\tag{3}",
+          "explanation_en": "The score is the sum of embedding cosine similarity and keyword-set Jacard similarity.",
+          "explanation_zh": "匹配分数由嵌入向量余弦相似度与关键词集合 Jacard 相似度相加得到。"
+        },
+        {
+          "id": "method-016",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "where e_s and e_p denote the embedding vectors of a segment and the dialogue page, K_s and K_p are the keyword sets summarized by LLMs in the segment and page, respectively. F_Jacard is the Jacard similarity, defined as F_Jacard = |K_s ∩ K_p| / |K_s ∪ K_p|. Pages with similarity scores to a segment exceeding the threshold θ are merged into the same segment, ensuring topic coherence and semantic consistency within the segment.",
+          "zh": "其中，e_s 和 e_p 分别表示记忆段与对话页的嵌入向量；K_s 和 K_p 分别表示由 LLM 对记忆段和页面进行摘要后得到的关键词集合。F_Jacard 表示 Jacard 相似度，其定义为两个关键词集合交集的基数除以并集的基数：F_Jacard = |K_s ∩ K_p| / |K_s ∪ K_p|。与某个记忆段的相似度分数超过阈值 θ 的页面将被合并到同一记忆段中，从而确保段内的主题连贯性和语义一致性。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-017",
+          "kind": "heading",
+          "pdf_page": "3",
+          "en": "Long-term Persona Memory (LPM):",
+          "zh": "长期人格记忆（LPM）：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-018",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "This module ensures that both the user and the assistant maintain a persistent memory of important personal details and characteristics, ensuring consistency and personalization over long-term interactions. It consists of two components: the User Persona and the AI Agent Persona.",
+          "zh": "该模块确保用户和助手都能持续记住重要的个人细节与特征，从而在长期交互中保持一致性和个性化。它由两个部分组成：用户人格（User Persona）和 AI 智能体人格（AI Agent Persona）。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-019",
+          "kind": "paragraph",
+          "pdf_page": "3–4",
+          "en": "• User Persona. The User Profile comprises a static component with fixed attributes (gender, name, birth year), a User Knowledge Base (User KB) that dynamically stores factual information extracted and incrementally updated from past interactions, and User Traits that contains the evolving interests, habits, and preferences of users over time.",
+          "zh": "• 用户人格。用户档案（User Profile）包含一个具有固定属性的静态部分（性别、姓名、出生年份）、一个用户知识库（User Knowledge Base，User KB），用于动态存储从过往交互中提取并逐步更新的事实信息，以及用户特征（User Traits），用于保存用户随时间变化的兴趣、习惯和偏好。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-020",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "• Agent Persona. It contains the Agent Profile, which includes fixed settings like the role the AI agent assistant plays or its character traits, providing a consistent self-description. The Agent Traits are dynamic attributes that develop through interactions with the user, potentially including new settings added by the user or interaction history, e.g., recommended items, during conversations.",
+          "zh": "• 智能体人格。它包含智能体档案（Agent Profile），其中包括 AI 助手所扮演的角色或性格特征等固定设置，以提供一致的自我描述。智能体特征（Agent Traits）则是在与用户交互过程中逐渐形成的动态属性，可能包括用户新增的设置，或对话过程中形成的交互历史信息，例如曾推荐过的项目。",
+          "review_status": "cross_checked"
+        }
+      ]
+    },
+    {
+      "id": "memory-update",
+      "title_en": "3.3 Memory Update Module",
+      "title_zh": "3.3 记忆更新模块",
+      "pdf_pages": "4–5",
+      "blocks": [
+        {
+          "id": "method-021",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "Key updating operations include updates within each unit itself and the update mechanism from STM to MTM, MTM to LPM store units.",
+          "zh": "关键更新操作既包括各存储单元内部的更新，也包括从 STM 到 MTM、再从 MTM 到 LPM 的存储单元间更新机制。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-022",
+          "kind": "heading",
+          "pdf_page": "4",
+          "en": "STM-MTM Update:",
+          "zh": "STM–MTM 更新：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-023",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "STM stores information in the form of dialogue pages in a queue with fixed length. We employ a First-In-First-Out (FIFO) update strategy for information migration to the Mid-Term Memory (MTM). New dialogue page is appended to the queue’s end. When the STM queue reaches its maximum capacity, the oldest dialogue page is transferred from the STM to the MTM according to the FIFO principle.",
+          "zh": "STM 以对话页的形式将信息存储在一个固定长度的队列中。我们采用先进先出（First-In-First-Out，FIFO）更新策略，将信息迁移至中期记忆（MTM）。新的对话页被追加到队列末尾。当 STM 队列达到最大容量时，按照 FIFO 原则将最早的对话页从 STM 转移到 MTM。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-024",
+          "kind": "heading",
+          "pdf_page": "4",
+          "en": "MTM-LPM Update:",
+          "zh": "MTM–LPM 更新：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-025",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "MTM updates involve two operations, i.e., segment deletion and segment-to-LPM updates, both based on the Heat score of segments, defined as:",
+          "zh": "MTM 更新包含两种操作，即记忆段删除和记忆段向 LPM 的更新；这两种操作都基于记忆段的 Heat（热度）分数，该分数定义为：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "eq-004",
+          "kind": "equation",
+          "pdf_page": "4",
+          "en": "Heat = α·N_visit + β·L_interaction + γ·R_recency, (4)",
+          "zh": "Heat = α·N_visit + β·L_interaction + γ·R_recency, (4)",
+          "review_status": "cross_checked",
+          "latex": "Heat=\\alpha\\cdot N_{visit}+\\beta\\cdot L_{interaction}+\\gamma\\cdot R_{recency}\\tag{4}",
+          "explanation_en": "Segment heat combines retrieval count, the number of dialogue pages in the segment, and recency.",
+          "explanation_zh": "记忆段热度由检索次数、段内对话页数量和最近访问程度共同决定。"
+        },
+        {
+          "id": "method-026",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "where coefficients α, β, and γ determine the relative importance of each factor. N_visit is the number of times the segment has been retrieved, L_interaction denotes the total number of dialogue pages within the segment, and R_recency is the time decay coefficient represents the duration since the last retrieval time of the current segment, defined as: R_recency = exp(−Δt/μ), where Δt is the time elapsed since the last access, measured in seconds, and μ is a configurable time constant (i.e., 1e+7).",
+          "zh": "其中，系数 α、β 和 γ 用于确定各因素的相对重要性。N_visit 表示该记忆段被检索的次数；L_interaction 表示该记忆段内对话页的总数；R_recency 是时间衰减系数，用于表示距离该记忆段上次被检索已经过去的时间，其定义为 R_recency = exp(−Δt/μ)。其中，Δt 表示自上次访问以来经过的时间，单位为秒；μ 是可配置的时间常数，取值为 1e+7。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-027",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "These three metrics, i.e., retrieval count (N_visit), total dialogue pages (L_interaction), and time decay coefficient (R_recency), collectively represent the frequent access, high engagement, and recent use as core indicators of segment heat. When the length of segments exceeds the maximum capacity, segments with the lowest heat are evicted. This mechanism ensures that the content stored in MTM can retain topics with high engagement frequency in long user conversations, preserving detailed dialogue content under these topics through a segmented paging structure.",
+          "zh": "这三个指标——检索次数（N_visit）、对话页总数（L_interaction）和时间衰减系数（R_recency）——共同体现了访问频率、交互活跃程度和近期使用情况，是衡量记忆段热度的核心指标。当记忆段长度超过最大容量时，系统驱逐热度最低的记忆段。该机制确保 MTM 中的内容能够在用户的长对话中保留交互频繁的主题，并通过分段分页结构保存这些主题下的详细对话内容。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-028",
+          "kind": "heading",
+          "pdf_page": "4",
+          "en": "LPM Update:",
+          "zh": "LPM 更新：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-029",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "Segments with heat exceeding a threshold τ (i.e., 5) are transferred to LPM. Segments and their dialogue pages update User Traits, User KB, and Agent Traits. Following the user traits in (Li et al., 2025), we construct personalized User Traits with 90 dimensions across three categories: basic needs and personality, AI alignment dimensions, and content platform interest tags. Then, extract and update these dimensions from segments and dialogue pages to autonomously evolve traits by LLMs.",
+          "zh": "热度超过阈值 τ（即 5）的记忆段将被转移到 LPM。记忆段及其对话页用于更新 User Traits、User KB 和 Agent Traits。参考 Li et al.（2025）中的用户特征设计，我们构建了具有 90 个维度的个性化 User Traits，分为三类：基本需求与人格、AI 对齐维度，以及内容平台兴趣标签。随后，利用 LLM 从记忆段和对话页中提取并更新这些维度，使用户特征能够自主演化。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-030",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "Meanwhile, factual information relevant to the user and agent assistant is extracted and recorded into the User KB and Agent Traits, respectively. Both the User KB and Assistant Traits maintain a fixed-size queue (i.e., 100), employing a First-In-First-Out (FIFO) strategy. After memory transition, the number of pages L_interaction in Eq. 4 is reset to zero, causing the heat score of the segment to decline. This ensures continuous persona evolution without redundancy.",
+          "zh": "与此同时，与用户和 AI 助手相关的事实信息分别被提取并记录到 User KB 和 Agent Traits 中。User KB 和 Assistant Traits 均维护一个固定大小为 100 的队列，并采用先进先出（FIFO）策略。记忆迁移完成后，公式（4）中的页面数量 L_interaction 被重置为 0，从而使该记忆段的热度分数下降。这一机制旨在确保人格能够持续演化，同时避免冗余。",
+          "review_status": "cross_checked"
+        }
+      ]
+    },
+    {
+      "id": "memory-retrieval",
+      "title_en": "3.4 Memory Retrieval Module",
+      "title_zh": "3.4 记忆检索模块",
+      "pdf_pages": "5",
+      "blocks": [
+        {
+          "id": "method-031",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "The Memory Retrieval Module retrieves information from three parts: STM for recent context, MTM using a two-stage retrieval (segment and page level), and LPM for personalized knowledge. Given a query from the user, the memory retrieval module retrieves from the stored memory, i.e., STM, MTM, and LPM, to return the most relevant information to generate the responses, defined as:",
+          "zh": "记忆检索模块从三个部分获取信息：从 STM 获取近期上下文；在 MTM 中执行段级和页面级两阶段检索；从 LPM 获取个性化知识。给定用户查询后，记忆检索模块从 STM、MTM 和 LPM 中检索已存储的记忆，返回与当前查询最相关的信息以生成回答，其形式化表示为：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "eq-005",
+          "kind": "equation",
+          "pdf_page": "5",
+          "en": "F_Retrieval(STM, MTM, LPM | Q), (5)",
+          "zh": "F_Retrieval(STM, MTM, LPM | Q), (5)",
+          "review_status": "cross_checked",
+          "latex": "\\mathcal{F}_{Retrieval}(STM,MTM,LPM\\mid Q)\\tag{5}",
+          "explanation_en": "The retrieval function applies the retrieval strategies to the three memory stores conditioned on query Q.",
+          "explanation_zh": "该检索函数以查询 Q 为条件，对三个记忆存储单元分别应用相应的检索策略。"
+        },
+        {
+          "id": "method-032",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "where F_Retrieval is the retrieval strategies applied in three memory store units.",
+          "zh": "其中，F_Retrieval 表示应用于三个记忆存储单元的检索策略。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-033",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "STM retrieval:",
+          "zh": "STM 检索：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-034",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "All dialogue pages are retrieved as STM holds the most recent contextual memory for the current conversation.",
+          "zh": "由于 STM 保存当前对话中最新的上下文记忆，因此会检索其中的所有对话页。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-035",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "MTM retrieval:",
+          "zh": "MTM 检索：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-036",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "Inspired by psychological memory recall mechanisms (Yuan et al., 2024), a two-stage retrieval process is employed: first selecting segments via a matching score (defined in Eq. 3) to select top-m candidate segments, then selecting the top-k most relevant dialogue pages within these segments based on semantic similarity. After retrieval, the segment’s visit counter N_visit and recency factor R_recency are updated.",
+          "zh": "受到心理学记忆回忆机制（Yuan et al., 2024）的启发，系统采用两阶段检索过程：首先依据匹配分数（定义见公式（3））选出得分最高的 top-m 个候选记忆段；随后，在这些记忆段内部根据语义相似度选出最相关的 top-k 个对话页。检索完成后，更新相应记忆段的访问计数器 N_visit 和近期性因子 R_recency。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-037",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "LPM retrieval:",
+          "zh": "LPM 检索：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "method-038",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "The User KB and Assistant Traits each retrieve the top-10 entries with the highest semantic relevance to the query vector as background knowledge. All information in the User Profile, Agent Profile, and User Traits is utilized, as they store user preference information, agent characteristic information, and user-specific trait information.",
+          "zh": "User KB 和 Assistant Traits 分别检索与查询向量语义相关性最高的前 10 个条目，作为背景知识使用。User Profile、Agent Profile 和 User Traits 中的全部信息都会被利用，因为它们分别存储用户偏好信息、智能体特征信息以及用户特定的特征信息。",
+          "review_status": "cross_checked"
+        }
+      ]
+    },
+    {
+      "id": "response-generation",
+      "title_en": "3.5 Response Generation Module",
+      "title_zh": "3.5 响应生成模块",
+      "pdf_pages": "5",
+      "blocks": [
+        {
+          "id": "method-039",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "Given the user query, the final prompt is constructed by integrating the above three types of retrieved content from STM, MTM and LPM, along with the user’s query, form the final prompt input for the LLM to generate the final response. The incorporation of memory from recent dialogue (STM), relevant conversation pages (MTM), and persona information (LPM) ensures responses remain contextually coherent with current interactions, draw on historical dialogue details and summaries for depth, and align with user and assistant identities, respectively, enabling coherent, accurate, and personalized interaction experiences of AI agent systems.",
+          "zh": "给定用户查询后，系统将上述从 STM、MTM 和 LPM 检索到的三类内容与用户查询整合，构建最终提示词并输入 LLM，以生成最终回答。近期对话记忆（STM）、相关历史对话页（MTM）和人格信息（LPM）的结合，分别确保回答与当前交互保持上下文连贯、能够利用历史对话细节和摘要提供更深入的信息，并与用户及助手各自的身份特征保持一致，从而使 AI 智能体系统能够提供连贯、准确且个性化的交互体验。",
+          "review_status": "cross_checked"
+        }
+      ]
+    }
+  ]
+}

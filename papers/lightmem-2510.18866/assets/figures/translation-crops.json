@@ -1,0 +1,70 @@
+{
+  "source_pdf": "../../source/original.pdf",
+  "figures": [
+    {
+      "id": "intro-fig-01",
+      "pdf_page": 2,
+      "clip_rect_points": [
+        264,
+        262,
+        506,
+        474
+      ],
+      "dpi": 216,
+      "file": "figure-01-artwork-p2.png",
+      "sha256": "1fc196434d0aae151da1a339fe297f72acd945e15bbb50bb9048a8e710b68327"
+    },
+    {
+      "id": "sec3-fig-02",
+      "pdf_page": 4,
+      "clip_rect_points": [
+        108,
+        75,
+        504,
+        308
+      ],
+      "dpi": 216,
+      "file": "figure-02-artwork-p4.png",
+      "sha256": "f394f084bf4c8b0002f43e5798dac26c129c2364e704329c96b9eb49bd5a1eff"
+    },
+    {
+      "id": "sec5-3-fig3",
+      "pdf_page": 9,
+      "clip_rect_points": [
+        108,
+        70,
+        504,
+        245
+      ],
+      "dpi": 216,
+      "file": "figure-03-artwork-p9.png",
+      "sha256": "303559a4f1c21acb1fa19f1e8d9c50a7d455043df9aab972537710f66310d755"
+    },
+    {
+      "id": "app-c1-fig4",
+      "pdf_page": 19,
+      "clip_rect_points": [
+        108,
+        70,
+        504,
+        299
+      ],
+      "dpi": 216,
+      "file": "figure-04-artwork-p19.png",
+      "sha256": "28b9646e8a932f37964be3639f02b8eb4542cd35c8fa40177ca5abb55736eea6"
+    },
+    {
+      "id": "app-c1-fig5",
+      "pdf_page": 19,
+      "clip_rect_points": [
+        108,
+        520,
+        504,
+        668
+      ],
+      "dpi": 216,
+      "file": "figure-05-artwork-p19.png",
+      "sha256": "e3e56fc663a1450a453ab2c4e9216dce7de3214c31045c12ee3e7d771b1fa9b6"
+    }
+  ]
+}

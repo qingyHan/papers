@@ -1,0 +1,167 @@
+{
+  "paper_id": "memoryos-2506.06326",
+  "source_version": "arXiv:2506.06326v1",
+  "source_pdf_pages": 9,
+  "sections": [
+    {
+      "id": "frontmatter",
+      "title_en": "Paper information / Abstract",
+      "title_zh": "论文信息 / 摘要",
+      "pdf_pages": "1",
+      "blocks": [
+        {
+          "id": "title-001",
+          "kind": "heading",
+          "pdf_page": "1",
+          "en": "Memory OS of AI Agent",
+          "zh": "面向 AI 智能体的记忆操作系统",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "authors-001",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Jiazheng Kang — Beijing University of Posts and Telecommunications, kjz@bupt.edu.cn; Mingming Ji — Tencent AI Lab, matthhewj@tencent.com; Zhe Zhao — Tencent AI Lab, nlpzhezhao@tencent.com; Ting Bai* — Beijing University of Posts and Telecommunications, baiting@bupt.edu.cn.",
+          "zh": "Jiazheng Kang（北京邮电大学，kjz@bupt.edu.cn）；Mingming Ji（腾讯 AI Lab，matthhewj@tencent.com）；Zhe Zhao（腾讯 AI Lab，nlpzhezhao@tencent.com）；Ting Bai*（北京邮电大学，baiting@bupt.edu.cn，通讯作者）。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "arxiv-meta-001",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "arXiv:2506.06326v1 [cs.AI] 30 May 2025",
+          "zh": "arXiv:2506.06326v1 [cs.AI]，2025 年 5 月 30 日。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "author-note-001",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "* Corresponding author.",
+          "zh": "* 通讯作者。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "abs-001",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Large Language Models (LLMs) face a crucial challenge from fixed context windows and inadequate memory management, leading to a severe shortage of long-term memory capabilities and limited personalization in the interactive experience with AI agents. To overcome this challenge, we innovatively propose a Memory Operating System, i.e., MemoryOS, to achieve comprehensive and efficient memory management for AI agents. Inspired by the memory management principles in operating systems, MemoryOS designs a hierarchical storage architecture and consists of four key modules: Memory Storage, Updating, Retrieval, and Generation. Specifically, the architecture comprises three levels of storage units: short-term memory, mid-term memory, and long-term personal memory. Key operations within MemoryOS include dynamic updates between storage units: short-term to mid-term updates follow a dialogue-chain-based FIFO principle, while mid-term to long-term updates use a segmented page organization strategy. Our pioneering MemoryOS enables hierarchical memory integration and dynamic updating. Extensive experiments on the LoCoMo benchmark show an average improvement of 49.11% on F1 and 46.18% on BLEU-1 over the baselines on GPT-4o-mini, showing contextual coherence and personalized memory retention in long conversations. The implementation code is open-sourced at https://github.com/BAI-LAB/MemoryOS.",
+          "zh": "大语言模型（Large Language Models，LLM）受到固定上下文窗口和记忆管理机制不足的制约，导致其长期记忆能力严重缺失，也限制了 AI 智能体交互体验中的个性化程度。为解决这一挑战，我们创新性地提出一种记忆操作系统（Memory Operating System），即 MemoryOS，以实现面向 AI 智能体的全面、高效记忆管理。MemoryOS 受到操作系统内存管理原理的启发，设计了分层存储架构，并由四个关键模块组成：记忆存储、记忆更新、记忆检索和响应生成。具体而言，该架构包含三个层级的存储单元：短期记忆、中期记忆和长期个人记忆。MemoryOS 的关键操作包括存储单元之间的动态更新：短期记忆向中期记忆的更新遵循基于对话链的先进先出（FIFO）原则，而中期记忆向长期记忆的更新采用分段分页组织策略。我们提出的 MemoryOS 实现了分层记忆整合与动态更新。在 LoCoMo 基准测试上开展的大量实验表明，在 GPT-4o-mini 上，MemoryOS 相较基线方法的 F1 平均提升 49.11%，BLEU-1 平均提升 46.18%，体现出其在长对话中的上下文连贯性和个性化记忆保留能力。实现代码已开源，地址为 https://github.com/BAI-LAB/MemoryOS。",
+          "review_status": "cross_checked"
+        }
+      ]
+    },
+    {
+      "id": "introduction",
+      "title_en": "1 Introduction",
+      "title_zh": "1 引言",
+      "pdf_pages": "1–2",
+      "blocks": [
+        {
+          "id": "intro-001",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Large Language Models (LLMs) demonstrate impressive capabilities in text comprehension and generation, but face inherent limitations in sustaining dialogue coherence due to their reliance on fixed-length contextual windows for memory management. This fixed-length design inherently struggles to preserve continuity in dialogues with significant temporal gaps, often resulting in disjointed memory that manifests as factual inconsistencies and reduced personalization. Long-term memory coherence is critical in scenarios requiring persistent user adaptation, multi-session knowledge retention, or stable persona representation across extended interactions, where the limitations of fixed-length memory management in default LLMs become particularly acute, constituting a significant open challenge in the field.",
+          "zh": "大语言模型（LLM）在文本理解与生成方面展现出令人瞩目的能力，但由于依赖固定长度的上下文窗口来管理记忆，在维持对话连贯性方面存在固有限制。这种固定长度设计难以保留时间间隔较长的对话连续性，往往导致记忆碎片化，并表现为事实不一致和个性化程度下降。在需要持续适应用户、多会话知识保留或长期稳定人格表征的场景中，长期记忆连贯性至关重要；此时，默认 LLM 的固定长度记忆管理局限尤为突出，构成了该领域一项重要的开放挑战。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "intro-002",
+          "kind": "paragraph",
+          "pdf_page": "1–2",
+          "en": "To address this challenge, current memory mechanisms in default LLMs can be broadly categorized into three methodological types: (1) Knowledge-organization methods (Xu et al., 2025; Liu et al., 2023), such as A-Mem structure memory into interconnected semantic networks or notes to enable adaptive management and flexible retrieval; (2) Retrieval mechanism-oriented approaches (Huang et al., 2024; Zhong et al., 2024; Li et al., 2024), e.g., MemoryBank integrates semantic retrieval with a memory forgetting curve mechanism to allow long-term memory updating; and (3) Architecture-driven methods (Packer et al., 2023; Chhikara et al., 2025), such as MemGPT use hierarchical structures with explicit read and write operations to dynamically manage context. Although these diverse strategies typically operate in isolation, i.e., each focusing on single dimensions such as storage structure, retrieval machinism, or update strategies, no unified operating system has been proposed to enable systematic and comprehensive memory management for AI agents.",
+          "zh": "为应对这一挑战，现有默认 LLM 记忆机制大致可分为三类方法：（1）知识组织方法（Xu et al., 2025；Liu et al., 2023），例如 A-Mem 将记忆组织为相互连接的语义网络或笔记，以支持自适应管理和灵活检索；（2）检索机制导向的方法（Huang et al., 2024；Zhong et al., 2024；Li et al., 2024），例如 MemoryBank 将语义检索与记忆遗忘曲线机制结合，以支持长期记忆更新；（3）架构驱动的方法（Packer et al., 2023；Chhikara et al., 2025），例如 MemGPT 采用带有显式读写操作的层级结构，动态管理上下文。尽管这些不同策略通常彼此独立运行，即各自只关注存储结构、检索机制或更新策略等单一维度，但尚未出现能够对 AI 智能体进行系统化、全面记忆管理的统一操作系统。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "intro-003",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "Inspired by memory management principles in operating systems, we pioneer the proposal of a comprehensive memory operating system, termed MemoryOS. As illustrated in Fig. 1, MemoryOS comprises four core functional modules: memory Storage, Updating, Retrieval, and Generation. Through their coordinated collaboration, the system establishes a unified memory management framework encompassing hierarchical storage, dynamic updating, adaptive retrieval, and contextual generation. Specifically, Memory Storage organizes information into short-term, mid-term, and long-term storage units. Memory Updating dynamically refreshes via a segmented paging architecture based on the dialogue-chain and heat-based mechanisms. Memory Retrieval leverages semantic segmentation to query these tiers, then Response Generation integrates retrieved memory information to generate coherent and personalized responses. This synergistic workflow ensures holistic management of long-term conversational memory, enabling contextual coherence and personalized recall in extended dialogues. The primary contributions of our work are summarized as:",
+          "zh": "受到操作系统内存管理原理的启发，我们首次提出一种全面的记忆操作系统，称为 MemoryOS。如图 1 所示，MemoryOS 包含四个核心功能模块：记忆存储、记忆更新、记忆检索和响应生成。通过这些模块的协同工作，系统建立了统一的记忆管理框架，涵盖分层存储、动态更新、自适应检索和上下文生成。具体而言，记忆存储模块将信息组织为短期、中期和长期存储单元；记忆更新模块基于对话链和热度机制，通过分段分页架构动态刷新记忆；记忆检索模块利用语义分段机制查询这些层级，随后由响应生成模块整合检索到的记忆信息，生成连贯且个性化的回答。这一协同工作流实现了对长期对话记忆的整体管理，使长时间对话能够保持上下文连贯性并支持个性化回忆。本文的主要贡献总结如下：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "intro-004",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "• We make the first innovative attempt to introduce a systematic operating system, termed MemoryOS, for memory management, empowering AI agents with long-term conversational coherence and user persona persistence in long conversational interactions.",
+          "zh": "• 我们首次尝试引入一种系统化的记忆管理操作系统 MemoryOS，使 AI 智能体在长时间对话交互中具备长期对话连贯性和用户人格持续保持能力。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "intro-005",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "• MemoryOS introduces a pioneering three-tier hierarchical memory storage architecture and integrates four core functional modules (i.e., storage, updating, retrieval, and generation) for memory management, enabling dynamic capture and evolution of user preferences across extended dialogues.",
+          "zh": "• MemoryOS 提出了一种开创性的三层级记忆存储架构，并整合存储、更新、检索和生成四个核心功能模块，以实现记忆管理，使系统能够在长时间对话中动态捕获并演化用户偏好。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "intro-006",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "• Comprehensive experiments validate MemoryOS’s effectiveness and efficiency in maintaining response correctness and coherence across diverse benchmark datasets, demonstrating its capability to handle long conversational interactions.",
+          "zh": "• 大量实验验证了 MemoryOS 在多个基准数据集上维持回答正确性和连贯性方面的有效性与效率，展示了其处理长对话交互的能力。",
+          "review_status": "cross_checked"
+        }
+      ]
+    },
+    {
+      "id": "related-work",
+      "title_en": "2 Related Work",
+      "title_zh": "2 相关工作",
+      "pdf_pages": "2",
+      "blocks": [
+        {
+          "id": "related-001",
+          "kind": "heading",
+          "pdf_page": "2",
+          "en": "2.1 Memory for LLM Agents",
+          "zh": "2.1 面向 LLM 智能体的记忆",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "related-002",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "Existing Large Language Models (LLMs) face fundamental challenges in handling complex scenarios requiring long-term coherence. These challenges stem from the inherent limitations of fixed-length designs, which struggle to maintain continuity in dialogues with significant temporal gaps, resulting in fragmented memory that manifests as factual inconsistencies and diminished personalization. Advancements in memory systems of LLMs addressing this problem can be broadly grouped into three categories: knowledge-organization, retrieval mechanism-oriented, and architecture-driven frameworks (Zhang et al., 2024; Wu et al., 2025; Du et al., 2025).",
+          "zh": "现有大语言模型（LLM）在处理需要长期连贯性的复杂场景时面临根本性挑战。这些挑战源于固定长度设计的固有限制：当对话之间存在较大的时间间隔时，模型难以维持连续性，因而产生碎片化记忆，并表现为事实不一致和个性化能力减弱。为解决这一问题而发展的 LLM 记忆系统，大致可分为三类：知识组织方法、检索机制导向的方法和架构驱动框架（Zhang et al., 2024；Wu et al., 2025；Du et al., 2025）。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "related-003",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "Knowledge-organization methods focus on capturing and structuring the intermediate reasoning states of large language models. For example, Think-in-Memory (TiM) (Liu et al., 2023) stores evolving chains-of-thought, enabling consistency through continual updates. A-Mem (Xu et al., 2025) organizes knowledge into an interconnected note network that spans sessions. Grounded Memory (Ocker et al., 2025) integrates vision-language models for perception, knowledge graphs for structured memory representation to enable context-aware reasoning in smart personal assistants. Retrieval mechanism–oriented approaches enrich the model with an external memory library. MemoryBank (Zhong et al., 2024) logs conversations, events, and user traits in a vector database and refreshes them using a forgetting-curve schedule; AI-town (Park et al., 2023) keeps memories in natural language and adds a reflection loop for relevance filtering. EmotionalRAG (Huang et al., 2024) retrieves memory entries by combining semantic similarity with the agent’s current emotional state using a hybrid strategy. Architecture-driven designs alter the core control flow to manage context explicitly. For example, MemGPT (Packer et al., 2023) adopts an OS-like hierarchy with dedicated read/write calls, while Self-Controlled Memory (SCM) (Wang et al., 2025) introduces dual buffers and a memory controller that gates selective recall.",
+          "zh": "知识组织方法侧重于捕获并结构化大语言模型的中间推理状态。例如，Think-in-Memory（TiM）（Liu et al., 2023）存储不断演化的思维链，通过持续更新保持一致性；A-Mem（Xu et al., 2025）将知识组织为跨会话的互联笔记网络；Grounded Memory（Ocker et al., 2025）整合视觉语言模型进行感知，并使用知识图谱进行结构化记忆表示，从而支持智能个人助理中的上下文感知推理。检索机制导向的方法通过外部记忆库扩展模型能力。MemoryBank（Zhong et al., 2024）将对话、事件和用户特征记录在向量数据库中，并按照遗忘曲线计划刷新记忆；AI-town（Park et al., 2023）以自然语言保存记忆，并加入反思循环进行相关性筛选；EmotionalRAG（Huang et al., 2024）采用混合策略，将语义相似度与智能体当前情绪状态结合起来检索记忆条目。架构驱动的设计则改变核心控制流，以显式管理上下文。例如，MemGPT（Packer et al., 2023）采用类似操作系统的层级结构，并提供专门的读写调用；Self-Controlled Memory（SCM）（Wang et al., 2025）则引入双缓冲区和记忆控制器，以门控方式选择性回忆。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "related-004",
+          "kind": "heading",
+          "pdf_page": "2",
+          "en": "2.2 Memory Management in OS",
+          "zh": "2.2 操作系统中的内存管理",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "related-005",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "Modern operating systems (OS) use combined segment-page memory management to balance logical structure with efficient physical utilization. Classic approaches like Multics (Bensoussan et al., 1972) organize memory into segments divided into pages, supporting efficient management, protection, and sharing. Segment metadata (size, access permissions) prevents external fragmentation (Bensoussan et al., 1972), while paging reduces internal fragmentation (Denning, 1970). Advanced OS use priority-based eviction (e.g., LRU, working-set models) to maintain hot data (Denning, 1970), and Zheng et al. (Zheng et al., 2020) show that combining coarse-grained segmentation with fine-grained paging minimizes overhead on many-core processors.",
+          "zh": "现代操作系统（OS）采用段页式组合内存管理，在逻辑结构与物理资源高效利用之间取得平衡。Multics 等经典方案（Bensoussan et al., 1972）将内存组织为段，并将段划分为页，以支持高效管理、保护和共享。段元数据（如大小、访问权限）能够避免外部碎片（Bensoussan et al., 1972），而分页能够减少内部碎片（Denning, 1970）。高级操作系统还会采用基于优先级的驱逐策略（例如 LRU、工作集模型）来维持热点数据（Denning, 1970）；Zheng et al.（2020）表明，将粗粒度分段与细粒度分页结合，可以降低多核处理器上的开销。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "related-006",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "Inspired by the management in OS, our MemoryOS applies these principles by structuring its memory into logical segments (conversation topics) subdivided into pages. It uses heat-based prioritization to retain relevant content and efficiently discard or archive less-accessed information, enhancing context management and personalization.",
+          "zh": "受到操作系统管理机制的启发，MemoryOS 将记忆组织为逻辑段（对话主题），并将每个段进一步划分为多个页。系统采用基于热度的优先级机制保留相关内容，并高效丢弃或归档访问较少的信息，从而改善上下文管理和个性化能力。",
+          "review_status": "cross_checked"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimpleMem · 质量审查报告</title>
+<meta name="description" content="SimpleMem 学术论文双语翻译与解读质量审查报告，包含来源核验、数据覆盖与一致性审查。">
+<link rel="stylesheet" href="../../_shared/css/report-navigation.css">
+<style>
+:root {
+  --ink: #0f172a;
+  --ink-body: #334155;
+  --ink-muted: #64748b;
+  --paper: #ffffff;
+  --wash: #f8fafc;
+  --navy: #183b56;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --line: #e2e8f0;
+  --line-soft: #f1f5f9;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+  --warning: #b45309;
+  --warning-bg: #fefce8;
+  --warning-border: #fef08a;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--wash);
+  color: var(--ink-body);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.75;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.page-head {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 24px 20px;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 750;
+  background: var(--blue-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+h1.report-title {
+  margin: 8px 0 12px;
+  color: var(--navy);
+  font: 750 clamp(24px, 3.2vw, 34px)/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+.report-meta {
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 16px;
+}
+
+.paper-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+.paper-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: #fff;
+  color: #2b5273;
+  font-size: 12.5px;
+  font-weight: 650;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s ease;
+}
+.paper-nav-links a:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  text-decoration: none;
+}
+.paper-nav-links a.active {
+  background: var(--blue-soft);
+  border-color: #bfdbfe;
+  color: var(--blue);
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 24px 60px;
+}
+.report-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 32px 36px;
+  box-shadow: var(--shadow-md);
+}
+@media (max-width: 768px) {
+  .report-card { padding: 22px 18px; }
+  .page-head { padding: 24px 16px 14px; }
+  .container { padding: 10px 16px 40px; }
+}
+
+.report-content h1 {
+  color: var(--navy);
+  font-size: 24px;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--line);
+}
+.report-content h2 {
+  color: var(--navy);
+  font-size: 20px;
+  margin: 28px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.report-content h3 {
+  color: #1e3a8a;
+  font-size: 16px;
+  margin: 20px 0 10px;
+}
+.report-content p, .report-content ul, .report-content ol {
+  margin: 10px 0 16px;
+}
+.report-content li {
+  margin: 6px 0;
+}
+.report-content blockquote {
+  margin: 14px 0;
+  padding: 10px 16px;
+  background: #f8fafc;
+  border-left: 4px solid #cbd5e1;
+  color: #475569;
+  font-size: 13.5px;
+}
+.report-content code {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+}
+.report-content pre {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 14px 18px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.report-content pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+/* 表格优雅美化 */
+.report-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0 24px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.report-content th, .report-content td {
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  text-align: left;
+}
+.report-content th {
+  background: #f1f5f9;
+  color: var(--navy);
+  font-weight: 700;
+}
+.report-content tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+/* 复选框美化 */
+.qa-checkbox {
+  accent-color: var(--blue);
+  margin-right: 6px;
+  transform: translateY(1px);
+}
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="eyebrow">Agent Memory Paper Library · QA Report</div>
+  <h1 class="report-title">SimpleMem · 质量审查报告</h1>
+  <div class="report-meta">
+    论文标识：<code>simplemem-2601.02553</code> · 审查依据文件：<code>translation/QA_REPORT.md</code>
+  </div>
+
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+    <a href="source/original.pdf">原始文献</a>
+    <a href="translation/index.html">双语翻译</a>
+    <a href="analysis/index.html">深度解读</a>
+    <a href="qa.html" class="active" aria-current="page">质量审查</a>
+    <a href="translation/QA_REPORT.md" target="_blank" title="查看原始 Markdown 源文件">原始 Markdown</a>
+    <a href="../../index.html">返回论文库</a>
+  </nav>
+</header>
+
+<main class="container">
+  <article class="report-card">
+    <div class="report-content">
+      <h1>SimpleMem 翻译审查记录</h1>
+<h2>1. 版本与范围</h2>
+<ul>
+<li>锁定版本：arXiv:2601.02553v3，2026-01-29。</li>
+<li>原始 PDF：14 页，844,453 bytes。</li>
+<li>PDF Git blob：<code>bdc2ee1d8bc083943aa6abe5a7e11b4097e575d9</code>。</li>
+<li>覆盖：第 1–14 页；正文第 1–5 节；公式（1）–（6）；Figure 1–3；Table 1–7；致谢；40 条参考文献；Appendix A.1–A.4；Appendix B.1–B.3。</li>
+<li>翻译数据：7 个 JSON block 文件，127 个双语内容块。</li>
+</ul>
+<h2>2. 已执行检查</h2>
+<ul>
+<li><input type="checkbox" checked disabled class="qa-checkbox">PDF 标题、作者、arXiv ID、版本日期和页数核对。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">原始 PDF 在档案路径调整前后使用同一 Git blob，未修改原始字节。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">全部章节、公式、图表、参考文献和附录均建立覆盖块。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">公式（1）–（6）保留符号、变量和编号，并为中英文公式配置 MathJax 定界符。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">Table 1–7 的表头、数值和单位逐项转录，共 87 行数据记录。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">Figure 1–3 使用官方 arXiv v3 图像 URL，未使用生成图替代原图。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">Appendix A.1–A.4 的提示词保留输入占位符、约束、示例和 JSON 结构。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">Appendix B 的数据集说明、敏感性表和超参数表均已纳入。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">参考文献 40 条，原始书目信息与中文题名译注并列保留。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">全部 7 个 JSON block 文件通过结构化解析检查：127 个内容块、127 个唯一 ID、必需字段齐全；公式 6 条、表格 7 张、图像 3 幅。</li>
+</ul>
+<h2>3. 原文异常与保留策略</h2>
+<ol>
+<li><strong>表 3 的 BLEU 数值</strong>：Qwen2.5-1.5B / ReadAgent 的 OpenDomain BLEU 为 12.24；Qwen3-1.7B / ReadAgent 的 OpenDomain BLEU 为 12.45。两项均高于同一行 OpenDomain F1。按 PDF 原值保留；不同指标不必然同尺度，不据此擅自判断为排版错误。</li>
+<li><strong>表 7 检索深度</strong>：Retrieval Range 为 <code>[3, 20]</code>，Minimum Depth 为 <code>1</code>；正文 §3.1 又写简单查询 (k_{min}=3)。这是论文内部参数口径不一致，保留原文并标记复现风险。</li>
+<li><strong>术语口径</strong>：Appendix B.2 正文写 “recursive consolidation”，而表 7 Stage 2 写 “Online Semantic Synthesis”。不将其静默统一。</li>
+<li><strong>提示词模型</strong>：Appendix A 总述写 GPT-4o-mini，实验实现细节写 gpt-4.1-mini。两者不合并为同一配置。</li>
+<li><strong>评判提示词格式</strong>：Appendix A.4 同时要求一句解释并输出 CORRECT/WRONG，又要求只返回 JSON 标签。该提示词的输出约束存在冲突。</li>
+<li><strong>公式（1）形式化程度</strong>：<code>|{m_k}| ≥ 0</code> 本身不提供可操作的信息密度阈值；作者将其解释为生成空集合表示低密度窗口。译文保留公式与作者解释，不补写阈值。</li>
+</ol>
+<h2>4. 尚未完成的独立验收</h2>
+<ul>
+<li>未进行独立人类学术审稿人签字确认；因此状态保持 <code>cross_checked</code>，不标记 <code>human_reviewed</code> 或 <code>published</code>。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">Playwright 桌面端（1440×1000）与窄屏（375×812）验收通过，GitHub Actions run 41993784099。127 个双语块、6 条公式、7 张表、3 幅原图、4 份 Prompt 均正常渲染；MathJax 无解析错误；长公式和宽表格在内部容器滚动；页面无横向溢出；原始 PDF 链接返回 HTTP 200；Figure 1–3 均加载成功。</li>
+<li>Figure 1–3 使用官方远程原图 URL，未存储本地二进制副本；离线阅读需另行下载。</li>
+<li>未执行论文基准复现。</li>
+</ul>
+<h2>5. 结论</h2>
+<p>翻译正文、图表、公式、引用和附录均已形成完整结构化对照内容，并对可识别的原文不一致作了显式记录。当前可作为完整的交叉核对版本供独立学术审校；不宣称已获得人类审校签字或完成实验复现。</p>
+    </div>
+  </article>
+</main>
+
+</body>
+</html>

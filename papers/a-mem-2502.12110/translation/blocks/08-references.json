@@ -1,0 +1,686 @@
+{
+  "paper_id": "a-mem-2502.12110",
+  "version": "2502.12110v11",
+  "blocks": [
+    {
+      "id": "ref-001",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[1] Sönke Ahrens. How to Take Smart Notes: One Simple Technique to Boost Writing, Learning and Thinking. Amazon, 2017. Second Edition."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[1] Sönke Ahrens。《如何做聪明笔记：提升写作、学习与思考能力的一种简单技巧》。Amazon，2017 年，第 2 版。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-002",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[2] Anthropic. The claude 3 model family: Opus, sonnet, haiku. Anthropic, Mar 2024. Accessed May 2025."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[2] Anthropic。《Claude 3 模型家族：Opus、Sonnet、Haiku》。Anthropic，2024 年 3 月。访问日期：2025 年 5 月。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-003",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[3] Anthropic. Claude 3.5 sonnet model card addendum. Technical report, Anthropic, 2025. Accessed May 2025."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[3] Anthropic。《Claude 3.5 Sonnet 模型卡补充说明》。技术报告，Anthropic，2025 年。访问日期：2025 年 5 月。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-004",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[4] Akari Asai, Zeqiu Wu, Yizhong Wang, Avirup Sil, and Hannaneh Hajishirzi. Self-rag: Learning to retrieve, generate, and critique through self-reflection. arXiv preprint arXiv:2310.11511, 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[4] Akari Asai、Zeqiu Wu、Yizhong Wang、Avirup Sil 和 Hannaneh Hajishirzi。《Self-RAG：通过自我反思学习检索、生成与批判》。arXiv 预印本 arXiv:2310.11511，2023 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-005",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[5] Satanjeev Banerjee and Alon Lavie. Meteor: An automatic metric for mt evaluation with improved correlation with human judgments. In Proceedings of the acl workshop on intrinsic and extrinsic evaluation measures for machine translation and/or summarization, pages 65–72, 2005."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[5] Satanjeev Banerjee 和 Alon Lavie。《METEOR：一种与人工判断具有更高相关性的机器翻译自动评价指标》。载于 ACL 机器翻译和／或摘要内部与外部评价指标研讨会论文集，第 65–72 页，2005 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-006",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[6] Sebastian Borgeaud, Arthur Mensch, Jordan Hoffmann, Trevor Cai, Eliza Rutherford, Katie Millican, George Bm Van Den Driessche, Jean-Baptiste Lespiau, Bogdan Damoc, Aidan Clark, et al. Improving language models by retrieving from trillions of tokens. In International conference on machine learning, pages 2206–2240. PMLR, 2022."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[6] Sebastian Borgeaud、Arthur Mensch、Jordan Hoffmann、Trevor Cai、Eliza Rutherford、Katie Millican、George Bm Van Den Driessche、Jean-Baptiste Lespiau、Bogdan Damoc、Aidan Clark 等。《通过从数万亿 Token 中检索来改进语言模型》。载于国际机器学习大会论文集，第 2206–2240 页。PMLR，2022 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-007",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[7] Xiang Deng, Yu Gu, Boyuan Zheng, Shijie Chen, Sam Stevens, Boshi Wang, Huan Sun, and Yu Su. Mind2web: Towards a generalist for the web. Advances in Neural Information Processing Systems, 36:28091–28114, 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[7] Xiang Deng、Yu Gu、Boyuan Zheng、Shijie Chen、Sam Stevens、Boshi Wang、Huan Sun 和 Yu Su。《Mind2Web：迈向通用型 Web 智能体》。神经信息处理系统进展，第 36 卷：28091–28114，2023 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。 原文参考文献题名印为“Towards a generalist for the web”，译文按语义译为 Web 通用型智能体，英文源文未补写 Agent。"
+    },
+    {
+      "id": "ref-008",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[8] Khant Dev and Singh Taranjeet. mem0: The memory layer for ai agents. https://github.com/mem0ai/mem0, 2024."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[8] Khant Dev 和 Singh Taranjeet。《Mem0：面向 AI 智能体的记忆层》。https://github.com/mem0ai/mem0，2024 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-009",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[9] Darren Edge, Ha Trinh, Newman Cheng, Joshua Bradley, Alex Chao, Apurva Mody, Steven Truitt, and Jonathan Larson. From local to global: A graph rag approach to query-focused summarization. arXiv preprint arXiv:2404.16130, 2024."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[9] Darren Edge、Ha Trinh、Newman Cheng、Joshua Bradley、Alex Chao、Apurva Mody、Steven Truitt 和 Jonathan Larson。《从局部到全局：一种面向查询的图 RAG 摘要方法》。arXiv 预印本 arXiv:2404.16130，2024 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-010",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[10] Yunfan Gao, Yun Xiong, Xinyu Gao, Kangxiang Jia, Jinliu Pan, Yuxi Bi, Yi Dai, Jiawei Sun, and Haofen Wang. Retrieval-augmented generation for large language models: A survey. arXiv preprint arXiv:2312.10997, 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[10] Yunfan Gao、Yun Xiong、Xinyu Gao、Kangxiang Jia、Jinliu Pan、Yuxi Bi、Yi Dai、Jiawei Sun 和 Haofen Wang。《大语言模型的检索增强生成：综述》。arXiv 预印本 arXiv:2312.10997，2023 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-011",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[11] Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Ruoyu Zhang, Runxin Xu, Qihao Zhu, Shirong Ma, Peiyi Wang, Xiao Bi, et al. Deepseek-r1: Incentivizing reasoning capability in llms via reinforcement learning. arXiv preprint arXiv:2501.12948, 2025."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[11] Daya Guo、Dejian Yang、Haowei Zhang、Junxiao Song、Ruoyu Zhang、Runxin Xu、Qihao Zhu、Shirong Ma、Peiyi Wang、Xiao Bi 等。《DeepSeek-R1：通过强化学习激励大语言模型的推理能力》。arXiv 预印本 arXiv:2501.12948，2025 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-012",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[12] I. Ilin. Advanced rag techniques: An illustrated overview, 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[12] I. Ilin。《高级 RAG 技术：图解综述》，2023 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-013",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[13] Jihyoung Jang, Minseong Boo, and Hyounghun Kim. Conversation chronicles: Towards diverse temporal and relational dynamics in multi-session conversations. arXiv preprint arXiv:2310.13420, 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[13] Jihyoung Jang、Minseong Boo 和 Hyounghun Kim。《对话编年史：迈向多会话对话中多样化的时间与关系动态》。arXiv 预印本 arXiv:2310.13420，2023 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-014",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[14] Zhengbao Jiang, Frank F Xu, Luyu Gao, Zhiqing Sun, Qian Liu, Jane Dwivedi-Yu, Yiming Yang, Jamie Callan, and Graham Neubig. Active retrieval augmented generation. arXiv preprint arXiv:2305.06983, 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[14] Zhengbao Jiang、Frank F Xu、Luyu Gao、Zhiqing Sun、Qian Liu、Jane Dwivedi-Yu、Yiming Yang、Jamie Callan 和 Graham Neubig。《主动式检索增强生成》。arXiv 预印本 arXiv:2305.06983，2023 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-015",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[15] David Kadavy. Digital Zettelkasten: Principles, Methods, & Examples. Google Books, May 2021."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[15] David Kadavy。《数字卡片盒笔记法：原则、方法与示例》。Google Books，2021 年 5 月。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-016",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[16] Jiho Kim, Woosog Chay, Hyeonji Hwang, Daeun Kyung, Hyunseung Chung, Eunbyeol Cho, Yohan Jo, and Edward Choi. Dialsim: A real-time simulator for evaluating long-term multi-party dialogue understanding of conversational agents. arXiv preprint arXiv:2406.13144, 2024."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[16] Jiho Kim、Woosog Chay、Hyeonji Hwang、Daeun Kyung、Hyunseung Chung、Eunbyeol Cho、Yohan Jo 和 Edward Choi。《DialSim：用于评估对话智能体长期多方对话理解能力的实时模拟器》。arXiv 预印本 arXiv:2406.13144，2024 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-017",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 10,
+      "source": {
+        "language": "en",
+        "text": "[17] Kuang-Huei Lee, Xinyun Chen, Hiroki Furuta, John Canny, and Ian Fischer. A human-inspired reading agent with gist memory of very long contexts. arXiv preprint arXiv:2402.09727, 2024."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[17] Kuang-Huei Lee、Xinyun Chen、Hiroki Furuta、John Canny 和 Ian Fischer。《具有摘要记忆的人类启发式超长上下文阅读智能体》。arXiv 预印本 arXiv:2402.09727，2024 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-018",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[18] Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, et al. Retrieval-augmented generation for knowledge-intensive nlp tasks. Advances in Neural Information Processing Systems, 33:9459–9474, 2020."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[18] Patrick Lewis、Ethan Perez、Aleksandra Piktus、Fabio Petroni、Vladimir Karpukhin、Naman Goyal、Heinrich Küttler、Mike Lewis、Wen-tau Yih、Tim Rocktäschel 等。《面向知识密集型 NLP 任务的检索增强生成》。神经信息处理系统进展，第 33 卷：9459–9474，2020 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-019",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[19] Chin-Yew Lin. Rouge: A package for automatic evaluation of summaries. In Text summarization branches out, pages 74–81, 2004."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[19] Chin-Yew Lin。《ROUGE：用于自动评价摘要的软件包》。载于《文本摘要的拓展》，第 74–81 页，2004 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-020",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[20] Xi Victoria Lin, Xilun Chen, Mingda Chen, Weijia Shi, Maria Lomeli, Rich James, Pedro Rodriguez, Jacob Kahn, Gergely Szilvasy, Mike Lewis, et al. Ra-dit: Retrieval-augmented dual instruction tuning. arXiv preprint arXiv:2310.01352, 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[20] Xi Victoria Lin、Xilun Chen、Mingda Chen、Weijia Shi、Maria Lomeli、Rich James、Pedro Rodriguez、Jacob Kahn、Gergely Szilvasy、Mike Lewis 等。《RA-DIT：检索增强的双重指令微调》。arXiv 预印本 arXiv:2310.01352，2023 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-021",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[21] Zhiwei Liu, Weiran Yao, Jianguo Zhang, Liangwei Yang, Zuxin Liu, Juntao Tan, Prafulla K Choubey, Tian Lan, Jason Wu, Huan Wang, et al. Agentlite: A lightweight library for building and advancing task-oriented llm agent system. arXiv preprint arXiv:2402.15538, 2024."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[21] Zhiwei Liu、Weiran Yao、Jianguo Zhang、Liangwei Yang、Zuxin Liu、Juntao Tan、Prafulla K Choubey、Tian Lan、Jason Wu、Huan Wang 等。《AgentLite：用于构建和推进面向任务的大语言模型智能体系统的轻量级库》。arXiv 预印本 arXiv:2402.15538，2024 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-022",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[22] Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, Mohit Bansal, Francesco Barbieri, and Yuwei Fang. Evaluating very long-term conversational memory of llm agents. arXiv preprint arXiv:2402.17753, 2024."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[22] Adyasha Maharana、Dong-Ho Lee、Sergey Tulyakov、Mohit Bansal、Francesco Barbieri 和 Yuwei Fang。《评估大语言模型智能体的超长期对话记忆》。arXiv 预印本 arXiv:2402.17753，2024 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-023",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[23] Kai Mei, Zelong Li, Shuyuan Xu, Ruosong Ye, Yingqiang Ge, and Yongfeng Zhang. Aios: Llm agent operating system. arXiv e-prints, pp. arXiv–2403, 2024."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[23] Kai Mei、Zelong Li、Shuyuan Xu、Ruosong Ye、Yingqiang Ge 和 Yongfeng Zhang。《AIOS：大语言模型智能体操作系统》。arXiv e-prints，页码 arXiv–2403，2024 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-024",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[24] Ali Modarressi, Ayyoob Imani, Mohsen Fayyaz, and Hinrich Schütze. Ret-llm: Towards a general read-write memory for large language models. arXiv preprint arXiv:2305.14322, 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[24] Ali Modarressi、Ayyoob Imani、Mohsen Fayyaz 和 Hinrich Schütze。《RET-LLM：迈向适用于大语言模型的通用读写记忆》。arXiv 预印本 arXiv:2305.14322，2023 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-025",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[25] Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G Patil, Ion Stoica, and Joseph E Gonzalez. Memgpt: Towards llms as operating systems. arXiv preprint arXiv:2310.08560, 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[25] Charles Packer、Sarah Wooders、Kevin Lin、Vivian Fang、Shishir G Patil、Ion Stoica 和 Joseph E Gonzalez。《MemGPT：迈向将大语言模型视为操作系统》。arXiv 预印本 arXiv:2310.08560，2023 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-026",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[26] Kishore Papineni, Salim Roukos, Todd Ward, and Wei-Jing Zhu. Bleu: A method for automatic evaluation of machine translation. In Proceedings of the 40th annual meeting of the Association for Computational Linguistics, pages 311–318, 2002."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[26] Kishore Papineni、Salim Roukos、Todd Ward 和 Wei-Jing Zhu。《BLEU：一种机器翻译自动评价方法》。载于第 40 届计算语言学协会年会论文集，第 311–318 页，2002 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-027",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[27] Nils Reimers and Iryna Gurevych. Sentence-bert: Sentence embeddings using siamese bert-networks. In Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing. Association for Computational Linguistics, 11 2019."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[27] Nils Reimers 和 Iryna Gurevych。《Sentence-BERT：使用孪生 BERT 网络生成句子嵌入》。载于 2019 年自然语言处理实证方法会议论文集。计算语言学协会，2019 年 11 月。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-028",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[28] Aymeric Roucher, Albert Villanova del Moral, Thomas Wolf, Leandro von Werra, and Erik Kaunismäki. ‘smolagents‘: a smol library to build great agentic systems. https://github.com/huggingface/smolagents, 2025."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[28] Aymeric Roucher、Albert Villanova del Moral、Thomas Wolf、Leandro von Werra 和 Erik Kaunismäki。《smolagents：用于构建优秀智能体系统的轻量级库》。https://github.com/huggingface/smolagents，2025 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-029",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[29] Zhihong Shao, Yeyun Gong, Yelong Shen, Minlie Huang, Nan Duan, and Weizhu Chen. Enhancing retrieval-augmented large language models with iterative retrieval-generation synergy. arXiv preprint arXiv:2305.15294, 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[29] Zhihong Shao、Yeyun Gong、Yelong Shen、Minlie Huang、Nan Duan 和 Weizhu Chen。《通过迭代检索—生成协同增强检索增强型大语言模型》。arXiv 预印本 arXiv:2305.15294，2023 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-030",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[30] Zeru Shi, Kai Mei, Mingyu Jin, Yongye Su, Chaoji Zuo, Wenyue Hua, Wujiang Xu, Yujie Ren, Zirui Liu, Mengnan Du, et al. From commands to prompts: Llm-based semantic file system for aios. arXiv preprint arXiv:2410.11843, 2024."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[30] Zeru Shi、Kai Mei、Mingyu Jin、Yongye Su、Chaoji Zuo、Wenyue Hua、Wujiang Xu、Yujie Ren、Zirui Liu、Mengnan Du 等。《从命令到提示词：面向 AIOS 的基于大语言模型的语义文件系统》。arXiv 预印本 arXiv:2410.11843，2024 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-031",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[31] Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal. Interleaving retrieval with chain-of-thought reasoning for knowledge-intensive multi-step questions. arXiv preprint arXiv:2212.10509, 2022."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[31] Harsh Trivedi、Niranjan Balasubramanian、Tushar Khot 和 Ashish Sabharwal。《将检索与思维链推理交错用于知识密集型多步问题》。arXiv 预印本 arXiv:2212.10509，2022 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-032",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[32] Bing Wang, Xinnian Liang, Jian Yang, Hui Huang, Shuangzhi Wu, Peihao Wu, Lu Lu, Zejun Ma, and Zhoujun Li. Enhancing large language model with self-controlled memory framework. arXiv preprint arXiv:2304.13343, 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[32] Bing Wang、Xinnian Liang、Jian Yang、Hui Huang、Shuangzhi Wu、Peihao Wu、Lu Lu、Zejun Ma 和 Zhoujun Li。《利用自控制记忆框架增强大语言模型》。arXiv 预印本 arXiv:2304.13343，2023 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-033",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[33] Xingyao Wang, Boxuan Li, Yufan Song, Frank F Xu, Xiangru Tang, Mingchen Zhuge, Jiayi Pan, Yueqi Song, Bowen Li, Jaskirat Singh, et al. Openhands: An open platform for ai software developers as generalist agents. arXiv preprint arXiv:2407.16741, 2024."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[33] Xingyao Wang、Boxuan Li、Yufan Song、Frank F Xu、Xiangru Tang、Mingchen Zhuge、Jiayi Pan、Yueqi Song、Bowen Li、Jaskirat Singh 等。《OpenHands：面向通用型 AI 软件开发智能体的开放平台》。arXiv 预印本 arXiv:2407.16741，2024 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-034",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 11,
+      "source": {
+        "language": "en",
+        "text": "[34] Zhiruo Wang, Jun Araki, Zhengbao Jiang, Md Rizwan Parvez, and Graham Neubig. Learning to filter context for retrieval-augmented language models. arXiv preprint arXiv:2311.08377, 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[34] Zhiruo Wang、Jun Araki、Zhengbao Jiang、Md Rizwan Parvez 和 Graham Neubig。《学习为检索增强语言模型过滤上下文》。arXiv 预印本 arXiv:2311.08377，2023 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-035",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 12,
+      "source": {
+        "language": "en",
+        "text": "[35] Lilian Weng. Llm-powered autonomous agents. lilianweng.github.io, Jun 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[35] Lilian Weng。《由大语言模型驱动的自主智能体》。lilianweng.github.io，2023 年 6 月。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-036",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 12,
+      "source": {
+        "language": "en",
+        "text": "[36] J Xu. Beyond goldfish memory: Long-term open-domain conversation. arXiv preprint arXiv:2107.07567, 2021."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[36] J Xu。《超越金鱼式记忆：长期开放域对话》。arXiv 预印本 arXiv:2107.07567，2021 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-037",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 12,
+      "source": {
+        "language": "en",
+        "text": "[37] Wenhao Yu, Hongming Zhang, Xiaoman Pan, Kaixin Ma, Hongwei Wang, and Dong Yu. Chain-of-note: Enhancing robustness in retrieval-augmented language models. arXiv preprint arXiv:2311.09210, 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[37] Wenhao Yu、Hongming Zhang、Xiaoman Pan、Kaixin Ma、Hongwei Wang 和 Dong Yu。《Chain-of-Note：增强检索增强型语言模型的鲁棒性》。arXiv 预印本 arXiv:2311.09210，2023 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-038",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 12,
+      "source": {
+        "language": "en",
+        "text": "[38] Zichun Yu, Chenyan Xiong, Shi Yu, and Zhiyuan Liu. Augmentation-adapted retriever improves generalization of language models as generic plug-in. arXiv preprint arXiv:2305.17331, 2023."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[38] Zichun Yu、Chenyan Xiong、Shi Yu 和 Zhiyuan Liu。《适配增强任务的检索器提升语言模型作为通用插件时的泛化能力》。arXiv 预印本 arXiv:2305.17331，2023 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "ref-039",
+      "kind": "ref",
+      "section_id": "references",
+      "pdf_page": 12,
+      "source": {
+        "language": "en",
+        "text": "[39] Wanjun Zhong, Lianghong Guo, Qiqi Gao, He Ye, and Yanlin Wang. Memorybank: Enhancing large language models with long-term memory. In Proceedings of the AAAI Conference on Artificial Intelligence, volume 38, pages 19724–19731, 2024."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "[39] Wanjun Zhong、Lianghong Guo、Qiqi Gao、He Ye 和 Yanlin Wang。《MemoryBank：通过长期记忆增强大语言模型》。载于 AAAI 人工智能会议论文集，第 38 卷，第 19724–19731 页，2024 年。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 对应参考文献页核对编号、作者、题名、出版信息、年份、页码／arXiv ID 和中译；英文原文的大小写与拼写按 PDF 保留。"
+    },
+    {
+      "id": "contents-page-001",
+      "kind": "list",
+      "section_id": "contents",
+      "pdf_page": 13,
+      "source": {
+        "language": "en",
+        "text": "Contents\n1 Introduction ........................................ 1\n2 Related Work ........................................ 2\n  2.1 Memory for LLM Agents ............................ 2\n  2.2 Retrieval-Augmented Generation ................... 3\n3 Methodolodgy ......................................... 3\n  3.1 Note Construction ................................ 4\n  3.2 Link Generation .................................. 4\n  3.3 Memory Evolution ................................. 4\n  3.4 Retrieve Relative Memory .......................... 5\n4 Experiment ........................................... 5\n  4.1 Dataset and Evaluation ........................... 5\n  4.2 Implementation Details ........................... 6\n  4.3 Empricial Results ................................. 6\n  4.4 Ablation Study .................................... 7\n  4.5 Hyperparameter Analysis .......................... 7\n  4.6 Scaling Analysis .................................. 8\n  4.7 Memory Analysis ................................... 9\n5 Conclusions .......................................... 9\n6 Limitations .......................................... 9\nA Experiment ........................................... 14\n  A.1 Detailed Baselines Introduction .................. 14\n  A.2 Evaluation Metric ................................. 14\n  A.3 Comparison Results ................................ 15\n  A.4 Memory Analysis ................................... 16\n  A.5 Hyperparameters setting .......................... 17\nB Prompt Templates and Examples ....................... 19\n  B.1 Prompt Template of Note Construction ............. 19\n  B.2 Prompt Template of Link Generation ............... 19\n  B.3 Prompt Template of Memory Evolution .............. 20\n  B.4 Examples of Q/A with A-MEM ....................... 21"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "目录\n1 引言 .................................................. 1\n2 相关工作 .............................................. 2\n  2.1 LLM 智能体的记忆 .................................. 2\n  2.2 检索增强生成 ...................................... 3\n3 方法论 ................................................ 3\n  3.1 笔记构建 .......................................... 4\n  3.2 链接生成 .......................................... 4\n  3.3 记忆演化 .......................................... 4\n  3.4 关联记忆检索 ...................................... 5\n4 实验 .................................................. 5\n  4.1 数据集与评估 ...................................... 5\n  4.2 实现细节 .......................................... 6\n  4.3 实证结果 .......................................... 6\n  4.4 消融实验 .......................................... 7\n  4.5 超参数分析 ........................................ 7\n  4.6 规模扩展分析 ...................................... 8\n  4.7 记忆分析 .......................................... 9\n5 结论 .................................................. 9\n6 局限性 ................................................ 9\nA 实验 ................................................. 14\n  A.1 基线方法详细介绍 ................................ 14\n  A.2 评价指标 ........................................ 14\n  A.3 对比结果 ........................................ 15\n  A.4 记忆分析 ........................................ 16\n  A.5 超参数设置 ...................................... 17\nB 提示词模板与示例 .................................... 19\n  B.1 笔记构建提示词模板 .............................. 19\n  B.2 链接生成提示词模板 .............................. 19\n  B.3 记忆演化提示词模板 .............................. 20\n  B.4 A-Mem 问答示例 ................................... 21"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 第 13 页逐项核对目录条目、章节层级、页码和译文。"
+    }
+  ]
+}

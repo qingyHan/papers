@@ -1,0 +1,22 @@
+.formula-copy-host { position: relative; }
+.formula-copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  padding: 5px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #38536a;
+  font: 600 12px/1.3 sans-serif;
+  cursor: pointer;
+}
+.formula-copy:hover, .formula-copy:focus-visible { background: #eef4f8; }
+.equation-block .math-display.formula-copy-host { padding-left: 105px; padding-right: 105px; }
+@media (max-width: 650px) {
+  .equation-block .math-display.formula-copy-host { padding: 38px 10px 14px; }
+  .formula.formula-copy-host, .mathbox.formula-copy-host,
+  .equation.formula-copy-host { padding-top: 42px; }
+}
+@media print { .formula-copy { display: none !important; } }

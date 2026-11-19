@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemGPT · 质量审查报告</title>
+<meta name="description" content="MemGPT 学术论文双语翻译与解读质量审查报告，包含来源核验、数据覆盖与一致性审查。">
+<link rel="stylesheet" href="../../_shared/css/report-navigation.css">
+<style>
+:root {
+  --ink: #0f172a;
+  --ink-body: #334155;
+  --ink-muted: #64748b;
+  --paper: #ffffff;
+  --wash: #f8fafc;
+  --navy: #183b56;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --line: #e2e8f0;
+  --line-soft: #f1f5f9;
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+  --warning: #b45309;
+  --warning-bg: #fefce8;
+  --warning-border: #fef08a;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--wash);
+  color: var(--ink-body);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.75;
+  font-size: 14.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.page-head {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 24px 20px;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 750;
+  background: var(--blue-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+h1.report-title {
+  margin: 8px 0 12px;
+  color: var(--navy);
+  font: 750 clamp(24px, 3.2vw, 34px)/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+.report-meta {
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 16px;
+}
+
+.paper-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+.paper-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: #fff;
+  color: #2b5273;
+  font-size: 12.5px;
+  font-weight: 650;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s ease;
+}
+.paper-nav-links a:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  text-decoration: none;
+}
+.paper-nav-links a.active {
+  background: var(--blue-soft);
+  border-color: #bfdbfe;
+  color: var(--blue);
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 24px 60px;
+}
+.report-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 32px 36px;
+  box-shadow: var(--shadow-md);
+}
+@media (max-width: 768px) {
+  .report-card { padding: 22px 18px; }
+  .page-head { padding: 24px 16px 14px; }
+  .container { padding: 10px 16px 40px; }
+}
+
+.report-content h1 {
+  color: var(--navy);
+  font-size: 24px;
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--line);
+}
+.report-content h2 {
+  color: var(--navy);
+  font-size: 20px;
+  margin: 28px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.report-content h3 {
+  color: #1e3a8a;
+  font-size: 16px;
+  margin: 20px 0 10px;
+}
+.report-content p, .report-content ul, .report-content ol {
+  margin: 10px 0 16px;
+}
+.report-content li {
+  margin: 6px 0;
+}
+.report-content blockquote {
+  margin: 14px 0;
+  padding: 10px 16px;
+  background: #f8fafc;
+  border-left: 4px solid #cbd5e1;
+  color: #475569;
+  font-size: 13.5px;
+}
+.report-content code {
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+}
+.report-content pre {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 14px 18px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.report-content pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+/* 表格优雅美化 */
+.report-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0 24px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.report-content th, .report-content td {
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  text-align: left;
+}
+.report-content th {
+  background: #f1f5f9;
+  color: var(--navy);
+  font-weight: 700;
+}
+.report-content tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+/* 复选框美化 */
+.qa-checkbox {
+  accent-color: var(--blue);
+  margin-right: 6px;
+  transform: translateY(1px);
+}
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="eyebrow">Agent Memory Paper Library · QA Report</div>
+  <h1 class="report-title">MemGPT · 质量审查报告</h1>
+  <div class="report-meta">
+    论文标识：<code>memgpt-2310.08560</code> · 审查依据文件：<code>translation/QA_REPORT.md</code>
+  </div>
+
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+    <a href="source/original.pdf">原始文献</a>
+    <a href="translation/index.html">双语翻译</a>
+    <a href="analysis/index.html">深度解读</a>
+    <a href="qa.html" class="active" aria-current="page">质量审查</a>
+    <a href="translation/QA_REPORT.md" target="_blank" title="查看原始 Markdown 源文件">原始 Markdown</a>
+    <a href="../../index.html">返回论文库</a>
+  </nav>
+</header>
+
+<main class="container">
+  <article class="report-card">
+    <div class="report-content">
+      <h1>MemGPT 双语翻译全文审校报告</h1>
+<ul>
+<li>论文：<strong>MemGPT: Towards LLMs as Operating Systems</strong></li>
+<li>原文版本：arXiv:2310.08560v2</li>
+<li>原始 PDF：<code>source/original.pdf</code></li>
+<li>PDF 页数：13</li>
+<li>审校日期：2026-11-04</li>
+<li>审校范围：摘要、正文第 1–5 节、Figure 1–8、Table 1–3、参考文献、Appendix 6.1.1–6.1.6。</li>
+</ul>
+<h2>1. 审校结论</h2>
+<p>全文 13 页已完成页面级核对；四份结构化翻译 JSON 中的 <strong>131 个内容块</strong>已完成逐段对照审校。</p>
+<table>
+<thead>
+<tr>
+<th>内容类型</th>
+<th style="text-align: right;">数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>段落</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr>
+<td>标题 / 小节标题</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>Figure 及双语图注</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Table 及双语表注</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>参考文献</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr>
+<td>Prompt / code block</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>131</strong></td>
+</tr>
+</tbody>
+</table>
+<p>四份 JSON 共覆盖 8 个论文内容分区。所有内容块均具有稳定 ID、PDF 页码或页码范围，以及对应的原文和译文。未发现重复 block ID、空原文或空译文。三张表格的表头列数与各数据行列数一致。</p>
+<h2>2. 本轮发现并完成的修订</h2>
+<h3>2.1 正文与实验段落</h3>
+<ol>
+<li><strong><code>exp-311-003</code>：原文录入漏句。</strong> 原 PDF 在 “paginated search queries to recall memory” 后还有 “(in order to bring them into main context)”。此前英文 block 和中文译文均遗漏该限定说明。本轮补回英文原文，并译为“以便将相关内容调入主上下文”。</li>
+<li><strong><code>exp-table-03</code>：表 3 表注漏译。</strong> 原表注最后一句说明 MemGPT 在多种底层模型下能够超过人工撰写的对话开场。此前中英文表注均未完整收录该句，本轮补齐。</li>
+<li><strong><code>exp-implementation</code>：原文自身句子未完。</strong> PDF 中该句结束于 “to show how the underlying model performance affects MemGPT’s.”，所有格后没有后续名词。本轮中文译文以省略号保留未完状态，不补造缺失宾语；具体情况见第 3 节。</li>
+<li><strong><code>exp-31-002</code>、<code>exp-31-003</code>、<code>exp-312-001</code>、<code>exp-312-002</code>：术语统一。</strong> 将此处的 <code>Engagement</code> 统一处理为“对话吸引力”，避免“参与感”造成指标含义偏移。</li>
+<li><strong><code>exp-32-001</code>：Lost in the Middle 描述。</strong> 调整“窗口开头／结尾信息”与“中间位置 token”之间的比较关系，使注意力利用不均衡的含义更清楚。</li>
+<li><strong><code>exp-321-002</code>、<code>exp-321-003</code>：检索实现。</strong> 明确余弦距离、向量相似性搜索、归档存储检索功能和亚秒级查询耗时之间的关系。</li>
+<li><strong><code>exp-table-02</code>：结论措辞。</strong> 将“显著优于”调整为“明显优于”，避免在论文未报告统计显著性检验的情况下造成统计学意义上的误读。</li>
+<li><strong><code>exp-322-004</code>：函数检索表达。</strong> 将“函数查询”调整为“通过函数调用反复查询”，与论文机制描述保持一致。</li>
+</ol>
+<h3>2.2 架构与图注</h3>
+<ol>
+<li><strong><code>intro-007</code>、<code>abs-001</code>：<code>OS-inspired</code>。</strong> 统一为“受操作系统启发的”，不再使用可能被理解为 heuristic 的“操作系统启发式”。</li>
+<li><strong><code>arch-fig-03</code>：Figure 3 图注。</strong> 将英文原文参数修正为 PDF 图注中的 <code>request_heartbeat=true</code>；中文同步使用该准确参数名，并将 completion tokens 统一译为“补全 token”。</li>
+<li><strong><code>arch-fig-04</code>：Figure 4 图注。</strong> 明确 working context 是位于提示词 token 内的工作上下文区域，不额外创造“工作上下文记忆”这一术语。</li>
+<li><strong><code>arch-23-003</code>、<code>arch-24-002</code>：上下文约束和事件。</strong> 优化上下文容量限制的表述，并将 scheduled interrupt 译为“定时中断”。</li>
+</ol>
+<h3>2.3 Prompt 与附录</h3>
+<ol>
+<li><strong><code>app-611-002</code>：conversation search。</strong> 原文是普通短语 <code>conversation search</code>，不是代码标识符 <code>conversation_search</code>。中文改为“对话检索（conversation search）”。</li>
+<li><strong>`app-613-002)：Self-Instruct 示例。</strong> 补回“好问题自然且无法直接从用户 A 的角色画像推断”的说明，并使“不好问题”的判断对象明确指向用户 A 的角色画像。</li>
+<li><strong>`app-613-002)：Pacifica 冲浪示例。</strong> 将“很适合初学者”改为“浪不大，也比较容易应对”，避免增加原文没有明确写出的受众限定。</li>
+<li><strong>`app-614-002)：年份约束。</strong> 将指令准确表达为“假定年份为 2018 年”。</li>
+<li>**<code>app-615-002)：输出占位符。** 原文使用</code>[document text]<code>，此前译文误写为</code>[document_text]`。本轮恢复原始空格，保证 Prompt 输出格式一致。</li>
+<li><strong>`app-612-002)：评审标准。</strong> 将 “concise and short” 处理为“简短、精炼”，避免中文重复。</li>
+</ol>
+<h3>2.4 参考文献</h3>
+<ol>
+<li><strong><code>ref-02</code>：作者姓名。</strong> 根据 PDF 页面，将 <code>George B. Van Den Driessche</code> 修正为原文排版中的 <code>George Bm Van Den Driessche</code>。</li>
+<li><strong><code>ref-29</code>：书目信息漏录。</strong> 补回 PDF 中的 Semantic Scholar URL 和 CorpusID：<code>254877499</code>。</li>
+<li>对 ROUGE、AgentBench、Generative Agents、RAID、ALiBi 和相关工作的中文题名做了学术表达调整；作者、年份、arXiv 编号、会议名称和页码等书目信息继续保留。</li>
+</ol>
+<h2>3. 原论文自身的问题（保留并透明记录）</h2>
+<p>以下内容属于原论文自身的表述问题，不属于译者可以擅自修正的内容：</p>
+<h3>3.1 实验实现细节中的未完句</h3>
+<p>PDF 第 4 页的句子结束于：</p>
+<blockquote>
+<p>to show how the underlying model performance affects MemGPT’s.</p>
+</blockquote>
+<p>该句在所有格 <code>MemGPT’s</code> 后终止，缺少后续成分。译文保留省略号，提示读者原文未完，不推测作者原本想写的名词。</p>
+<h3>3.2 Appendix 6.1.3 中的问题角色方向不一致</h3>
+<p>同一段 Prompt 中：
+- 任务说明要求生成一个由 user A 向 user B 提出的问题；
+- 随后的示例标题却写作 “User B’s question for user A”，示例对话也由 B 向 A 提问。</p>
+<p>这是原文内部的方向不一致。本轮两处均按 PDF 原样翻译，没有替作者统一方向。</p>
+<h3>3.3 Appendix 6.1.5 中的英文语法问题</h3>
+<p>原 Prompt 包含：
+- “whether an LLM correct answered a question”
+- “The questions is provided”
+- “If the LLM response if ...”</p>
+<p>这些是原文中的语法错误。中文按可确定的任务语义翻译；英文原文保持原样，不静默修正。</p>
+<h3>3.4 CSIM 与 SIM 指标标签</h3>
+<p>正文 <code>exp-312-001</code> 使用 “CSIM scores”，而 Table 3 的列名为 SIM-1、SIM-3 和 SIM-H。本轮保留正文的 CSIM 与表格中的 SIM 标签，不将两者擅自统一。该处属于原文术语标记上的不一致，阅读时应以论文表格列名为准理解具体报告的指标。</p>
+<h2>4. 术语统一结果</h2>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>本文统一译法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>virtual context management</td>
+<td>虚拟上下文管理</td>
+</tr>
+<tr>
+<td>virtual memory</td>
+<td>虚拟内存</td>
+</tr>
+<tr>
+<td>memory hierarchy</td>
+<td>分层记忆体系</td>
+</tr>
+<tr>
+<td>main memory</td>
+<td>主存</td>
+</tr>
+<tr>
+<td>main context</td>
+<td>主上下文</td>
+</tr>
+<tr>
+<td>external context</td>
+<td>外部上下文</td>
+</tr>
+<tr>
+<td>working context</td>
+<td>工作上下文</td>
+</tr>
+<tr>
+<td>recall storage</td>
+<td>回忆存储</td>
+</tr>
+<tr>
+<td>archival storage</td>
+<td>归档存储</td>
+</tr>
+<tr>
+<td>memory pressure</td>
+<td>内存压力</td>
+</tr>
+<tr>
+<td>queue eviction</td>
+<td>队列驱逐</td>
+</tr>
+<tr>
+<td>paging</td>
+<td>分页调度 / 分页调入调出</td>
+</tr>
+<tr>
+<td>page fault</td>
+<td>缺页</td>
+</tr>
+<tr>
+<td>function chaining</td>
+<td>函数链式调用</td>
+</tr>
+<tr>
+<td>heartbeat</td>
+<td>heartbeat 机制 / 心跳续推</td>
+</tr>
+<tr>
+<td>agent</td>
+<td>智能体</td>
+</tr>
+<tr>
+<td>engagement</td>
+<td>对话吸引力</td>
+</tr>
+<tr>
+<td>consistency</td>
+<td>一致性</td>
+</tr>
+<tr>
+<td>document QA</td>
+<td>文档问答</td>
+</tr>
+<tr>
+<td>gold answer / gold response</td>
+<td>标准答案 / 标准响应</td>
+</tr>
+<tr>
+<td>LLM judge</td>
+<td>LLM 评审器</td>
+</tr>
+</tbody>
+</table>
+<h2>5. 图表与数据核对</h2>
+<ul>
+<li>Figure 1–8：编号、原图文件、PDF 页码和双语图注已核对。</li>
+<li>Table 1–3：表头、行列结构、模型名称、指标名称、数值和表注已核对。</li>
+<li>Table 1 包含 10 行模型数据；Table 2 包含 6 行方法结果；Table 3 包含 4 行方法结果。</li>
+<li>原图继续使用论文 PDF 中的 Figure 资源，没有重绘或以生成图替代。</li>
+<li>参考文献共 35 条；补齐发现的 URL / CorpusID 漏录。</li>
+</ul>
+<h2>6. 工程校验</h2>
+<ul>
+<li><input type="checkbox" checked disabled class="qa-checkbox">原始 PDF 13 页页面级检查完成。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">131 个 block 完成逐段人工学术审校。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">4 份 JSON 可解析。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">block ID 无重复。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">每个 block 均有页码、英文原文和中文译文；Figure / Table 使用对应 caption / title 字段。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">Table 1–3 的表头与数据行列数一致。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">Figure 1–8 的资源文件存在。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">翻译页引用的 JSON block 路径与资源相对路径已核对。</li>
+<li><input type="checkbox" checked disabled class="qa-checkbox">翻译页、审校报告、metadata 和论文 README 的状态说明已同步。</li>
+</ul>
+<h2>7. 最终状态</h2>
+<ul>
+<li>翻译状态：<code>human_reviewed</code></li>
+<li>审校范围：全文 13 页、131 个内容块。</li>
+<li>原文异常：已在本报告第 3 节记录。</li>
+<li>发布状态：已完成全文审校和静态资源校验；如后续需要对浏览器实际渲染进行验收，应单独记录该项，不将其与本次逐段学术审校混为一谈。</li>
+</ul>
+<p>本报告只记录本次实际检查与修订的范围，不代表对论文实验结果进行了独立复现。</p>
+    </div>
+  </article>
+</main>
+
+</body>
+</html>

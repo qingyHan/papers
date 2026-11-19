@@ -1,0 +1,302 @@
+[
+  {
+    "id": "appendix-b-heading-001",
+    "kind": "heading",
+    "section_id": "appendix-b",
+    "pdf_page": 13,
+    "source": {
+      "language": "en",
+      "text": "B Extended Implementation Details and Experiments"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "附录 B 扩展实现细节与实验"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-b1-heading-001",
+    "kind": "heading",
+    "section_id": "appendix-b1",
+    "pdf_page": 13,
+    "source": {
+      "language": "en",
+      "text": "B.1 Dataset Description"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "B.1 数据集说明"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-b1-p-001",
+    "kind": "paragraph",
+    "section_id": "appendix-b1",
+    "pdf_page": 13,
+    "source": {
+      "language": "en",
+      "text": "LoCoMo is specifically designed to test the limits of LLMs in processing long-term conversational dependencies. The dataset comprises conversation samples ranging from 200 to 400 turns, containing complex temporal shifts and interleaved topics. The evaluation set consists of 1,986 questions categorized into four distinct reasoning types: (1) Multi-Hop Reasoning: Questions requiring the synthesis of information from multiple disjoint turns (e.g., “Based on what X said last week and Y said today...”); (2) Temporal Reasoning: Questions testing the model’s ability to understand event sequencing and absolute timelines (e.g., “Did X happen before Y?”); (3) Open Domain: General knowledge questions grounded in the conversation context; (4) Single Hop: Direct retrieval tasks requiring exact matching of specific facts."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "LoCoMo 专门用于测试 LLM 处理长期对话依赖关系的能力上限。该数据集包含 200 至 400 轮的对话样本，其中存在复杂的时间变化和交错主题。评测集包含 1,986 个问题，分为四种不同的推理类型：（1）多跳推理：需要综合多个彼此分离的对话轮次中的信息（例如：“根据 X 上周所说的内容和 Y 今天所说的内容……”）；（2）时间推理：测试模型理解事件顺序和绝对时间线的能力（例如：“X 是否发生在 Y 之前？”）；（3）开放域：以对话上下文为依据的一般知识问题；（4）单跳：需要精确匹配具体事实的直接检索任务。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-b1-p-002",
+    "kind": "paragraph",
+    "section_id": "appendix-b1",
+    "pdf_page": 13,
+    "source": {
+      "language": "en",
+      "text": "LongMemEval-S benchmark. The defining characteristic of this dataset is its extreme context length, which poses a unique and severe challenge for memory systems. Unlike standard benchmarks, LongMemEval-S requires the system to precisely locate specific answers across various sub-categories (e.g., temporal events, user preferences) within an exceptionally long interaction history. This massive search space significantly escalates the difficulty of retrieval and localization, serving as a rigorous stress test for the system’s precision. We utilized an LLM-as-a-judge protocol (using gpt-4.1-mini) to score the correctness of generated answers against ground-truth references, categorizing responses as either Correct or Wrong based on semantic and temporal alignment. The full evaluation prompt is provided in Appendix A.4."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "LongMemEval-S 基准。该数据集的定义性特征是极长的上下文长度，这给记忆系统带来了独特且严峻的挑战。与标准基准不同，LongMemEval-S 要求系统在极长的交互历史中，跨多个子类别（例如时间事件、用户偏好）精确定位具体答案。庞大的搜索空间显著提高了检索和定位难度，因此它构成了对系统精确性的严格压力测试。我们采用 LLM-as-a-Judge 协议（使用 gpt-4.1-mini），将生成答案与真实参考答案进行比较，并依据语义和时间一致性将回答归类为 Correct 或 Wrong。完整评估提示词见附录 A.4。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-b2-heading-001",
+    "kind": "heading",
+    "section_id": "appendix-b2",
+    "pdf_page": 14,
+    "source": {
+      "language": "en",
+      "text": "B.2 Hyperparameter Configuration"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "B.2 超参数配置"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-b2-p-001",
+    "kind": "paragraph",
+    "section_id": "appendix-b2",
+    "pdf_page": 14,
+    "source": {
+      "language": "en",
+      "text": "Table 7 summarizes the hyperparameters used to obtain the results reported in Section 3. These values were selected to balance memory compactness and retrieval recall, with particular attention to the thresholds governing semantic structured compression and recursive consolidation."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "表 7 汇总了第 3 节实验结果所使用的超参数。这些参数旨在平衡记忆紧凑性与检索召回率，尤其关注控制语义结构化压缩和递归巩固的阈值。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-b3-heading-001",
+    "kind": "heading",
+    "section_id": "appendix-b3",
+    "pdf_page": 14,
+    "source": {
+      "language": "en",
+      "text": "B.3 Hyperparameter Sensitivity Analysis"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "B.3 超参数敏感性分析"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-b3-p-001",
+    "kind": "paragraph",
+    "section_id": "appendix-b3",
+    "pdf_page": 14,
+    "source": {
+      "language": "en",
+      "text": "To assess the effectiveness of semantic structured compression and to motivate the design of adaptive retrieval, we analyze system sensitivity to the number of retrieved memory entries (\\(k\\)). We vary \\(k\\) from 1 to 20 and report the average F1 score on the LoCoMo benchmark using the GPT-4.1-mini backend."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "为评估语义结构化压缩的有效性，并为自适应检索的设计提供依据，我们分析系统对检索记忆条目数量 \\(k\\) 的敏感性。我们将 \\(k\\) 从 1 调整到 20，并使用 GPT-4.1-mini 后端报告 LoCoMo 基准上的平均 F1 分数。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "table-006",
+    "kind": "table",
+    "section_id": "appendix-b3",
+    "pdf_page": 14,
+    "source": {
+      "language": "en",
+      "text": "Table 6. Performance sensitivity to retrieval count (\\(k\\)). SimpleMem demonstrates “Rapid Saturation”, reaching near-optimal performance at \\(k=3\\) (42.85) compared to its peak at \\(k=10\\) (43.45). This validates the high information density of Atomic Entries, showing that huge context windows are often unnecessary for accuracy."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "表 6. 检索数量 \\(k\\) 的性能敏感性。SimpleMem 呈现出“快速饱和”（Rapid Saturation）现象：当 \\(k=3\\) 时性能已接近最优（42.85），而峰值出现在 \\(k=10\\)（43.45）。这验证了原子条目的高信息密度，表明为了获得准确性，通常并不需要巨大的上下文窗口。"
+    },
+    "review_status": "cross_checked",
+    "table": {
+      "headers_source": [
+        "Method",
+        "k=1",
+        "k=3",
+        "k=5",
+        "k=10",
+        "k=20"
+      ],
+      "headers_translation": [
+        "方法",
+        "k=1",
+        "k=3",
+        "k=5",
+        "k=10",
+        "k=20"
+      ],
+      "rows": [
+        [
+          "ReadAgent",
+          "6.12",
+          "8.45",
+          "9.18",
+          "8.92",
+          "8.50"
+        ],
+        [
+          "MemGPT",
+          "18.40",
+          "22.15",
+          "25.59",
+          "24.80",
+          "23.10"
+        ],
+        [
+          "SimpleMem",
+          "35.20",
+          "42.85",
+          "43.24",
+          "43.45",
+          "43.40"
+        ]
+      ],
+      "note": ""
+    }
+  },
+  {
+    "id": "appendix-b3-p-002",
+    "kind": "paragraph",
+    "section_id": "appendix-b3",
+    "pdf_page": 14,
+    "source": {
+      "language": "en",
+      "text": "Table 6 provides two key observations. First, rapid performance saturation is observed at low retrieval depth. SimpleMem achieves strong performance with a single retrieved entry (35.20 F1) and reaches approximately 99% of its peak performance at k=3. This behavior indicates that semantic structured compression produces memory units with high information content, often sufficient to answer a query without aggregating many fragments."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "表 6 提供了两个关键观察。首先，在较低检索深度下，性能迅速趋于饱和。SimpleMem 仅检索一个条目就能取得较强性能（F1 为 35.20），在 (k=3) 时达到峰值性能的约 99%。这一现象表明，语义结构化压缩能够生成信息含量较高的记忆单元，通常无需聚合大量片段即可回答查询。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "appendix-b3-p-003",
+    "kind": "paragraph",
+    "section_id": "appendix-b3",
+    "pdf_page": 14,
+    "source": {
+      "language": "en",
+      "text": "Second, robustness to increased retrieval depth distinguishes SimpleMem from baseline methods. While approaches such as MemGPT experience performance degradation at larger k, SimpleMem maintains stable accuracy even when retrieving up to 20 entries. This robustness enables adaptive retrieval to safely expand context for complex reasoning tasks without introducing excessive irrelevant information."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "其次，面对更高检索深度时的鲁棒性使 SimpleMem 区别于基线方法。当检索数量 (k) 较大时，MemGPT 等方法的性能会下降，而 SimpleMem 即使检索多达 20 个条目，仍能保持稳定准确率。这种鲁棒性使自适应检索能够在复杂推理任务中安全地扩展上下文，而不会引入过多无关信息。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "table-007",
+    "kind": "table",
+    "section_id": "appendix-b2",
+    "pdf_page": 14,
+    "source": {
+      "language": "en",
+      "text": "Table 7. Detailed hyperparameter configuration for SimpleMem. The system employs adaptive thresholds to balance memory compactness and retrieval effectiveness."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "表 7. SimpleMem 的详细超参数配置。系统采用自适应阈值，以平衡记忆紧凑性与检索效果。"
+    },
+    "review_status": "cross_checked",
+    "table": {
+      "headers_source": [
+        "Module",
+        "Parameter",
+        "Value / Description"
+      ],
+      "headers_translation": [
+        "模块",
+        "参数",
+        "取值 / 描述"
+      ],
+      "rows": [
+        [
+          "Stage 1: Semantic Structured Compression",
+          "Window Size (W)",
+          "20 turns"
+        ],
+        [
+          "Stage 1: Semantic Structured Compression",
+          "Sliding Stride",
+          "5 turns (25% overlap)"
+        ],
+        [
+          "Stage 1: Semantic Structured Compression",
+          "Model Backend",
+          "gpt-4.1-mini (temperature = 0.0)"
+        ],
+        [
+          "Stage 1: Semantic Structured Compression",
+          "Output Constraint",
+          "Strict JSON schema enforced"
+        ],
+        [
+          "Stage 2: Online Semantic Synthesis",
+          "Embedding Model",
+          "Qwen3-embedding-0.6b (1024 dimensions)"
+        ],
+        [
+          "Stage 2: Online Semantic Synthesis",
+          "Vector Database",
+          "LanceDB (v0.4.5) with IVF-PQ indexing"
+        ],
+        [
+          "Stage 2: Online Semantic Synthesis",
+          "Stored Metadata",
+          "timestamp, entities, topic, salience"
+        ],
+        [
+          "Stage 3: Intent-Aware Retrieval Planning",
+          "Query Complexity Estimator",
+          "gpt-4.1-mini"
+        ],
+        [
+          "Stage 3: Intent-Aware Retrieval Planning",
+          "Retrieval Range",
+          "[3, 20]"
+        ],
+        [
+          "Stage 3: Intent-Aware Retrieval Planning",
+          "Minimum Depth",
+          "1"
+        ],
+        [
+          "Stage 3: Intent-Aware Retrieval Planning",
+          "Maximum Depth",
+          "20"
+        ],
+        [
+          "Stage 3: Intent-Aware Retrieval Planning",
+          "Re-ranking",
+          "Disabled (multi-view score fusion applied directly)"
+        ]
+      ],
+      "note": "原文将 Stage 2 标为 Online Semantic Synthesis，但 B.2 正文使用了“recursive consolidation”；另有 Retrieval Range [3, 20] 与 Minimum Depth 1 的参数口径差异，均按原文保留并在审校报告中说明。"
+    }
+  }
+]

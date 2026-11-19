@@ -1,0 +1,150 @@
+{
+  "source": "arXiv:2502.12110v11",
+  "source_date": "2025-10-08",
+  "source_pdf": "papers\\a-mem-2502.12110\\source\\original.pdf",
+  "source_pdf_sha256": "fec32b521c4a1f793442bf1aeb26139c583078350d1cd4ab8f4eccc54a0694f0",
+  "extraction": "PyMuPDF page-region rasterization at the requested DPI; figure artwork is taken directly from the locked PDF without redraw; captions are rendered separately as bilingual text",
+  "includes_original_caption": false,
+  "figures": [
+    {
+      "number": 1,
+      "pdf_page_index": 1,
+      "printed_page": 2,
+      "caption": "Figure 1:",
+      "filename": "figure-01-complete-p2.png",
+      "description": "Traditional and agentic memory systems with subfigure labels",
+      "file": "figure-01-complete-p2.png",
+      "page_rect_points": [
+        0.0,
+        0.0,
+        612.0,
+        792.0
+      ],
+      "caption_rect_points": [
+        108.0,
+        138.5350341796875,
+        143.58767700195312,
+        147.58621215820312
+      ],
+      "clip_rect_points": [
+        95.0,
+        42.0,
+        515.0,
+        138.3350341796875
+      ],
+      "dpi": 300,
+      "pixel_size": [
+        1751,
+        402
+      ],
+      "format": "PNG",
+      "sha256": "40afb3cfc3be57a8c0fbaf4861092a6792ffe4b7c5a26fdceddf2c94d451acb6",
+      "provenance": "Direct crop/rasterization from the locked source PDF; figure artwork only, with original caption retained separately in bilingual HTML."
+    },
+    {
+      "number": 3,
+      "pdf_page_index": 7,
+      "printed_page": 8,
+      "caption": "Figure 3:",
+      "filename": "figure-03-retrieval-k-sweep-p8.png",
+      "description": "Retrieval parameter k across five task categories",
+      "file": "figure-03-retrieval-k-sweep-p8.png",
+      "page_rect_points": [
+        0.0,
+        0.0,
+        612.0,
+        792.0
+      ],
+      "caption_rect_points": [
+        108.0,
+        236.61532592773438,
+        142.35711669921875,
+        245.50067138671875
+      ],
+      "clip_rect_points": [
+        42.0,
+        32.0,
+        570.0,
+        236.4153259277344
+      ],
+      "dpi": 300,
+      "pixel_size": [
+        2200,
+        853
+      ],
+      "format": "PNG",
+      "sha256": "b7bda50e574d732d1de558cc6f19ad18ae0b6b4867b60f20a156f4033992160c",
+      "provenance": "Direct crop/rasterization from the locked source PDF; figure artwork only, with original caption retained separately in bilingual HTML."
+    },
+    {
+      "number": 4,
+      "pdf_page_index": 8,
+      "printed_page": 9,
+      "caption": "Figure 4:",
+      "filename": "figure-04-tsne-dialogues-1-2-p9.png",
+      "description": "t-SNE memory embeddings for Dialogues 1 and 2",
+      "file": "figure-04-tsne-dialogues-1-2-p9.png",
+      "page_rect_points": [
+        0.0,
+        0.0,
+        612.0,
+        792.0
+      ],
+      "caption_rect_points": [
+        108.0,
+        222.34661865234375,
+        143.22158813476562,
+        231.34881591796875
+      ],
+      "clip_rect_points": [
+        42.0,
+        32.0,
+        570.0,
+        222.14661865234376
+      ],
+      "dpi": 300,
+      "pixel_size": [
+        2200,
+        793
+      ],
+      "format": "PNG",
+      "sha256": "73d3e83e15b18cd2e15d1d5feec3f2c23eb6698ed0f9c12d975fe781add6929d",
+      "provenance": "Direct crop/rasterization from the locked source PDF; figure artwork only, with original caption retained separately in bilingual HTML."
+    },
+    {
+      "number": 5,
+      "pdf_page_index": 17,
+      "printed_page": 18,
+      "caption": "Figure 5:",
+      "filename": "figure-05-tsne-dialogues-3-10-p18.png",
+      "description": "t-SNE memory embeddings for Dialogues 3 through 10",
+      "file": "figure-05-tsne-dialogues-3-10-p18.png",
+      "page_rect_points": [
+        0.0,
+        0.0,
+        612.0,
+        792.0
+      ],
+      "caption_rect_points": [
+        108.0,
+        494.0366516113281,
+        143.22158813476562,
+        503.0388488769531
+      ],
+      "clip_rect_points": [
+        42.0,
+        32.0,
+        570.0,
+        493.83665161132814
+      ],
+      "dpi": 300,
+      "pixel_size": [
+        2200,
+        1925
+      ],
+      "format": "PNG",
+      "sha256": "b4bb3b413a5ffc61fade91f822d46bca0617e4c389f2be825987710d6e4c6d4d",
+      "provenance": "Direct crop/rasterization from the locked source PDF; figure artwork only, with original caption retained separately in bilingual HTML."
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "paper_id": "memgpt-2310.08560",
+  "sections": [
+    {
+      "id": "architecture",
+      "title_en": "2 MemGPT (MemoryGPT)",
+      "title_zh": "2 MemGPT（MemoryGPT）",
+      "pdf_pages": "2–4",
+      "blocks": [
+        {
+          "id": "arch-001",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "MemGPT’s OS-inspired multi-level memory architecture delineates between two primary memory types: main context (analogous to main memory/physical memory/RAM) and external context (analogous to disk memory/disk storage). Main context consists of the LLM prompt tokens—anything in main context is considered in-context and can be accessed by the LLM processor during inference. External context refers to any information that is held outside of the LLM’s fixed context window. This out-of-context data must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference. MemGPT provides function calls that allow the LLM processor to manage its own memory without any user intervention.",
+          "zh": "MemGPT 受操作系统启发的多级记忆架构区分了两种主要记忆类型：**主上下文**（main context，类比主存／物理内存／RAM）和**外部上下文**（external context，类比磁盘内存／磁盘存储）。主上下文由 LLM 的提示词 token 组成——凡是位于主上下文中的信息，都被视为处于上下文之内，并可在推理期间由 LLM 处理器访问。外部上下文则指保存在 LLM 固定上下文窗口之外的任何信息。为了让 LLM 处理器在推理时使用这些上下文之外的数据，必须先将其显式移动到主上下文中。MemGPT 提供函数调用，使 LLM 处理器无需用户干预即可管理自身记忆。"
+        },
+        {
+          "id": "arch-h-21",
+          "kind": "heading",
+          "level": 3,
+          "en": "2.1 Main context (prompt tokens)",
+          "zh": "2.1 主上下文（提示词 token）",
+          "pdf_page": "2–4"
+        },
+        {
+          "id": "arch-21-001",
+          "kind": "paragraph",
+          "pdf_page": "2–3",
+          "en": "The prompt tokens in MemGPT are split into three contiguous sections: the system instructions, working context, and FIFO Queue. The system instructions are read-only (static) and contain information on the MemGPT control flow, the intended usage of the different memory levels, and instructions on how to use the MemGPT functions (e.g. how to retrieve out-of-context data). Working context is a fixed-size read/write block of unstructured text, writeable only via MemGPT function calls.",
+          "zh": "MemGPT 中的提示词 token 被划分为三个连续部分：系统指令（system instructions）、工作上下文（working context）和 FIFO 队列（FIFO Queue）。系统指令是只读的（静态内容），其中包含 MemGPT 的控制流信息、不同记忆层级的预期用途，以及如何使用 MemGPT 函数的说明（例如如何检索上下文之外的数据）。工作上下文是一个固定大小、可读写的非结构化文本块，但只能通过 MemGPT 函数调用进行写入。"
+        },
+        {
+          "id": "arch-21-002",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "In conversational settings, working context is intended to be used to store key facts, preferences, and other important information about the user and the persona the agent is adopting, allowing it to converse fluently with the user. The FIFO queue stores a rolling history of messages, including messages between the agent and user, as well as system messages (e.g. memory warnings) and function call inputs and outputs. The first index in the FIFO queue stores a system message containing a recursive summary of messages that have been evicted from the queue.",
+          "zh": "在对话场景中，工作上下文用于存储有关用户以及智能体所采用角色的关键事实、偏好和其他重要信息，使智能体能够与用户流畅交流。FIFO 队列保存滚动更新的消息历史，其中既包括智能体与用户之间的消息，也包括系统消息（例如记忆告警）以及函数调用的输入和输出。FIFO 队列的第一个位置存放一条系统消息，其中包含对已从队列中驱逐的消息进行递归汇总后得到的摘要。"
+        },
+        {
+          "id": "arch-h-22",
+          "kind": "heading",
+          "level": 3,
+          "en": "2.2 Queue Manager",
+          "zh": "2.2 队列管理器",
+          "pdf_page": "2–4"
+        },
+        {
+          "id": "arch-22-001",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "The queue manager manages messages in recall storage and the FIFO queue. When a new message is received by the system, the queue manager appends the incoming messages to the FIFO queue, concatenates the prompt tokens and triggers the LLM inference to generate LLM output (the completion tokens). The queue manager writes both the incoming message and the generated LLM output to recall storage (the MemGPT message database). When messages in recall storage are retrieved via a MemGPT function call, the queue manager appends them to the back of the queue to reinsert them into the LLM’s context window.",
+          "zh": "队列管理器负责管理回忆存储（recall storage）和 FIFO 队列中的消息。当系统收到一条新消息时，队列管理器会将收到的消息追加到 FIFO 队列，拼接提示词 token，并触发 LLM 推理以生成模型输出（completion token）。队列管理器会将收到的消息和生成的 LLM 输出都写入回忆存储（即 MemGPT 消息数据库）。当通过 MemGPT 函数调用从回忆存储中检索消息时，队列管理器会将这些消息追加到队列末尾，从而把它们重新放入 LLM 的上下文窗口。"
+        },
+        {
+          "id": "arch-22-002",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "The queue manager is also responsible for controlling context overflow via a queue eviction policy. When the prompt tokens exceed the ‘warning token count’ of the underlying LLM’s context window (e.g. 70% of the context window), the queue manager inserts a system message into the queue warning the LLM of an impending queue eviction (a ‘memory pressure’ warning) to allow the LLM to use MemGPT functions to store important information contained in the FIFO queue to working context or archival storage (a read/write database storing arbitrary length text objects).",
+          "zh": "队列管理器还负责通过队列驱逐策略控制上下文溢出。当提示词 token 数量超过底层 LLM 上下文窗口的“告警 token 阈值”（warning token count，例如上下文窗口容量的 70%）时，队列管理器会向队列插入一条系统消息，提醒 LLM 即将发生队列驱逐（即“内存压力”告警）。这样，LLM 就可以调用 MemGPT 函数，将 FIFO 队列中包含的重要信息保存到工作上下文或归档存储（archival storage）中；归档存储是一个可读写的数据库，能够保存任意长度的文本对象。"
+        },
+        {
+          "id": "arch-22-003",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "When the prompt tokens exceed the ‘flush token count’ (e.g. 100% of the context window), the queue manager flushes the queue to free up space in the context window: the queue manager evicts a specific count of messages (e.g. 50% of the context window), generates a new recursive summary using the existing recursive summary and evicted messages. Once the queue is flushed, the evicted messages are no longer in-context and immediately viewable to the LLM, however they are stored indefinitely in recall storage and readable via MemGPT function calls.",
+          "zh": "当提示词 token 数量超过“清空 token 阈值”（flush token count，例如达到上下文窗口容量的 100%）时，队列管理器会清空队列以释放上下文窗口空间：它会驱逐指定数量的消息（例如相当于上下文窗口容量 50% 的消息），并利用已有的递归摘要与本次被驱逐的消息生成新的递归摘要。队列清空后，被驱逐的消息不再位于上下文之内，LLM 也无法立即直接查看它们；不过，这些消息会无限期保存在回忆存储中，并可通过 MemGPT 函数调用读取。"
+        },
+        {
+          "id": "arch-h-23",
+          "kind": "heading",
+          "level": 3,
+          "en": "2.3 Function executor (handling of completion tokens)",
+          "zh": "2.3 函数执行器（处理 completion token）",
+          "pdf_page": "2–4"
+        },
+        {
+          "id": "arch-23-001",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "MemGPT orchestrates data movement between main context and external context via function calls that are generated by the LLM processor. Memory edits and retrieval are entirely self-directed: the LLM autonomously updates and searches through its own memory based on the current context. For instance, it can decide when to move items between contexts (e.g. when the conversation history is becoming too long, as shown in Figure 1) and modify its main context to better reflect its evolving understanding of its current objectives and responsibilities (as shown in Figure 3). We implement self-directed editing and retrieval by providing explicit instructions within the system instructions that guide the LLM on how to interact with the MemGPT memory systems. These instructions comprise two main components: (1) a detailed description of the memory hierarchy and their respective utilities, and (2) a function schema (complete with their natural language descriptions) that the system can call to access or modify its memory.",
+          "zh": "MemGPT 通过 LLM 处理器生成的函数调用，在主上下文与外部上下文之间协调数据移动。记忆编辑和检索完全由模型自主决定：LLM 根据当前上下文自主更新和搜索自身记忆。例如，当对话历史变得过长时（如 Figure 1 所示），它可以决定何时在不同上下文之间移动条目；它也可以修改主上下文，使其更好地反映自己对当前目标和职责不断变化的理解（如 Figure 3 所示）。我们通过在系统指令中提供明确说明来实现自主编辑和检索，这些说明会指导 LLM 如何与 MemGPT 记忆系统交互。指令包含两个主要部分：（1）对记忆层级及各层用途的详细描述；（2）系统可调用以访问或修改记忆的函数模式（function schema），其中还包含相应的自然语言描述。"
+        },
+        {
+          "id": "arch-23-002",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "During each inference cycle, the LLM processor takes main context (concatenated into a single string) as input, and generates an output string. This output string is parsed by MemGPT to ensure correctness, and if the parser validates the function arguments the function is executed. The results, including any runtime errors that occur (e.g. trying to add to main context when it is already at maximum capacity), are then fed back to the processor by MemGPT. This feedback loop enables the system to learn from its actions and adjust its behavior accordingly.",
+          "zh": "在每个推理周期中，LLM 处理器接收主上下文（拼接成一个字符串）作为输入，并生成一个输出字符串。MemGPT 会解析该输出字符串以确保其格式正确；如果解析器验证函数参数有效，就会执行相应函数。随后，MemGPT 会将执行结果（包括可能发生的运行时错误，例如在主上下文已达到最大容量时仍尝试向其中添加内容）反馈给处理器。这一反馈循环使系统能够从自身操作结果中获取信息，并据此调整行为。"
+        },
+        {
+          "id": "arch-23-003",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "Awareness of context limits is a key aspect in making the self-editing mechanism work effectively. To this end, MemGPT prompts the processor with warnings regarding token limitations to guide its memory management decisions. Additionally, our memory retrieval mechanisms are designed to be cognizant of these token constraints and implement pagination to prevent retrieval calls from overflowing the context window.",
+          "zh": "对上下文容量限制保持明确感知，是自主编辑机制有效运行的关键。为此，MemGPT 会向处理器发送有关 token 限制的告警，以指导其记忆管理决策。此外，我们设计的记忆检索机制也会考虑这些 token 约束，并采用分页机制，防止检索调用导致上下文窗口溢出。"
+        },
+        {
+          "id": "arch-fig-03",
+          "kind": "figure",
+          "pdf_page": "3",
+          "number": 3,
+          "src": "../assets/figures/figure_03_page_3.png",
+          "caption_en": "In MemGPT, a fixed-context LLM processor is augmented with a hierarchical memory system and functions that let it manage its own memory. The LLM’s prompt tokens (inputs), or main context, consist of the system instructions, working context, and a FIFO queue. The LLM completion tokens (outputs) are interpreted as function calls by the function executor. MemGPT uses functions to move data between main context and external context (the archival and recall storage databases). The LLM can request immediate follow-up LLM inference to chain function calls together by generating a special keyword argument (request_heartbeat=true) in its output; function chaining is what allows MemGPT to perform multi-step retrieval to answer user queries.",
+          "caption_zh": "在 MemGPT 中，固定上下文 LLM 处理器被扩展了一个分层记忆系统，以及一组允许其管理自身记忆的函数。LLM 的提示词 token（输入），即主上下文，由系统指令、工作上下文和 FIFO 队列组成。LLM 的 completion token（输出）会被函数执行器解释为函数调用。MemGPT 使用函数在主上下文与外部上下文（归档存储和回忆存储数据库）之间移动数据。LLM 可以在输出中生成特殊关键字参数（request_heartbeat=true），请求立即启动后续 LLM 推理，从而将多个函数调用串联起来；正是这种函数链式调用，使 MemGPT 能够执行多步检索来回答用户问题。",
+          "zh": "在 MemGPT 中，固定上下文 LLM 处理器配备了一个分层记忆系统，以及一组允许其管理自身记忆的函数。LLM 的提示词 token（输入），即主上下文，由系统指令、工作上下文和 FIFO 队列组成。LLM 的补全 token（输出）会被函数执行器解释为函数调用。MemGPT 使用函数在主上下文与外部上下文（归档存储和回忆存储数据库）之间移动数据。LLM 可以在输出中生成特殊关键字参数（request_heartbeat=true），请求立即启动后续 LLM 推理，从而将多个函数调用串联起来；正是这种函数链式调用，使 MemGPT 能够执行多步检索来回答用户问题。"
+        },
+        {
+          "id": "arch-table-01",
+          "kind": "table",
+          "pdf_page": "4",
+          "title_en": "Table 1. Comparing context lengths of commonly used models and LLM APIs (data collected 1/2024). Approximate message count assumes a preprompt of 1k tokens and an average message size of about 50 tokens (about 250 characters). ‘Open’ means open-source or open-weights (versus only available behind an API).",
+          "title_zh": "表 1. 常用模型和 LLM API 的上下文长度比较（数据采集于 2024 年 1 月）。消息数量为近似值，假设预提示词为 1k token，平均每条消息约 50 token（约 250 个字符）。“Open”表示开源或开放权重（相对于只能通过 API 使用）。",
+          "headers_en": [
+            "Model / API name",
+            "Open?",
+            "Tokens",
+            "Approx. messages"
+          ],
+          "headers_zh": [
+            "模型／API 名称",
+            "是否开放",
+            "Token 数",
+            "近似消息数"
+          ],
+          "rows": [
+            [
+              "Llama (1)",
+              "✓",
+              "2k",
+              "20"
+            ],
+            [
+              "Llama 2",
+              "✓",
+              "4k",
+              "60"
+            ],
+            [
+              "GPT-3.5 Turbo (release)",
+              "✗",
+              "4k",
+              "60"
+            ],
+            [
+              "Mistral 7B",
+              "✓",
+              "8k",
+              "140"
+            ],
+            [
+              "GPT-4 (release)",
+              "✗",
+              "8k",
+              "140"
+            ],
+            [
+              "GPT-3.5 Turbo",
+              "✗",
+              "16k",
+              "300"
+            ],
+            [
+              "GPT-4",
+              "✗",
+              "32k",
+              "≈600"
+            ],
+            [
+              "Claude 2",
+              "✗",
+              "100k",
+              "≈2000"
+            ],
+            [
+              "GPT-4 Turbo",
+              "✗",
+              "128k",
+              "≈2600"
+            ],
+            [
+              "Yi-34B-200k",
+              "✓",
+              "200k",
+              "≈4000"
+            ]
+          ]
+        },
+        {
+          "id": "arch-h-24",
+          "kind": "heading",
+          "level": 3,
+          "en": "2.4 Control flow and function chaining",
+          "zh": "2.4 控制流与函数链式调用",
+          "pdf_page": "2–4"
+        },
+        {
+          "id": "arch-24-001",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "In MemGPT, events trigger LLM inference: events are generalized inputs to MemGPT and can consist of user messages (in chat applications), system messages (e.g. main context capacity warnings), user interactions (e.g. an alert that a user just logged in, or an alert that they finished uploading a document), and timed events that are run on a regular schedule (allowing MemGPT to run ‘unprompted’ without user intervention). MemGPT processes events with a parser to convert them into plain text messages that can be appended to main context and eventually be fed as input into the LLM processor.",
+          "zh": "在 MemGPT 中，事件会触发 LLM 推理。事件是输入 MemGPT 的通用化输入，可以包括用户消息（例如聊天应用中的消息）、系统消息（例如主上下文容量告警）、用户交互事件（例如用户刚刚登录的通知，或用户完成文档上传的通知），以及按固定时间表运行的定时事件（这使 MemGPT 无需用户干预也能“主动触发”运行）。MemGPT 使用解析器处理这些事件，将其转换为纯文本消息；这些消息随后可以追加到主上下文中，并最终作为输入提供给 LLM 处理器。"
+        },
+        {
+          "id": "arch-24-002",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "Many practical tasks require calling multiple functions in sequence, for example, navigating through multiple pages of results from a single query or collating data from different documents in main context from separate queries. Function chaining allows MemGPT to execute multiple function calls sequentially before returning control to the user. In MemGPT, functions can be called with a special flag that requests control be immediately returned to the processor after the requested function completes execution. If this flag is present, MemGPT will add the function output to main context and continue processor execution. If this flag is not present (a yield), MemGPT will not run the LLM processor until the next external event trigger (e.g. a user message or scheduled interrupt).",
+          "zh": "许多实际任务都需要按顺序调用多个函数，例如浏览单次查询结果的多个页面，或通过多次独立查询，将不同文档中的数据汇总到主上下文中。函数链式调用使 MemGPT 能够在将控制权交还给用户之前，连续执行多个函数调用。在 MemGPT 中，可以通过一个特殊标志调用函数，要求所请求的函数执行完成后立即将控制权返回给处理器。如果存在该标志，MemGPT 就会把函数输出添加到主上下文，并继续执行处理器。如果不存在该标志（即执行 yield），MemGPT 则不会运行 LLM 处理器，而是等待下一个外部事件触发（例如用户消息或定时中断）。"
+        },
+        {
+          "id": "arch-fig-04",
+          "kind": "figure",
+          "pdf_page": "4",
+          "number": 4,
+          "src": "../assets/figures/figure_04_page_4.png",
+          "caption_en": "An example conversation snippet where MemGPT (left) updates stored information. Here the information is stored in working context memory (located within the prompt tokens).",
+          "caption_zh": "一个 MemGPT（左侧）更新已存储信息的对话片段示例。此处的信息存储在工作上下文记忆中（该记忆位于提示词 token 内）。",
+          "zh": "一个 MemGPT（左侧）更新已存储信息的对话片段示例。此处的信息存储在工作上下文中（该区域位于提示词 token 内）。"
+        }
+      ]
+    }
+  ]
+}

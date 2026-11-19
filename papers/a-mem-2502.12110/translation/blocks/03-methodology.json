@@ -1,0 +1,596 @@
+{
+  "paper_id": "a-mem-2502.12110",
+  "version": "2502.12110v11",
+  "blocks": [
+    {
+      "id": "sec-3-h-001",
+      "kind": "h",
+      "section_id": "methodology",
+      "pdf_page": 3,
+      "source": {
+        "language": "en",
+        "text": "3 Methodolodgy"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "3 方法论"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-p-001",
+      "kind": "p",
+      "section_id": "methodology",
+      "pdf_page": 3,
+      "source": {
+        "language": "en",
+        "text": "Our proposed agentic memory system draws inspiration from the Zettelkasten method, implementing a dynamic and self-evolving memory system that enables LLM agents to maintain long-term memory without predetermined operations. The system’s design emphasizes atomic note-taking, flexible linking mechanisms, and continuous evolution of knowledge structures."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "我们提出的智能体式记忆系统受到卡片盒笔记法（Zettelkasten）的启发，构建了一种动态且能够自我演化的记忆系统，使 LLM 智能体无需预先设定操作即可维持长期记忆。该系统的设计强调原子化笔记记录、灵活的链接机制，以及知识结构的持续演化。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-fig-002",
+      "kind": "fig",
+      "section_id": "methodology",
+      "pdf_page": 3,
+      "source": {
+        "language": "en",
+        "text": "Figure 2: Our A-MEM architecture comprises three integral parts in memory storage. During note construction, the system processes new interaction memories and stores them as notes with multiple attributes. The link generation process first retrieves the most relevant historical memories and then employs an LLM to determine whether connections should be established between them. The concept of a ’box’ describes that related memories become interconnected through their similar contextual descriptions, analogous to the Zettelkasten method. However, our approach allows individual memories to exist simultaneously within multiple different boxes. During the memory retrieval stage, we extract query embeddings using a text encoding model and search the memory database for relevant matches. When related memory is retrieved, similar memories that are linked within the same box are also automatically accessed."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "图 2：我们的 A-Mem 架构在记忆存储中包含三个核心组成部分。在笔记构建阶段，系统处理新的交互记忆，并将其作为包含多个属性的笔记进行存储。链接生成过程首先检索最相关的历史记忆，然后利用 LLM 判断是否应在这些记忆之间建立连接。 “记忆盒（box）”这一概念描述了相关记忆如何通过相似的上下文描述相互连接，这与卡片盒笔记法（Zettelkasten）的思想类似。不过，我们的方法允许单条记忆同时存在于多个不同的记忆盒中。在记忆检索阶段，我们使用文本编码模型提取查询的嵌入向量，并在记忆数据库中搜索相关匹配项。当某条关联记忆被检索出来时，与其链接在同一记忆盒中的相似记忆也会被自动访问。"
+      },
+      "asset_refs": [
+        "assets/figures/figure-02-framework.jpg"
+      ],
+      "review_status": "cross_checked",
+      "review_note": "Figure 2 的完整原始图注（含 box 概念说明与 memory retrieval 说明）已合并为单一 Figure block；已对照锁定 PDF 第 3 页核对图注和图内标签。"
+    },
+    {
+      "id": "sec-3-1-h-001",
+      "kind": "h",
+      "section_id": "note_construction",
+      "pdf_page": 3,
+      "source": {
+        "language": "en",
+        "text": "3.1 Note Construction"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "3.1 笔记构建"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-1-p-001",
+      "kind": "p",
+      "section_id": "note_construction",
+      "pdf_page": 3,
+      "source": {
+        "language": "en",
+        "text": "Building upon the Zettelkasten method’s principles of atomic note-taking and flexible organization, we introduce an LLM-driven approach to memory note construction. When an agent interacts with its environment, we construct structured memory notes that capture both explicit information and LLM-generated contextual understanding. Each memory note m_i in our collection M={m_1,m_2,...,m_N} is represented as:"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "基于卡片盒笔记法（Zettelkasten）关于原子化笔记记录和灵活组织的原则，我们提出了一种由 LLM 驱动的记忆笔记构建方法。当智能体与其环境进行交互时，我们会构建结构化的记忆笔记，以同时捕获显式信息和由 LLM 生成的上下文理解。我们记忆集合 M={m_1,m_2,...,m_N} 中的每条记忆笔记 m_i 表示为："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-eq-001",
+      "kind": "eq",
+      "section_id": "note_construction",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "m_i = {c_i, t_i, K_i, G_i, X_i, e_i, L_i}  (1)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "m_i = {c_i, t_i, K_i, G_i, X_i, e_i, L_i}  (1)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。",
+      "math_latex": "m_i=\\{c_i,t_i,K_i,G_i,X_i,e_i,L_i\\}\\tag{1}"
+    },
+    {
+      "id": "sec-3-1-p-002",
+      "kind": "p",
+      "section_id": "note_construction",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "where c_i represents the original interaction content, t_i is the timestamp of the interaction, K_i denotes LLM-generated keywords that capture key concepts, G_i contains LLM-generated tags for categorization, X_i represents the LLM-generated contextual description that provides rich semantic understanding, and L_i maintains the set of linked memories that share semantic relationships."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "其中，c_i 表示原始交互内容，t_i 表示该次交互的时间戳，K_i 表示由 LLM 生成、用于捕获关键概念的关键词，G_i 包含由 LLM 生成、用于分类的标签，X_i 表示由 LLM 生成、能够提供丰富语义理解的上下文描述，而 L_i 则维护具有语义关系的已链接记忆集合。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-1-p-003",
+      "kind": "p",
+      "section_id": "note_construction",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "To enrich each memory note with meaningful context beyond its basic content and timestamp, we leverage an LLM to analyze the interaction and generate these semantic components. The note construction process involves prompting the LLM with carefully designed templates P_s1:"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "为了使每条记忆笔记获得超出其基本内容和时间戳的、有意义的上下文信息，我们利用 LLM 分析交互内容并生成这些语义组成部分。笔记构建过程会使用经过精心设计的模板 P_s1 对 LLM 进行提示："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-eq-002",
+      "kind": "eq",
+      "section_id": "note_construction",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "K_i, G_i, X_i ← LLM(c_i || t_i || P_s1)  (2)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "K_i, G_i, X_i ← LLM(c_i || t_i || P_s1)  (2)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。",
+      "math_latex": "K_i,G_i,X_i\\leftarrow\\mathrm{LLM}\\!\\left(c_i\\parallel t_i\\parallel P_{s1}\\right)\\tag{2}"
+    },
+    {
+      "id": "sec-3-1-p-004",
+      "kind": "p",
+      "section_id": "note_construction",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "Following the Zettelkasten principle of atomicity, each note captures a single, self-contained unit of knowledge. To enable efficient retrieval and linking, we compute a dense vector representation via a text encoder [27] that encapsulates all textual components of the note:"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "遵循卡片盒笔记法（Zettelkasten）的原子性原则，每条笔记都捕获一个独立且自成一体的知识单元。为了实现高效的检索和链接，我们通过文本编码器 [27] 计算稠密向量表示，以封装该笔记的全部文本组成部分："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-eq-003",
+      "kind": "eq",
+      "section_id": "note_construction",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "e_i = f_enc[concat(c_i, K_i, G_i, X_i)]  (3)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "e_i = f_enc[concat(c_i, K_i, G_i, X_i)]  (3)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。",
+      "math_latex": "e_i=f_{\\mathrm{enc}}\\!\\left[\\operatorname{concat}(c_i,K_i,G_i,X_i)\\right]\\tag{3}"
+    },
+    {
+      "id": "sec-3-1-p-005",
+      "kind": "p",
+      "section_id": "note_construction",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "By using LLMs to generate enriched components, we enable autonomous extraction of implicit knowledge from raw interactions. The multi-faceted note structure (K_i, G_i, X_i) creates rich representations that capture different aspects of the memory, facilitating nuanced organization and retrieval. Additionally, the combination of LLM-generated semantic components with dense vector representations provides both context and computationally efficient similarity matching."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "通过使用 LLM 生成增强后的组成部分，我们能够从原始交互中自主提取隐含知识。多维度的笔记结构 (K_i, G_i, X_i) 构建了丰富的表示，能够捕获记忆的不同方面，从而支持更细致的组织和检索。此外，将 LLM 生成的语义组成部分与稠密向量表示相结合，既提供了上下文信息，也实现了计算效率较高的相似度匹配。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-2-h-001",
+      "kind": "h",
+      "section_id": "link_generation",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "3.2 Link Generation"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "3.2 链接生成"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-2-p-001",
+      "kind": "p",
+      "section_id": "link_generation",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "Our system implements an autonomous link generation mechanism that enables new memory notes to form meaningful connections without predefined rules. When the constrctd memory note m_n is added to the system, we first leverage its semantic embedding for similarity-based retrieval. For each existing memory note m_j in M, we compute a similarity score:"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "我们的系统实现了一种自主链接生成机制，使新的记忆笔记能够在没有预定义规则的情况下形成有意义的连接。当构建完成的记忆笔记 m_n 被添加到系统时，我们首先利用其语义嵌入进行基于相似度的检索。对于集合 M 中的每一条已有记忆笔记 m_j，我们计算其相似度分数："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-eq-004",
+      "kind": "eq",
+      "section_id": "link_generation",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "s_{n,j} = (e_n · e_j) / (|e_n||e_j|)  (4)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "s_{n,j} = (e_n · e_j) / (|e_n||e_j|)  (4)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。",
+      "math_latex": "s_{n,j}=\\frac{e_n\\cdot e_j}{|e_n|\\,|e_j|}\\tag{4}"
+    },
+    {
+      "id": "sec-3-2-p-002",
+      "kind": "p",
+      "section_id": "link_generation",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "The system then identifies the top-k most relevant memories:"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "随后，系统识别出最相关的 Top-k 条记忆："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-eq-005",
+      "kind": "eq",
+      "section_id": "link_generation",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "M_near^n = {m_j | rank(s_{n,j}) ≤ k, m_j ∈ M}  (5)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "M_near^n = {m_j | rank(s_{n,j}) ≤ k, m_j ∈ M}  (5)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。",
+      "math_latex": "M_{\\mathrm{near}}^{n}=\\{m_j\\mid \\operatorname{rank}(s_{n,j})\\leq k,\\ m_j\\in M\\}\\tag{5}"
+    },
+    {
+      "id": "sec-3-2-p-003",
+      "kind": "p",
+      "section_id": "link_generation",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "Based on these candidate nearest memories, we prompt the LLM to analyze potential connections based on their potential common attributes. Formally, the link set of memory m_n update like:"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "基于这些候选最近邻记忆，我们向 LLM 提供提示，使其分析这些记忆之间可能存在的连接，重点考察它们可能具有的共同属性。形式化地，记忆 m_n 的链接集合更新如下："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-eq-006",
+      "kind": "eq",
+      "section_id": "link_generation",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "L_i ← LLM(m_n || M_near^n || P_s2)  (6)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "L_i ← LLM(m_n || M_near^n || P_s2)  (6)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。",
+      "math_latex": "L_i\\leftarrow\\mathrm{LLM}\\!\\left(m_n\\parallel M_{\\mathrm{near}}^{n}\\parallel P_{s2}\\right)\\tag{6}"
+    },
+    {
+      "id": "sec-3-2-p-004",
+      "kind": "p",
+      "section_id": "link_generation",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "Each generated link l_i is structured as: L_i = {m_i, ..., m_k}. By using embedding-based retrieval as an initial filter, we enable efficient scalability while maintaining semantic relevance. A-Mem can quickly identify potential connections even in large memory collections without exhaustive comparison. More importantly, the LLM-driven analysis allows for nuanced understanding of relationships that goes beyond simple similarity metrics."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "每个生成的链接 l_i 都具有如下结构：L_i = {m_i, ..., m_k}。通过将基于嵌入的检索用作初始筛选步骤，我们在保持语义相关性的同时实现了高效扩展。即使在大型记忆集合中，A-Mem 也能够快速识别潜在连接，而无需进行穷举式比较。更重要的是，由 LLM 驱动的分析能够对关系形成细致理解，而这种理解超出了简单相似度指标所能表达的范围。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-2-p-005",
+      "kind": "p",
+      "section_id": "link_generation",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "The language model can identify subtle patterns, causal relationships, and conceptual connections that might not be apparent from embedding similarity alone. We implements the Zettelkasten principle of flexible linking while leveraging modern language models. The resulting network emerges organically from memory content and context, enabling natural knowledge organization."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "语言模型能够识别仅凭嵌入相似度可能无法显现的细微模式、因果关系和概念联系。我们在利用现代语言模型的同时，实现了卡片盒笔记法（Zettelkasten）的灵活链接原则。由此形成的网络从记忆内容和上下文中自然涌现，从而实现自然的知识组织。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-3-h-001",
+      "kind": "h",
+      "section_id": "memory_evolution",
+      "pdf_page": 4,
+      "source": {
+        "language": "en",
+        "text": "3.3 Memory Evolution"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "3.3 记忆演化"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-3-p-001",
+      "kind": "p",
+      "section_id": "memory_evolution",
+      "pdf_page": "4–5",
+      "source": {
+        "language": "en",
+        "text": "After creating links for the new memory, A-Mem evolves the retrieved memories based on their textual information and relationships with the new memory. For each memory m_j in the nearest neighbor set M_near^n, the system determines whether to update its context, keywords, and tags. This evolution process can be formally expressed as:"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "为新记忆创建链接之后，A-Mem 会依据检索到的记忆的文本信息及其与新记忆之间的关系，对这些记忆进行演化。对于最近邻集合 M_near^n 中的每条记忆 m_j，系统会判断是否需要更新其上下文描述、关键词和标签。这一演化过程可以形式化表示为："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-eq-007",
+      "kind": "eq",
+      "section_id": "memory_evolution",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "m_j* ← LLM(m_n || (M_near^n \\ m_j) || m_j || P_s3)  (7)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "m_j* ← LLM(m_n || (M_near^n \\ m_j) || m_j || P_s3)  (7)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。",
+      "math_latex": "m_j^{*}\\leftarrow\\mathrm{LLM}\\!\\left(m_n\\parallel M_{\\mathrm{near}}^{n}\\setminus m_j\\parallel m_j\\parallel P_{s3}\\right)\\tag{7}"
+    },
+    {
+      "id": "sec-3-3-p-002",
+      "kind": "p",
+      "section_id": "memory_evolution",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "The evolved memory m_j* then replaces the original memory m_j in the memory set M. This evolutionary approach enables continuous updates and new connections, mimicking human learning processes. As the system processes more memories over time, it develops increasingly sophisticated knowledge structures, discovering higher-order patterns and concepts across multiple memories."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "随后，演化后的记忆 m_j* 会在记忆集合 M 中替换原始记忆 m_j。这种演化方法能够实现持续更新并建立新的连接，从而模拟人类的学习过程。随着系统不断处理更多记忆，它会逐步形成愈加复杂的知识结构，并发现跨越多条记忆的高阶模式和概念。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-3-p-003",
+      "kind": "p",
+      "section_id": "memory_evolution",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "This creates a foundation for autonomous memory learning where knowledge organization becomes progressively richer through the ongoing interaction between new experiences and existing memories."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "这为自主记忆学习奠定了基础：通过新经验与已有记忆之间持续的相互作用，知识组织会逐步变得更加丰富。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-4-h-001",
+      "kind": "h",
+      "section_id": "relative_memory_retrieval",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "3.4 Retrieve Relative Memory"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "3.4 关联记忆检索"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-4-p-001",
+      "kind": "p",
+      "section_id": "relative_memory_retrieval",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "In each interaction, our A-Mem performs context-aware memory retrieval to provide the agent with relevant historical information. Given a query text q from the current interaction, we first compute its dense vector representation using the same text encoder used for memory notes:"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "在每次交互中，A-Mem 都会执行上下文感知的记忆检索，为智能体提供相关历史信息。给定当前交互中的查询文本 q，我们首先使用与记忆笔记相同的文本编码器，计算该查询的稠密向量表示："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-eq-008",
+      "kind": "eq",
+      "section_id": "relative_memory_retrieval",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "e_q = f_enc(q)  (8)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "e_q = f_enc(q)  (8)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。",
+      "math_latex": "e_q=f_{\\mathrm{enc}}(q)\\tag{8}"
+    },
+    {
+      "id": "sec-3-4-p-002",
+      "kind": "p",
+      "section_id": "relative_memory_retrieval",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "The system then computes similarity scores between the query embedding and all existing memory notes in M using cosine similarity:"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "随后，系统使用余弦相似度，计算查询嵌入与集合 M 中所有已有记忆笔记之间的相似度分数："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-eq-009",
+      "kind": "eq",
+      "section_id": "relative_memory_retrieval",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "s_{q,i} = (e_q · e_i) / (|e_q||e_i|), where e_i ∈ m_i, ∀m_i ∈ M  (9)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "s_{q,i} = (e_q · e_i) / (|e_q||e_i|), where e_i ∈ m_i, ∀m_i ∈ M  (9)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。",
+      "math_latex": "s_{q,i}=\\frac{e_q\\cdot e_i}{|e_q|\\,|e_i|},\\quad\\text{where }e_i\\in m_i,\\ \\forall m_i\\in M\\tag{9}"
+    },
+    {
+      "id": "sec-3-4-p-003",
+      "kind": "p",
+      "section_id": "relative_memory_retrieval",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "Then we retrieve the k most relevant memories from the historical memory storage to construct a contextually appropriate prompt."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "然后，我们从历史记忆存储中检索最相关的 k 条记忆，以构建符合当前上下文的提示词。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    },
+    {
+      "id": "sec-3-eq-010",
+      "kind": "eq",
+      "section_id": "relative_memory_retrieval",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "M_retrieved = {m_i | rank(s_{q,i}) ≤ k, m_i ∈ M}  (10)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "M_retrieved = {m_i | rank(s_{q,i}) ≤ k, m_i ∈ M}  (10)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。",
+      "math_latex": "M_{\\mathrm{retrieved}}=\\{m_i\\mid \\operatorname{rank}(s_{q,i})\\leq k,\\ m_i\\in M\\}\\tag{10}"
+    },
+    {
+      "id": "sec-3-4-p-004",
+      "kind": "p",
+      "section_id": "relative_memory_retrieval",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "These retrieved memories provide relevant historical context that helps the agent better understand and respond to the current interaction. The retrieved context enriches the agent’s reasoning process by connecting the current interaction with related past experiences stored in the memory system."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "这些被检索出的记忆提供了相关的历史上下文，帮助智能体更好地理解并回应当前交互。通过将当前交互与记忆系统中存储的相关过往经验联系起来，检索到的上下文丰富了智能体的推理过程。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 3–5 页逐项核对原文、译文、公式 (1)–(10)、图 2 标签和页码。"
+    }
+  ]
+}

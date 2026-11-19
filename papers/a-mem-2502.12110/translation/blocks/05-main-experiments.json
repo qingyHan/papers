@@ -1,0 +1,932 @@
+{
+  "paper_id": "a-mem-2502.12110",
+  "version": "2502.12110v11",
+  "blocks": [
+    {
+      "id": "sec-4-3-h-001",
+      "kind": "h",
+      "section_id": "experiments",
+      "pdf_page": 6,
+      "source": {
+        "language": "en",
+        "text": "4.3 Empricial Results"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "4.3 实证结果"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 6–9 页核对标题层级、段落原文、中文译文和页码。"
+    },
+    {
+      "id": "sec-4-3-p-001",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 6,
+      "source": {
+        "language": "en",
+        "text": "Performance Analysis. In our empirical evaluation, we compared A-Mem with four competitive baselines including LoCoMo [22], ReadAgent [17], MemoryBank [39], and MemGPT [25] on the LoCoMo dataset. For non-GPT foundation models, our A-Mem consistently outperforms all baselines across different categories, demonstrating the effectiveness of our agentic memory approach."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "性能分析。在实证评估中，我们在 LoCoMo 数据集上将 A-Mem 与四种具有竞争力的基线方法进行比较，包括 LoCoMo [22]、ReadAgent [17]、MemoryBank [39] 和 MemGPT [25]。对于非 GPT 基础模型，A-Mem 在不同任务类别上始终优于所有基线方法，体现了智能体式记忆方法的有效性。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-4-3-p-002",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 6,
+      "source": {
+        "language": "en",
+        "text": "For GPT-based models, while LoCoMo and MemGPT show strong performance in certain categories like Open Domain and Adversial tasks due to their robust pre-trained knowledge in simple fact retrieval, our A-Mem demonstrates superior performance in Multi-Hop tasks achieves at least two times better performance that require complex reasoning chains. In addition to experiments on the LoCoMo dataset, we also compare our method on the DialSim dataset against LoCoMo and MemGPT."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "对于基于 GPT 的模型，LoCoMo 和 MemGPT 凭借其在简单事实检索方面较强的预训练知识，在开放域和对抗性任务等部分类别中表现突出；而 A-Mem 在需要复杂推理链的多跳任务上表现更优，其性能至少达到基线方法的两倍。除 LoCoMo 数据集上的实验外，我们还在 DialSim 数据集上将所提出的方法与 LoCoMo 和 MemGPT 进行比较。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。 另经中文语义审校，将“至少取得两倍的性能提升”调整为“性能至少达到基线方法的两倍”，避免把“two times better performance”误读为在原值上再增加 200%；英文源文保持不变。"
+    },
+    {
+      "id": "sec-4-table-002",
+      "kind": "table",
+      "section_id": "experiments",
+      "pdf_page": 7,
+      "source": {
+        "language": "en",
+        "text": "Table 2: Comparison of different memory mechanisms across multiple evaluation metrics on DialSim [16]. Higher scores indicate better performance, with A-Mem showing superior results across all metrics."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "表 2：不同记忆机制在 DialSim [16] 数据集上的多项评价指标比较。分数越高表示性能越好；A-Mem 在所有指标上均取得更优结果。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已逐项对照锁定 PDF 第 7 页 Table 2 核对表头、三行方法、六项指标及全部数值。；已对照锁定 PDF 核验全部数据值、单位、精度、脚注、粗体/灰底标记；页面按原表还原多级表头及模型/规模分组。",
+      "table": {
+        "columns": [
+          "Method",
+          "F1",
+          "BLEU-1",
+          "ROUGE-L",
+          "ROUGE-2",
+          "METEOR",
+          "SBERT Similarity"
+        ],
+        "localized_columns": [
+          "方法",
+          "F1",
+          "BLEU-1",
+          "ROUGE-L",
+          "ROUGE-2",
+          "METEOR",
+          "SBERT 相似度"
+        ],
+        "rows": [
+          {
+            "method": "LoCoMo",
+            "values": [
+              "2.55",
+              "3.13",
+              "2.75",
+              "0.90",
+              "1.64",
+              "15.76"
+            ],
+            "bold_indices": []
+          },
+          {
+            "method": "MemGPT",
+            "values": [
+              "1.18",
+              "1.07",
+              "0.96",
+              "0.42",
+              "0.95",
+              "8.54"
+            ],
+            "bold_indices": []
+          },
+          {
+            "method": "A-Mem",
+            "values": [
+              "3.45",
+              "3.37",
+              "3.54",
+              "3.60",
+              "2.05",
+              "19.51"
+            ],
+            "highlighted": true,
+            "bold_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-4-3-p-003",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 7,
+      "source": {
+        "language": "en",
+        "text": "A-Mem consistently outperforms all baselines across evaluation metrics, achieving an F1 score of 3.45 (a 35% improvement over LoCoMo’s 2.55 and 192% higher than MemGPT’s 1.18). The effectiveness of A-Mem stems from its novel agentic memory architecture that enables dynamic and structured memory management."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "A-Mem 在所有评价指标上均优于基线方法，其 F1 分数达到 3.45（比 LoCoMo 的 2.55 提高 35%，比 MemGPT 的 1.18 高出 192%）。A-Mem 的有效性源于其新颖的智能体式记忆架构，该架构支持动态且结构化的记忆管理。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-4-3-p-004",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 7,
+      "source": {
+        "language": "en",
+        "text": "Unlike traditional approaches that use static memory operations, our system creates interconnected memory networks through atomic notes with rich contextual descriptions, enabling more effective multi-hop reasoning. The system’s ability to dynamically establish connections between memories based on shared attributes and continuously update existing memory descriptions with new contextual information allows it to better capture and utilize the relationships between different pieces of information."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "不同于采用静态记忆操作的传统方法，我们的系统通过包含丰富上下文描述的原子笔记构建相互连接的记忆网络，从而支持更有效的多跳推理。系统能够基于共享属性动态建立记忆之间的连接，并利用新的上下文信息持续更新已有记忆描述，因此能够更好地捕获和利用不同信息片段之间的关系。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-4-3-p-005",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 7,
+      "source": {
+        "language": "en",
+        "text": "Cost-Efficiency Analysis. A-Mem demonstrates significant computational and cost efficiency alongside strong performance. The system requires approximately 1,200 tokens per memory operation, achieving an 85-93% reduction in token usage compared to baseline methods (LoCoMo and MemGPT with 16,900 tokens) through our selective top-k retrieval mechanism."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "成本效率分析。A-Mem 在取得较强性能的同时，也表现出显著的计算效率和成本优势。通过选择性 Top-k 检索机制，系统每次记忆操作约需 1,200 个 Token；与基线方法相比，Token 使用量减少了 85%–93%（LoCoMo 和 MemGPT 约需 16,900 个 Token）。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-4-3-p-006",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 7,
+      "source": {
+        "language": "en",
+        "text": "This substantial token reduction directly translates to lower operational costs, with each memory operation costing less than $0.0003 when using commercial API services—making large-scale deployments economically viable. Processing times average 5.4 seconds using GPT-4o-mini and only 1.1 seconds with locally-hosted Llama 3.2 1B on a single GPU."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "Token 使用量的大幅下降直接转化为更低的运行成本：使用商业 API 服务时，每次记忆操作的成本低于 0.0003 美元，使大规模部署在经济上具备可行性。使用 GPT-4o-mini 时，平均处理时间为 5.4 秒；使用单张 GPU 本地部署的 Llama 3.2 1B 时，平均处理时间仅为 1.1 秒。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-4-3-p-007",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 7,
+      "source": {
+        "language": "en",
+        "text": "Despite requiring multiple LLM calls during memory processing, A-Mem maintains this cost-effective resource utilization while consistently outperforming baseline approaches across all foundation models tested, particularly doubling performance on complex multi-hop reasoning tasks. This balance of low computational cost and superior reasoning capability highlights A-Mem’s practical advantage for deployment in the real world."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "尽管记忆处理过程需要多次调用 LLM，A-Mem 仍能维持这种具有成本效益的资源利用方式，并在测试的所有基础模型上持续优于基线方法，尤其是在复杂多跳推理任务上，性能达到基线方法的约两倍。较低的计算成本与更强的推理能力之间的这种平衡，体现了 A-Mem 在真实场景部署中的实际优势。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。 另经中文语义审校，将“实现约两倍的性能提升”调整为“性能达到基线方法的约两倍”，使比较关系更明确；英文源文保持不变。"
+    },
+    {
+      "id": "sec-4-table-003",
+      "kind": "table",
+      "section_id": "experiments",
+      "pdf_page": 7,
+      "source": {
+        "language": "en",
+        "text": "Table 3: An ablation study was conducted to evaluate our proposed method against the GPT-4o-mini base model. The notation ’w/o’ indicates experiments where specific modules were removed. The abbreviations LG and ME denote the link generation module and memory evolution module, respectively."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "表 3：通过消融实验，将所提出的方法与 GPT-4o-mini 基础模型进行比较。符号“w/o”表示移除了特定模块的实验；缩写 LG 和 ME 分别表示链接生成模块和记忆演化模块。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已逐项对照锁定 PDF 第 7 页 Table 3 核对表头、三种消融配置、十项数值及 A-Mem 强调行。；已对照锁定 PDF 核验全部数据值、单位、精度、脚注、粗体/灰底标记；页面按原表还原多级表头及模型/规模分组。",
+      "table": {
+        "column_groups": [
+          {
+            "group": "Category",
+            "group_zh": "任务类别",
+            "subgroups": [
+              {
+                "group": "Multi Hop",
+                "group_zh": "多跳",
+                "subcols": [
+                  "F1",
+                  "BLEU-1"
+                ]
+              },
+              {
+                "group": "Temporal",
+                "group_zh": "时序",
+                "subcols": [
+                  "F1",
+                  "BLEU-1"
+                ]
+              },
+              {
+                "group": "Open Domain",
+                "group_zh": "开放域",
+                "subcols": [
+                  "F1",
+                  "BLEU-1"
+                ]
+              },
+              {
+                "group": "Single Hop",
+                "group_zh": "单跳",
+                "subcols": [
+                  "F1",
+                  "BLEU-1"
+                ]
+              },
+              {
+                "group": "Adversial",
+                "group_zh": "对抗性",
+                "subcols": [
+                  "F1",
+                  "BLEU-1"
+                ]
+              }
+            ]
+          }
+        ],
+        "columns": [
+          "Method",
+          "Multi Hop F1",
+          "Multi Hop BLEU-1",
+          "Temporal F1",
+          "Temporal BLEU-1",
+          "Open Domain F1",
+          "Open Domain BLEU-1",
+          "Single Hop F1",
+          "Single Hop BLEU-1",
+          "Adversial F1",
+          "Adversial BLEU-1"
+        ],
+        "localized_columns": [
+          "方法",
+          "多跳 F1",
+          "多跳 BLEU-1",
+          "时序 F1",
+          "时序 BLEU-1",
+          "开放域 F1",
+          "开放域 BLEU-1",
+          "单跳 F1",
+          "单跳 BLEU-1",
+          "对抗性 F1",
+          "对抗性 BLEU-1"
+        ],
+        "rows": [
+          {
+            "method": "w/o LG & ME",
+            "values": [
+              "9.65",
+              "7.09",
+              "24.55",
+              "19.48",
+              "7.77",
+              "6.70",
+              "13.28",
+              "10.30",
+              "15.32",
+              "18.02"
+            ],
+            "bold_indices": []
+          },
+          {
+            "method": "w/o ME",
+            "values": [
+              "21.35",
+              "15.13",
+              "31.24",
+              "27.31",
+              "10.13",
+              "10.85",
+              "39.17",
+              "34.70",
+              "44.16",
+              "45.33"
+            ],
+            "bold_indices": []
+          },
+          {
+            "method": "A-Mem",
+            "values": [
+              "27.02",
+              "20.09",
+              "45.85",
+              "36.67",
+              "12.14",
+              "12.00",
+              "44.65",
+              "37.06",
+              "50.03",
+              "49.47"
+            ],
+            "highlighted": true,
+            "bold_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sec-4-4-h-001",
+      "kind": "h",
+      "section_id": "experiments",
+      "pdf_page": 7,
+      "source": {
+        "language": "en",
+        "text": "4.4 Ablation Study"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "4.4 消融实验"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 6–9 页核对标题层级、段落原文、中文译文和页码。"
+    },
+    {
+      "id": "sec-4-4-p-001",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 7,
+      "source": {
+        "language": "en",
+        "text": "To evaluate the effectiveness of the Link Generation (LG) and Memory Evolution (ME) modules, we conduct the ablation study by systematically removing key components of our model. When both LG and ME modules are removed, the system exhibits substantial performance degradation, particularly in Multi Hop reasoning and Open Domain tasks."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "为了评估链接生成（LG）和记忆演化（ME）模块的有效性，我们通过系统性地移除模型的关键组件开展消融实验。当 LG 和 ME 两个模块均被移除时，系统性能明显下降，尤其是在多跳推理和开放域任务上。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-4-4-p-002",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 7,
+      "source": {
+        "language": "en",
+        "text": "The system with only LG active (w/o ME) shows intermediate performance levels, maintaining significantly better results than the version without both modules, which demonstrates the fundamental importance of link generation in establishing memory connections. Our full model, A-Mem, consistently achieves the best performance across all evaluation categories, with particularly strong results in complex reasoning tasks."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "仅保留 LG 模块（w/o ME）的系统取得了居中的性能，明显优于同时移除两个模块的版本。这表明链接生成对于建立记忆连接具有基础性作用。完整模型 A-Mem 在所有评价类别中始终取得最佳性能，并且在复杂推理任务上表现尤为突出。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-4-4-p-003",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 7,
+      "source": {
+        "language": "en",
+        "text": "These results reveal that while the link generation module serves as a critical foundation for memory organization, the memory evolution module provides essential refinements to the memory structure. The ablation study validates our architectural design choices and highlights the complementary nature of these two modules in creating an effective memory system."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "这些结果表明，链接生成模块为记忆组织提供了关键基础，而记忆演化模块则对记忆结构进行必要的细化。消融实验验证了本文的架构设计选择，并凸显了这两个模块在构建有效记忆系统时所具有的互补性。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-4-5-h-001",
+      "kind": "h",
+      "section_id": "experiments",
+      "pdf_page": 7,
+      "source": {
+        "language": "en",
+        "text": "4.5 Hyperparameter Analysis"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "4.5 超参数分析"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 6–9 页核对标题层级、段落原文、中文译文和页码。"
+    },
+    {
+      "id": "sec-4-fig-003",
+      "kind": "fig",
+      "section_id": "experiments",
+      "pdf_page": 8,
+      "source": {
+        "language": "en",
+        "text": "Figure 3: Impact of memory retrieval parameter k across different task categories with GPT-4o-mini as the base model. While larger k values generally improve performance by providing richer historical context, the gains diminish beyond certain thresholds, suggesting a trade-off between context richness and effective information processing. This pattern is consistent across all evaluation categories, indicating the importance of balanced context retrieval for optimal performance."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "图 3：以 GPT-4o-mini 为基础模型时，记忆检索参数 k 对不同任务类别的影响。较大的 k 值通常能够通过提供更丰富的历史上下文来提升性能，但当 k 超过一定阈值后，收益会逐渐减小。这表明上下文丰富程度与有效信息处理之间存在权衡。所有任务类别均呈现出这一趋势，说明要获得最佳性能，需要在上下文检索中保持适当平衡。"
+      },
+      "asset_refs": [
+        "assets/figures/figure-03-retrieval-k-sweep-p8.png"
+      ],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 第 8 页图 3 核对图注；原图区域已确认，但尚未归档为本地 PNG。"
+    },
+    {
+      "id": "sec-4-5-p-001",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": "7–8",
+      "source": {
+        "language": "en",
+        "text": "We conducted extensive experiments to analyze the impact of the memory retrieval parameter k, which controls the number of relevant memories retrieved for each interaction. As shown in Figure 3, we evaluated performance across different k values (10, 20, 30, 40, 50) on five categories of tasks using GPT-4o-mini as our base model."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "我们开展了大量实验，以分析记忆检索参数 k 的影响。该参数控制每次交互中检索出的相关记忆数量。如图 3 所示，我们以 GPT-4o-mini 为基础模型，在五类任务上评估了不同 k 值（10、20、30、40、50）对应的性能。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 第 7–8 页核对跨页段落、Figure 3 参数 k 的五个取值和中文译文；页码范围修正为 7–8。"
+    },
+    {
+      "id": "sec-4-5-p-002",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 8,
+      "source": {
+        "language": "en",
+        "text": "The results reveal an interesting pattern: while increasing k generally leads to improved performance, this improvement gradually plateaus and sometimes slightly decreases at higher values. This trend is particularly evident in Multi Hop and Open Domain tasks. The observation suggests a delicate balance in memory retrieval - while larger k values provide richer historical context for reasoning, they may also introduce noise and challenge the model’s capacity to process longer sequences effectively."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "结果呈现出一个有意思的规律：增大 k 通常能够提升性能，但这种提升会逐渐趋于平缓，并且在 k 较大时有时会略微下降。这一趋势在多跳和开放域任务中尤为明显。这说明记忆检索需要精细权衡：较大的 k 值能够为推理提供更丰富的历史上下文，但也可能引入噪声，并增加模型有效处理更长序列的难度。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 6–9 页核对标题层级、段落原文、中文译文和页码。"
+    },
+    {
+      "id": "sec-4-5-p-003",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 8,
+      "source": {
+        "language": "en",
+        "text": "Our analysis indicates that moderate k values strike an optimal balance between context richness and information processing efficiency."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "我们的分析表明，适中的 k 值能够在上下文丰富程度与信息处理效率之间取得最佳平衡。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 6–9 页核对标题层级、段落原文、中文译文和页码。"
+    },
+    {
+      "id": "sec-4-table-004",
+      "kind": "table",
+      "section_id": "experiments",
+      "pdf_page": 8,
+      "source": {
+        "language": "en",
+        "text": "Table 4: Comparison of memory usage and retrieval time across different memory methods and scales."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "表 4：不同记忆方法在不同规模下的内存占用和检索时间比较。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已逐项对照锁定 PDF 第 8 页 Table 4 核对 12 行数据、MB 和 μs 单位、均值与标准差；μs 单位已确认。；已对照锁定 PDF 核验全部数据值、单位、精度、脚注、粗体/灰底标记；页面按原表还原多级表头及模型/规模分组。",
+      "table": {
+        "columns": [
+          "Memory Size",
+          "Method",
+          "Memory Usage (MB)",
+          "Retrieval Time (μs)"
+        ],
+        "localized_columns": [
+          "记忆规模",
+          "方法",
+          "内存占用（MB）",
+          "检索时间（μs）"
+        ],
+        "rows": [
+          {
+            "memory_size": "1,000",
+            "method": "A-Mem",
+            "memory_usage": "1.46",
+            "retrieval_time": "0.31 ± 0.30"
+          },
+          {
+            "memory_size": "1,000",
+            "method": "MemoryBank [39]",
+            "memory_usage": "1.46",
+            "retrieval_time": "0.24 ± 0.20"
+          },
+          {
+            "memory_size": "1,000",
+            "method": "ReadAgent [17]",
+            "memory_usage": "1.46",
+            "retrieval_time": "43.62 ± 8.47"
+          },
+          {
+            "memory_size": "10,000",
+            "method": "A-Mem",
+            "memory_usage": "14.65",
+            "retrieval_time": "0.38 ± 0.25"
+          },
+          {
+            "memory_size": "10,000",
+            "method": "MemoryBank [39]",
+            "memory_usage": "14.65",
+            "retrieval_time": "0.26 ± 0.13"
+          },
+          {
+            "memory_size": "10,000",
+            "method": "ReadAgent [17]",
+            "memory_usage": "14.65",
+            "retrieval_time": "484.45 ± 93.86"
+          },
+          {
+            "memory_size": "100,000",
+            "method": "A-Mem",
+            "memory_usage": "146.48",
+            "retrieval_time": "1.40 ± 0.49"
+          },
+          {
+            "memory_size": "100,000",
+            "method": "MemoryBank [39]",
+            "memory_usage": "146.48",
+            "retrieval_time": "0.78 ± 0.26"
+          },
+          {
+            "memory_size": "100,000",
+            "method": "ReadAgent [17]",
+            "memory_usage": "146.48",
+            "retrieval_time": "6,682.22 ± 111.63"
+          },
+          {
+            "memory_size": "1,000,000",
+            "method": "A-Mem",
+            "memory_usage": "1464.84",
+            "retrieval_time": "3.70 ± 0.74"
+          },
+          {
+            "memory_size": "1,000,000",
+            "method": "MemoryBank [39]",
+            "memory_usage": "1464.84",
+            "retrieval_time": "1.91 ± 0.31"
+          },
+          {
+            "memory_size": "1,000,000",
+            "method": "ReadAgent [17]",
+            "memory_usage": "1464.84",
+            "retrieval_time": "120,069.68 ± 1,673.39"
+          }
+        ],
+        "group_rows_by_memory_size": true
+      }
+    },
+    {
+      "id": "sec-4-6-h-001",
+      "kind": "h",
+      "section_id": "experiments",
+      "pdf_page": 8,
+      "source": {
+        "language": "en",
+        "text": "4.6 Scaling Analysis"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "4.6 规模扩展分析"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 6–9 页核对标题层级、段落原文、中文译文和页码。"
+    },
+    {
+      "id": "sec-4-6-p-001",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 8,
+      "source": {
+        "language": "en",
+        "text": "To evaluate storage costs with accumulating memory, we examined the relationship between storage size and retrieval time across our A-Mem system and two baseline approaches: MemoryBank [39] and ReadAgent [17]. We evaluated these three memory systems with identical memory content across four scale points, increasing the number of entries by a factor of 10 at each step (from 1,000 to 10,000, 100,000, and finally 1,000,000 entries)."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "为了评估记忆不断累积时的存储成本，我们考察了 A-Mem 与两种基线方法 MemoryBank [39] 和 ReadAgent [17] 的存储规模与检索时间之间的关系。我们在四个规模点上使用内容相同的记忆评估这三种系统，每一步将条目数量扩大 10 倍：从 1,000 条增加到 10,000 条、100,000 条，最终达到 1,000,000 条。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-4-6-p-002",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 8,
+      "source": {
+        "language": "en",
+        "text": "The experimental results reveal key insights about our A-Mem system’s scaling properties: In terms of space complexity, all three systems exhibit identical linear memory usage scaling (O(N)), as expected for vector-based retrieval systems. This confirms that A-Mem introduces no additional storage overhead compared to baseline approaches. For retrieval time, A-Mem demonstrates excellent efficiency with minimal increases as memory size grows."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "实验结果揭示了 A-Mem 的若干规模扩展特性：在空间复杂度方面，正如向量检索系统所预期的那样，三个系统的内存占用均呈现相同的线性增长趋势 O(N)。这说明与基线方法相比，A-Mem 没有引入额外的存储开销。在检索时间方面，随着记忆规模增长，A-Mem 的耗时增幅很小，表现出较高的效率。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-4-6-p-003",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 8,
+      "source": {
+        "language": "en",
+        "text": "Even when scaling to 1 million memories, A-Mem’s retrieval time increases only from 0.31μs to 3.70μs, representing exceptional performance. While MemoryBank shows slightly faster retrieval times, A-Mem maintains comparable performance while providing richer memory representations and functionality. Based on our space complexity and retrieval time analysis, we conclude that A-Mem’s retrieval mechanisms maintain excellent efficiency even at large scales."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "即使将规模扩展到 100 万条记忆，A-Mem 的检索时间也仅从 0.31 μs 增加到 3.70 μs，表现出很高的效率。尽管 MemoryBank 的检索速度略快，但 A-Mem 在提供更丰富记忆表示和功能的同时，仍保持了可比的性能。根据空间复杂度和检索时间分析，作者认为 A-Mem 的检索机制即使在大规模场景下也能维持较高效率。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-4-6-p-004",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 8,
+      "source": {
+        "language": "en",
+        "text": "The minimal growth in retrieval time across memory sizes addresses concerns about efficiency in large-scale memory systems, demonstrating that A-Mem provides a highly scalable solution for long-term conversation management. This unique combination of efficiency, scalability, and enhanced memory capabilities positions A-Mem as a significant advancement in building powerful and long-term memory mechanism for LLM Agents."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "检索时间随记忆规模增长而仅小幅增加，这回应了人们对大规模记忆系统效率的担忧，并表明 A-Mem 能够为长期对话管理提供具有较强可扩展性的方案。效率、可扩展性和增强的记忆能力相结合，使 A-Mem 成为构建强大且长期运行的 LLM 智能体记忆机制的一项重要进展。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-4-fig-004",
+      "kind": "fig",
+      "section_id": "experiments",
+      "pdf_page": 9,
+      "source": {
+        "language": "en",
+        "text": "Figure 4: T-SNE Visualization of Memory Embeddings Showing More Organized Distribution with A-MEM (blue) Compared to Base Memory (red) Across Different Dialogues. Base Memory represents A-MEM without link generation and memory evolution."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "图 4：记忆嵌入的 t-SNE 可视化。在不同对话中，与基础记忆（红色）相比，A-Mem（蓝色）呈现出更加有组织的分布。基础记忆表示移除了链接生成和记忆演化模块的 A-Mem。"
+      },
+      "asset_refs": [
+        "assets/figures/figure-04-tsne-dialogues-1-2-p9.png"
+      ],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 PDF 第 9 页图 4 核对图注；原图区域已确认，但尚未归档为本地 PNG。"
+    },
+    {
+      "id": "sec-4-7-h-001",
+      "kind": "h",
+      "section_id": "experiments",
+      "pdf_page": 9,
+      "source": {
+        "language": "en",
+        "text": "4.7 Memory Analysis"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "4.7 记忆分析"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 6–9 页核对标题层级、段落原文、中文译文和页码。"
+    },
+    {
+      "id": "sec-4-7-p-001",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 9,
+      "source": {
+        "language": "en",
+        "text": "We present the t-SNE visualization in Figure 4 of memory embeddings to demonstrate the structural advantages of our agentic memory system. Analyzing two dialogues sampled from long-term conversations in LoCoMo [22], we observe that A-Mem (shown in blue) consistently exhibits more coherent clustering patterns compared to the baseline system (shown in red)."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "我们通过图 4 中记忆嵌入的 t-SNE 可视化，展示智能体式记忆系统在结构组织方面的优势。我们分析了从 LoCoMo [22] 长期对话中抽取的两个对话样本，观察到与基线系统（红色）相比，A-Mem（蓝色）始终呈现出更加连贯的聚类模式。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-4-7-p-002",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 9,
+      "source": {
+        "language": "en",
+        "text": "This structural organization is particularly evident in Dialogue 2, where well-defined clusters emerge in the central region, providing empirical evidence for the effectiveness of our memory evolution mechanism and contextual description generation. In contrast, the baseline memory embeddings display a more dispersed distribution, demonstrating that memories lack structural organization without our link generation and memory evolution components."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "这种结构化组织在对话 2 中尤为明显：中心区域出现了定义清晰的簇，为记忆演化机制和上下文描述生成的有效性提供了实证证据。相比之下，基线记忆嵌入呈现出更加分散的分布，表明缺少链接生成和记忆演化组件时，记忆缺乏结构化组织。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-4-7-p-003",
+      "kind": "p",
+      "section_id": "experiments",
+      "pdf_page": 9,
+      "source": {
+        "language": "en",
+        "text": "These visualization results validate that A-Mem can autonomously maintain meaningful memory structures through dynamic evolution and linking mechanisms. More results can be seen in Appendix A.4."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "这些可视化结果验证了 A-Mem 能够通过动态演化和链接机制，自主维持有意义的记忆结构。更多结果见附录 A.4。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-5-h-001",
+      "kind": "h",
+      "section_id": "conclusion",
+      "pdf_page": 9,
+      "source": {
+        "language": "en",
+        "text": "5 Conclusions"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "5 结论"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 6–9 页核对标题层级、段落原文、中文译文和页码。"
+    },
+    {
+      "id": "sec-5-p-001",
+      "kind": "p",
+      "section_id": "conclusion",
+      "pdf_page": 9,
+      "source": {
+        "language": "en",
+        "text": "In this work, we introduced A-Mem, a novel agentic memory system that enables LLM agents to dynamically organize and evolve their memories without relying on predefined structures. Drawing inspiration from the Zettelkasten method, our system creates an interconnected knowledge network through dynamic indexing and linking mechanisms that adapt to diverse real-world tasks."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "本文提出了 A-Mem，一种新型智能体式记忆系统，使 LLM 智能体无需依赖预定义结构即可动态组织和演化记忆。受到卡片盒笔记法（Zettelkasten）的启发，我们的系统通过动态索引和链接机制构建相互连接的知识网络，以适应多样化的现实世界任务。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-5-p-002",
+      "kind": "p",
+      "section_id": "conclusion",
+      "pdf_page": 9,
+      "source": {
+        "language": "en",
+        "text": "The system’s core architecture features autonomous generation of contextual descriptions for new memories and intelligent establishment of connections with existing memories based on shared attributes. Furthermore, our approach enables continuous evolution of historical memories by incorporating new experiences and developing higher-order attributes through ongoing interactions."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "该系统的核心架构能够自主为新记忆生成上下文描述，并基于共享属性智能地建立新记忆与已有记忆之间的连接。此外，我们的方法能够通过整合新经验并在持续交互中形成高阶属性，使历史记忆不断演化。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-5-p-003",
+      "kind": "p",
+      "section_id": "conclusion",
+      "pdf_page": 9,
+      "source": {
+        "language": "en",
+        "text": "Through extensive empirical evaluation across six foundation models, we demonstrated that A-Mem achieves superior performance compared to existing state-of-the-art baselines in long-term conversational tasks. Visualization analysis further validates the effectiveness of our memory organization approach. These results suggest that agentic memory systems can significantly enhance LLM agents’ ability to utilize long-term knowledge in complex environments."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "通过在六种基础模型上开展广泛的实证评估，我们证明 A-Mem 在长期对话任务中的表现优于现有先进基线方法。可视化分析进一步验证了该记忆组织方法的有效性。这些结果表明，智能体式记忆系统能够显著增强 LLM 智能体在复杂环境中利用长期知识的能力。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-6-h-001",
+      "kind": "h",
+      "section_id": "limitations",
+      "pdf_page": 9,
+      "source": {
+        "language": "en",
+        "text": "6 Limitations"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "6 局限性"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 6–9 页核对标题层级、段落原文、中文译文和页码。"
+    },
+    {
+      "id": "sec-6-p-001",
+      "kind": "p",
+      "section_id": "limitations",
+      "pdf_page": 9,
+      "source": {
+        "language": "en",
+        "text": "While our agentic memory system achieves promising results, we acknowledge several areas for potential future exploration. First, although our system dynamically organizes memories, the quality of these organizations may still be influenced by the inherent capabilities of the underlying language models. Different LLMs might generate slightly different contextual descriptions or establish varying connections between memories."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "尽管我们的智能体式记忆系统取得了令人鼓舞的结果，但仍有若干方面值得在未来进一步探索。首先，虽然系统能够动态组织记忆，但组织质量仍可能受到底层语言模型自身能力的影响。不同的 LLM 可能生成略有差异的上下文描述，或在记忆之间建立不同的连接。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    },
+    {
+      "id": "sec-6-p-002",
+      "kind": "p",
+      "section_id": "limitations",
+      "pdf_page": 9,
+      "source": {
+        "language": "en",
+        "text": "Additionally, while our current implementation focuses on text-based interactions, future work could explore extending the system to handle multimodal information, such as images or audio, which could provide richer contextual representations."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "此外，当前实现主要聚焦于文本交互；未来工作可以探索将系统扩展到图像、音频等多模态信息，以提供更加丰富的上下文表示。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "与锁定 arXiv v11 PDF 对应页面进行视觉核对；英文原文、中文译文、编号和页码已检查。"
+    }
+  ]
+}

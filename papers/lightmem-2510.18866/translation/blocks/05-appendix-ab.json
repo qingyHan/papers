@@ -1,0 +1,319 @@
+{
+  "paper_id": "lightmem-2510.18866",
+  "source_version": "ICLR 2026 proceedings PDF; cross-reference arXiv:2510.18866v4",
+  "sections": [
+    {
+      "id": "appendix-a1",
+      "title_en": "A Background Details — A.1 Background about Current Memory Systems",
+      "title_zh": "A 背景细节 — A.1 当前记忆系统背景",
+      "pdf_pages": "16–17",
+      "blocks": [
+        {
+          "id": "app-a1-p1",
+          "kind": "paragraph",
+          "pdf_page": "16",
+          "en": "We describe both the mainstream memory architectures and the LightMem pipeline in terms of two major stages. The first is the memory bank construction stage, which can be further decomposed into the three sub-stages (I), (II), and (III) described in Section 2.1. The second major stage concerns the usage of the memory system, which consists of retrieval and question answering (QA).",
+          "zh": "我们从两个主要阶段描述主流记忆架构和 LightMem 流水线。第一阶段是记忆库构建阶段，它可以进一步分解为第 2.1 节所述的三个子阶段（I）、（II）和（III）。第二个主要阶段涉及记忆系统的使用，包括检索和问答（QA）。"
+        },
+        {
+          "id": "app-a1-p2",
+          "kind": "paragraph",
+          "pdf_page": "16",
+          "en": "Memory Bank Construction. As shown in Table 4, we detail the workflows of the three sub-stages (I), (II), and (III) for Naive RAG, prevailing memory systems, and LightMem. It can be observed that baseline memory systems typically perform their update stage during user–model interaction, which introduces substantial test-time latency. In contrast, LightMem decouples this update process from online interaction, thereby significantly reducing test-time latency.",
+          "zh": "记忆库构建。如表 4 所示，我们详细列出了 Naive RAG、主流记忆系统和 LightMem 在三个子阶段（I）、（II）和（III）中的工作流程。可以观察到，基线记忆系统通常在用户—模型交互期间执行更新阶段，这会引入显著的测试时延迟。相比之下，LightMem 将这一更新过程与在线交互解耦，从而显著降低测试时延迟。"
+        },
+        {
+          "id": "app-a1-p3",
+          "kind": "paragraph",
+          "pdf_page": "16",
+          "en": "All models involved in these processes are listed in Table 5. As shown, LightMem introduces only one additional model, LLMLingua-2, beyond those used by baseline methods. This model follows a lightweight BERT architecture and requires less than 2GB of GPU memory during inference, rendering its overhead negligible. Moreover, for fairness, the latency introduced by this component is fully accounted for in our reported Runtime metric.",
+          "zh": "这些流程中涉及的所有模型均列于表 5。如表所示，除基线方法使用的模型外，LightMem 只额外引入了一个模型，即 LLMLingua-2。该模型采用轻量级 BERT 架构，推理时需要的 GPU 显存低于 2 GB，因此其开销可以忽略不计。此外，为保证公平性，该组件引入的延迟已被完整计入我们报告的 Runtime 指标。"
+        },
+        {
+          "id": "app-a1-table4",
+          "kind": "table",
+          "pdf_page": "16",
+          "number": 4,
+          "title_en": "Table 4: The mainstream memory architectures and the LightMem pipeline of the memory bank construction stage. Black-font processes denote those executed during online test-time interactions, whereas red-font processes denote those executed offline.",
+          "title_zh": "表 4：主流记忆架构与 LightMem 在记忆库构建阶段的流水线。黑色字体表示在在线测试时交互期间执行的流程，红色字体表示离线执行的流程。",
+          "headers_en": [
+            "Method",
+            "(I) Segment",
+            "(II) Summary / Extract",
+            "(III) Update"
+          ],
+          "headers_zh": [
+            "方法",
+            "（I）分段",
+            "（II）摘要 / 抽取",
+            "（III）更新"
+          ],
+          "rows_en": [
+            [
+              "Naive RAG",
+              "Raw dialog → f_seg() → {seg_i}; then f_index() → {emb_i}",
+              "f_index() → {emb_i}",
+              "—"
+            ],
+            [
+              "Other Memory Systems",
+              "Raw dialog → f_seg() → {seg_i}",
+              "f_sum/extract() → {memory entry}; then f_index() → {emb_i}",
+              "f_retrieve() → {related entry}; then f_update() → {add, delete, update, merge, ...}"
+            ],
+            [
+              "LightMem",
+              "Raw dialog → f_seg() → {seg_i} → f_pre_compress() → {comp_seg_i}; when sensory buffer is full, f_topic() → {topic-wise comp_seg_i}",
+              "When STM buffer is full, f_sum/extract() → {topic_i, {memory entry}}; then f_index() → {topic_i, {emb_i}}",
+              "Offline update trigger for every entry_i → f_retrieve() → {related entry_i} → {update queue}; after all queues are established, parallel f_update() → {add, delete, update, merge, ...}"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "Naive RAG",
+              "原始对话 → f_seg() → {seg_i}；随后 f_index() → {emb_i}",
+              "f_index() → {emb_i}",
+              "—"
+            ],
+            [
+              "其他记忆系统",
+              "原始对话 → f_seg() → {seg_i}",
+              "f_sum/extract() → {memory entry}；随后 f_index() → {emb_i}",
+              "f_retrieve() → {related entry}；随后 f_update() → {add, delete, update, merge, ...}"
+            ],
+            [
+              "LightMem",
+              "原始对话 → f_seg() → {seg_i} → f_pre_compress() → {comp_seg_i}；感觉缓冲区满时，f_topic() → {topic-wise comp_seg_i}",
+              "STM 缓冲区满时，f_sum/extract() → {topic_i, {memory entry}}；随后 f_index() → {topic_i, {emb_i}}",
+              "每个 entry_i 触发离线更新 → f_retrieve() → {related entry_i} → {update queue}；所有队列建立后，并行执行 f_update() → {add, delete, update, merge, ...}"
+            ]
+          ]
+        },
+        {
+          "id": "app-a1-table5",
+          "kind": "table",
+          "pdf_page": "17",
+          "number": 5,
+          "title_en": "Table 5: Mapping between functions, their roles, and the concrete models used in this paper. Black-font entries denote models shared by both LightMem and baseline methods, whereas red-font entries denote models unique to LightMem.",
+          "title_zh": "表 5：本文中各函数、其作用与所使用的具体模型之间的映射。黑色字体表示 LightMem 与基线方法共同使用的模型，红色字体表示 LightMem 独有的模型。",
+          "headers_en": [
+            "Function",
+            "Model / Strategy",
+            "Implementation in This Paper"
+          ],
+          "headers_zh": [
+            "函数",
+            "模型 / 策略",
+            "本文中的具体实现"
+          ],
+          "rows_en": [
+            [
+              "f_seg()",
+              "Segmentation strategy",
+              "Turn-level granularity input"
+            ],
+            [
+              "f_index()",
+              "Embedding model",
+              "all-MiniLM-L6-v2"
+            ],
+            [
+              "f_sum/extract()",
+              "System backbone model",
+              "GPT-4o-mini; Qwen3-30B-A3B-Instruct-2507"
+            ],
+            [
+              "f_retrieve()",
+              "Retrieval strategy",
+              "Cosine similarity vector retrieval"
+            ],
+            [
+              "f_update()",
+              "System backbone model",
+              "GPT-4o-mini; Qwen3-30B-A3B-Instruct-2507"
+            ],
+            [
+              "f_pre_compress()",
+              "Token compression model",
+              "LLMLingua-2"
+            ],
+            [
+              "f_topic()",
+              "Topic segmentation model",
+              "LLMLingua-2"
+            ],
+            [
+              "f_chat()",
+              "Chat model",
+              "GPT-4o-mini; Qwen3-30B-A3B-Instruct-2507"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "f_seg()",
+              "分段策略",
+              "按对话轮次粒度输入"
+            ],
+            [
+              "f_index()",
+              "嵌入模型",
+              "all-MiniLM-L6-v2"
+            ],
+            [
+              "f_sum/extract()",
+              "系统骨干模型",
+              "GPT-4o-mini；Qwen3-30B-A3B-Instruct-2507"
+            ],
+            [
+              "f_retrieve()",
+              "检索策略",
+              "基于余弦相似度的向量检索"
+            ],
+            [
+              "f_update()",
+              "系统骨干模型",
+              "GPT-4o-mini；Qwen3-30B-A3B-Instruct-2507"
+            ],
+            [
+              "f_pre_compress()",
+              "Token 压缩模型",
+              "LLMLingua-2"
+            ],
+            [
+              "f_topic()",
+              "主题分割模型",
+              "LLMLingua-2"
+            ],
+            [
+              "f_chat()",
+              "对话模型",
+              "GPT-4o-mini；Qwen3-30B-A3B-Instruct-2507"
+            ]
+          ]
+        },
+        {
+          "id": "app-a1-p4",
+          "kind": "paragraph",
+          "pdf_page": "17",
+          "en": "Retrieval and Usage. After the memory bank construction stage, we obtain an up-to-date memory bank. When a new user query arrives, the memory system uses f_retrieve() to retrieve relevant entries from this repository, appends them to the query, and then prompts the chat model f_chat() to produce a response.",
+          "zh": "检索与使用。完成记忆库构建阶段后，我们得到一个最新的记忆库。当新的用户查询到达时，记忆系统使用 f_retrieve() 从该记忆库中检索相关条目，将其附加到查询中，然后提示对话模型 f_chat() 生成响应。"
+        }
+      ]
+    },
+    {
+      "id": "appendix-a2",
+      "title_en": "A.2 Notation and Complexity Details",
+      "title_zh": "A.2 符号与复杂度细节",
+      "pdf_pages": "17",
+      "blocks": [
+        {
+          "id": "app-a2-table6",
+          "kind": "table",
+          "pdf_page": "17",
+          "number": 6,
+          "title_en": "Table 6: Notation used in the complexity analysis (§Section 4).",
+          "title_zh": "表 6：复杂度分析（第 4 节）中使用的符号。",
+          "headers_en": [
+            "Symbol",
+            "Definition"
+          ],
+          "headers_zh": [
+            "符号",
+            "定义"
+          ],
+          "rows_en": [
+            [
+              "N",
+              "Total number of turns in a dialogue history."
+            ],
+            [
+              "T",
+              "Average number of tokens per turn."
+            ],
+            [
+              "r",
+              "Token compression rate (as defined in the main paper). After one compression step, only a fraction r of tokens is retained."
+            ],
+            [
+              "x",
+              "Number of compression iterations. The pre-compress module may be invoked multiple times for the same message to remove redundancy until the message is sufficiently compact. This occurs frequently in datasets such as LongMemEval. All time costs are included in runtime metrics."
+            ],
+            [
+              "th",
+              "Capacity of the Short-Term Memory (STM) buffer, as defined in the paper."
+            ],
+            [
+              "L_sum-in / L_sum-out",
+              "Number of tokens in the input prompt template and output of a single backbone LLM call for summarization. These are similar across memory frameworks."
+            ],
+            [
+              "M₁ / M₂",
+              "Number of memory entries produced from a single summarization operation under Other Memory Systems (M₁) and LightMem (M₂)."
+            ],
+            [
+              "L_up-in / L_up-out",
+              "Number of tokens in the input prompt template and output of a single backbone LLM call for memory update. Similar across frameworks."
+            ],
+            [
+              "R₁ / R₂",
+              "Proportion of summary entries that successfully retrieve at least one relevant memory entry (triggering an update) for Other Memory Systems (R₁) and LightMem (R₂). Some entries do not retrieve any relevant counterparts and thus do not trigger updates."
+            ]
+          ],
+          "rows_zh": [
+            [
+              "N",
+              "对话历史中的总轮次数。"
+            ],
+            [
+              "T",
+              "每轮对话的平均 token 数。"
+            ],
+            [
+              "r",
+              "Token 压缩率（定义见正文）。每执行一次压缩，仅保留比例为 r 的 token。"
+            ],
+            [
+              "x",
+              "压缩迭代次数。LightMem 的 pre-compress 模块可能会对同一条消息多次调用，以移除冗余内容，直到消息足够紧凑。这种情况在 LongMemEval 等数据集中经常发生。所有时间成本均计入运行时间指标。"
+            ],
+            [
+              "th",
+              "论文中定义的短期记忆（STM）缓冲区容量。"
+            ],
+            [
+              "L_sum-in / L_sum-out",
+              "骨干 LLM 单次摘要调用的输入提示词模板与输出所包含的 token 数。这些数值在不同记忆框架之间相近。"
+            ],
+            [
+              "M₁ / M₂",
+              "其他记忆系统（M₁）和 LightMem（M₂）在单次摘要操作中生成的记忆条目数量。"
+            ],
+            [
+              "L_up-in / L_up-out",
+              "骨干 LLM 单次记忆更新调用的输入提示词模板与输出所包含的 token 数。不同框架之间的数值相近。"
+            ],
+            [
+              "R₁ / R₂",
+              "其他记忆系统（R₁）和 LightMem（R₂）中，能够成功检索到至少一个相关记忆条目（从而触发更新）的摘要条目比例。部分条目无法检索到相关对应项，因此不会触发更新。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "appendix-b",
+      "title_en": "B Usage of LLMs",
+      "title_zh": "B 大语言模型的使用",
+      "pdf_pages": "17",
+      "blocks": [
+        {
+          "id": "app-b-p1",
+          "kind": "paragraph",
+          "pdf_page": "17",
+          "en": "Throughout the preparation of this manuscript, we used LLMs to assist with improving grammar, clarity, and wording in parts of this work. The use of LLMs was limited to language refinement, with all ideas, analyses, and conclusions solely developed by the authors.",
+          "zh": "在本文的准备过程中，我们使用 LLM 协助改进了部分内容的语法、清晰度和措辞。LLM 的使用仅限于语言润色，所有思想、分析和结论均由作者独立提出和完成。"
+        }
+      ]
+    }
+  ]
+}

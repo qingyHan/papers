@@ -1,0 +1,1162 @@
+{
+  "paper_id": "a-mem-2502.12110",
+  "version": "2502.12110v11",
+  "blocks": [
+    {
+      "id": "sec-4-h-001",
+      "kind": "h",
+      "section_id": "experiment",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "4 Experiment"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "4 实验"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 5–6 页核对数据集说明、评价指标、实现细节、脚注、译文和页码；Table 1 的逐格数值核验另行进行。"
+    },
+    {
+      "id": "sec-4-1-h-001",
+      "kind": "h",
+      "section_id": "dataset_evaluation",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "4.1 Dataset and Evaluation"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "4.1 数据集与评估"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 5–6 页核对数据集说明、评价指标、实现细节、脚注、译文和页码；Table 1 的逐格数值核验另行进行。"
+    },
+    {
+      "id": "sec-4-1-p-001",
+      "kind": "p",
+      "section_id": "dataset_evaluation",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "To evaluate the effectiveness of instruction-aware recommendation in long-term conversations, we utilize the LoCoMo dataset [22], which contains significantly longer dialogues compared to existing conversational datasets [36, 13]."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "为了评估指令感知推荐在长期对话中的有效性，我们使用 LoCoMo 数据集 [22]。与现有对话数据集 [36, 13] 相比，该数据集包含长度显著更长的对话。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 5–6 页核对数据集说明、评价指标、实现细节、脚注、译文和页码；Table 1 的逐格数值核验另行进行。"
+    },
+    {
+      "id": "sec-4-1-p-002",
+      "kind": "p",
+      "section_id": "dataset_evaluation",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "While previous datasets contain dialogues with around 1K tokens over 4-5 sessions, LoCoMo features much longer conversations averaging 9K tokens spanning up to 35 sessions, making it particularly suitable for evaluating models’ ability to handle long-range dependencies and maintain consistency over extended conversations."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "以往的数据集通常包含约 1K 个 Token、跨越 4–5 个会话的对话，而 LoCoMo 的对话要长得多，平均约为 9K 个 Token，最多跨越 35 个会话。因此，它尤其适合评估模型处理长程依赖以及在长时间对话中保持一致性的能力。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 5–6 页核对数据集说明、评价指标、实现细节、脚注、译文和页码；Table 1 的逐格数值核验另行进行。"
+    },
+    {
+      "id": "sec-4-1-p-003",
+      "kind": "p",
+      "section_id": "dataset_evaluation",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "The LoCoMo dataset comprises diverse question types designed to comprehensively evaluate different aspects of model understanding: (1) single-hop questions answerable from a single session; (2) multi-hop questions requiring information synthesis across sessions; (3) temporal reasoning questions testing understanding of time-related information; (4) open-domain knowledge questions requiring integration of conversation context with external knowledge; and (5) adversarial questions assessing models’ ability to identify unanswerable queries."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "LoCoMo 数据集包含多种问题类型，用于全面评估模型理解能力的不同方面：(1) 单跳问题，可以依据单个会话中的信息作答；(2) 多跳问题，需要综合多个会话中的信息；(3) 时序推理问题，用于测试模型对时间相关信息的理解；(4) 开放域知识问题，需要将对话上下文与外部知识结合起来；(5) 对抗性问题，用于评估模型识别不可回答查询的能力。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 5–6 页核对数据集说明、评价指标、实现细节、脚注、译文和页码；Table 1 的逐格数值核验另行进行。"
+    },
+    {
+      "id": "sec-4-1-p-004",
+      "kind": "p",
+      "section_id": "dataset_evaluation",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "In total, LoCoMo contains 7,512 question-answer pairs across these categories. Besides, we use a new dataset, named DialSim [16], to evaluate the effectiveness of our memory system. It is question-answering dataset derived from long-term multi-party dialogues."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "LoCoMo 在上述类别中总共包含 7,512 个问答对。此外，我们还使用一个名为 DialSim 的新数据集 [16] 来评估记忆系统的有效性。DialSim 是一个源自长期多方对话的问答数据集。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 5–6 页核对数据集说明、评价指标、实现细节、脚注、译文和页码；Table 1 的逐格数值核验另行进行。"
+    },
+    {
+      "id": "sec-4-1-p-005",
+      "kind": "p",
+      "section_id": "dataset_evaluation",
+      "pdf_page": 5,
+      "source": {
+        "language": "en",
+        "text": "The dataset is derived from popular TV shows (Friends, The Big Bang Theory, and The Office), covering 1,300 sessions spanning five years, containing approximately 350,000 tokens, and including more than 1,000 questions per session from refined fan quiz website questions and complex questions generated from temporal knowledge graphs."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "该数据集源自热门电视剧《老友记》（Friends）、《生活大爆炸》（The Big Bang Theory）和《办公室》（The Office），涵盖跨越五年的 1,300 个会话，包含约 350,000 个 Token，并且每个会话包含 1,000 多个问题。这些问题来自经过整理的粉丝问答网站题目，以及基于时序知识图谱生成的复杂问题。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 5–6 页核对数据集说明、评价指标、实现细节、脚注、译文和页码；Table 1 的逐格数值核验另行进行。"
+    },
+    {
+      "id": "sec-4-1-p-006",
+      "kind": "p",
+      "section_id": "dataset_evaluation",
+      "pdf_page": "5–6",
+      "source": {
+        "language": "en",
+        "text": "For comparison baselines, we compare to LoCoMo [22], ReadAgent [17], MemoryBank [39] and MemGPT [25]. The detailed introduction of baselines can be found in Appendix A.1. For evaluation, we employ two primary metrics: the F1 score to assess answer accuracy by balancing precision and recall, and BLEU-1 [26] to evaluate generated response quality by measuring word overlap with ground truth responses. Also, we report the average token length for answering one question."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "作为对比基线，我们选择 LoCoMo [22]、ReadAgent [17]、MemoryBank [39] 和 MemGPT [25]。基线方法的详细介绍见附录 A.1。在评估方面，我们采用两项主要指标：F1 分数，通过平衡精确率和召回率来评估答案准确性；BLEU-1 [26]，通过衡量生成回答与真实回答之间的词语重叠程度来评估生成质量。此外，我们还报告回答单个问题的平均 Token 长度。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 5–6 页核对数据集说明、评价指标、实现细节、脚注、译文和页码；Table 1 的逐格数值核验另行进行。"
+    },
+    {
+      "id": "sec-4-1-p-007",
+      "kind": "p",
+      "section_id": "dataset_evaluation",
+      "pdf_page": 6,
+      "source": {
+        "language": "en",
+        "text": "Besides reporting experiment results with four additional metrics (ROUGE-L, ROUGE-2, METEOR, and SBERT Similarity), we also present experimental outcomes using different foundation models including DeepSeek-R1-32B [11], Claude 3.0 Haiku [2], and Claude 3.5 Haiku [3] in Appendix A.3."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "除上述指标外，我们还报告了四项补充指标（ROUGE-L、ROUGE-2、METEOR 和 SBERT 相似度）的实验结果，并在附录 A.3 中展示了使用其他基础模型得到的实验结果，包括 DeepSeek-R1-32B [11]、Claude 3.0 Haiku [2] 和 Claude 3.5 Haiku [3]。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 5–6 页核对数据集说明、评价指标、实现细节、脚注、译文和页码；Table 1 的逐格数值核验另行进行。"
+    },
+    {
+      "id": "sec-4-2-h-001",
+      "kind": "h",
+      "section_id": "implementation_details",
+      "pdf_page": 6,
+      "source": {
+        "language": "en",
+        "text": "4.2 Implementation Details"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "4.2 实现细节"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 5–6 页核对数据集说明、评价指标、实现细节、脚注、译文和页码；Table 1 的逐格数值核验另行进行。"
+    },
+    {
+      "id": "sec-4-2-p-001",
+      "kind": "p",
+      "section_id": "implementation_details",
+      "pdf_page": 6,
+      "source": {
+        "language": "en",
+        "text": "For all baselines and our proposed method, we maintain consistency by employing identical system prompts as detailed in Appendix B. The deployment of Qwen-1.5B/3B and Llama 3.2 1B/3B models is accomplished through local instantiation using Ollama¹, with LiteLLM² managing structured output generation. For GPT models, we utilize the official structured output API."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "对于所有基线方法和我们提出的方法，我们都采用相同的系统提示词，以保持实验设置的一致性；具体内容见附录 B。Qwen-1.5B/3B 和 Llama 3.2 1B/3B 模型通过 Ollama¹ 在本地实例化部署，并由 LiteLLM² 管理结构化输出生成。对于 GPT 模型，我们使用官方的结构化输出 API。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 5–6 页核对数据集说明、评价指标、实现细节、脚注、译文和页码；Table 1 的逐格数值核验另行进行。"
+    },
+    {
+      "id": "sec-4-2-p-002",
+      "kind": "p",
+      "section_id": "implementation_details",
+      "pdf_page": 6,
+      "source": {
+        "language": "en",
+        "text": "In our memory retrieval process, we primarily employ k=10 for top-k memory selection to maintain computational efficiency, while adjusting this parameter for specific categories to optimize performance. The detailed configurations of k can be found in Appendix A.5. For text embedding, we implement the all-minilm-l6-v2 model across all experiments."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "在记忆检索过程中，我们主要采用 k=10 进行 Top-k 记忆选择，以保持计算效率，同时针对特定类别调整这一参数以优化性能。k 的具体配置见附录 A.5。在所有实验中，我们均使用 all-minilm-l6-v2 模型进行文本嵌入。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 5–6 页核对数据集说明、评价指标、实现细节、脚注、译文和页码；Table 1 的逐格数值核验另行进行。"
+    },
+    {
+      "id": "sec-4-2-footnote-001",
+      "kind": "code",
+      "section_id": "implementation_details",
+      "pdf_page": 6,
+      "source": {
+        "language": "en",
+        "text": "¹ https://github.com/ollama/ollama\n² https://github.com/BerriAI/litellm"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "¹ Ollama 项目地址：https://github.com/ollama/ollama\n² LiteLLM 项目地址：https://github.com/BerriAI/litellm"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 5–6 页核对数据集说明、评价指标、实现细节、脚注、译文和页码；Table 1 的逐格数值核验另行进行。"
+    },
+    {
+      "id": "sec-4-table-001",
+      "kind": "table",
+      "section_id": "empirical_results",
+      "pdf_page": 6,
+      "source": {
+        "language": "en",
+        "text": "Table 1: Experimental results on LoCoMo dataset of QA tasks across five categories (Multi Hop, Temporal, Open Domain, Single Hop, and Adversial) using different methods. Results are reported in F1 and BLEU-1 (%) scores. The best performance is marked in bold, and our proposed method A-Mem (highlighted in gray) demonstrates competitive performance across six foundation language models."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "表 1：在 LoCoMo 数据集的五类问答任务（多跳、时序、开放域、单跳和对抗性）上，使用不同方法得到的实验结果。结果以 F1 和 BLEU-1（%）分数报告。最佳性能以粗体标示，我们提出的方法 A-Mem 以灰色突出显示，并展示了其在六种基础语言模型上的竞争力。"
+      },
+      "table": {
+        "column_groups": [
+          {
+            "group": "Category",
+            "group_zh": "任务类别",
+            "subgroups": [
+              {
+                "group": "Multi Hop",
+                "group_zh": "多跳",
+                "subcols": [
+                  "F1",
+                  "BLEU"
+                ]
+              },
+              {
+                "group": "Temporal",
+                "group_zh": "时序",
+                "subcols": [
+                  "F1",
+                  "BLEU"
+                ]
+              },
+              {
+                "group": "Open Domain",
+                "group_zh": "开放域",
+                "subcols": [
+                  "F1",
+                  "BLEU"
+                ]
+              },
+              {
+                "group": "Single Hop",
+                "group_zh": "单跳",
+                "subcols": [
+                  "F1",
+                  "BLEU"
+                ]
+              },
+              {
+                "group": "Adversial",
+                "group_zh": "对抗性",
+                "subcols": [
+                  "F1",
+                  "BLEU"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Average",
+            "group_zh": "平均",
+            "subgroups": [
+              {
+                "group": "Ranking",
+                "group_zh": "排名",
+                "subcols": [
+                  "F1",
+                  "BLEU"
+                ]
+              },
+              {
+                "group": "Token Length",
+                "group_zh": "Token 长度",
+                "subcols": []
+              }
+            ]
+          }
+        ],
+        "columns": [
+          "Model",
+          "Method",
+          "Multi Hop F1",
+          "Multi Hop BLEU",
+          "Temporal F1",
+          "Temporal BLEU",
+          "Open Domain F1",
+          "Open Domain BLEU",
+          "Single Hop F1",
+          "Single Hop BLEU",
+          "Adversial F1",
+          "Adversial BLEU",
+          "Average Ranking F1",
+          "Average Ranking BLEU",
+          "Token Length"
+        ],
+        "localized_columns": [
+          "模型",
+          "方法",
+          "多跳 F1",
+          "多跳 BLEU",
+          "时序 F1",
+          "时序 BLEU",
+          "开放域 F1",
+          "开放域 BLEU",
+          "单跳 F1",
+          "单跳 BLEU",
+          "对抗性 F1",
+          "对抗性 BLEU",
+          "平均排名 F1",
+          "平均排名 BLEU",
+          "Token 长度"
+        ],
+        "rows": [
+          {
+            "model_family": "GPT",
+            "model_variant": "4o-mini",
+            "method": "LoCoMo",
+            "values": [
+              "25.02",
+              "19.75",
+              "18.41",
+              "14.77",
+              "12.04",
+              "11.16",
+              "40.36",
+              "29.05",
+              "69.23",
+              "68.75",
+              "2.4",
+              "2.4",
+              "16,910"
+            ],
+            "highlighted": false,
+            "family_group_start": true,
+            "variant_group_start": true,
+            "bold_indices": [
+              8,
+              9
+            ]
+          },
+          {
+            "model_family": "GPT",
+            "model_variant": "4o-mini",
+            "method": "ReadAgent",
+            "values": [
+              "9.15",
+              "6.48",
+              "12.60",
+              "8.87",
+              "5.31",
+              "5.12",
+              "9.67",
+              "7.66",
+              "9.81",
+              "9.02",
+              "4.2",
+              "4.2",
+              "643"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": []
+          },
+          {
+            "model_family": "GPT",
+            "model_variant": "4o-mini",
+            "method": "MemoryBank",
+            "values": [
+              "5.00",
+              "4.77",
+              "9.68",
+              "6.99",
+              "5.56",
+              "5.94",
+              "6.61",
+              "5.16",
+              "7.36",
+              "6.48",
+              "4.8",
+              "4.8",
+              "432"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": [
+              12
+            ]
+          },
+          {
+            "model_family": "GPT",
+            "model_variant": "4o-mini",
+            "method": "MemGPT",
+            "values": [
+              "26.65",
+              "17.72",
+              "25.52",
+              "19.44",
+              "9.15",
+              "7.44",
+              "41.04",
+              "34.34",
+              "43.29",
+              "42.73",
+              "2.4",
+              "2.4",
+              "16,977"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": []
+          },
+          {
+            "model_family": "GPT",
+            "model_variant": "4o-mini",
+            "method": "A-Mem",
+            "values": [
+              "27.02",
+              "20.09",
+              "45.85",
+              "36.67",
+              "12.14",
+              "12.00",
+              "44.65",
+              "37.06",
+              "50.03",
+              "49.47",
+              "1.2",
+              "1.2",
+              "2,520"
+            ],
+            "highlighted": true,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              10,
+              11
+            ]
+          },
+          {
+            "model_family": "GPT",
+            "model_variant": "4o",
+            "method": "LoCoMo",
+            "values": [
+              "28.00",
+              "18.47",
+              "9.09",
+              "5.78",
+              "16.47",
+              "14.80",
+              "61.56",
+              "54.19",
+              "52.61",
+              "51.13",
+              "2.0",
+              "2.0",
+              "16,910"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": true,
+            "bold_indices": [
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "model_family": "GPT",
+            "model_variant": "4o",
+            "method": "ReadAgent",
+            "values": [
+              "14.61",
+              "9.95",
+              "4.16",
+              "3.19",
+              "8.84",
+              "8.37",
+              "12.46",
+              "10.29",
+              "6.81",
+              "6.13",
+              "4.0",
+              "4.0",
+              "805"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": []
+          },
+          {
+            "model_family": "GPT",
+            "model_variant": "4o",
+            "method": "MemoryBank",
+            "values": [
+              "6.49",
+              "4.69",
+              "2.47",
+              "2.43",
+              "6.43",
+              "5.30",
+              "8.28",
+              "7.10",
+              "4.42",
+              "3.67",
+              "5.0",
+              "5.0",
+              "569"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": [
+              12
+            ]
+          },
+          {
+            "model_family": "GPT",
+            "model_variant": "4o",
+            "method": "MemGPT",
+            "values": [
+              "30.36",
+              "22.83",
+              "17.29",
+              "13.18",
+              "12.24",
+              "11.87",
+              "60.16",
+              "53.35",
+              "34.96",
+              "34.25",
+              "2.4",
+              "2.4",
+              "16,987"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": []
+          },
+          {
+            "model_family": "GPT",
+            "model_variant": "4o",
+            "method": "A-Mem",
+            "values": [
+              "32.86",
+              "23.76",
+              "39.41",
+              "31.23",
+              "17.10",
+              "15.84",
+              "48.43",
+              "42.97",
+              "36.35",
+              "35.53",
+              "1.6",
+              "1.6",
+              "1,216"
+            ],
+            "highlighted": true,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              10,
+              11
+            ]
+          },
+          {
+            "model_family": "Qwen2.5",
+            "model_variant": "1.5b",
+            "method": "LoCoMo",
+            "values": [
+              "9.05",
+              "6.55",
+              "4.25",
+              "4.04",
+              "9.91",
+              "8.50",
+              "11.15",
+              "8.67",
+              "40.38",
+              "40.23",
+              "3.4",
+              "3.4",
+              "16,910"
+            ],
+            "highlighted": false,
+            "family_group_start": true,
+            "variant_group_start": true,
+            "bold_indices": []
+          },
+          {
+            "model_family": "Qwen2.5",
+            "model_variant": "1.5b",
+            "method": "ReadAgent",
+            "values": [
+              "6.61",
+              "4.93",
+              "2.55",
+              "2.51",
+              "5.31",
+              "12.24",
+              "10.13",
+              "7.54",
+              "5.42",
+              "27.32",
+              "4.6",
+              "4.6",
+              "752"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": []
+          },
+          {
+            "model_family": "Qwen2.5",
+            "model_variant": "1.5b",
+            "method": "MemoryBank",
+            "values": [
+              "11.14",
+              "8.25",
+              "4.46",
+              "2.87",
+              "8.05",
+              "6.21",
+              "13.42",
+              "11.01",
+              "36.76",
+              "34.00",
+              "2.6",
+              "2.6",
+              "284"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": [
+              12
+            ]
+          },
+          {
+            "model_family": "Qwen2.5",
+            "model_variant": "1.5b",
+            "method": "MemGPT",
+            "values": [
+              "10.44",
+              "7.61",
+              "4.21",
+              "3.89",
+              "13.42",
+              "11.64",
+              "9.56",
+              "7.34",
+              "31.51",
+              "28.90",
+              "3.4",
+              "3.4",
+              "16,953"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": []
+          },
+          {
+            "model_family": "Qwen2.5",
+            "model_variant": "1.5b",
+            "method": "A-Mem",
+            "values": [
+              "18.23",
+              "11.94",
+              "24.32",
+              "19.74",
+              "16.48",
+              "14.31",
+              "23.63",
+              "19.23",
+              "46.00",
+              "43.26",
+              "1.0",
+              "1.0",
+              "1,300"
+            ],
+            "highlighted": true,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "model_family": "Qwen2.5",
+            "model_variant": "3b",
+            "method": "LoCoMo",
+            "values": [
+              "4.61",
+              "4.29",
+              "3.11",
+              "2.71",
+              "4.55",
+              "5.97",
+              "7.03",
+              "5.69",
+              "16.95",
+              "14.81",
+              "3.2",
+              "3.2",
+              "16,910"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": true,
+            "bold_indices": []
+          },
+          {
+            "model_family": "Qwen2.5",
+            "model_variant": "3b",
+            "method": "ReadAgent",
+            "values": [
+              "2.47",
+              "1.78",
+              "3.01",
+              "3.01",
+              "5.57",
+              "5.22",
+              "3.25",
+              "2.51",
+              "15.78",
+              "14.01",
+              "4.2",
+              "4.2",
+              "776"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": []
+          },
+          {
+            "model_family": "Qwen2.5",
+            "model_variant": "3b",
+            "method": "MemoryBank",
+            "values": [
+              "3.60",
+              "3.39",
+              "1.72",
+              "1.97",
+              "6.63",
+              "6.58",
+              "4.11",
+              "3.32",
+              "13.07",
+              "10.30",
+              "4.2",
+              "4.2",
+              "298"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": [
+              12
+            ]
+          },
+          {
+            "model_family": "Qwen2.5",
+            "model_variant": "3b",
+            "method": "MemGPT",
+            "values": [
+              "5.07",
+              "4.31",
+              "2.94",
+              "2.95",
+              "7.04",
+              "7.10",
+              "7.26",
+              "5.52",
+              "14.47",
+              "12.39",
+              "2.4",
+              "2.4",
+              "16,961"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": []
+          },
+          {
+            "model_family": "Qwen2.5",
+            "model_variant": "3b",
+            "method": "A-Mem",
+            "values": [
+              "12.57",
+              "9.01",
+              "27.59",
+              "25.07",
+              "7.12",
+              "7.28",
+              "17.23",
+              "13.12",
+              "27.91",
+              "25.15",
+              "1.0",
+              "1.0",
+              "1,137"
+            ],
+            "highlighted": true,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "model_family": "Llama 3.2",
+            "model_variant": "1b",
+            "method": "LoCoMo",
+            "values": [
+              "11.25",
+              "9.18",
+              "7.38",
+              "6.82",
+              "11.90",
+              "10.38",
+              "12.86",
+              "10.50",
+              "51.89",
+              "48.27",
+              "3.4",
+              "3.4",
+              "16,910"
+            ],
+            "highlighted": false,
+            "family_group_start": true,
+            "variant_group_start": true,
+            "bold_indices": []
+          },
+          {
+            "model_family": "Llama 3.2",
+            "model_variant": "1b",
+            "method": "ReadAgent",
+            "values": [
+              "5.96",
+              "5.12",
+              "1.93",
+              "2.30",
+              "12.46",
+              "11.17",
+              "7.75",
+              "6.03",
+              "44.64",
+              "40.15",
+              "4.6",
+              "4.6",
+              "665"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": []
+          },
+          {
+            "model_family": "Llama 3.2",
+            "model_variant": "1b",
+            "method": "MemoryBank",
+            "values": [
+              "13.18",
+              "10.03",
+              "7.61",
+              "6.27",
+              "15.78",
+              "12.94",
+              "17.30",
+              "14.03",
+              "52.61",
+              "47.53",
+              "2.0",
+              "2.0",
+              "274"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": [
+              12
+            ]
+          },
+          {
+            "model_family": "Llama 3.2",
+            "model_variant": "1b",
+            "method": "MemGPT",
+            "values": [
+              "9.19",
+              "6.96",
+              "4.02",
+              "4.79",
+              "11.14",
+              "8.24",
+              "10.16",
+              "7.68",
+              "49.75",
+              "45.11",
+              "4.0",
+              "4.0",
+              "16,950"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": []
+          },
+          {
+            "model_family": "Llama 3.2",
+            "model_variant": "1b",
+            "method": "A-Mem",
+            "values": [
+              "19.06",
+              "11.71",
+              "17.80",
+              "10.28",
+              "17.55",
+              "14.67",
+              "28.51",
+              "24.13",
+              "58.81",
+              "54.28",
+              "1.0",
+              "1.0",
+              "1,376"
+            ],
+            "highlighted": true,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "model_family": "Llama 3.2",
+            "model_variant": "3b",
+            "method": "LoCoMo",
+            "values": [
+              "6.88",
+              "5.77",
+              "4.37",
+              "4.40",
+              "10.65",
+              "9.29",
+              "8.37",
+              "6.93",
+              "30.25",
+              "28.46",
+              "2.8",
+              "2.8",
+              "16,910"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": true,
+            "bold_indices": []
+          },
+          {
+            "model_family": "Llama 3.2",
+            "model_variant": "3b",
+            "method": "ReadAgent",
+            "values": [
+              "2.47",
+              "1.78",
+              "3.01",
+              "3.01",
+              "5.57",
+              "5.22",
+              "3.25",
+              "2.51",
+              "15.78",
+              "14.01",
+              "4.2",
+              "4.2",
+              "461"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": []
+          },
+          {
+            "model_family": "Llama 3.2",
+            "model_variant": "3b",
+            "method": "MemoryBank",
+            "values": [
+              "6.19",
+              "4.47",
+              "3.49",
+              "3.13",
+              "4.07",
+              "4.57",
+              "7.61",
+              "6.03",
+              "18.65",
+              "17.05",
+              "3.2",
+              "3.2",
+              "263"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": [
+              12
+            ]
+          },
+          {
+            "model_family": "Llama 3.2",
+            "model_variant": "3b",
+            "method": "MemGPT",
+            "values": [
+              "5.32",
+              "3.99",
+              "2.68",
+              "2.72",
+              "5.64",
+              "5.54",
+              "4.32",
+              "3.51",
+              "21.45",
+              "19.37",
+              "3.8",
+              "3.8",
+              "16,956"
+            ],
+            "highlighted": false,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": []
+          },
+          {
+            "model_family": "Llama 3.2",
+            "model_variant": "3b",
+            "method": "A-Mem",
+            "values": [
+              "17.44",
+              "11.74",
+              "26.38",
+              "19.50",
+              "12.53",
+              "11.83",
+              "28.14",
+              "23.87",
+              "42.04",
+              "40.60",
+              "1.0",
+              "1.0",
+              "1,126"
+            ],
+            "highlighted": true,
+            "family_group_start": false,
+            "variant_group_start": false,
+            "bold_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          }
+        ],
+        "group_model_variants": true
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已逐项对照锁定 arXiv v11 PDF 第 6 页核对全部 30 行数据及 13 个指标列；逐列最优值的粗体索引已编码，A-Mem 灰底行保留。；已对照锁定 PDF 核验全部数据值、单位、精度、脚注、粗体/灰底标记；页面按原表还原多级表头及模型/规模分组。"
+    }
+  ]
+}

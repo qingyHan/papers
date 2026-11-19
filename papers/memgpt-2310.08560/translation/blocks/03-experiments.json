@@ -1,0 +1,361 @@
+{
+  "paper_id": "memgpt-2310.08560",
+  "sections": [
+    {
+      "id": "experiments",
+      "title_en": "3 Experiments",
+      "title_zh": "3 实验",
+      "pdf_pages": "4–8",
+      "blocks": [
+        {
+          "id": "exp-001",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "We assess MemGPT in two long-context domains: conversational agents and document analysis. For conversational agents, we expand the existing Multi-Session Chat (MSC) dataset (Xu et al., 2021) and introduce two new dialogue tasks that evaluate an agent’s ability to retain knowledge across long conversations. For document analysis, we benchmark MemGPT on existing tasks for question answering and key-value retrieval over lengthy documents. We also propose a new nested key-value retrieval task requiring collating information across multiple data sources, which tests an agent’s ability to combine information from multiple sources (multi-hop retrieval). We publicly release our augmented MSC dataset, nested KV retrieval dataset, and a dataset of embeddings for 20M Wikipedia articles to facilitate future research. Our code for the benchmarks is available at https://research.memgpt.ai.",
+          "zh": "我们在两个长上下文领域评估 MemGPT：对话智能体和文档分析。对于对话智能体，我们扩展了现有的 Multi-Session Chat（MSC）数据集（Xu et al., 2021），并引入两个新的对话任务，用于评估智能体在长对话中保留知识的能力。对于文档分析，我们在已有的长文档问答和键值检索任务上对 MemGPT 进行基准测试。此外，我们提出一种新的嵌套键值检索任务，该任务要求整合来自多个数据源的信息，用于测试智能体汇总多源信息的能力（多跳检索）。为促进后续研究，我们公开发布了扩展后的 MSC 数据集、嵌套 KV 检索数据集，以及一个包含 2000 万篇维基百科文章嵌入的数据集。基准测试代码可在 https://research.memgpt.ai 获取。"
+        },
+        {
+          "id": "exp-implementation",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "Implementation details. When discussing OpenAI models, unless otherwise specified, ‘GPT-4 Turbo’ refers to the specific gpt-4-1106-preview model endpoint (context window of 128,000), ‘GPT-4’ refers to gpt-4-0613 (context window of 8,192), and ‘GPT-3.5 Turbo’ refers to gpt-3.5-turbo-1106 (context window of 16,385). In experiments, we run MemGPT with all baseline models (GPT-4, GPT-4 Turbo, and GPT-3.5) to show how the underlying model performance affects MemGPT’s.",
+          "zh": "实现细节。除非另有说明，本文提及的 OpenAI 模型中，“GPT-4 Turbo”指具体的 gpt-4-1106-preview 模型端点（上下文窗口为 128,000）；“GPT-4”指 gpt-4-0613（上下文窗口为 8,192）；“GPT-3.5 Turbo”指 gpt-3.5-turbo-1106（上下文窗口为 16,385）。在实验中，我们分别使用所有基线模型（GPT-4、GPT-4 Turbo 和 GPT-3.5）运行 MemGPT，以展示底层模型性能会如何影响 MemGPT 的……"
+        },
+        {
+          "id": "exp-h-31",
+          "kind": "heading",
+          "level": 3,
+          "en": "3.1 MemGPT for conversational agents",
+          "zh": "3.1 面向对话智能体的 MemGPT",
+          "pdf_page": "4–8"
+        },
+        {
+          "id": "exp-31-001",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "Conversational agents like virtual companions and personalized assistants aim to engage users in natural, long-term interactions, potentially spanning weeks, months, or even years. This creates challenges for models with fixed-length contexts, which can only reference a limited history of the conversation. An ‘infinite context’ agent should seamlessly handle continuous exchanges without boundary or reset.",
+          "zh": "虚拟陪伴和个性化助手等对话智能体，旨在与用户开展自然、长期的交互，这种交互可能持续数周、数月，甚至数年。这给采用固定长度上下文的模型带来了挑战，因为它们只能引用有限的对话历史。一个具有“无限上下文”的智能体应当能够无缝处理连续交流，而不受边界或重置的影响。"
+        },
+        {
+          "id": "exp-31-002",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "When conversing with a user, such an agent must satisfy two key criteria: (1) Consistency—the agent should maintain conversational coherence. New facts, preferences, and events mentioned should align with prior statements from both the user and agent. (2) Engagement—the agent should draw on long-term knowledge about the user to personalize responses. Referencing prior conversations makes dialogue more natural and engaging.",
+          "zh": "在与用户对话时，这类智能体必须满足两个关键标准：（1）**一致性（Consistency）**——智能体应保持对话连贯性。新提及的事实、偏好和事件应与用户和智能体此前的陈述相一致。（2）**对话吸引力（Engagement）**——智能体应利用有关用户的长期知识来生成个性化回复。引用先前的对话内容会让交流更加自然，也更有吸引力。"
+        },
+        {
+          "id": "exp-31-003",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "We therefore assess our proposed system, MemGPT, on these two criteria: (1) Does MemGPT leverage its memory to improve conversation consistency? Can it remember relevant facts, preferences, and events from past interactions to maintain coherence? (2) Does MemGPT produce more engaging dialogue by taking advantage of memory? Does it spontaneously incorporate long-range user information to personalize messages? By evaluating on consistency and engagement, we can determine how well MemGPT handles the challenges of long-term conversational interaction compared to fixed-context baselines. Its ability to satisfy these criteria will demonstrate whether unbounded context provides meaningful benefits for conversational agents.",
+          "zh": "因此，我们依据这两个标准评估所提出的 MemGPT 系统：（1）MemGPT 能否利用记忆提升对话一致性？它能否记住以往交互中的相关事实、偏好和事件，从而保持对话连贯？（2）MemGPT 能否利用记忆生成更有吸引力的对话？它能否主动将长期交互中积累的用户信息融入回复，实现个性化表达？通过评估一致性和对话吸引力，我们可以判断与固定上下文基线相比，MemGPT 在多大程度上应对了长期对话交互中的挑战。它满足这些标准的能力，将表明无界上下文能否为对话智能体带来实质性收益。"
+        },
+        {
+          "id": "exp-31-dataset",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "Dataset. We evaluate MemGPT and our fixed-context baselines on the Multi-Session Chat (MSC) dataset introduced by Xu et al. (2021), which contains multi-session chat logs generated by human labelers, each of whom was asked to play a consistent persona for the duration of all sessions. Each multi-session chat in MSC has five total sessions, and each session consists of roughly a dozen messages. As part of our consistency experiments, we created a new session (session 6) that contains a single question-answer response pair between the same two personas.",
+          "zh": "数据集。我们在 Xu et al.（2021）提出的 Multi-Session Chat（MSC）数据集上评估 MemGPT 和固定上下文基线。该数据集包含由人工标注者生成的多会话聊天记录；每位标注者都被要求在所有会话期间始终扮演同一个角色。MSC 中的每段多会话聊天总共包含五个会话，每个会话约有十几条消息。作为一致性实验的一部分，我们新增了第六个会话，其中包含同一对角色之间的一组问答。"
+        },
+        {
+          "id": "exp-h-311",
+          "kind": "heading",
+          "level": 3,
+          "en": "3.1.1 Deep memory retrieval task (consistency)",
+          "zh": "3.1.1 深层记忆检索任务（一致性）",
+          "pdf_page": "4–8"
+        },
+        {
+          "id": "exp-311-001",
+          "kind": "paragraph",
+          "pdf_page": "4–5",
+          "en": "We introduce a new ‘deep memory retrieval’ (DMR) task based on the MSC dataset to test the consistency of a conversational agent. In DMR, the conversational agent is asked a question by the user that explicitly refers back to a prior conversation and has a very narrow expected answer range. We generated the DMR question-answer (QA) pairs using a separate LLM that was instructed to write a question from one user to another that could only be answered correctly using knowledge gained from the past sessions (see Appendix for further details).",
+          "zh": "我们基于 MSC 数据集提出一项新的“深层记忆检索”（Deep Memory Retrieval，DMR）任务，用于测试对话智能体的一致性。在 DMR 中，用户向对话智能体提出一个明确指向先前对话的问题，而且该问题预期答案的范围非常狭窄。我们使用另一个独立的 LLM 生成 DMR 问答（QA）对，并指示该模型提出一个用户向另一位用户提问的问题；只有利用此前会话中获得的知识，才能正确回答该问题（更多细节见附录）。"
+        },
+        {
+          "id": "exp-311-002",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "We evaluate the quality of the generated response against the ‘gold response’ using ROUGE-L scores (Lin, 2004) and an ‘LLM judge’, which is instructed to evaluate whether or not the generated response is consistent with the gold response (GPT-4 has been shown to have high agreement with human evaluators (Zheng et al., 2023)). In practice, we notice that the generated responses (from both MemGPT and the baselines) were generally more verbose than the gold responses. We use the ROUGE-L recall (R) metric to account for the verbosity of the generated agent replies compared to the relatively short gold answer labels.",
+          "zh": "我们使用 ROUGE-L 分数（Lin, 2004）和一个“LLM 评审器”（LLM judge）评估生成响应相对于“标准答案”（gold response）的质量。评审器被要求判断生成响应是否与标准答案一致（已有研究表明，GPT-4 与人工评估者具有较高的一致性（Zheng et al., 2023））。在实际评估中，我们注意到 MemGPT 和基线方法生成的响应通常都比标准答案更冗长。因此，与相对简短的标准答案标签相比，我们使用 ROUGE-L 召回率（R）指标来考虑智能体回复较为冗长这一情况。"
+        },
+        {
+          "id": "exp-table-02",
+          "kind": "table",
+          "pdf_page": "5",
+          "title_en": "Table 2. Deep memory retrieval (DMR) performance. The agent is asked a specific question about a topic discussed in a prior conversation (sessions 1–5); its response is scored against the gold answer. MemGPT significantly outperforms the fixed-context baselines.",
+          "title_zh": "表 2. 深层记忆检索（DMR）任务表现。智能体需要回答一个关于先前对话（会话 1–5）中讨论主题的具体问题，并根据标准答案对其响应进行评分。MemGPT 的表现显著优于固定上下文基线。",
+          "headers_en": [
+            "Model",
+            "Accuracy ↑",
+            "ROUGE-L (R) ↑"
+          ],
+          "headers_zh": [
+            "模型",
+            "准确率 ↑",
+            "ROUGE-L（召回率 R）↑"
+          ],
+          "rows": [
+            [
+              "GPT-3.5 Turbo",
+              "38.7%",
+              "0.394"
+            ],
+            [
+              "+ MemGPT",
+              "66.9%",
+              "0.629"
+            ],
+            [
+              "GPT-4",
+              "32.1%",
+              "0.296"
+            ],
+            [
+              "+ MemGPT",
+              "92.5%",
+              "0.814"
+            ],
+            [
+              "GPT-4 Turbo",
+              "35.3%",
+              "0.359"
+            ],
+            [
+              "+ MemGPT",
+              "93.4%",
+              "0.827"
+            ]
+          ],
+          "zh": "表 2. 深层记忆检索（DMR）任务表现。智能体需要回答一个关于先前对话（会话 1–5）中讨论主题的具体问题，并根据标准答案对其响应进行评分。MemGPT 的表现明显优于固定上下文基线。"
+        },
+        {
+          "id": "exp-311-003",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "MemGPT utilizes memory to maintain coherence. The baselines are able to see a lossy summarization of the past five conversations to mimic an extended recursive summarization procedure, while MemGPT instead has access to the full conversation history but must access it via paginated search queries to recall memory (in order to bring them into main context). In this task, MemGPT clearly improves the performance of the underlying base LLM: there is a clear drop in both accuracy and ROUGE scores when going from MemGPT to the corresponding LLM baselines.",
+          "zh": "MemGPT 利用记忆维持对话连贯性。基线方法能够看到对前五次对话进行有损汇总后的内容，以模拟扩展的递归摘要过程；而 MemGPT 可以访问完整的对话历史，但必须通过分页搜索查询来检索这些记忆（以便将相关内容调入主上下文）。在这一任务中，MemGPT 明显提升了底层基础 LLM 的性能：从 MemGPT 切换到对应的 LLM 基线时，准确率和 ROUGE 分数都会明显下降。"
+        },
+        {
+          "id": "exp-h-312",
+          "kind": "heading",
+          "level": 3,
+          "en": "3.1.2 Conversation opener task (engagement)",
+          "zh": "3.1.2 对话开场任务（参与感）",
+          "pdf_page": "4–8"
+        },
+        {
+          "id": "exp-312-001",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "In the ‘conversation opener’ task, we evaluate an agent’s ability to craft engaging messages to the user that draw from knowledge accumulated in prior conversations. To evaluate the ‘engagingness’ of a conversation opener using the MSC dataset, we compare the generated opener to the gold personas: an engaging conversation opener should draw from one (or several) of the data points contained in the persona, which in MSC effectively summarize the knowledge accumulated throughout all prior sessions. We also compare to the human-generated gold opener, i.e. the first response in the following session. We report the CSIM scores of MemGPT’s openers in Table 3 and test several variations of MemGPT using different base LLMs.",
+          "zh": "在“对话开场”任务中，我们评估智能体能否利用此前对话中积累的知识，向用户撰写有吸引力的消息。为了使用 MSC 数据集评估对话开场的吸引力，我们将生成的开场消息与标准角色画像（gold personas）进行比较：有吸引力的开场消息应利用角色画像中包含的一条或多条信息；在 MSC 中，这些信息实际上概括了此前所有会话期间积累的知识。我们还将生成的开场消息与人工撰写的标准开场消息进行比较，即下一次会话中的第一条回复。我们在表 3 中报告 MemGPT 开场消息的 CSIM 分数，并使用不同的基础 LLM 测试了 MemGPT 的多种配置。"
+        },
+        {
+          "id": "exp-table-03",
+          "kind": "table",
+          "pdf_page": "5",
+          "title_en": "Table 3. Conversation opener performance. The agent’s opener is evaluated using similarity scores to the gold persona labels (SIM-1/3) and to the human-created opener (SIM-H). MemGPT is able to exceed the performance of the human-created conversation opener with a variety of underlying models.",
+          "title_zh": "表 3. 对话开场任务表现。通过生成开场消息与标准角色标签之间的相似度（SIM-1／SIM-3），以及与人工创建的开场消息之间的相似度（SIM-H），评估智能体的开场表现。",
+          "headers_en": [
+            "Method",
+            "SIM-1 ↑",
+            "SIM-3",
+            "SIM-H"
+          ],
+          "headers_zh": [
+            "方法",
+            "SIM-1 ↑",
+            "SIM-3",
+            "SIM-H"
+          ],
+          "rows": [
+            [
+              "Human",
+              "0.800",
+              "0.800",
+              "1.000"
+            ],
+            [
+              "GPT-3.5 Turbo",
+              "0.830",
+              "0.812",
+              "0.817"
+            ],
+            [
+              "GPT-4",
+              "0.868",
+              "0.843",
+              "0.773"
+            ],
+            [
+              "GPT-4 Turbo",
+              "0.857",
+              "0.828",
+              "0.767"
+            ]
+          ],
+          "zh": "表 3. 对话开场任务表现。通过生成开场消息与标准角色标签之间的相似度（SIM-1／SIM-3），以及与人工创建的开场消息之间的相似度（SIM-H），评估智能体的开场表现。使用多种底层模型时，MemGPT 的表现能够超过人工创作的对话开场。"
+        },
+        {
+          "id": "exp-312-002",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "MemGPT utilizes memory to increase engagement. As seen in Table 3, MemGPT is able to craft engaging openers that perform similarly to and occasionally exceed the hand-written human openers. We observe that MemGPT tends to craft openers that are both more verbose and cover more aspects of the persona information than the human baseline. Additionally, we can see that storing information in working context is key to generating engaging openers.",
+          "zh": "MemGPT 利用记忆提升对话吸引力。如表 3 所示，MemGPT 能够生成有吸引力的开场消息，其表现与人工撰写的开场消息相近，有时甚至更好。我们观察到，与人工基线相比，MemGPT 倾向于生成更长的开场消息，并涵盖角色画像中的更多方面。此外，实验还表明，将信息存储在工作上下文中，是生成有吸引力的开场消息的关键。"
+        },
+        {
+          "id": "exp-h-32",
+          "kind": "heading",
+          "level": 3,
+          "en": "3.2 MemGPT for document analysis",
+          "zh": "3.2 面向文档分析的 MemGPT",
+          "pdf_page": "4–8"
+        },
+        {
+          "id": "exp-32-001",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "Document analysis also faces challenges due to the limited context windows of today’s transformer models. As shown in Table 1, both open- and closed-source models suffer from constrained context length (up to 128k tokens for OpenAI’s models). However, many documents easily surpass these lengths; for example, legal or financial documents such as Annual Reports (SEC Form 10-K) can easily pass the million-token mark. Moreover, many real document analysis tasks require drawing connections across multiple such lengthy documents. Anticipating these scenarios, it becomes difficult to envision blindly scaling up context as a solution to the fixed-context problem. Recent research (Liu et al., 2023a) also raises doubts about the utility of simply scaling contexts, since it finds uneven attention distributions in large-context models: the model is more capable of recalling information at the beginning or end of its context window than tokens in the middle. To enable reasoning across documents, more flexible memory architectures like MemGPT are needed.",
+          "zh": "文档分析同样受到当今 Transformer 模型上下文窗口有限的制约。如表 1 所示，开源和闭源模型的上下文长度都受到限制（OpenAI 模型最高为 128k token）。然而，许多文档的长度很容易超过这一范围；例如，法律或财务文件（如年度报告 SEC Form 10-K）轻易就可能超过一百万个 token。此外，许多真实的文档分析任务还要求在多份如此冗长的文档之间建立联系。考虑到这些场景，单纯扩大上下文窗口很难被视为解决固定上下文问题的可靠方案。近期研究（Liu et al., 2023a）也对单纯扩展上下文的效用提出质疑，因为其发现长上下文模型中的注意力分布并不均匀：模型更容易回忆上下文窗口开头或结尾处的信息，而对位于中间位置的 token 的利用能力较弱。为了支持跨文档推理，需要像 MemGPT 这样更加灵活的记忆架构。"
+        },
+        {
+          "id": "exp-h-321",
+          "kind": "heading",
+          "level": 3,
+          "en": "3.2.1 Multi-document question-answering",
+          "zh": "3.2.1 多文档问答",
+          "pdf_page": "4–8"
+        },
+        {
+          "id": "exp-321-001",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "To evaluate MemGPT’s ability to analyze documents, we benchmark MemGPT against fixed-context baselines on the retriever-reader document QA task from Liu et al. (2023a). In this task, a question is selected from the NaturalQuestions-Open dataset, and a retriever selects relevant Wikipedia documents for the question. A reader model (the LLM) is then fed these documents as input and is asked to use the provided documents to answer the question. Similar to Liu et al. (2023a), we evaluate reader accuracy as the number of retrieved documents K increases.",
+          "zh": "为了评估 MemGPT 的文档分析能力，我们在 Liu et al.（2023a）提出的检索器—阅读器（retriever-reader）文档问答任务上，将 MemGPT 与固定上下文基线进行基准比较。在该任务中，系统从 NaturalQuestions-Open 数据集中选取一个问题，检索器根据问题选择相关的维基百科文档。随后，将这些文档输入阅读器模型（即 LLM），要求其根据所提供的文档回答问题。与 Liu et al.（2023a）类似，我们通过逐步增加检索文档数量 K 来评估阅读器的准确率。"
+        },
+        {
+          "id": "exp-321-002",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "In our evaluation setup, both the fixed-context baselines and MemGPT use the same retriever, which selects the top K documents according to similarity search (cosine distance) on OpenAI’s text-embedding-ada-002 embeddings. We use MemGPT’s default storage settings, which use PostgreSQL for archival memory storage with vector search enabled via the pgvector extension. We pre-compute embeddings and load them into the database, which uses an HNSW index to enable approximate, sub-second query times.",
+          "zh": "在我们的评估设置中，固定上下文基线和 MemGPT 使用相同的检索器。该检索器基于 OpenAI 的 text-embedding-ada-002 嵌入向量，使用余弦距离进行相似性搜索，并选择排名前 K 的文档。我们采用 MemGPT 的默认存储设置：使用 PostgreSQL 作为归档记忆存储，并通过 pgvector 扩展启用向量搜索。我们预先计算嵌入向量并将其加载到数据库中；数据库使用 HNSW 索引，使近似检索的查询耗时达到亚秒级。"
+        },
+        {
+          "id": "exp-321-003",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "In MemGPT, the entire embedding document set is loaded into archival storage, and the retriever naturally emerges via the archival storage search functionality (which performs vector search based on cosine similarity). In the fixed-context baselines, the top-K documents are fetched using the retriever independently from the LLM inference, similar to the original retriever-reader setup in Liu et al. (2023a).",
+          "zh": "在 MemGPT 中，整个文档嵌入集合都被加载到归档存储中，检索能力则由归档存储的搜索功能自然实现（该功能基于余弦相似度执行向量搜索）。对于固定上下文基线，系统使用检索器独立于 LLM 推理过程获取排名前 K 的文档，这与 Liu et al.（2023a）原始的检索器—阅读器设置类似。"
+        },
+        {
+          "id": "exp-321-004",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "We use a dump of Wikipedia from late 2018, following past work on NaturalQuestions-Open (Izacard & Grave, 2020; Izacard et al., 2021), and sample a subset of 50 questions for evaluation. Both the sampled questions and embedded Wikipedia passages are publicly released. We evaluate the performance of both MemGPT and baselines with an LLM judge, to ensure that the answer is properly derived from the retrieved documents and to avoid non-exact string matches being considered incorrect.",
+          "zh": "我们使用 2018 年末的维基百科数据转储，遵循此前 NaturalQuestions-Open 相关工作的做法（Izacard & Grave, 2020；Izacard et al., 2021），并抽取其中 50 个问题作为评估子集。抽取的问题和完成嵌入的维基百科段落均公开发布。我们使用 LLM 评审器评估 MemGPT 和基线方法的表现，以确保答案确实来源于检索到的文档，并避免因答案字符串不完全相同而被错误判定为不正确。"
+        },
+        {
+          "id": "exp-321-005",
+          "kind": "paragraph",
+          "pdf_page": "6–7",
+          "en": "The fixed-context baselines’ performance is capped roughly at the performance of the retriever, because they use only the information presented in their context window. For example, if the embedding-search retriever fails to surface the gold article using the provided question, the fixed-context baselines are guaranteed never to see the gold article. By contrast, MemGPT can make multiple calls to the retriever by querying archival storage, allowing it to scale to larger effective context lengths. MemGPT actively retrieves documents from archival storage and can iteratively page through results, so the total number of documents available to MemGPT is no longer limited by the number of documents that fit within the LLM processor’s context window.",
+          "zh": "固定上下文基线的表现大致受限于检索器本身的表现，因为它们只能使用上下文窗口中呈现的信息。例如，如果基于嵌入向量的检索器未能根据给定问题找到标准文档，那么固定上下文基线就必然无法看到该文档。相比之下，MemGPT 可以通过查询归档存储多次调用检索器，从而扩展有效上下文长度。MemGPT 会主动从归档存储中检索文档，并能够逐页浏览检索结果，因此它可访问的文档总量不再受限于能够放入 LLM 处理器上下文窗口中的文档数量。"
+        },
+        {
+          "id": "exp-fig-05",
+          "kind": "figure",
+          "pdf_page": "6",
+          "number": 5,
+          "src": "../assets/figures/figure_05_page_6.png",
+          "caption_en": "Document QA task performance. MemGPT’s performance is unaffected by increased context length. Methods such as truncation can extend the effective context lengths of fixed-length models such as GPT-4, but these compression methods lead to performance degradation as the necessary compression grows. Running MemGPT with GPT-4 and GPT-4 Turbo yields equivalent results on this task.",
+          "caption_zh": "文档问答任务的表现。MemGPT 的性能不受上下文长度增加的影响。截断等方法可以扩展 GPT-4 等固定长度模型的有效上下文长度，但随着所需压缩程度增加，这些压缩方法会导致性能下降。在该任务中，使用 GPT-4 和 GPT-4 Turbo 运行 MemGPT 得到的结果相当。"
+        },
+        {
+          "id": "exp-321-006",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "The document QA task is challenging for all methods due to the limitations of embedding-based similarity search. We observe that the gold document for a chosen question (as annotated by NaturalQuestions-Open) often appears outside the first dozen retrieved results, if not even further. The retriever performance translates directly to the fixed-context baseline results: GPT-4’s accuracy is relatively low with few retrieved documents, and continues to improve as additional documents are added to the context window, as it correctly limits itself to answering questions based on information in retrieved documents.",
+          "zh": "由于基于嵌入向量的相似度搜索存在局限，文档问答任务对所有方法而言都具有挑战性。我们观察到，对于某个给定问题，NaturalQuestions-Open 标注的标准文档往往排在检索结果前十余条之外，甚至更靠后。检索器的表现会直接反映在固定上下文基线的结果中：当检索文档较少时，GPT-4 的准确率相对较低；随着更多文档被加入上下文窗口，准确率会持续提高，因为模型会严格依据检索文档中的信息作答。"
+        },
+        {
+          "id": "exp-321-007",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "While MemGPT is theoretically not limited by sub-optimal retriever performance (even if embedding-based ranking is noisy, as long as the full retriever ranking contains the gold document, it can still be found with enough retriever calls via pagination), we observe that MemGPT will often stop paging through retriever results before exhausting the retriever database.",
+          "zh": "从理论上说，MemGPT 不会受到次优检索器表现的根本限制：即使基于嵌入向量的排序存在噪声，只要完整的检索排序中包含标准文档，就仍然可以通过足够多次的分页检索找到它。然而，我们观察到，MemGPT 经常会在检索数据库尚未被遍历完之前，就停止继续翻阅检索结果。"
+        },
+        {
+          "id": "exp-fig-06",
+          "kind": "figure",
+          "pdf_page": "6",
+          "number": 6,
+          "src": "../assets/figures/figure_06_page_6.png",
+          "caption_en": "An example of MemGPT (left) solving the document QA task. A database of Wikipedia documents is uploaded to archival storage. MemGPT queries archival storage via function calling, which pulls paginated search results into main context.",
+          "caption_zh": "MemGPT（左侧）解决文档问答任务的示例。一个维基百科文档数据库被上传到归档存储中。MemGPT 通过函数调用查询归档存储，并将分页搜索结果调入主上下文。"
+        },
+        {
+          "id": "exp-321-008",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "To evaluate the fixed-context baselines against MemGPT beyond their default context lengths, we truncate the document segments returned by the retriever so that the same number of documents can fit into the available context. As expected, document truncation reduces accuracy: as documents become shorter, the chance that the relevant snippet in the gold document is omitted increases, as shown in Figure 5. MemGPT has significantly degraded performance using GPT-3.5, due to its limited function-calling capabilities, and performs best using GPT-4.",
+          "zh": "为了在超过固定上下文基线默认上下文长度的情况下与 MemGPT 进行比较，我们对检索器返回的文档片段进行截断，使相同数量的文档能够放入可用上下文中。正如预期的那样，文档截断会降低准确率：文档越短，标准文档中相关片段被遗漏的概率就越高，如 Figure 5 所示。由于 GPT-3.5 的函数调用能力有限，MemGPT 使用 GPT-3.5 时性能明显下降，而使用 GPT-4 时表现最好。"
+        },
+        {
+          "id": "exp-h-322",
+          "kind": "heading",
+          "level": 3,
+          "en": "3.2.2 Nested key-value retrieval (KV)",
+          "zh": "3.2.2 嵌套键值检索（KV）",
+          "pdf_page": "4–8"
+        },
+        {
+          "id": "exp-322-001",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "We introduce a new task based on the synthetic key-value retrieval task proposed in prior work (Liu et al., 2023a). The goal is to demonstrate how MemGPT can collate information from multiple data sources. In the original KV task, the authors generated a synthetic dataset of key-value pairs, where each key and value is a 128-bit UUID (universally unique identifier). The agent is given a key and asked to return the associated value for that key.",
+          "zh": "我们基于此前工作提出的合成键值检索任务（Liu et al., 2023a），引入了一项新任务，目的是展示 MemGPT 如何整合来自多个数据源的信息。在原始 KV 任务中，作者生成了一个合成键值对数据集，其中每个键和值都是一个 128 位 UUID（通用唯一标识符）。智能体会收到一个键，并被要求返回与该键关联的值。"
+        },
+        {
+          "id": "exp-322-002",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "We create a version of the KV task, nested KV retrieval, where values themselves may be keys, thus requiring the agent to perform a multi-hop lookup. In our setup, we fix the total number of UUID pairs to 140, corresponding to roughly 8k tokens (the context length of our GPT-4 baseline). We vary the total number of nesting levels from 0 (the initial key-value pair’s value is not a key) to 4 (i.e. four total KV lookups are required to find the final value), and sample 30 different ordering configurations including both the initial key position and nesting key positions.",
+          "zh": "我们构建了 KV 任务的一个变体——嵌套 KV 检索。在该任务中，值本身也可能是一个键，因此智能体必须执行多跳查找。在我们的设置中，UUID 键值对总数固定为 140 个，对应约 8k token（即 GPT-4 基线的上下文长度）。我们将嵌套层数从 0（初始键值对的值不是一个键）变化到 4（即需要总共执行四次 KV 查找才能找到最终值），并抽样得到 30 种不同的顺序配置，其中同时改变初始键的位置和嵌套键的位置。"
+        },
+        {
+          "id": "exp-fig-07",
+          "kind": "figure",
+          "pdf_page": "7",
+          "number": 7,
+          "src": "../assets/figures/figure_07_page_7.png",
+          "caption_en": "Nested KV retrieval task performance. MemGPT is the only approach that is able to consistently complete the nested KV task beyond 2 nesting levels. While GPT-4 Turbo performs better as a baseline, MemGPT with GPT-4 Turbo performs worse than MemGPT with GPT-4.",
+          "caption_zh": "嵌套 KV 检索任务的表现。MemGPT 是唯一能够在超过 2 层嵌套时仍稳定完成嵌套 KV 任务的方法。尽管 GPT-4 Turbo 作为基线模型时表现更好，但使用 GPT-4 Turbo 的 MemGPT 表现却不如使用 GPT-4 的 MemGPT。"
+        },
+        {
+          "id": "exp-322-003",
+          "kind": "paragraph",
+          "pdf_page": "7–8",
+          "en": "While GPT-3.5 and GPT-4 have good performance on the original KV tasks, both struggle with the nested variant. GPT-3.5 is unable to complete the nested task and experiences an immediate drop in performance, reaching 0% accuracy at one nesting level; its primary failure mode is simply returning the original value. GPT-4 and GPT-4 Turbo perform better than GPT-3.5, but also suffer a similar drop and reach 0% accuracy by three nesting levels.",
+          "zh": "尽管 GPT-3.5 和 GPT-4 在原始 KV 任务上表现良好，但二者在嵌套变体任务上都遇到了困难。GPT-3.5 无法完成嵌套任务，性能立即下降，在一层嵌套时准确率就降至 0%；其主要失败模式是直接返回原始值。GPT-4 和 GPT-4 Turbo 的表现优于 GPT-3.5，但同样出现类似的性能下降，并在三层嵌套时达到 0% 准确率。"
+        },
+        {
+          "id": "exp-322-004",
+          "kind": "paragraph",
+          "pdf_page": "8",
+          "en": "MemGPT with GPT-4, on the other hand, is unaffected by the number of nesting levels and is able to perform the nested lookup by accessing the key-value pairs stored in main context repeatedly via function queries. MemGPT with GPT-4 Turbo and GPT-3.5 also performs better than the corresponding baseline models, but still begins to drop off at two nesting levels as a result of failing to perform enough lookups. MemGPT’s performance on the nested KV task demonstrates its ability to combine multiple queries to perform multi-hop lookups.",
+          "zh": "另一方面，使用 GPT-4 的 MemGPT 不受嵌套层数影响，能够通过函数调用反复查询存储在主上下文中的键值对，从而完成嵌套查找。使用 GPT-4 Turbo 和 GPT-3.5 的 MemGPT 也优于相应的基线模型，但由于未能执行足够多次的查找，在两层嵌套时仍开始出现性能下降。MemGPT 在嵌套 KV 任务上的表现展示了它组合多次查询、执行多跳查找的能力。"
+        },
+        {
+          "id": "exp-fig-08",
+          "kind": "figure",
+          "pdf_page": "7",
+          "number": 8,
+          "src": "../assets/figures/figure_08_page_7.png",
+          "caption_en": "An example of MemGPT (left) solving the nested KV task (UUIDs shortened for readability). In this example, the key-value pair has two nesting levels: 831..ea5 → 5b8..4c3 → f37...617. The MemGPT agent returns the final answer when a query for the final value (f37...617) only returns one result, indicating that it is not also a key.",
+          "caption_zh": "MemGPT（左侧）解决嵌套 KV 任务的示例（为便于阅读，UUID 已缩写）。在此示例中，键值对具有两层嵌套：831..ea5 → 5b8..4c3 → f37...617。当查询最终值（f37...617）时只返回一条结果，说明该值不再同时作为其他键，因此 MemGPT 智能体返回最终答案。"
+        }
+      ]
+    }
+  ]
+}

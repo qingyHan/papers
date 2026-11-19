@@ -1,0 +1,599 @@
+{
+  "paper_id": "a-mem-2502.12110",
+  "version": "2502.12110v11",
+  "blocks": [
+    {
+      "id": "app-a-h-001",
+      "kind": "h",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "Appendix A Experiment"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "附录 A 实验"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-1-h-001",
+      "kind": "h",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "A.1 Detailed Baselines Introduction"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "A.1 基线方法详细介绍"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-1-p-001",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "LoCoMo [22] takes a direct approach by leveraging foundation models without memory mechanisms for question answering tasks. For each query, it incorporates the complete preceding conversation and questions into the prompt, evaluating the model’s reasoning capabilities."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "LoCoMo [22] 采用一种直接的方法，在问答任务中使用基础模型而不引入记忆机制。对于每个查询，它都会将此前的完整对话和问题纳入提示词，以评估模型的推理能力。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-1-p-002",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "ReadAgent [17] tackles long-context document processing through a sophisticated three-step methodology: it begins with episode pagination to segment content into manageable chunks, followed by memory gisting to distill each page into concise memory representations, and concludes with interactive look-up to retrieve pertinent information as needed."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "ReadAgent [17] 通过一套复杂的三步方法处理长上下文文档：首先使用 分集分页（episode pagination） 将内容划分为易于处理的片段；随后通过 记忆要点提取（memory gisting） 将每一页提炼为简洁的记忆表示；最后通过交互式查找，在需要时检索相关信息。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-1-p-003",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "MemoryBank [39] introduces an innovative memory management system that maintains and efficiently retrieves historical interactions. The system features a dynamic memory updating mechanism based on the Ebbinghaus Forgetting Curve theory, which intelligently adjusts memory strength according to time and significance. Additionally, it incorporates a user portrait building system that progressively refines its understanding of user personality through continuous interaction analysis."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "MemoryBank [39] 提出了一种创新的记忆管理系统，用于维护并高效检索历史交互。该系统具有一种基于艾宾浩斯遗忘曲线理论的动态记忆更新机制，能够根据时间和重要性智能调整记忆强度。此外，它还包含用户画像构建系统，通过持续分析交互内容，逐步完善对用户个性的理解。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-1-p-004",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "MemGPT [25] presents a novel virtual context management system drawing inspiration from traditional operating systems’ memory hierarchies. The architecture implements a dual-tier structure: a main context (analogous to RAM) that provides immediate access during LLM inference, and an external context (analogous to disk storage) that maintains information beyond the fixed context window."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "MemGPT [25] 提出了一种新颖的虚拟上下文管理系统，其设计灵感来自传统操作系统的内存层次结构。该架构采用双层结构：主上下文（类似于 RAM）在 LLM 推理期间提供即时访问；外部上下文（类似于磁盘存储）则用于保存固定上下文窗口之外的信息。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-2-h-001",
+      "kind": "h",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "A.2 Evaluation Metric"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "A.2 评价指标"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-2-p-001",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "The F1 score represents the harmonic mean of precision and recall, offering a balanced metric that combines both measures into a single value. This metric is particularly valuable when we need to balance between complete and accurate responses:"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "F1 分数是精确率和召回率的调和平均值，将两项度量合并为一个数值，从而提供一种平衡的评价指标。当需要兼顾回答的完整性和准确性时，这一指标尤其有价值："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-eq-011",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "F1 = 2 · (precision · recall) / (precision + recall)  (11)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "F1 = 2 · (precision · recall) / (precision + recall)  (11)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "F_1=\\frac{2\\,(\\mathrm{precision}\\cdot\\mathrm{recall})}{\\mathrm{precision}+\\mathrm{recall}}\\tag{11}"
+    },
+    {
+      "id": "app-a-eq-012",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "precision = true positives / (true positives + false positives)  (12)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "precision = true positives / (true positives + false positives)  (12)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "\\mathrm{precision}=\\frac{\\text{true positives}}{\\text{true positives}+\\text{false positives}}\\tag{12}"
+    },
+    {
+      "id": "app-a-eq-013",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "recall = true positives / (true positives + false negatives)  (13)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "recall = true positives / (true positives + false negatives)  (13)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "\\mathrm{recall}=\\frac{\\text{true positives}}{\\text{true positives}+\\text{false negatives}}\\tag{13}"
+    },
+    {
+      "id": "app-a-2-p-002",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "In question-answering systems, the F1 score serves a crucial role in evaluating exact matches between predicted and reference answers. This is especially important for span-based QA tasks, where systems must identify precise text segments while maintaining comprehensive coverage of the answer."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "在问答系统中，F1 分数在评估预测答案与参考答案之间的精确匹配方面发挥着关键作用。这对于基于文本片段的 QA 任务尤其重要，因为系统既要识别准确的文本片段，又要保证答案覆盖充分。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-2-p-003",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "BLEU-1 [26] provides a method for evaluating the precision of unigram matches between system outputs and reference texts:"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "BLEU-1 [26] 提供了一种方法，用于评估系统输出与参考文本之间的一元词组匹配精确率："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-eq-014",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "BLEU-1 = BP · exp(Σ(n=1 to 1) w_n log p_n)  (14)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "BLEU-1 = BP · exp(Σ(n=1 to 1) w_n log p_n)  (14)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "\\mathrm{BLEU\\text{-}1}=\\mathrm{BP}\\cdot\\exp\\!\\left(\\sum_{n=1}^{1}w_n\\log p_n\\right)\\tag{14}"
+    },
+    {
+      "id": "app-a-eq-015",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "BP = 1, if c > r;  exp(1 − r/c), if c ≤ r  (15)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "BP = 1，当 c > r；exp(1 − r/c)，当 c ≤ r  (15)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "\\mathrm{BP}=\\begin{cases}1,&c>r\\\\ e^{1-r/c},&c\\leq r\\end{cases}\\tag{15}"
+    },
+    {
+      "id": "app-a-eq-016",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "p_n = [Σ_i Σ_k min(h_ik, m_ik)] / [Σ_i Σ_k h_ik]  (16)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "p_n = [Σ_i Σ_k min(h_ik, m_ik)] / [Σ_i Σ_k h_ik]  (16)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "p_n=\\frac{\\sum_i\\sum_k\\min(h_{ik},m_{ik})}{\\sum_i\\sum_k h_{ik}}\\tag{16}"
+    },
+    {
+      "id": "app-a-2-p-004",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 14,
+      "source": {
+        "language": "en",
+        "text": "Here, c is candidate length, r is reference length, h_ik is the count of n-gram i in candidate k, and m_ik is the maximum count in any reference. In QA, BLEU-1 evaluates the lexical precision of generated answers, particularly useful for generative QA systems where exact matching might be too strict."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "其中，c 是候选文本长度，r 是参考文本长度，h_ik 是候选文本 k 中 n-gram i 的出现次数，m_ik 是所有参考文本中该 n-gram 的最大出现次数。在 QA 中，BLEU-1 用于评估生成答案的词汇精确率；对于生成式 QA 系统而言，这一指标尤其有用，因为严格的精确匹配可能过于苛刻。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-2-p-005",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "ROUGE-L [19] measures the longest common subsequence between the generated and reference texts."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "ROUGE-L [19] 用于衡量生成文本与参考文本之间的最长公共子序列："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-eq-017",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "ROUGE-L = [(1 + β²) R_l P_l] / [R_l + β² P_l]  (17)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "ROUGE-L = [(1 + β²) R_l P_l] / [R_l + β² P_l]  (17)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "\\mathrm{ROUGE\\text{-}L}=\\frac{(1+\\beta^2)R_lP_l}{R_l+\\beta^2P_l}\\tag{17}"
+    },
+    {
+      "id": "app-a-eq-018",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "R_l = LCS(X, Y) / |X|  (18)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "R_l = LCS(X, Y) / |X|  (18)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "R_l=\\frac{\\mathrm{LCS}(X,Y)}{|X|}\\tag{18}"
+    },
+    {
+      "id": "app-a-eq-019",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "P_l = LCS(X, Y) / |Y|  (19)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "P_l = LCS(X, Y) / |Y|  (19)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "P_l=\\frac{\\mathrm{LCS}(X,Y)}{|Y|}\\tag{19}"
+    },
+    {
+      "id": "app-a-2-p-006",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "where X is reference text, Y is candidate text, and LCS is the Longest Common Subsequence."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "其中，X 是参考文本，Y 是候选文本，LCS 表示最长公共子序列。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-2-p-007",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "ROUGE-2 [19] calculates the overlap of bigrams between the generated and reference texts."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "ROUGE-2 [19] 用于计算生成文本与参考文本之间的二元词组重叠程度："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-eq-020",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "ROUGE-2 = [Σ_(bigram ∈ ref) min(Count_ref(bigram), Count_cand(bigram))] / [Σ_(bigram ∈ ref) Count_ref(bigram)]  (20)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "ROUGE-2 = [Σ_(bigram ∈ ref) min(Count_ref(bigram), Count_cand(bigram))] / [Σ_(bigram ∈ ref) Count_ref(bigram)]  (20)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "\\mathrm{ROUGE\\text{-}2}=\\frac{\\sum_{\\text{bigram}\\in\\mathrm{ref}}\\min(\\mathrm{Count}_{\\mathrm{ref}}(\\text{bigram}),\\mathrm{Count}_{\\mathrm{cand}}(\\text{bigram}))}{\\sum_{\\text{bigram}\\in\\mathrm{ref}}\\mathrm{Count}_{\\mathrm{ref}}(\\text{bigram})}\\tag{20}"
+    },
+    {
+      "id": "app-a-2-p-008",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "Both ROUGE-L and ROUGE-2 are particularly useful for evaluating the fluency and coherence of generated answers, with ROUGE-L focusing on sequence matching and ROUGE-2 on local word order."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "ROUGE-L 和 ROUGE-2 都特别适合用于评估生成答案的流畅性和连贯性：ROUGE-L 关注序列匹配，而 ROUGE-2 关注局部词序。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-2-p-009",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "METEOR [5] computes a score based on aligned unigrams between the candidate and reference texts, considering synonyms and paraphrases."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "METEOR [5] 根据候选文本与参考文本之间对齐的一元词组计算分数，并考虑同义词和释义表达："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-eq-021",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "METEOR = F_mean · (1 − Penalty)  (21)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "METEOR = F_mean · (1 − Penalty)  (21)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "\\mathrm{METEOR}=F_{\\mathrm{mean}}\\cdot(1-\\mathrm{Penalty})\\tag{21}"
+    },
+    {
+      "id": "app-a-eq-022",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "F_mean = (10 P · R) / (R + 9 P)  (22)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "F_mean = (10 P · R) / (R + 9 P)  (22)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "F_{\\mathrm{mean}}=\\frac{10PR}{R+9P}\\tag{22}"
+    },
+    {
+      "id": "app-a-eq-023",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "Penalty = 0.5 · (ch / m)^3  (23)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "Penalty = 0.5 · (ch / m)^3  (23)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "\\mathrm{Penalty}=0.5\\left(\\frac{ch}{m}\\right)^3\\tag{23}"
+    },
+    {
+      "id": "app-a-2-p-010",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "where P is precision, R is recall, ch is number of chunks, and m is number of matched unigrams. METEOR is valuable for QA evaluation as it considers semantic similarity beyond exact matching, making it suitable for evaluating paraphrased answers."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "其中，P 是精确率，R 是召回率，ch 是文本块数量，m 是匹配的一元词组数量。METEOR 在 QA 评估中具有价值，因为它考虑了超越精确匹配的语义相似性，因此适合评估采用释义表达的答案。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-2-p-011",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "SBERT Similarity [27] measures the semantic similarity between two texts using sentence embeddings."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "SBERT 相似度 [27] 使用句子嵌入来衡量两段文本之间的语义相似度："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    },
+    {
+      "id": "app-a-eq-024",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "SBERT_Similarity = cos(SBERT(x), SBERT(y))  (24)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "SBERT_Similarity = cos(SBERT(x), SBERT(y))  (24)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "\\mathrm{SBERT\\_Similarity}=\\cos(\\mathrm{SBERT}(x),\\mathrm{SBERT}(y))\\tag{24}"
+    },
+    {
+      "id": "app-a-eq-025",
+      "kind": "eq",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "cos(a, b) = (a · b) / (||a|| ||b||)  (25)"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "cos(a, b) = (a · b) / (||a|| ||b||)  (25)"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。",
+      "math_latex": "\\cos(a,b)=\\frac{a\\cdot b}{\\lVert a\\rVert\\,\\lVert b\\rVert}\\tag{25}"
+    },
+    {
+      "id": "app-a-2-p-012",
+      "kind": "p",
+      "section_id": "appendix_a",
+      "pdf_page": 15,
+      "source": {
+        "language": "en",
+        "text": "SBERT(x) represents the sentence embedding of text. SBERT Similarity is particularly useful for evaluating semantic understanding in QA systems, as it can capture meaning similarities even when the lexical overlap is low."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "SBERT(x) 表示文本的句子嵌入。SBERT 相似度对于评估 QA 系统的语义理解能力尤其有用，因为即使词汇重叠程度较低，它也能够捕获含义上的相似性。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 14–15 页核对基线方法说明、评价指标定义、公式 (11)–(25)、变量解释、译文和页码。"
+    }
+  ]
+}

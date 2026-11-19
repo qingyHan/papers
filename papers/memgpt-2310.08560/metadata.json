@@ -1,0 +1,88 @@
+{
+  "paper_id": "memgpt-2310.08560",
+  "short_title": "MemGPT",
+  "title": "MemGPT: Towards LLMs as Operating Systems",
+  "title_zh": "MemGPT：迈向将大语言模型视为操作系统",
+  "authors": [
+    "Charles Packer",
+    "Sarah Wooders",
+    "Kevin Lin",
+    "Vivian Fang",
+    "Shishir G. Patil",
+    "Ion Stoica",
+    "Joseph E. Gonzalez"
+  ],
+  "institution": "University of California, Berkeley",
+  "arxiv": {
+    "id": "2310.08560",
+    "version": "v2",
+    "version_date": "2024-02-12",
+    "url": "https://arxiv.org/abs/2310.08560"
+  },
+  "source_pdf": "source/original.pdf",
+  "content": {
+    "analysis": {
+      "status": "complete",
+      "path": "analysis/index.html"
+    },
+    "translation": {
+      "status": "human_reviewed",
+      "path": "translation/index.html",
+      "review_status": "human_reviewed",
+      "blocks_path": "translation/blocks/",
+      "validation": {
+        "json_parse": true,
+        "block_ids_unique": true,
+        "block_fields_complete": true,
+        "table_structure": true,
+        "figure_assets": true,
+        "local_links": true,
+        "pdf_page_by_page_review": true,
+        "human_academic_review": true
+      },
+      "review_report": "translation/QA_REPORT.md",
+      "block_count": 131
+    }
+  },
+  "assets": {
+    "figures": "assets/figures/",
+    "tables": "assets/tables/",
+    "page_renders": "assets/page-renders/"
+  },
+  "notes": [
+    "Original PDF: arXiv:2310.08560v2, 13 pages.",
+    "Legacy bilingual PDF retired from the working tree; previous version remains in Git history."
+  ],
+  "workflow_status": {
+    "schema_version": 2,
+    "source_identity": {
+      "state": "verified"
+    },
+    "analysis": {
+      "completion": "complete",
+      "evidence_review": "cross_checked"
+    },
+    "translation": {
+      "completion": "complete",
+      "total_blocks": 131,
+      "reviewed_blocks": 131,
+      "review_level": "human_reviewed"
+    },
+    "human_academic_review": {
+      "state": "partially_completed",
+      "scope": "Translation reviewed page-by-page; analysis report not independently reviewed."
+    },
+    "browser_acceptance": {
+      "state": "passed",
+      "workflow": "paper-library-acceptance"
+    },
+    "benchmark_reproduction": "not_run",
+    "display": {
+      "source": "已核验",
+      "analysis": "全文报告完成（cross_checked）",
+      "translation": "131/131 内容块原文核验完成（human_reviewed）",
+      "human_review": "部分完成（仅翻译已审）",
+      "browser": "Chromium 桌面／窄屏通过（2026-11-19）"
+    }
+  }
+}

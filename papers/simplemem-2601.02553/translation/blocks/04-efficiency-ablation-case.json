@@ -1,0 +1,448 @@
+[
+  {
+    "id": "sec33-heading-001",
+    "kind": "heading",
+    "section_id": "efficiency",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "3.3 Efficiency Analysis"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "3.3 效率分析"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec33-p-001",
+    "kind": "paragraph",
+    "section_id": "efficiency",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "We conduct a comprehensive evaluation of computational efficiency, examining both end-to-end system latency and the scalability of memory indexing and retrieval. To assess practical deployment viability, we measured the full lifecycle costs on the LoCoMo-10 dataset using GPT-4.1-mini."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "我们对计算效率进行了全面评估，考察端到端系统延迟以及记忆索引和检索的可扩展性。为评估实际部署可行性，我们使用 GPT-4.1-mini，在 LoCoMo-10 数据集上测量了完整生命周期的成本。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec33-p-002",
+    "kind": "paragraph",
+    "section_id": "efficiency",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "As illustrated in Table 4, SimpleMem exhibits superior efficiency across all operational phases. In terms of memory construction, our system achieves the fastest processing speed at 92.6 seconds per sample. This represents a dramatic improvement over existing baselines, outperforming Mem0 by approximately 14× (1350.9s) and A-Mem by over 50× (5140.5s)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "如表 4 所示，SimpleMem 在所有运行阶段均表现出更高效率。在记忆构建方面，我们的系统处理速度最快，每个样本仅需 92.6 秒。与现有基线相比，这一结果有显著提升：速度约为 Mem0 的 14 倍（1350.9 秒），超过 A-Mem 的 50 倍（5140.5 秒）。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec33-p-003",
+    "kind": "paragraph",
+    "section_id": "efficiency",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "This massive speedup is directly attributable to our semantic structured compression, which processes data in a streamlined single pass, thereby avoiding the complex graph updates required by Mem0 or the iterative summarization overheads inherent to A-Mem."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "这一巨大加速直接归因于语义结构化压缩：它以精简的单次处理流程处理数据，从而避免了 Mem0 所需的复杂图更新，也避免了 A-Mem 固有的迭代式摘要开销。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec33-p-004",
+    "kind": "paragraph",
+    "section_id": "efficiency",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "Beyond construction, SimpleMem also maintains the lowest retrieval latency at 388.3 seconds per sample, which is approximately 33% faster than LightMem and Mem0. This gain arises from the adaptive retrieval mechanism, which dynamically limits retrieval scope and prioritizes high-level abstract representations before accessing fine-grained details."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "除了构建阶段，SimpleMem 在检索阶段也保持最低延迟，每个样本为 388.3 秒，比 LightMem 和 Mem0 快约 33%。这一优势来自自适应检索机制：它动态限制检索范围，并在访问细粒度细节之前优先检索高层抽象表示。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec33-p-005",
+    "kind": "paragraph",
+    "section_id": "efficiency",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "By restricting retrieval to only the most relevant memory entries, the system avoids the expensive neighbor traversal and expansion operations that commonly dominate the latency of graph-based memory systems."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "通过将检索限制在最相关的记忆条目上，系统避免了邻居遍历和扩展操作所带来的高昂成本；这些操作通常是图式记忆系统延迟的主要来源。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec33-p-006",
+    "kind": "paragraph",
+    "section_id": "efficiency",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "When considering the total time-to-insight, SimpleMem achieves a 4× speedup over Mem0 and a 12× speedup over A-Mem. Crucially, this efficiency does not come at the expense of performance. On the contrary, SimpleMem achieves the highest Average F1 among all compared methods."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "从端到端获得结果所需的总时间来看，SimpleMem 相较于 Mem0 实现了 4 倍加速，相较于 A-Mem 实现了 12 倍加速。关键在于，这种效率提升并未以牺牲性能为代价。相反，SimpleMem 在所有对比方法中取得了最高的平均 F1。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec33-p-007",
+    "kind": "paragraph",
+    "section_id": "efficiency",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "These results support our central claim that structured semantic compression and adaptive retrieval produce a more compact and effective reasoning substrate than raw context retention or graph-centric memory designs, enabling a superior balance between accuracy and computational efficiency."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "这些结果支持了我们的核心主张：与保留原始上下文或以图为中心的记忆设计相比，结构化语义压缩与自适应检索能够形成更紧凑、更有效的推理基础，从而在准确性与计算效率之间实现更优平衡。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "table-004",
+    "kind": "table",
+    "section_id": "efficiency",
+    "pdf_page": 7,
+    "source": {
+      "language": "en",
+      "text": "Table 4. Comparison of construction time, retrieval time, total experiment time, and average F1 score across different memory systems (tested on LoCoMo-10 with GPT-4.1-mini; time values are reported as per-sample averages on LoCoMo-10)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "表 4. 不同记忆系统的构建时间、检索时间、实验总时间和平均 F1 分数比较（使用 GPT-4.1-mini 在 LoCoMo-10 上测试；时间为 LoCoMo-10 上每个样本的平均值）。"
+    },
+    "review_status": "cross_checked",
+    "table": {
+      "headers_source": [
+        "Model",
+        "Construction Time",
+        "Retrieval Time",
+        "Total Time",
+        "Average F1"
+      ],
+      "headers_translation": [
+        "模型",
+        "记忆构建时间",
+        "检索时间",
+        "总时间",
+        "平均 F1"
+      ],
+      "rows": [
+        [
+          "A-mem",
+          "5140.5s",
+          "796.7s",
+          "5937.2s",
+          "32.58"
+        ],
+        [
+          "Lightmem",
+          "97.8s",
+          "577.1s",
+          "675.9s",
+          "24.63"
+        ],
+        [
+          "Mem0",
+          "1350.9s",
+          "583.4s",
+          "1934.3s",
+          "34.20"
+        ],
+        [
+          "SimpleMem",
+          "92.6s",
+          "388.3s",
+          "480.9s",
+          "43.24"
+        ]
+      ],
+      "note": ""
+    }
+  },
+  {
+    "id": "sec34-heading-001",
+    "kind": "heading",
+    "section_id": "ablation",
+    "pdf_page": 7,
+    "source": {
+      "language": "en",
+      "text": "3.4 Ablation Study"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "3.4 消融研究"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec34-p-001",
+    "kind": "paragraph",
+    "section_id": "ablation",
+    "pdf_page": 7,
+    "source": {
+      "language": "en",
+      "text": "In addition, we conduct an ablation study using the GPT-4.1-mini backend. We investigate the contribution of three key components. The results are summarized in Table 5."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "此外，我们使用 GPT-4.1-mini 后端开展消融研究，考察三个关键组件各自的贡献。结果汇总于表 5。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "table-005",
+    "kind": "table",
+    "section_id": "ablation",
+    "pdf_page": 8,
+    "source": {
+      "language": "en",
+      "text": "Table 5. Full ablation analysis with GPT-4.1-mini backend. The “Diff” columns indicate the percentage drop relative to the full SimpleMem model. The results confirm that each stage contributes significantly to specific reasoning capabilities."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "表 5. 使用 GPT-4.1-mini 后端进行的完整消融分析。“Diff”列表示相对于完整 SimpleMem 模型的性能下降百分比。结果表明，每个阶段都对特定推理能力有显著贡献。"
+    },
+    "review_status": "cross_checked",
+    "table": {
+      "headers_source": [
+        "Configuration",
+        "Multi-hop F1",
+        "Diff",
+        "Temporal F1",
+        "Diff",
+        "Open Domain F1",
+        "Diff",
+        "Single Hop F1",
+        "Diff",
+        "Average F1",
+        "Diff"
+      ],
+      "headers_translation": [
+        "配置",
+        "多跳 F1",
+        "变化幅度",
+        "时间推理 F1",
+        "变化幅度",
+        "开放域 F1",
+        "变化幅度",
+        "单跳 F1",
+        "变化幅度",
+        "平均 F1",
+        "变化幅度"
+      ],
+      "rows": [
+        [
+          "Full SimpleMem",
+          "43.46",
+          "—",
+          "58.62",
+          "—",
+          "19.76",
+          "—",
+          "51.12",
+          "—",
+          "43.24",
+          "—"
+        ],
+        [
+          "w/o Semantic Compression",
+          "34.20",
+          "↓21.3%",
+          "25.40",
+          "↓56.7%",
+          "17.50",
+          "↓11.4%",
+          "48.05",
+          "↓6.0%",
+          "31.29",
+          "↓27.6%"
+        ],
+        [
+          "w/o Online Synthesis",
+          "29.85",
+          "↓31.3%",
+          "55.10",
+          "↓6.0%",
+          "18.20",
+          "↓7.9%",
+          "49.80",
+          "↓2.6%",
+          "38.24",
+          "↓11.6%"
+        ],
+        [
+          "w/o Intent-Aware Retrieval",
+          "38.60",
+          "↓11.2%",
+          "56.80",
+          "↓3.1%",
+          "14.50",
+          "↓26.6%",
+          "41.20",
+          "↓19.4%",
+          "37.78",
+          "↓12.6%"
+        ]
+      ],
+      "note": ""
+    }
+  },
+  {
+    "id": "sec34-p-002",
+    "kind": "paragraph",
+    "section_id": "ablation",
+    "pdf_page": 7,
+    "source": {
+      "language": "en",
+      "text": "Impact of Semantic Structured Compression. Replacing the proposed compression pipeline with standard chunk-based storage leads to a substantial degradation in temporal reasoning performance. Specifically, removing semantic structured compression reduces the Temporal F1 by 56.7%, from 58.62 to 25.40. This drop indicates that without context normalization steps such as resolving coreferences and converting relative temporal expressions into absolute timestamps, the retriever struggles to disambiguate events along the timeline. As a result, performance regresses to levels comparable to conventional retrieval-augmented generation systems that rely on raw or weakly structured context."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "语义结构化压缩的影响。将所提出的压缩流程替换为标准分块存储，会显著降低时间推理性能。具体而言，移除语义结构化压缩后，时间推理 F1 下降 56.7%，从 58.62 降至 25.40。这一下降表明，如果缺少共指消解、将相对时间表达转换为绝对时间戳等上下文规范化步骤，检索器就难以区分时间线上的不同事件。因此，性能会退化到依赖原始或弱结构化上下文的传统检索增强生成系统所达到的水平。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec34-p-003",
+    "kind": "paragraph",
+    "section_id": "ablation",
+    "pdf_page": 7,
+    "source": {
+      "language": "en",
+      "text": "Impact of Online Semantic Synthesis. Disabling online semantic synthesis results in a 31.3% decrease in multi-hop reasoning performance. Without on-the-fly consolidation during the write phase, semantically related facts accumulate as fragmented entries, forcing the retriever to assemble dispersed evidence at query time. This fragmentation inflates contextual redundancy and rapidly exhausts the available context window in complex queries. The observed degradation demonstrates that proactive, intra-session synthesis is essential for maintaining a compact and semantically coherent memory topology, and for transforming local observations into reusable, high-density abstractions."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "在线语义综合的影响。禁用在线语义综合会导致多跳推理性能下降 31.3%。如果在写入阶段不进行即时巩固，语义相关的事实就会以碎片化条目的形式累积，迫使检索器在查询时重新拼接分散的证据。这种碎片化会增加上下文冗余，并在复杂查询中迅速耗尽可用上下文窗口。观察到的性能下降表明，主动的会话内综合对于维持紧凑且语义连贯的记忆拓扑，以及将局部观察转化为可复用的高密度抽象表示，至关重要。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec34-p-004",
+    "kind": "paragraph",
+    "section_id": "ablation",
+    "pdf_page": 7,
+    "source": {
+      "language": "en",
+      "text": "Intent-Aware Retrieval Planning. Removing intent-aware retrieval planning and reverting to a fixed-depth retrieval strategy primarily degrades performance on open-domain and single-hop tasks, with drops of 26.6% and 19.4%, respectively. In the absence of query-aware adjustment, the system either retrieves insufficient context for entity-specific queries or introduces excessive irrelevant information for simple queries. These results highlight the importance of dynamically modulating retrieval scope to balance relevance and efficiency during inference."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "意图感知检索规划。移除意图感知检索规划并退回固定深度检索策略，主要会降低开放域和单跳任务的性能，降幅分别为 26.6% 和 19.4%。缺少查询感知的动态调整时，系统要么无法为实体特定查询检索足够上下文，要么会在简单查询中引入过多无关信息。这些结果凸显了在推理阶段动态调节检索范围、平衡相关性与效率的重要性。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec35-heading-001",
+    "kind": "heading",
+    "section_id": "case-study",
+    "pdf_page": 7,
+    "source": {
+      "language": "en",
+      "text": "3.5 Case Study: Long-Term Temporal Grounding"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "3.5 案例研究：长期时间锚定"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec35-p-001",
+    "kind": "paragraph",
+    "section_id": "case-study",
+    "pdf_page": 7,
+    "source": {
+      "language": "en",
+      "text": "To illustrate how SimpleMem handles long-horizon conversational history, Figure 3 presents a representative multi-session example spanning two weeks and approximately 24,000 raw tokens. SimpleMem filters low-information dialogue during ingestion and retains only high-utility memory entries, reducing the stored memory to about 800 tokens without losing task-relevant content."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "为说明 SimpleMem 如何处理长时程对话历史，图 3 展示了一个具有代表性的多会话示例，跨度为两周，原始对话约含 24,000 个 token。SimpleMem 在摄入阶段过滤低信息量对话，只保留高效用记忆条目，将存储记忆压缩至约 800 个 token，同时不丢失与任务相关的内容。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "figure-003",
+    "kind": "figure",
+    "section_id": "case-study",
+    "pdf_page": 8,
+    "source": {
+      "language": "en",
+      "text": "Figure 3. A Case of SimpleMem for Long-Term Multi-Session Dialogues. SimpleMem processes multi-session dialogues by filtering redundant content, normalizing temporal references, and organizing memories into compact representations. During retrieval, it adaptively combines semantic, lexical, and symbolic signals to select relevant entries."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "图 3. SimpleMem 处理长期多会话对话的案例。SimpleMem 通过过滤冗余内容、规范化时间指代并将记忆组织为紧凑表示来处理多会话对话。在检索过程中，它自适应地结合语义、词法和符号信号，以选择相关条目。"
+    },
+    "review_status": "cross_checked",
+    "asset_url": "../assets/figures/figure-03-p8.png"
+  },
+  {
+    "id": "sec35-p-002",
+    "kind": "paragraph",
+    "section_id": "case-study",
+    "pdf_page": 7,
+    "source": {
+      "language": "en",
+      "text": "Temporal Normalization. Relative temporal expressions such as “last week” and “yesterday” refer to different absolute times across sessions. SimpleMem resolves them into absolute timestamps at memory construction time, ensuring consistent temporal grounding over long interaction gaps."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "时间规范化。诸如“上周”和“昨天”这样的相对时间表达，在不同会话中对应不同的绝对时间。SimpleMem 在构建记忆时将它们解析为绝对时间戳，从而确保跨越较长交互间隔时仍能保持一致的时间锚定。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec35-p-003",
+    "kind": "paragraph",
+    "section_id": "case-study",
+    "pdf_page": 7,
+    "source": {
+      "language": "en",
+      "text": "Precise Retrieval. When queried about Sarah’s past artworks, the intent-aware retrieval planner infers both the semantic focus (art-related activities) and the temporal constraints implied by the query. The system then performs parallel multi-view retrieval, combining semantic similarity with symbolic filtering to exclude unrelated activities and return only temporally valid entries."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "精确检索。当系统收到有关 Sarah 过去艺术作品的查询时，意图感知检索规划器会同时推断语义焦点（与艺术相关的活动）以及查询隐含的时间约束。随后，系统执行并行多视图检索，将语义相似性与符号过滤相结合，排除无关活动，只返回时间上有效的条目。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec35-p-004",
+    "kind": "paragraph",
+    "section_id": "case-study",
+    "pdf_page": 7,
+    "source": {
+      "language": "en",
+      "text": "This example demonstrates how structured compression, temporal normalization, and adaptive retrieval jointly enable reliable long-term reasoning under extended interaction histories."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "这一案例展示了结构化压缩、时间规范化和自适应检索如何协同工作，使系统能够在扩展的交互历史下实现可靠的长期推理。"
+    },
+    "review_status": "cross_checked"
+  }
+]

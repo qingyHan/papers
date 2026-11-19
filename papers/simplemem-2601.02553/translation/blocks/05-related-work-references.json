@@ -1,0 +1,167 @@
+[
+  {
+    "id": "sec4-heading-001",
+    "kind": "heading",
+    "section_id": "related-work",
+    "pdf_page": 8,
+    "source": {
+      "language": "en",
+      "text": "4 Related Work"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "4 相关工作"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec4-p-001",
+    "kind": "paragraph",
+    "section_id": "related-work",
+    "pdf_page": 8,
+    "source": {
+      "language": "en",
+      "text": "Memory Systems for LLM Agents. Recent approaches manage memory through virtual context or structured representations. Virtual context methods, including MemGPT (Packer et al., 2023), MemoryOS (Kang et al., 2025), and SCM (Wang et al., 2023), extend interaction length via paging or stream-based controllers (Wang et al., 2024b) but typically store raw conversation logs, leading to redundancy and increasing processing costs."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "面向 LLM 智能体的记忆系统。近期方法通过虚拟上下文或结构化表示来管理记忆。虚拟上下文方法（包括 MemGPT（Packer 等，2023）、MemoryOS（Kang 等，2025）和 SCM（Wang 等，2023））通过分页或基于流的控制器（Wang 等，2024b）扩展交互长度，但通常存储原始对话日志，从而造成冗余并增加处理成本。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec4-p-002",
+    "kind": "paragraph",
+    "section_id": "related-work",
+    "pdf_page": 8,
+    "source": {
+      "language": "en",
+      "text": "In parallel, structured and graph-based systems, such as MemoryBank (Zhong et al., 2024), Mem0 (Dev and Taranjeet, 2024), Zep (Rasmussen et al., 2025), A-Mem (Xu et al., 2025), and O-Mem (Wang et al., 2025), impose structural priors to improve coherence but still rely on raw or minimally processed text, preserving referential and temporal ambiguities that degrade long-term retrieval."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "与此同时，MemoryBank（Zhong 等，2024）、Mem0（Dev 与 Taranjeet，2024）、Zep（Rasmussen 等，2025）、A-Mem（Xu 等，2025）和 O-Mem（Wang 等，2025）等结构化及基于图的系统引入结构先验以提高连贯性，但仍依赖原始或仅经过少量处理的文本，因此保留了指代和时间歧义，进而损害长期检索效果。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec4-p-003",
+    "kind": "paragraph",
+    "section_id": "related-work",
+    "pdf_page": 8,
+    "source": {
+      "language": "en",
+      "text": "In contrast, SimpleMem adopts a semantic compression mechanism that converts dialogue into independent, self-contained facts, explicitly resolving referential and temporal ambiguities prior to storage."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "与之不同，SimpleMem 采用语义压缩机制，将对话转换为相互独立、自包含的事实，并在存储前显式消解指代和时间歧义。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec4-p-004",
+    "kind": "paragraph",
+    "section_id": "related-work",
+    "pdf_page": 8,
+    "source": {
+      "language": "en",
+      "text": "Context Management and Retrieval Efficiency. Beyond memory storage, efficient access to historical information remains a core challenge. Existing approaches primarily rely on either long-context models or retrieval-augmented generation (RAG). Although recent LLMs support extended context windows (OpenAI, 2025; Deepmind, 2025; Anthropic, 2025), and prompt compression methods aim to reduce costs (Jiang et al., 2023a; Liskavetsky et al., 2025), empirical studies reveal the “Lost-in-the-Middle” effect (Liu et al., 2023; Kuratov et al., 2024), where reasoning performance degrades as context length increases, alongside prohibitive computational overhead for lifelong agents."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "上下文管理与检索效率。除了记忆存储之外，如何高效访问历史信息仍然是一项核心挑战。现有方法主要依赖长上下文模型或检索增强生成（RAG）。尽管近期 LLM 支持更长的上下文窗口（OpenAI，2025；DeepMind，2025；Anthropic，2025），提示词压缩方法也试图降低成本（Jiang 等，2023a；Liskavetsky 等，2025），但实证研究揭示了“中间位置遗失”（Lost-in-the-Middle）效应（Liu 等，2023；Kuratov 等，2024）：随着上下文长度增加，推理性能会下降；与此同时，终身运行的智能体还会面临难以承受的计算开销。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec4-p-005",
+    "kind": "paragraph",
+    "section_id": "related-work",
+    "pdf_page": 8,
+    "source": {
+      "language": "en",
+      "text": "RAG-based methods (Lewis et al., 2020; Asai et al., 2023; Jiang et al., 2023b), including structurally enhanced variants such as GraphRAG (Edge et al., 2024; Zhao et al., 2025) and LightRAG (Guo et al., 2024), decouple memory from inference but are largely optimized for static knowledge bases, limiting their effectiveness for dynamic, time-sensitive episodic memory."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "基于 RAG 的方法（Lewis 等，2020；Asai 等，2023；Jiang 等，2023b），包括 GraphRAG（Edge 等，2024；Zhao 等，2025）和 LightRAG（Guo 等，2024）等结构增强变体，将记忆与推理解耦，但它们主要针对静态知识库进行优化，因此在动态、对时间敏感的情景记忆方面效果有限。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec4-p-006",
+    "kind": "paragraph",
+    "section_id": "related-work",
+    "pdf_page": 8,
+    "source": {
+      "language": "en",
+      "text": "In contrast, SimpleMem improves retrieval efficiency through Intent-Aware Retrieval Planning, jointly leveraging semantic, lexical, and symbolic signals to construct query-specific retrieval plans and dynamically adapt the retrieval budget, achieving token-efficient reasoning under constrained context budgets."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "与之相对，SimpleMem 通过意图感知检索规划提高检索效率，联合利用语义、词法和符号信号构建针对具体查询的检索计划，并动态调整检索预算，从而在受限上下文预算下实现 token 高效推理。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec5-heading-001",
+    "kind": "heading",
+    "section_id": "conclusion",
+    "pdf_page": 8,
+    "source": {
+      "language": "en",
+      "text": "5 Conclusion"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "5 结论"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec5-p-001",
+    "kind": "paragraph",
+    "section_id": "conclusion",
+    "pdf_page": 8,
+    "source": {
+      "language": "en",
+      "text": "We introduce SimpleMem, an efficient agent memory architecture grounded in the principle of semantic lossless compression. By treating memory as an active process rather than passive storage, SimpleMem integrates Semantic Structured Compression to filter noise at the source, Online Semantic Synthesis to consolidate fragmented observations during writing, and Intent-Aware Retrieval Planning to dynamically adapt retrieval scope. Empirical evaluation on the LoCoMo and LongMemEval-S benchmark demonstrates the effectiveness and efficiency of our method."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "我们提出了 SimpleMem，这是一种以语义无损压缩原则为基础的高效智能体记忆架构。SimpleMem 将记忆视为主动过程，而非被动存储；它整合了语义结构化压缩，以在源头过滤噪声；整合在线语义综合，以在写入时巩固碎片化观察；并整合意图感知检索规划，以动态调整检索范围。在 LoCoMo 和 LongMemEval-S 基准上的实证评估展示了该方法的有效性和效率。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "ack-001",
+    "kind": "paragraph",
+    "section_id": "acknowledgement",
+    "pdf_page": 8,
+    "source": {
+      "language": "en",
+      "text": "This work is partially supported by Amazon Research Award, Cisco Faculty Research Award, and Coefficient Giving. This work is also partly supported by the National Center for Transportation Cybersecurity and Resiliency (TraCR) (a U.S. Department of Transportation National University Transportation Center) headquartered at Clemson University, Clemson, South Carolina, USA (USDOT Grant #69A3552344812). Any opinions, findings, conclusions, and recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of TraCR, and the U.S. Government assumes no liability for the contents or use thereof."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "本研究部分得到 Amazon Research Award、Cisco Faculty Research Award 和 Coefficient Giving 的支持。本研究还部分得到交通网络安全与韧性国家中心（National Center for Transportation Cybersecurity and Resiliency，TraCR）的支持。该中心是美国交通部国家大学交通运输中心，设于美国南卡罗来纳州克莱姆森大学（USDOT Grant #69A3552344812）。本文所表达的任何观点、研究发现、结论和建议均属于作者本人，并不一定反映 TraCR 的观点；美国政府不对本文内容或其使用承担责任。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "references-001",
+    "kind": "references",
+    "section_id": "references",
+    "pdf_page": 9,
+    "source": {
+      "language": "en",
+      "text": "References\n\nAnthropic (2025). Anthropic Claude 3.7 sonnet and claude code. Note: https://www.anthropic.com/news/claude-3-7-sonnet.\n\nAsai et al. (2023). A. Asai, Z. Wu, Y. Wang, A. Sil, and H. Hajishirzi. Self-rag: learning to retrieve, generate, and critique through self-reflection. arXiv preprint arXiv:2310.11511.\n\nDeepmind (2025). G. Deepmind. Gemini 2.5: Our most intelligent AI model — blog.google. Note: https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/#gemini-2-5-thinking. Accessed: 2025-03-25.\n\nDev and Taranjeet (2024). K. Dev and S. Taranjeet. Mem0: the memory layer for ai agents. Note: https://github.com/mem0ai/mem0.\n\nEdge et al. (2024). D. Edge, H. Trinh, N. Cheng, J. Bradley, A. Chao, A. Mody, S. Truitt, and J. Larson. From local to global: a graph rag approach to query-focused summarization. arXiv preprint arXiv:2404.16130.\n\nFang et al. (2025). J. Fang, X. Deng, H. Xu, Z. Jiang, Y. Tang, Z. Xu, S. Deng, Y. Yao, M. Wang, S. Qiao, et al. LightMem: lightweight and efficient memory-augmented generation. arXiv preprint arXiv:2510.18866.\n\nGuo et al. (2024). Z. Guo, L. Xia, Y. Yu, T. Ao, and C. Huang. Lightrag: simple and fast retrieval-augmented generation. arXiv preprint arXiv:2410.05779.\n\nHu et al. (2025). Y. Hu, S. Liu, Y. Yue, G. Zhang, B. Liu, F. Zhu, J. Lin, H. Guo, S. Dou, Z. Xi, et al. Memory in the age of ai agents. arXiv preprint arXiv:2512.13564.\n\nJiang et al. (2023a). H. Jiang, Q. Wu, C. Lin, Y. Yang, and L. Qiu. LLMLingua: compressing prompts for accelerated inference of large language models. arXiv preprint arXiv:2310.05736.\n\nJiang et al. (2023b). Z. Jiang, F. F. Xu, L. Gao, Z. Sun, Q. Liu, J. Dwivedi-Yu, Y. Yang, J. Callan, and G. Neubig. Active retrieval augmented generation. arXiv preprint arXiv:2305.06983.\n\nKang et al. (2025). J. Kang, M. Ji, Z. Zhao, and T. Bai. Memory os of ai agent. arXiv preprint arXiv:2506.06326.\n\nKumaran et al. (2016). D. Kumaran, D. Hassabis, and J. L. McClelland. What learning systems do intelligent agents need? complementary learning systems theory updated. Trends in cognitive sciences 20 (7), pp. 512–534.\n\nKuratov et al. (2024). Y. Kuratov et al. In case of context: investigating the effects of long context on language model performance. arXiv preprint.\n\nLee et al. (2024). K. Lee, X. Chen, H. Furuta, J. Canny, and I. Fischer. A human-inspired reading agent with gist memory of very long contexts. arXiv preprint arXiv:2402.09727.\n\nLewis et al. (2020). P. Lewis, E. Perez, A. Piktus, F. Petroni, V. Karpukhin, N. Goyal, H. Küttler, M. Lewis, W. Yih, T. Rocktäschel, et al. Retrieval-augmented generation for knowledge-intensive nlp tasks. Advances in neural information processing systems 33, pp. 9459–9474.\n\nLi et al. (2025). Z. Li, S. Song, H. Wang, S. Niu, D. Chen, J. Yang, C. Xi, H. Lai, J. Zhao, Y. Wang, J. Ren, Z. Lin, J. Huo, T. Chen, K. Chen, K. Li, Z. Yin, Q. Yu, B. Tang, H. Yang, Z. Xu, and F. Xiong. MemOS: an operating system for memory-augmented generation (mag) in large language models. ArXiv abs/2505.22101.\n\nLiskavetsky et al. (2025). A. Liskavetsky et al. COMPRESSOR: context-aware prompt compression for enhanced llm inference. arXiv preprint.\n\nLiu et al. (2025). J. Liu, K. Xiong, P. Xia, Y. Zhou, H. Ji, L. Feng, S. Han, M. Ding, and H. Yao. Agent0-vl: exploring self-evolving agent for tool-integrated vision-language reasoning. arXiv preprint arXiv:2511.19900.\n\nLiu et al. (2023). N. F. Liu, K. Lin, J. Hewitt, A. Paranjape, M. Bevilacqua, F. Petroni, and P. Liang. Lost in the middle: how language models use long contexts. arXiv preprint arXiv:2307.03172.\n\nMaharana et al. (2024). A. Maharana, D. Lee, S. Tulyakov, M. Bansal, F. Barbieri, and Y. Fang. Evaluating very long-term conversational memory of llm agents. arXiv:2402.17753.\n\nOpenAI (2025). OpenAI. Introducing gpt-5. Note: https://openai.com/index/introducing-gpt-5/.\n\nOuyang et al. (2025). S. Ouyang, J. Yan, I. Hsu, Y. Chen, K. Jiang, Z. Wang, R. Han, L. T. Le, S. Daruki, X. Tang, et al. Reasoningbank: scaling agent self-evolving with reasoning memory. arXiv preprint arXiv:2509.25140.\n\nPacker et al. (2023). C. Packer, V. Fang, S. G. Patil, K. Lin, S. Wooders, and J. Gonzalez. MemGPT: towards llms as operating systems. ArXiv abs/2310.08560.\n\nQiu et al. (2025). J. Qiu, X. Qi, T. Zhang, X. Juan, J. Guo, Y. Lu, Y. Wang, Z. Yao, Q. Ren, X. Jiang, et al. Alita: generalist agent enabling scalable agentic reasoning with minimal predefinition and maximal self-evolution. arXiv preprint arXiv:2505.20286.\n\nRasmussen et al. (2025). P. Rasmussen, P. Paliychuk, T. Beauvais, J. Ryan, and D. Chalef. Zep: a temporal knowledge graph architecture for agent memory. arXiv preprint arXiv:2501.13956.\n\nTang et al. (2025). X. Tang, T. Qin, T. Peng, Z. Zhou, D. Shao, T. Du, X. Wei, P. Xia, F. Wu, H. Zhu, et al. Agent kb: leveraging cross-domain experience for agentic problem solving. arXiv preprint arXiv:2507.06229.\n\nTeam et al. (2025). T. D. Team, B. Li, B. Zhang, D. Zhang, F. Huang, G. Li, G. Chen, H. Yin, J. Wu, J. Zhou, et al. Tongyi deepresearch technical report. arXiv preprint arXiv:2510.24701.\n\nTu et al. (2025). A. Tu, W. Xuan, H. Qi, X. Huang, Q. Zeng, S. Talaei, Y. Xiao, P. Xia, X. Tang, Y. Zhuang, et al. Position: the hidden costs and measurement gaps of reinforcement learning with verifiable rewards. arXiv preprint arXiv:2509.21882.\n\nWang et al. (2023). B. Wang, X. Liang, J. Yang, H. Huang, S. Wu, P. Wu, L. Lu, Z. Ma, and Z. Li. Enhancing large language model with self-controlled memory framework. arXiv preprint arXiv:2304.13343.\n\nWang et al. (2025). P. Wang, M. Tian, J. Li, Y. Liang, Y. Wang, Q. Chen, T. Wang, Z. Lu, J. Ma, Y. E. Jiang, et al. O-mem: omni memory system for personalized, long horizon, self-evolving agents. arXiv e-prints, pp. arXiv–2511.\n\nWang et al. (2024a). T. Wang, M. Tao, R. Fang, H. Wang, S. Wang, Y. E. Jiang, and W. Zhou. Ai persona: towards life-long personalization of llms. arXiv preprint arXiv:2412.13103.\n\nWang and Chen (2025). Y. Wang and X. Chen. Mirix: multi-agent memory system for llm-based agents. arXiv preprint arXiv:2507.07957.\n\nWang et al. (2024b). Z. Z. Wang, J. Mao, D. Fried, and G. Neubig. Agent workflow memory. arXiv preprint arXiv:2409.07429.\n\nWu et al. (2024). D. Wu, H. Wang, W. Yu, Y. Zhang, K. Chang, and D. Yu. Longmemeval: benchmarking chat assistants on long-term interactive memory. arXiv preprint arXiv:2410.10813.\n\nXia et al. (2025). P. Xia, K. Zeng, J. Liu, C. Qin, F. Wu, Y. Zhou, C. Xiong, and H. Yao. Agent0: unleashing self-evolving agents from zero data via tool-integrated reasoning. arXiv preprint arXiv:2511.16043.\n\nXu et al. (2025). W. Xu, Z. Liang, K. Mei, H. Gao, J. Tan, and Y. Zhang. A-mem: agentic memory for llm agents. ArXiv abs/2502.12110.\n\nYan et al. (2025). B. Yan, C. Li, H. Qian, S. Lu, and Z. Liu. General agentic memory via deep research. arXiv preprint arXiv:2511.18423.\n\nYang et al. (2025). B. Yang, L. Xu, L. Zeng, K. Liu, S. Jiang, W. Lu, H. Chen, X. Jiang, G. Xing, and Z. Yan. ContextAgent: context-aware proactive llm agents with open-world sensory perceptions. arXiv preprint arXiv:2505.14668.\n\nZhao et al. (2025). Y. Zhao, J. Zhu, Y. Guo, K. He, and X. Li. E^2GraphRAG: streamlining graph-based rag for high efficiency and effectiveness. arXiv preprint arXiv:2505.24226.\n\nZhong et al. (2024). W. Zhong, L. Guo, Q. Gao, H. Ye, and Y. Wang. Memorybank: enhancing large language models with long-term memory. In proceedings of the aaai conference on artificial intelligence, Vol. 38, pp. 19724–19731."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "参考文献（为保留可追溯性，作者、出版物、年份、编号及原始链接均按原文保留；中文侧补充题名译文）：\n\n1. Anthropic. (2025). Anthropic Claude 3.7 sonnet and claude code. https://www.anthropic.com/news/claude-3-7-sonnet.\n   题名译文：Anthropic（2025）。Anthropic Claude 3.7 Sonnet 与 Claude Code。原始链接保留。\n\n2. Asai, A., Wu, Z., Wang, Y., Sil, A., and Hajishirzi, H. (2023). Self-rag: learning to retrieve, generate, and critique through self-reflection. arXiv preprint arXiv:2310.11511.\n   题名译文：Asai 等（2023）。Self-RAG：通过自反思学习检索、生成与批判。arXiv:2310.11511。\n\n3. Deepmind, G. (2025). Gemini 2.5: Our most intelligent AI model — blog.google. https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/#gemini-2-5-thinking. Accessed: 2025-03-25.\n   题名译文：DeepMind（2025）。Gemini 2.5：我们最智能的 AI 模型。原始链接及访问日期 2025-03-25 保留。\n\n4. Dev, K. and Taranjeet, S. (2024). mem0: The memory layer for ai agents. https://github.com/mem0ai/mem0.\n   题名译文：Dev 与 Taranjeet（2024）。Mem0：面向 AI 智能体的记忆层。原始 GitHub 链接保留。\n\n5. Edge, D., Trinh, H., Cheng, N., Bradley, J., Chao, A., Mody, A., Truitt, S., and Larson, J. (2024). From local to global: A graph rag approach to query-focused summarization. arXiv preprint arXiv:2404.16130.\n   题名译文：Edge 等（2024）。从局部到全局：一种面向查询聚焦摘要的图 RAG 方法。arXiv:2404.16130。\n\n6. Fang, J., Deng, X., Xu, H., Jiang, Z., Tang, Y., Xu, Z., Deng, S., Yao, Y., Wang, M., Qiao, S., et al. (2025). Lightmem: Lightweight and efficient memory-augmented generation. arXiv preprint arXiv:2510.18866.\n   题名译文：Fang 等（2025）。LightMem：轻量且高效的记忆增强生成。arXiv:2510.18866。\n\n7. Guo, Z., Xia, L., Yu, Y., Ao, T., and Huang, C. (2024). Lightrag: Simple and fast retrieval-augmented generation. arXiv preprint arXiv:2410.05779.\n   题名译文：Guo 等（2024）。LightRAG：简单且快速的检索增强生成。arXiv:2410.05779。\n\n8. Hu, Y., Liu, S., Yue, Y., Zhang, G., Liu, B., Zhu, F., Lin, J., Guo, H., Dou, S., Xi, Z., et al. (2025). Memory in the age of ai agents. arXiv preprint arXiv:2512.13564.\n   题名译文：Hu 等（2025）。AI 智能体时代的记忆。arXiv:2512.13564。\n\n9. Jiang, H., Wu, Q., Lin, C., Yang, Y., and Qiu, L. (2023a). Llmlingua: Compressing prompts for accelerated inference of large language models. arXiv preprint arXiv:2310.05736.\n   题名译文：Jiang 等（2023a）。LLMLingua：压缩提示词以加速大语言模型推理。arXiv:2310.05736。\n\n10. Jiang, Z., Xu, F. F., Gao, L., Sun, Z., Liu, Q., Dwivedi-Yu, J., Yang, Y., Callan, J., and Neubig, G. (2023b). Active retrieval augmented generation. arXiv preprint arXiv:2305.06983.\n   题名译文：Jiang 等（2023b）。主动式检索增强生成。arXiv:2305.06983。\n\n11. Kang, J., Ji, M., Zhao, Z., and Bai, T. (2025). Memory os of ai agent. arXiv preprint arXiv:2506.06326.\n   题名译文：Kang 等（2025）。AI 智能体的 MemoryOS。arXiv:2506.06326。\n\n12. Kumaran, D., Hassabis, D., and McClelland, J. L. (2016). What learning systems do intelligent agents need? Complementary learning systems theory updated. Trends in Cognitive Sciences, 20(7), 512–534.\n   题名译文：Kumaran 等（2016）。智能体需要什么样的学习系统？互补学习系统理论的更新。Trends in Cognitive Sciences，20(7)，512–534。\n\n13. Kuratov, Y., et al. (2024). In case of context: Investigating the effects of long context on language model performance. arXiv preprint.\n   题名译文：Kuratov 等（2024）。上下文中的情形：研究长上下文对语言模型性能的影响。arXiv 预印本。\n\n14. Lee, K.-H., Chen, X., Furuta, H., Canny, J., and Fischer, I. (2024). A human-inspired reading agent with gist memory of very long contexts. arXiv preprint arXiv:2402.09727.\n   题名译文：Lee 等（2024）。一种具有超长上下文 gist 记忆、受人类启发的阅读智能体。arXiv:2402.09727。\n\n15. Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems, 33, 9459–9474.\n   题名译文：Lewis 等（2020）。面向知识密集型 NLP 任务的检索增强生成。Advances in Neural Information Processing Systems，33，9459–9474。\n\n16. Li, Z., Song, S., Wang, H., Niu, S., Chen, D., Yang, J., Xi, C., Lai, H., Zhao, J., Wang, Y., Ren, J., Lin, Z., Huo, J., Chen, T., Chen, K., Li, K.-R., Yin, Z., Yu, Q., Tang, B., Yang, H., Xu, Z., and Xiong, F. (2025). MemOS: An operating system for memory-augmented generation (MAG) in large language models. arXiv:2505.22101.\n   题名译文：Li 等（2025）。MemOS：大语言模型中记忆增强生成（MAG）的操作系统。arXiv:2505.22101。\n\n17. Liskavetsky, A., et al. (2025). COMPRESSOR: Context-aware prompt compression for enhanced LLM inference. arXiv preprint.\n   题名译文：Liskavetsky 等（2025）。COMPRESSOR：用于增强 LLM 推理的上下文感知提示词压缩。arXiv 预印本。\n\n18. Liu, J., Xiong, K., Xia, P., Zhou, Y., Ji, H., Feng, L., Han, S., Ding, M., and Yao, H. (2025). Agent0-vl: Exploring self-evolving agent for tool-integrated vision-language reasoning. arXiv preprint arXiv:2511.19900.\n   题名译文：Liu 等（2025）。Agent0-VL：探索面向工具集成视觉语言推理的自进化智能体。arXiv:2511.19900。\n\n19. Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., and Liang, P. (2023). Lost in the middle: How language models use long contexts. arXiv preprint arXiv:2307.03172.\n   题名译文：Liu 等（2023）。迷失在中间：语言模型如何使用长上下文。arXiv:2307.03172。\n\n20. Maharana, A., Lee, D.-H., Tulyakov, S., Bansal, M., Barbieri, F., and Fang, Y. (2024). Evaluating very long-term conversational memory of LLM agents. arXiv:2402.17753.\n   题名译文：Maharana 等（2024）。评估 LLM 智能体的超长期对话记忆。arXiv:2402.17753。\n\n21. OpenAI (2025). OpenAI. Introducing gpt-5. https://openai.com/index/introducing-gpt-5/.\n   题名译文：OpenAI（2025）。Introducing GPT-5。原始链接保留。\n\n22. Ouyang, S., Yan, J., Hsu, I., Chen, Y., Jiang, K., Wang, Z., Han, R., Le, L. T., Daruki, S., Tang, X., et al. (2025). Reasoningbank: Scaling agent self-evolving with reasoning memory. arXiv preprint arXiv:2509.25140.\n   题名译文：Ouyang 等（2025）。ReasoningBank：利用推理记忆扩展智能体自进化。arXiv:2509.25140。\n\n23. Packer, C., Fang, V., Patil, S. G., Lin, K., Wooders, S., and Gonzalez, J. (2023). MemGPT: Towards LLMs as operating systems. arXiv:2310.08560.\n   题名译文：Packer 等（2023）。MemGPT：将 LLM 视为操作系统。arXiv:2310.08560。\n\n24. Qiu, J., Qi, X., Zhang, T., Juan, X., Guo, J., Lu, Y., Wang, Y., Yao, Z., Ren, Q., Jiang, X., et al. (2025). Alita: Generalist agent enabling scalable agentic reasoning with minimal predefinition and maximal self-evolution. arXiv preprint arXiv:2505.20286.\n   题名译文：Qiu 等（2025）。Alita：通过最少预定义和最大自进化实现可扩展智能体推理的通用智能体。arXiv:2505.20286。\n\n25. Rasmussen, P., Paliychuk, P., Beauvais, T., Ryan, J., and Chalef, D. (2025). Zep: A temporal knowledge graph architecture for agent memory. arXiv preprint arXiv:2501.13956.\n   题名译文：Rasmussen 等（2025）。Zep：面向智能体记忆的时间知识图谱架构。arXiv:2501.13956。\n\n26. Tang, X., Qin, T., Peng, T., Zhou, Z., Shao, D., Du, T., Wei, X., Xia, P., Wu, F., Zhu, H., et al. (2025). Agent KB: Leveraging cross-domain experience for agentic problem solving. arXiv preprint arXiv:2507.06229.\n   题名译文：Tang 等（2025）。Agent KB：利用跨领域经验解决智能体问题。arXiv:2507.06229。\n\n27. Team, T. D., Li, B., Zhang, B., Zhang, D., Huang, F., Li, G., Chen, G., Yin, H., Wu, J., Zhou, J., et al. (2025). Tongyi DeepResearch technical report. arXiv preprint arXiv:2510.24701.\n   题名译文：Team 等（2025）。Tongyi DeepResearch 技术报告。arXiv:2510.24701。\n\n28. Tu, A., Xuan, W., Qi, H., Huang, X., Zeng, Q., Talaei, S., Xiao, Y., Xia, P., Tang, X., Zhuang, Y., et al. (2025). Position: The hidden costs and measurement gaps of reinforcement learning with verifiable rewards. arXiv preprint arXiv:2509.21882.\n   题名译文：Tu 等（2025）。立场论文：具有可验证奖励的强化学习中的隐藏成本与测量差距。arXiv:2509.21882。\n\n29. Wang, B., Liang, X., Yang, J., Huang, H., Wu, S., Wu, P., Lu, L., Ma, Z., and Li, Z. (2023). Enhancing large language model with self-controlled memory framework. arXiv preprint arXiv:2304.13343.\n   题名译文：Wang 等（2023）。通过自控制记忆框架增强大语言模型。arXiv:2304.13343。\n\n30. Wang, P., Tian, M., Li, J., Liang, Y., Wang, Y., Chen, Q., Wang, T., Lu, Z., Ma, J., Jiang, Y. E., et al. (2025). O-mem: Omni memory system for personalized, long horizon, self-evolving agents. arXiv e-prints, pp. arXiv–2511.\n   题名译文：Wang 等（2025）。O-Mem：面向个性化、长时程、自进化智能体的全域记忆系统。arXiv:2511。\n\n31. Wang, T., Tao, M., Fang, R., Wang, H., Wang, S., Jiang, Y. E., and Zhou, W. (2024a). AI persona: Towards life-long personalization of LLMs. arXiv preprint arXiv:2412.13103.\n   题名译文：Wang 等（2024a）。AI Persona：面向 LLM 终身个性化。arXiv:2412.13103。\n\n32. Wang, Y. and Chen, X. (2025). Mirix: Multi-agent memory system for LLM-based agents. arXiv preprint arXiv:2507.07957.\n   题名译文：Wang 与 Chen（2025）。MIRIX：面向基于 LLM 的智能体的多智能体记忆系统。arXiv:2507.07957。\n\n33. Wang, Z. Z., Mao, J., Fried, D., and Neubig, G. (2024b). Agent workflow memory. arXiv preprint arXiv:2409.07429.\n   题名译文：Wang 等（2024b）。智能体工作流记忆。arXiv:2409.07429。\n\n34. Wu, D., Wang, H., Yu, W., Zhang, Y., Chang, K., and Yu, D. (2024). LongMemEval: Benchmarking chat assistants on long-term interactive memory. arXiv preprint arXiv:2410.10813.\n   题名译文：Wu 等（2024）。LongMemEval：长期交互记忆中的聊天助手基准测试。arXiv:2410.10813。\n\n35. Xia, P., Zeng, K., Liu, J., Qin, C., Wu, F., Zhou, Y., Xiong, C., and Yao, H. (2025). Agent0: Unleashing self-evolving agents from zero data via tool-integrated reasoning. arXiv preprint arXiv:2511.16043.\n   题名译文：Xia 等（2025）。Agent0：通过工具集成推理，让智能体在零数据条件下自我进化。arXiv:2511.16043。\n\n36. Xu, W., Liang, Z., Mei, K., Gao, H., Tan, J., and Zhang, Y. (2025). A-mem: Agentic memory for LLM agents. arXiv:2502.12110.\n   题名译文：Xu 等（2025）。A-Mem：面向 LLM 智能体的智能体式记忆。arXiv:2502.12110。\n\n37. Yan, B., Li, C., Qian, H., Lu, S., and Liu, Z. (2025). General agentic memory via deep research. arXiv preprint arXiv:2511.18423.\n   题名译文：Yan 等（2025）。通过深度研究实现通用智能体记忆。arXiv:2511.18423。\n\n38. Yang, B., Xu, L., Zeng, L., Liu, K., Jiang, S., Lu, W., Chen, H., Jiang, X., Xing, G., and Yan, Z. (2025). ContextAgent: Context-aware proactive LLM agents with open-world sensory perceptions. arXiv preprint arXiv:2505.14668.\n   题名译文：Yang 等（2025）。ContextAgent：具备开放世界感知的上下文感知主动式 LLM 智能体。arXiv:2505.14668。\n\n39. Zhao, Y., Zhu, J., Guo, Y., He, K., and Li, X. (2025). E²GraphRAG: Streamlining graph-based RAG for high efficiency and effectiveness. arXiv preprint arXiv:2505.24226.\n   题名译文：Zhao 等（2025）。E²GraphRAG：提升图式 RAG 的效率与有效性。arXiv:2505.24226。\n\n40. Zhong, W., Guo, L., Gao, Q., Ye, H., and Wang, Y. (2024). MemoryBank: Enhancing large language models with long-term memory. Proceedings of the AAAI Conference on Artificial Intelligence, 38, 19724–19731.\n   题名译文：Zhong 等（2024）。MemoryBank：通过长期记忆增强大语言模型。AAAI 人工智能会议论文集，38，19724–19731。"
+    },
+    "review_status": "cross_checked"
+  }
+]

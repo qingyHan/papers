@@ -1,0 +1,104 @@
+{
+  "paper_id": "memoryos-2506.06326",
+  "short_title": "MemoryOS",
+  "title": "Memory OS of AI Agent",
+  "title_zh": "面向 AI 智能体的记忆操作系统",
+  "authors": [
+    {
+      "name": "Jiazheng Kang",
+      "affiliation": "Beijing University of Posts and Telecommunications",
+      "email": "kjz@bupt.edu.cn"
+    },
+    {
+      "name": "Mingming Ji",
+      "affiliation": "Tencent AI Lab",
+      "email": "matthhewj@tencent.com"
+    },
+    {
+      "name": "Zhe Zhao",
+      "affiliation": "Tencent AI Lab",
+      "email": "nlpzhezhao@tencent.com"
+    },
+    {
+      "name": "Ting Bai",
+      "affiliation": "Beijing University of Posts and Telecommunications",
+      "email": "baiting@bupt.edu.cn",
+      "corresponding_author": true
+    }
+  ],
+  "arxiv": {
+    "id": "2506.06326",
+    "version": "v1",
+    "version_date": "2025-05-30",
+    "url": "https://arxiv.org/abs/2506.06326",
+    "pdf_url": "https://arxiv.org/pdf/2506.06326v1"
+  },
+  "source_pdf": "source/original.pdf",
+  "source_pdf_blob_sha": "a4dc6731649d29f5b5f52e1c81a88176743d2119",
+  "source_pdf_bytes": 849565,
+  "source_pdf_pages": 9,
+  "content": {
+    "analysis": {
+      "status": "cross_checked",
+      "path": "analysis/index.html"
+    },
+    "translation": {
+      "status": "cross_checked",
+      "path": "translation/index.html",
+      "blocks_path": "translation/blocks/",
+      "block_count": 122,
+      "review_report": "translation/QA_REPORT.md"
+    },
+    "quality_review": {
+      "status": "cross_checked",
+      "report": "translation/QA_REPORT.md",
+      "human_review": "independent_human_signoff_pending",
+      "browser_acceptance": "passed_chromium_playwright_desktop_1440x1000_mobile_375x812",
+      "benchmark_reproduction": "not_run"
+    }
+  },
+  "assets": {
+    "figures": "assets/figures/",
+    "figure_manifest": "assets/figures/manifest.json",
+    "tables": "translation/blocks/03-experiments.json"
+  },
+  "notes": [
+    "Locked source: repository file papers_pdf/MemoryOS.pdf, whose embedded arXiv identifier is 2506.06326v1; do not substitute arXiv:2507.03724.",
+    "The local original PDF is reused by Git Blob SHA; the source file is immutable.",
+    "All 122 bilingual content blocks are cross_checked against the 9-page PDF; Chromium desktop and narrow-screen browser acceptance passed; independent human academic sign-off is pending.",
+    "Figure 1-4 are referenced from the official arXiv v1 HTML image files; local PNG extraction has not been performed.",
+    "Original-source spelling and bibliographic inconsistencies are preserved and documented."
+  ],
+  "workflow_status": {
+    "schema_version": 2,
+    "source_identity": {
+      "state": "verified"
+    },
+    "analysis": {
+      "completion": "complete",
+      "evidence_review": "cross_checked"
+    },
+    "translation": {
+      "completion": "complete",
+      "total_blocks": 122,
+      "reviewed_blocks": 122,
+      "review_level": "cross_checked"
+    },
+    "human_academic_review": {
+      "state": "pending_independent_signoff",
+      "scope": "No independent human academic sign-off recorded."
+    },
+    "browser_acceptance": {
+      "state": "passed",
+      "workflow": "paper-library-acceptance"
+    },
+    "benchmark_reproduction": "not_run",
+    "display": {
+      "source": "已核验",
+      "analysis": "全文报告完成（cross_checked）",
+      "translation": "122/122 内容块原文核验完成（cross_checked）",
+      "human_review": "待独立学术签字",
+      "browser": "Chromium 桌面／窄屏通过（2026-11-19）"
+    }
+  }
+}

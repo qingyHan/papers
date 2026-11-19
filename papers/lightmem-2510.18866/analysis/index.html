@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LightMem: Lightweight and Efficient Memory-Augmented Generation — 深度阅读报告">
+<title>LightMem｜深度阅读报告</title>
+<script>window.MathJax={tex:{packages:{'[+]':['ams']},inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<link rel="stylesheet" href="../../../_shared/css/analysis-page.css?v=20261119-4">
+<style id="paper-library-standard">
+@media(max-width:640px){.paper-delivery-status{gap:6px;margin:10px 0 16px}.paper-status-pill{font-size:11px;padding:5px 9px}}
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css?v=20261119-2">
+</head>
+<body>
+<div class="wrap" id="reader-layout">
+<aside class="sidebar" id="sidebar-toc" aria-label="章节目录">
+  <div class="sidebar-head">
+    <p class="side-title">CONTENTS / 目录</p>
+    <button class="sidebar-toggle" aria-label="折叠或展开目录" id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="toc">
+      <span class="toggle-label">收起目录</span><span aria-hidden="true">‹</span>
+    </button>
+  </div>
+  <nav class="sidebar-nav" aria-label="章节目录"><ul id="toc"></ul></nav>
+</aside>
+<main class="main">
+<header class="cover" id="top">
+  <div class="kicker">Paper Reading Report · Research Archive</div>
+  <h1>LightMem: Lightweight and Efficient Memory-Augmented Generation</h1>
+  <p class="cn-title">LightMem：轻量且高效的记忆增强生成</p>
+  <p class="authors">Jizhan Fang · Xinle Deng · Haoming Xu · Ziyan Jiang · Yuqi Tang · Ziwen Xu · Shumin Deng · Yunzhi Yao · Mengru Wang · Shuofei Qiao · Huajun Chen · Ningyu Zhang</p>
+  <div class="cover-grid">
+    <div class="cover-meta"><b>ARXIV ID</b><span>2510.18866v4</span></div>
+    <div class="cover-meta"><b>CONFERENCE</b><span>ICLR 2026</span></div>
+    <div class="cover-meta"><b>PDF LENGTH</b><span>24 pages</span></div>
+    <div class="cover-meta"><b>PAPER TYPE</b><span>Efficient Agent Memory</span></div>
+  </div>
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+    <a href="../source/original.pdf">原始 PDF</a>
+    <a href="../translation/index.html">完整双语翻译</a>
+    <a href="../analysis/index.html">深度解读报告</a>
+    <a href="../translation/QA_REPORT.md">质量审查报告</a>
+    <a href="../../../index.html">返回论文库</a>
+  </nav>
+  <div class="paper-external-links" aria-label="外部资源">
+    <a href="https://arxiv.org/abs/2510.18866" target="_blank" rel="noopener">arXiv 论文页</a>
+    <a href="https://openreview.net/pdf?id=dyJ0GWpjJB" target="_blank" rel="noopener">ICLR 2026 会议版 PDF</a>
+    <a href="https://github.com/zjunlp/LightMem" target="_blank" rel="noopener">作者代码仓库</a>
+  </div>
+</header>
+<div class="paper-delivery-status" data-paper-id="lightmem-2510.18866" data-block-count="209" role="group" aria-label="统一交付状态"><span class="paper-status-pill"><strong>原文身份与版本</strong>：已核验</span><span class="paper-status-pill"><strong>深度解读</strong>：全文报告完成（cross_checked）</span><span class="paper-status-pill"><strong>双语翻译</strong>：209/209 内容块原文核验完成（cross_checked）</span><span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span><span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：已通过（2026-11-19）</span></div>
+
+
+<section class="section" id="summary">
+<h2>1. 阅读结论：LightMem 真正解决的是什么？</h2>
+<p class="lead">LightMem 的核心贡献不是提出一种全新的记忆表示，而是重新设计记忆系统的处理时序与粒度：先在昂贵的 LLM 摘要之前过滤冗余 token，再按主题聚合输入，在线阶段优先追加新记忆，把较重的整合操作延迟到离线阶段并行执行。</p>
+<div class="callout success"><strong>一句话概括：</strong>把记忆构建拆成感觉记忆、主题感知短期记忆和睡眠时段长期记忆三层，通过 token 预压缩、主题分割、STM 批处理和离线并行更新，降低记忆库构建阶段的 token、API 调用与运行时间。</div>
+<div class="grid2">
+  <div class="card"><h4>贡献一：压缩与语义组织前移</h4><p>在调用主干 LLM 做摘要之前，使用 LLMLingua-2 过滤冗余 token；随后利用注意力与句间语义相似度联合确定主题边界。</p></div>
+  <div class="card"><h4>贡献二：以 STM 缓冲区批处理</h4><p>不再为每一轮对话立即生成长期记忆，而是把主题片段累积到 STM，达到容量阈值后批量摘要。</p></div>
+  <div class="card"><h4>贡献三：在线软追加、离线整合</h4><p>在线阶段直接追加新条目；离线阶段建立带时间约束的候选更新队列，再并行执行 add、delete、update、merge。</p></div>
+  <div class="card"><h4>贡献四：系统级效率评估</h4><p>在 LongMemEval-S 和 LoCoMo 上报告准确率、token、API 调用和记忆库构建时间，并分析压缩率、STM 阈值与主题分割。</p></div>
+</div>
+<h3>审慎结论</h3>
+<ul>
+<li><strong>最有价值的系统思想：</strong>将“在线可用性”和“长期一致性维护”拆开，不强迫所有记忆操作在用户交互时同步完成。</li>
+<li><strong>证据最充分的结论：</strong>在论文给定的数据、模型、参数和成本口径下，LightMem 明显降低了记忆库构建成本，并在多种设置中保持有竞争力的 QA 准确率。</li>
+<li><strong>不能外推的结论：</strong>论文没有证明所有 Agent 工作流、所有问题类型或端到端响应延迟都普遍更优；Qwen 的 LoCoMo FullText 分数高于 LightMem，Single-Assistant 类别也有明显弱项。</li>
+<li><strong>复现时的重点：</strong>离线更新触发条件、更新队列与 top-k 的关系、主题相似度阈值、评估器偏差，以及端到端 Agent 成本，论文均未充分展开。</li>
+</ul>
+</section>
+
+<section class="section" id="problem">
+<h2>2. 研究背景与问题定义</h2>
+<h3>2.1 为什么 Agent 需要外部记忆？</h3>
+<p><span class="evidence">原文事实 · §1–2，p.1–3</span>LLM 的上下文窗口有限，长上下文还会出现“lost in the middle”现象。对持续运行的 Agent 而言，仅依赖当前 prompt 难以稳定保留跨会话的用户偏好、历史事实、状态变化和任务决策。记忆系统因此将交互内容分段、摘要或抽取为记忆条目，建立外部存储与索引，并在后续查询时检索相关信息。</p>
+<p>论文将主流记忆系统抽象为两个阶段：</p>
+<ol>
+<li><strong>Memory Bank Construction：</strong>原始数据分段 → 摘要 / 信息抽取 → 索引 → 记忆更新。</li>
+<li><strong>Retrieval and Usage：</strong>根据新查询检索记忆，将检索结果拼入 prompt，再由聊天模型生成回答。</li>
+</ol>
+<h3>2.2 作者指出的三个效率瓶颈</h3>
+<div class="grid2">
+  <div class="card"><h4>① 原始输入冗余</h4><p>用户与助手消息都可能包含大量与后续任务无关的信息。若未经筛选直接送入摘要 LLM，会增加 token 成本，也可能引入噪声。</p></div>
+  <div class="card"><h4>② 分段粒度失衡</h4><p>逐轮处理会产生过多摘要调用；固定会话或大窗口又可能混合多个主题，导致摘要不准确、细节丢失。</p></div>
+  <div class="card"><h4>③ 在线更新过重</h4><p>在用户交互期间执行检索、冲突判断、删除、合并，会把记忆维护成本直接变成测试时延迟。</p></div>
+  <div class="card"><h4>研究问题</h4><p>能否设计一种受人类记忆分阶段组织启发、同时兼顾记忆质量和运行效率的轻量记忆系统？</p></div>
+</div>
+<p>这些是作者提出的系统动机，不意味着所有既有系统都同时存在全部三个问题。不同基线在分段、摘要、索引和更新策略上有明显差异。</p>
+<figure class="figure"><img src="../assets/figures/figure-01-artwork-p2.png" alt="Original Figure 1"><figcaption>原文 Figure 1（p.2）：作者对既有记忆流水线与 LightMem 设计动机的对比。</figcaption></figure>
+</section>
+
+<section class="section" id="architecture">
+<h2>3. LightMem 整体架构</h2>
+<figure class="figure"><img src="../assets/figures/figure-02-artwork-p4.png" alt="Original Figure 2"><figcaption>原文 Figure 2（p.4）：Light1 感觉记忆、Light2 主题感知 STM、Light3 带睡眠时段更新的 LTM。</figcaption></figure>
+<p>LightMem 借用 Atkinson–Shiffrin 人类记忆模型的分阶段组织思想。这里的“感觉记忆、短期记忆、长期记忆”是工程架构类比，不应理解为系统复现了人脑的神经机制。</p>
+<div class="flow">
+  <div class="step"><strong>Light1 · Sensory Memory</strong>原始对话 → token 预压缩 → 注意力与相似度联合主题分割 → 暂存主题片段。</div>
+  <div class="step"><strong>Light2 · STM</strong>主题片段进入 STM → 累积到容量阈值 → 主干 LLM 批量摘要 → 建立向量索引。</div>
+  <div class="step"><strong>Light3 · LTM</strong>在线软追加 → 生成带时间约束的更新队列 → 离线并行执行 add / delete / update / merge。</div>
+</div>
+<table>
+<thead><tr><th>模块</th><th>输入</th><th>核心操作</th><th>输出 / 状态</th><th>主要目标</th></tr></thead>
+<tbody>
+<tr><td>Light1</td><td>原始 user / assistant 对话</td><td>LLMLingua-2 预压缩；注意力峰值与相邻句相似度联合分割</td><td>主题片段与感觉缓冲区</td><td>减少无效 token，形成语义更集中的输入单元</td></tr>
+<tr><td>Light2</td><td>主题片段及其消息轮次</td><td>STM 缓冲；达到 \(th\) 后调用 \(f_{\text{sum}}\)</td><td>topic、摘要 embedding、原始 user / model 消息</td><td>减少摘要调用，同时保留原始上下文</td></tr>
+<tr><td>Light3</td><td>新记忆条目与既有 LTM</td><td>在线软追加；基于相似度与时间戳建立更新队列；离线并行更新</td><td>经整合的长期记忆库</td><td>将复杂维护从在线响应路径移开</td></tr>
+</tbody>
+</table>
+<div class="callout"><strong>两个缓冲区不要混淆：</strong>论文实验中感觉记忆缓冲区固定为 512 tokens；STM 缓冲区容量由参数 th 控制，论文的参数实验包含 th=0、256、512、768、1024。两者职责不同，不能把 512 误认为 STM 的固定容量。</div>
+</section>
+
+<section class="section" id="light1">
+<h2>4. Light1：受认知启发的感觉记忆</h2>
+<h3>4.1 预压缩：先判断哪些 token 值得进入记忆流程</h3>
+<p><span class="evidence">原文事实 · §3.1，p.3–4；Appendix A.2</span>LightMem 先用压缩模型 θ 为输入 token 打分，再依据动态阈值保留高分 token。默认使用 LLMLingua-2。</p>
+<div class="formula">\[
+\hat{x}=\{\,x_i\in x \mid P(\text{retain } x_i \mid x;\theta)>\tau\,\}
+\]
+\[
+\tau=\operatorname{Percentile}(\{x_j\},\,r)
+\]</div>
+<p>附录 A.2 明确说明：一次压缩后只保留原 token 的 r 比例。因此理解时应把 r 看作<strong>保留率</strong>：\(r=0.5\) 表示一次压缩后约保留一半 token，而不是保留 50% 的“被删除 token”。同一消息反复压缩 x 次时，论文的简化模型用 \(r^{x}T\) 表示剩余 token 数。</p>
+<p>LLMLingua-2 将 token 压缩视为二分类任务：对每个 token 输出 retain / discard 两类 logits，再取 retain 类 softmax 概率。论文还提出一种可选的生成式 LLM 预压缩方式，以模型预测分布与真实 token 标签之间的交叉熵作为筛选信号。</p>
+<div class="formula">\[
+P(\text{retain } x_i \mid x;\theta)=\operatorname{softmax}(\ell_i)_1
+\]</div>
+<p class="formula-caption">论文给出的另一种写法（交叉熵 / 负对数似然形式）：</p>
+<div class="formula">\[
+P(\text{retain } x_i \mid x;\theta)=-\sum_{x_i\in V} q(x_i)\log P(x_i \mid x;\theta)
+\]</div>
+<div class="callout warning"><strong>公式语义审查：</strong>第二个表达式是交叉熵 / 负对数似然形式，其数值本身不是概率；但原文左侧仍写作 P(retain …)。作者随后用“条件熵较高的 token 更独特、更值得保留”解释其作用。翻译应忠实保留原式；理解时应将其视为信息量 / 不确定性打分，而非严格校准的保留概率。原文没有充分说明从该 loss 到保留概率的映射。</div>
+<h3>4.2 主题分割：注意力信号与语义相似度取交集</h3>
+<p><span class="evidence">原文事实 · §3.1，p.4；Appendix C.1，p.18–19</span>感觉记忆缓冲区累积到容量上限后，触发混合主题分割。作者构建句子级注意力矩阵 M，并关注当前句子对紧邻前一句的注意力分数。</p>
+<div class="formula">\[
+B_1=\{\,k \mid M_{k,k-1}>M_{k-1,k-2}\ \land\ M_{k,k-1}>M_{k+1,k}\,\}
+\]
+\[
+B_2=\{\,k \mid \operatorname{sim}(s_{k-1},\,s_k)<\tau\,\}
+\]</div>
+<p class="formula-caption">最终主题边界：</p>
+<div class="formula">\[
+B=B_1\cap B_2
+\]</div>
+<ul>
+<li><strong>\(B_1\)（注意力候选边界）：</strong>相邻句注意力序列中的局部峰值。</li>
+<li><strong>\(B_2\)（语义变化约束）：</strong>相邻句 embedding 相似度低于阈值时，认为主题可能发生切换。</li>
+<li><strong>交集约束：</strong>只有同时满足注意力模式和语义相似度条件的位置，才成为最终边界。</li>
+</ul>
+<h3>4.3 附录 C.1 给出的具体实现</h3>
+<ul>
+<li>仅抽取多轮对话中的<strong>用户句子</strong>用于主题分割。作者认为用户句子通常更短，同轮助手回答主题与用户一致；同时 LLMLingua-2 最大输入长度为 512 tokens。</li>
+<li>按顺序将用户句子放入缓冲区，尽可能在 512-token 限制内保留更多句子。</li>
+<li>句子压缩后若变为空，则回退到未压缩原句；若仍超过 512 tokens，则以 0.5 压缩率反复压缩，直到低于上限。</li>
+<li>为降低 attention sink 影响，屏蔽每个序列首尾各 3 个 token，再对剩余注意力归一化。</li>
+<li>注意力来自 LLMLingua-2 第 8、9、10、11 层；先计算 token 级成对注意力并在 token 维度平均，再对选定层平均。</li>
+<li>分割后的残余片段会带入下一个缓冲区继续处理，直到整段对话结束。</li>
+</ul>
+<figure class="figure"><img src="../assets/figures/figure-05-artwork-p19.png" alt="Original Figure 5"><figcaption>原文 Figure 5（p.19）：主题分割注意力矩阵示例。图注称有三个代表性示例，但 PDF 中视觉呈现为两张并列热图，正文也只详细描述第一、第二张；该图文不一致保留在审查记录中。</figcaption></figure>
+<h3>4.4 优点与疑点</h3>
+<p><strong>优点：</strong>注意力可以捕捉模型内部对前文依赖的变化；embedding 相似度提供显式语义信号。二者取交集比单一信号更有机会减少误切分。</p>
+<p><strong>疑点：</strong>正文没有明确报告句间相似度阈值的具体数值；τ 同时用于 token 保留阈值和句间相似度阈值，符号复用容易造成混淆；注意力局部峰值与“峰值句对更早句子整体注意力较低”的解释之间，缺少更清楚的数学联系。</p>
+<p>此外，作者用 LongMemEval 的 session 边界作为主题分割 ground truth。会话边界是方便的代理标注，但并不必然等同于真实语义主题边界。论文指标是“正确识别的分割点数量 / 标签总数”，没有完整报告 precision、recall、F1 或边界容忍窗口，因此不能把超过 80% 直接等同于严格的边界识别准确率。</p>
+</section>
+
+<section class="section" id="light2">
+<h2>5. Light2：主题感知短期记忆（STM）</h2>
+<p><span class="evidence">原文事实 · §3.2，p.4–5</span>Light1 得到主题片段后，LightMem 构造索引结构 <code>{topic, message turns}</code>，其中 message turns 包含 userᵢ 与 modelᵢ。片段先进入 STM 缓冲区；达到预设 token 阈值 th 后，再调用主干 LLM 对每个主题结构进行摘要。</p>
+<div class="formula">\[
+\operatorname{sum}_i=f_{\text{sum}}(S_i),\qquad S_i\subseteq\{\text{user}_i,\ \text{model}_i\},\quad S_i\neq\varnothing
+\]
+\[
+\text{Entry}_i=\{\text{topic},\ e_i:=\operatorname{embedding}(\operatorname{sum}_i),\ \text{user}_i,\ \text{model}_i\}
+\]</div>
+<p>因此，LTM 条目并不只是摘要向量。论文描述的结构还保留 topic、摘要 embedding、原始 user 消息和 model 消息：</p>
+<ol>
+<li>摘要向量用于快速相似度检索，主题字段提供额外组织线索。</li>
+<li>保留原始对话可在后续更新或回答时回看细节，降低摘要压缩造成的信息不可逆丢失。</li>
+</ol>
+<div class="callout"><strong>理解关键：</strong>STM 不是普通的“最近 N 轮消息滑动窗口”，而是一个按主题聚合、以 token 容量触发批处理的暂存层。th 越大，单次摘要可以处理更多上下文，但摘要触发频率通常越低。</div>
+<p>作者认为，逐轮摘要会增加 API 调用；直接把多个完整 session 一起输入，又容易混合主题。主题分割后再批处理，试图在调用次数和摘要质量之间取得平衡。</p>
+<p><strong>论文未充分说明：</strong>STM 中多个主题结构如何排序、如何处理跨主题引用、摘要失败如何恢复，以及 Sᵢ 选择 user / model 内容的具体规则。这些都是工程实现时需要补足的策略。</p>
+</section>
+
+<section class="section" id="light3">
+<h2>6. Light3：带睡眠时段更新的长期记忆（LTM）</h2>
+<h3>6.1 在线软更新：先追加，不立即做复杂冲突处理</h3>
+<p><span class="evidence">原文事实 · §3.3，p.5</span>当新记忆条目到达时，LightMem 直接将其插入 LTM，并记录时间戳。在线阶段不立即调用复杂的记忆更新操作，而是先保证新信息可以被存储和检索。</p>
+<p>Soft Update 并不是“完全不更新”，而是把在线更新限制为增量追加，避免 LLM 在实时交互中误判冲突、删除仍有价值的旧信息。</p>
+<h3>6.2 离线更新队列：相似度检索 + 时间方向约束</h3>
+<div class="formula">\[
+Q(e_i)=\operatorname{Top}_k\left\{\,(e_j,\operatorname{sim}(v_i,v_j)) \mid t_j\ge t_i,\ j\neq i\,\right\}_n
+\]</div>
+<p>其中 eᵢ 是第 i 个记忆条目，vᵢ 是其 embedding，tᵢ 是时间戳。系统为每个条目找出语义相似、时间戳不早于它的候选条目，作为可能更新它的信息来源。</p>
+<ul>
+<li><strong>相似度约束：</strong>只对语义相关的条目建立更新关系，避免全库两两比较。</li>
+<li><strong>时间约束：</strong>只允许较新的信息更新较旧的条目，符合“新状态修订旧状态”的时间方向。</li>
+<li><strong>并行执行：</strong>所有队列建立完成后，不同目标条目的更新任务被认为相互独立，可并行调用 \(f_{\text{update}}\)。</li>
+</ul>
+<p>\(f_{\text{update}}\) 可执行 add、delete、update、merge 等操作。论文强调，在线阶段只追加；离线阶段才进行较复杂的整合、去重、抽象和冲突处理。</p>
+<div class="callout warning"><strong>实现缺口：</strong>论文称队列长度固定为 n，同时使用 Top-k 表达式，但没有明确说明 k 与 n 的关系；也没有给出离线任务的固定触发周期、并发上限、失败重试、更新幂等性和版本回滚策略。“睡眠时段”是离线维护窗口的系统类比，并不是一个完整定义的调度器。</div>
+<h3>6.3 软更新为何可能更可靠？</h3>
+<p>论文给出的案例是：用户先说周一下午 2 点计划去东京，随后在下午 4 点询问去京都的列车。若硬更新把新信息视为旧计划冲突，可能将“东京旅行”覆盖成“京都旅行”；而追加式软更新会保留两条信息，避免把“询问京都列车”误解为“取消东京旅行”。</p>
+<p>这是一个合理的风险规避设计，但案例只能说明一种可能的失败模式，不能单独证明软更新在真实复杂对话中总是更可靠。更强的证据需要冲突检测准确率、旧事实误删率、重复记忆率以及更新后检索质量等指标。</p>
+</section>
+
+<section class="section" id="complexity">
+<h2>7. 复杂度分析：公式想说明什么，不能说明什么？</h2>
+<p><span class="evidence">原文事实 · §4，p.5–6；Appendix A.2，p.17</span>论文将对话历史抽象为 N 轮，每轮平均 T 个 token。传统方法大致每轮摘要一次；LightMem 先将每轮压缩到 \(r^{x}T\)，再累计到 STM 容量 \(th\) 后才摘要。</p>
+<figure class="figure"><img src="../assets/tables/f05T1.png" alt="Original Table 1"><figcaption>原文 Table 1（p.5）：LightMem 与其他记忆系统的复杂度比较。</figcaption></figure>
+<p class="formula-caption">传统方法（每轮摘要一次）</p>
+<div class="formula">\[
+\begin{aligned}
+\text{Summary Tokens} &\approx N\times(L_{\text{sum-in}}+T+L_{\text{sum-out}})\\
+\text{Update Tokens} &\approx N\times M_1\times R_1\times(L_{\text{up-in}}+L_{\text{up-out}})\\
+\text{API Calls} &\approx N\\
+\text{Runtime} &\approx O(N)
+\end{aligned}
+\]</div>
+<p class="formula-caption">LightMem（先压缩到 \(r^{x}T\)，累计到 \(th\) 后再摘要）</p>
+<div class="formula">\[
+\begin{aligned}
+\text{Summary Tokens} &\approx \Big(\frac{N\times r^{x}\times T}{th}\Big)\times(L_{\text{sum-in}}+th+L_{\text{sum-out}})\\
+\text{Update Tokens} &\approx \Big(\frac{N\times r^{x}\times T}{th}\Big)\times M_2\times R_2\times(L_{\text{up-in}}+L_{\text{up-out}})\\
+\text{API Calls} &\approx \frac{N\times r^{x}\times T}{th}\\
+\text{Runtime} &\approx O\Big(\frac{N\times r^{x}\times T}{th}\Big)
+\end{aligned}
+\]</div>
+<table>
+<thead><tr><th>符号</th><th>含义</th><th>理解时的注意点</th></tr></thead>
+<tbody>
+<tr><td>N</td><td>对话历史总轮数</td><td>以轮次计数，不是 token 数。</td></tr>
+<tr><td>T</td><td>每轮平均 token 数</td><td>把不同长度消息简化为平均值。</td></tr>
+<tr><td>r</td><td>一次压缩后的 token 保留比例</td><td>重复 x 次后用 \(r^{x}\) 表示剩余比例。</td></tr>
+<tr><td>x</td><td>压缩迭代次数</td><td>同一消息可能被反复预压缩。</td></tr>
+<tr><td>th</td><td>STM 缓冲区容量阈值</td><td>控制何时触发一次摘要。</td></tr>
+<tr><td>\(M_1\) / \(M_2\)</td><td>单次摘要生成的记忆条目数</td><td>分别对应基线和 LightMem。</td></tr>
+<tr><td>\(R_1\) / \(R_2\)</td><td>能够检索到相关条目并触发更新的比例</td><td>作者认为 LightMem 的时间和语义约束使 \(R_2\) 更低，但没有给出独立统计值。</td></tr>
+</tbody>
+</table>
+<h3>推导直觉</h3>
+<ol>
+<li>每轮原始输入约 T tokens；预压缩 x 次后，简化为 \(r^{x}T\)。</li>
+<li>累计到 \(th\) tokens 才调用一次摘要，因此摘要次数约为 \(N r^{x}T/th\)。</li>
+<li>每次摘要输入规模由原始 T 变为约 th，且调用次数减少。</li>
+<li>更新只对能找到相关候选的条目触发，作者用 \(M_2R_2\) 表示这部分更新规模。</li>
+</ol>
+<div class="callout warning"><strong>公式口径问题：</strong>Table 1 的 API Calls 项只写 \(N r^{x}T/th\)，没有显式乘上 \(M_2R_2\) 更新调用；但 Update Tokens 公式包含 \(M_2R_2\)。正文又称更新阶段涉及相应更新调用。因此该 API Calls 项更像摘要调用次数的近似，而不是清楚覆盖摘要与更新的总 API 调用次数。</div>
+<p><strong>独立分析：</strong>该复杂度模型是 LLM 调用成本模型，不是完整算法运行时间的严格渐近分析。它将平均长度、压缩比例、缓冲区填充、记忆条目数和检索成功比例视为稳定量；对 embedding 计算、注意力矩阵、向量库读写、队列调度、并发争用和冲突处理没有展开。论文的效率优势主要建立在“LLM 调用是主导成本”的假设上。</p>
+</section>
+
+<section class="section" id="design">
+<h2>8. 实验设计：作者究竟验证了什么？</h2>
+<h3>8.1 实验问题</h3>
+<ol>
+<li>LightMem 能否在长对话记忆任务上保持或提升问答准确率？</li>
+<li>预压缩和缓冲批处理是否能减少 token、API 调用和记忆库构建时间？</li>
+<li>主题分割是否改善准确率，移除后会损失多少？</li>
+<li>压缩保留率 r 与 STM 阈值 th 如何共同影响准确率和效率？</li>
+</ol>
+<h3>8.2 数据集、基线与模型</h3>
+<table>
+<thead><tr><th>项目</th><th>论文设置</th></tr></thead>
+<tbody>
+<tr><td>LongMemEval</td><td>采用 LongMemEval-S；500 个评估问题；每个问题约 115k tokens。LongMemEval-M 可扩展到约 150 万 tokens，但本文未采用。</td></tr>
+<tr><td>LoCoMo</td><td>每段对话约 300 轮，平均约 9k tokens；问题类型包括 Single-hop、Multi-hop、Temporal、Open-domain。</td></tr>
+<tr><td>基线</td><td>Full Text、Naive RAG、LangMem、A-MEM、MemoryOS、Mem0。</td></tr>
+<tr><td>LLM 骨干</td><td>GPT-4o-mini、Qwen3-30B-A3B-Instruct-2507、GLM-4.6（Table 2 包含 GLM）。</td></tr>
+<tr><td>压缩 / 分割</td><td>LLMLingua-2；感觉记忆缓冲区 512 tokens。</td></tr>
+<tr><td>Embedding</td><td>all-MiniLM-L6-v2。</td></tr>
+<tr><td>评估器</td><td>GPT-4o-mini LLM-as-judge，按 Appendix E.1 的任务提示词输出 yes / no。</td></tr>
+<tr><td>硬件</td><td>4× NVIDIA RTX 3090；双路 Intel Xeon Gold 6133（40 核 / 80 线程）；256 GB RAM。</td></tr>
+</tbody>
+</table>
+<h3>8.3 实验流程还原</h3>
+<ol>
+<li>采用 Incremental Dialogue Turn Feeding：对话历史按轮次逐条输入，模拟交互逐轮形成。</li>
+<li>用 LLMLingua-2 预压缩当前输入，并计算用于主题分割的注意力信息。</li>
+<li>感觉缓冲区达到 512 tokens 时执行混合主题分割。</li>
+<li>主题片段进入 STM，达到配置的 th 后调用主干模型做摘要与索引。</li>
+<li>在线将新条目软追加到 LTM；离线构建更新队列并执行并行更新。</li>
+<li>在 LongMemEval-S 和 LoCoMo 上进行 QA 评估；同时统计记忆库构建阶段的 LLM token、调用次数和运行时间。</li>
+</ol>
+<div class="callout"><strong>成本口径：</strong>论文明确把效率统计重点放在 memory bank construction。检索和最终回答阶段被排除在核心成本比较之外，因为作者认为各方法使用相同的检索、聊天函数和检索条目数。因此，表中 Runtime 不是完整 Agent 端到端响应延迟。</div>
+</section>
+
+<section class="section" id="longmemeval">
+<h2>9. LongMemEval-S：效果与效率</h2>
+<figure class="figure"><img src="../assets/tables/f07T2.png" alt="Original Table 2"><figcaption>原文 Table 2（p.7）：LongMemEval-S 效果与效率。LightMem 每组参数分别报告在线软更新和离线并行更新两行。</figcaption></figure>
+<h3>9.1 准确率结果</h3>
+<table>
+<thead><tr><th>骨干模型</th><th>最强记忆基线 A-MEM</th><th>LightMem 最高 ACC</th><th>绝对差值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>GPT-4o-mini</td><td>62.60</td><td>68.64（r=.7, th=512，在线）</td><td>+6.04 个百分点</td><td>离线更新后该配置为 67.07。</td></tr>
+<tr><td>Qwen3</td><td>65.20</td><td>70.20（r=.6, th=768，在线）</td><td>+5.00 个百分点</td><td>相对提升约 7.67%，与摘要数字对应。</td></tr>
+<tr><td>GLM-4.6</td><td>A-MEM 70.60；Naive RAG 73.20</td><td>73.20（r=.6, th=256）</td><td>相对 A-MEM +2.60 个百分点</td><td>与 Naive RAG 持平，而不是超过全部基线。</td></tr>
+</tbody>
+</table>
+<p><strong>复核论文提升幅度：</strong>正文称 GPT 准确率提升 2.09%–6.40%。按 Table 2 中 A-MEM 62.60 作为基线，GPT 在线 LightMem 64.29–68.64 对应 +1.69 至 +6.04 个百分点；离线更新行 64.69–67.07 对应 +2.09 至 +4.47 个百分点。表中无法直接还原 6.40% 的上界，论文未进一步说明该区间的计算口径。</p>
+<h3>9.2 离线更新不保证准确率单调上升</h3>
+<table>
+<thead><tr><th>骨干 / 配置</th><th>在线 ACC</th><th>离线更新后 ACC</th><th>变化</th></tr></thead>
+<tbody>
+<tr><td>GPT r=.5, th=256</td><td>64.29</td><td>64.69</td><td>+0.40 pp</td></tr>
+<tr><td>GPT r=.6, th=256</td><td>67.78</td><td>65.39</td><td>−2.39 pp</td></tr>
+<tr><td>GPT r=.7, th=512</td><td>68.64</td><td>67.07</td><td>−1.57 pp</td></tr>
+<tr><td>Qwen r=.4, th=768</td><td>61.95</td><td>62.34</td><td>+0.39 pp</td></tr>
+<tr><td>Qwen r=.6, th=768</td><td>70.20</td><td>65.14</td><td>−5.06 pp</td></tr>
+<tr><td>Qwen r=.8, th=1024</td><td>68.69</td><td>67.34</td><td>−1.35 pp</td></tr>
+</tbody>
+</table>
+<p>这组数据很关键：6 组配置中只有 2 组离线更新后 ACC 上升，4 组下降。因此，离线更新的价值不能简单理解为“更新后 QA 准确率必然更高”。它可能改善记忆一致性、去重和长期维护，但论文没有给出足够的更新质量指标或统计检验解释这组结果。</p>
+<h3>9.3 在线 + 离线成本合计</h3>
+<p>以下数值由 Table 2 对应在线与离线两行相加得到，单位与原表一致：</p>
+<table>
+<thead><tr><th>骨干 / 配置</th><th>总 Token（k）</th><th>API Calls</th><th>Runtime（s）</th></tr></thead>
+<tbody>
+<tr><td>GPT r=.5, th=256</td><td>77.83</td><td>95.90</td><td>645.32</td></tr>
+<tr><td>GPT r=.6, th=256</td><td>92.27</td><td>115.54</td><td>741.17</td></tr>
+<tr><td>GPT r=.7, th=512</td><td>111.69</td><td>143.90</td><td>779.79</td></tr>
+<tr><td>Qwen r=.4, th=768</td><td>144.16</td><td>192.56</td><td>1,393.60</td></tr>
+<tr><td>Qwen r=.6, th=768</td><td>135.43</td><td>172.90</td><td>1,440.69</td></tr>
+<tr><td>Qwen r=.8, th=1024</td><td>146.42</td><td>177.80</td><td>1,382.61</td></tr>
+</tbody>
+</table>
+<p>按表中总 token 计算，GPT 相对基线约降低 9.9–38.4 倍，Qwen 约降低 6.8–21.8 倍，与论文报告的约 10–38 倍、6.9–21.8 倍基本吻合。Qwen API 调用次数的报告区间 3.3–17.1 倍则不容易直接复算：若纳入 LangMem 作为基线，最小调用数比值约为 495.12/192.56=2.57 倍；若排除某些基线，区间下界会改变。论文未说明该区间的基线选择口径。</p>
+</section>
+
+<section class="section" id="locomo">
+<h2>10. LoCoMo：第二组长期对话记忆验证</h2>
+<figure class="figure"><img src="../assets/tables/f08T3.png" alt="Original Table 3"><figcaption>原文 Table 3（p.8）：LoCoMo 效果与效率。表中 LightMem 的 ACC 对应离线更新后的结果；Memo 标签按原文保留。</figcaption></figure>
+<h3>10.1 准确率应如何解读？</h3>
+<table>
+<thead><tr><th>骨干模型</th><th>Full Text</th><th>最佳 LightMem</th><th>最强记忆基线</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>GPT-4o-mini</td><td>71.83</td><td>72.99</td><td>A-MEM 64.16</td><td>LightMem 略高于 Full Text，也高于记忆基线。</td></tr>
+<tr><td>Qwen3</td><td>74.87</td><td>72.60</td><td>Naive RAG 66.95</td><td>LightMem 高于记忆基线，但低于 Full Text 2.27 个百分点。</td></tr>
+</tbody>
+</table>
+<p>论文主张 LightMem 优于“其他 memory baselines”，而不是所有方法。尤其 Qwen 的 Full Text 达到 74.87，高于 LightMem 最佳 72.60。因此不能把论文摘要中的优势解读成 LightMem 在 LoCoMo 上全面击败 Full Text。</p>
+<p>作者报告 GPT 6.10%–18.12% 与 Qwen 4.41%–29.29% 的 ACC 差值，可以由不同 LightMem 配置与不同记忆基线之间的绝对百分点差得到。例如 GPT 的 70.26−64.16=6.10，72.99−54.87=18.12；Qwen 的 71.36−66.95=4.41，72.60−43.31=29.29。它不是相对最强基线的统一百分比提升区间。</p>
+<h3>10.2 LoCoMo 的效率结果</h3>
+<p>Table 3 中 LightMem 的总 token、调用次数和运行时间已将在线与离线更新合并。GPT 三组配置总 token 为 99.76k、80.48k、85.19k；Qwen 两组为 99.87k、108.45k。MemoryOS 被分为 locomo 复现版本和 regular 版本；论文脚注说明前者是 MemoryOS 库中的 LoCoMo reproduction script，做了简化，比较时不应把两者视为完全相同的实现。</p>
+</section>
+
+<section class="section" id="ablation">
+<h2>11. 消融、分割评估与参数分析</h2>
+<figure class="figure"><img src="../assets/figures/figure-03-artwork-p9.png" alt="Original Figure 3"><figcaption>原文 Figure 3（p.9）：预压缩性能、主题分割比较与主题分割模块消融。</figcaption></figure>
+<h3>11.1 预压缩实验</h3>
+<p>作者随机抽取五分之一 LongMemEval，在不同 r 下压缩提示词，再直接把压缩内容作为上下文进行 QA。报告称 r 在 0.5–0.8 时，压缩与未压缩输入的 QA 表现接近；LLMLingua-2 显存低于 2 GB，整体运行时间影响较小。该实验说明压缩后的内容在这组任务上仍可被 LLM 使用，但并不等价于证明实体、精确时间、否定词和多跳依赖都不会在压缩中丢失。论文没有充分报告该随机子集的具体样本数、随机种子和方差。</p>
+<h3>11.2 主题分割消融</h3>
+<p>作者将混合分割与 attention-only、similarity-only 比较，报告混合方法在不同压缩率下均超过单一方法，准确率超过 80%。移除主题分割模块后，效率略有提升，但 GPT 准确率下降 6.3%，Qwen 下降 5.4%。这支持“主题分割有助于后续记忆构建”的解释；但由于 ground truth 采用 session 边界、指标没有完整报告 precision / recall / F1，结论仍需谨慎。</p>
+<h3>11.3 STM 阈值 th 与压缩率 r 的权衡</h3>
+<figure class="figure"><img src="../assets/figures/figure-04-artwork-p19.png" alt="Original Figure 4"><figcaption>原文 Figure 4（p.19）：不同 r 下 STM 阈值对 ACC、token、API 调用和运行时间的影响。雷达图中的指标经过归一化，不能把图上半径直接当作原始量纲。</figcaption></figure>
+<p>作者观察到：增大 th 通常能降低调用频率和 token 成本，但 ACC 并不随 th 单调提升。最优 th 取决于骨干模型和 r。参数选择本质上是准确率与记忆构建成本之间的多目标权衡，而不是“缓冲区越大越好”。</p>
+<figure class="figure"><img src="../assets/tables/f20T7.png" alt="Original Table 7"><figcaption>原文 Table 7（p.20）：LongMemEval 按问题类别划分的准确率。</figcaption></figure>
+<h3>11.4 类别结果揭示的能力边界</h3>
+<p>Table 7 中，LightMem 在 Temporal、Multi-Session、Knowledge-Update 等类别表现较强；但 Single-Assistant 类别明显较弱：GPT 为 32.14，Qwen 为 31.25，而 Naive RAG 在该类达到 98.21。Single-Preference 样本量只有 30，结果方差更大。整体平均分不能替代分类型分析；系统对助手侧历史内容的记忆组织可能不够友好，但这只是待验证解释，不能仅凭表格断言因果机制。</p>
+<figure class="figure"><img src="../assets/tables/f22T9.png" alt="Original Table 9"><figcaption>原文 Table 9（p.22）：LightMem 压缩率与 STM 阈值的详细参数分析。Table 8 的部分结果见双语翻译页面。</figcaption></figure>
+<h3>11.5 Table 8 / Table 9 的原文核验</h3>
+<ul>
+<li>Table 8 表注写着“更多结果见 Figure 9”，但论文中没有 Figure 9；后面实际出现的是 Table 9。很可能是交叉引用笔误，翻译忠实保留。</li>
+<li>GPT 的 th=1024、r=0.7：Table 8 报告 ACC 64.68、Input 12.93k、Output 6.90k、Total 19.83k、Calls 8.25、Time 209.12；Table 9 同一参数组合报告 ACC 61.52、Input 39.32k、Output 9.89k、Total 49.21k、Calls 52.97、Time 622.90。Table 9 的 th=768、r=0.7 行恰好出现 Table 8 那组 64.68 / 12.93 / 6.90 / 19.83 / 8.25 / 209.12 数据。没有勘误时不应擅自判断哪组正确。</li>
+<li>Table 9 中 GPT-4o-mini 的 rowspan 标记与可见参数行数不一致：标记为 20 行，但按参数网格可见 23 行。</li>
+</ul>
+</section>
+
+<section class="section" id="critique">
+<h2>12. 批判性审查：贡献、局限与论文内部问题</h2>
+<h3>12.1 值得肯定的设计</h3>
+<ul>
+<li><strong>把压缩放在昂贵的 LLM 摘要之前：</strong>比摘要完成后再压缩更直接地降低主干模型的输入成本。</li>
+<li><strong>分割和摘要粒度联合设计：</strong>避免把“按轮次”“按会话”“按固定 token 窗口”当作唯一方案。</li>
+<li><strong>在线可用与离线整合解耦：</strong>新记忆可先被追加，不必等待复杂冲突处理完成。</li>
+<li><strong>保留原始对话：</strong>摘要向量并非唯一存储对象，有助于更新和回答时回溯细节。</li>
+<li><strong>多模型、双数据集验证：</strong>覆盖 GPT、Qwen，并在 LongMemEval-S 与 LoCoMo 上测试。</li>
+</ul>
+<h3>12.2 主要局限</h3>
+<ol>
+<li><strong>预压缩可能不可逆地删除低频但关键的信息。</strong>实体、时间、数值、否定词和跨轮指代尤其敏感。总体 QA 结果不能保证这些信息在所有任务中都安全保留。</li>
+<li><strong>主题边界依赖模型注意力与阈值。</strong>注意力不必然等于语义主题边界；embedding 相似度也可能把同一主题的不同表述切开，或把语义相近但任务不同的内容合并。</li>
+<li><strong>只使用用户句子做分割。</strong>作者认为同轮助手回复与用户主题一致，但这会让系统对助手侧生成的事实、计划、工具结果和自我状态信息缺少直接的边界建模。</li>
+<li><strong>睡眠时段更新的调度与一致性机制不完整。</strong>触发频率、并发控制、冲突仲裁、失败恢复和版本管理均未充分说明。</li>
+<li><strong>离线更新并非稳定提高 QA。</strong>LongMemEval Table 2 的 6 组配置中，只有 2 组离线更新后 ACC 上升，4 组下降。</li>
+<li><strong>评估主要依赖单一 LLM judge。</strong>GPT-4o-mini 同时是骨干模型之一和评测器，可能引入模型偏好；论文没有报告人类评估、多评审器一致性或置信区间。</li>
+<li><strong>效率指标不是端到端 Agent 成本。</strong>论文主要统计记忆库构建阶段，检索与回答阶段被排除在核心效率比较之外。</li>
+<li><strong>缺少统计显著性与多次运行方差。</strong>对于小幅 ACC 差异，无法判断是否稳定超过随机波动。</li>
+</ol>
+<h3>12.3 论文原文内部不一致 / 疑似笔误</h3>
+<table>
+<thead><tr><th>位置</th><th>核验发现</th><th>处理原则</th></tr></thead>
+<tbody>
+<tr><td>§4，p.5</td><td>正文引用“Table 4”，但该处复杂度比较表实际标为 Table 1。</td><td>译文保留原文引用，审查记录标注疑似笔误。</td></tr>
+<tr><td>§5.1 / Table 2 / Table 5</td><td>§5.1 和 Table 2 包含 GLM-4.6；Appendix A.1 的 Table 5 只列 GPT-4o-mini 与 Qwen3。</td><td>不自行补写 GLM 到 Table 5；标注模型映射不完整。</td></tr>
+<tr><td>Table 8</td><td>表注引用不存在的 Figure 9。</td><td>保留原文 Figure 9，并在注释中指出疑似应为 Table 9。</td></tr>
+<tr><td>Table 8 / Table 9</td><td>GPT 的 th=1024、r=0.7 数据冲突；Table 9 对应行的参数和数据错位。</td><td>两表分别按原文记录，不擅自选择一组数值。</td></tr>
+<tr><td>Table 9</td><td>GPT-4o-mini rowspan 标记为 20，但可见参数行有 23 行。</td><td>保留原图和结构化表格，审查记录说明。</td></tr>
+<tr><td>Figure 5</td><td>图注称 three representative examples，图像呈现两张并列热图，正文只详细描述 first 与 second。</td><td>保留原图与原文描述，标注图文数量不一致。</td></tr>
+<tr><td>参考文献</td><td>正文 Zhao et al. (2024) / Zhao et al. (2025) 的引用键与书目中以 Pan et al. (2024a) / Pan et al. (2025) 为首作者的相关条目不一致（H. Vicky Zhao 为合作者）；正文 Zhong et al. (2024) 与 Titans 书目首作者 Behrouz 不一致。Liu et al. (2025b) 可对应 Zuhong Liu et al. (2025b)，不属于缺项。</td><td>保留原文引用并标注作者—年份引用键不一致，不静默改写。</td></tr>
+<tr><td>可复现性声明</td><td>摘要给出公开代码链接，Reproducibility Statement 却称未来计划发布源代码。</td><td>作为论文内部表述不一致记录；当前代码仓库是否公开属于外部现状。</td></tr>
+<tr><td>Table 3</td><td>表格标签写作 “Memo”，而 Appendix D 基线列表写作 Mem0。</td><td>译文保留 Table 3 原标签 “Memo”，不静默替换为 Mem0。</td></tr>
+</tbody>
+</table>
+<h3>12.4 结论的合理边界</h3>
+<p>现有证据支持：在作者选定的数据、模型、超参数和成本口径下，LightMem 显著减少记忆库构建阶段的 LLM token 与调用开销，并在多个设置中保持有竞争力的 QA 准确率。</p>
+<p>现有证据尚不足以支持：LightMem 对任意 Agent 工作流都更优；离线更新一定改善长期记忆质量；压缩不会损失关键事实；主题分割已解决动态开放环境中的所有语义边界问题；或系统端到端响应时间可以直接获得论文报告的全部加速倍数。</p>
+</section>
+
+<section class="section" id="reproduce">
+<h2>13. 复现路径与后续研究启发</h2>
+<h3>13.1 公开资源</h3>
+<ul>
+<li><a href="https://github.com/zjunlp/LightMem">作者代码仓库：zjunlp/LightMem</a>。</li>
+<li><a href="https://arxiv.org/abs/2510.18866">论文 arXiv 页面</a>。</li>
+<li><a href="https://openreview.net/pdf?id=dyJ0GWpjJB">ICLR 2026 会议版 PDF</a>。</li>
+<li>基准：<a href="https://github.com/WujiangXu/LongMemEval">LongMemEval</a> 与 <a href="https://github.com/snap-research/locomo">LoCoMo</a>。</li>
+</ul>
+<p>论文的可复现性声明称代码计划未来发布，但摘要已列出 GitHub 链接，且当前存在作者代码仓库。这是论文内部文字可能未同步更新的情况。复现时应以代码仓库具体 commit、配置文件、数据版本和依赖锁文件为准，不能只依赖论文文字。</p>
+<h3>13.2 建议的复现顺序</h3>
+<ol>
+<li><strong>先复现 LongMemEval-S 数据读取与评测。</strong>确认 500 题的分母、类别统计，以及 5 个损坏样本（索引 74、183、278、351、380）的处理方式。</li>
+<li><strong>独立验证预压缩。</strong>比较原文、压缩后 token 数、实体 / 时间 / 否定信息保留率，并做按类别的 QA 评估。</li>
+<li><strong>复现主题分割。</strong>保存 attention matrix、\(B_1\)、\(B_2\) 和最终 \(B\)；报告 boundary precision、recall、F1、容忍窗口和不同阈值的敏感性。</li>
+<li><strong>分别测量在线与离线成本。</strong>不要只报告合计值；记录每个队列的候选数、更新操作类型、并发度、失败重试和更新后准确率。</li>
+<li><strong>复现端到端 Agent 任务。</strong>将检索与回答阶段纳入 latency、token、任务成功率和事实一致性指标，检验论文未覆盖的系统成本。</li>
+</ol>
+<h3>13.3 可继续研究的方向</h3>
+<div class="grid2">
+  <div class="card"><h4>方向 A：信息保真驱动的自适应压缩</h4><p>从统一 r 改为基于实体、时间、数值、否定和任务相关性的 token 保留策略；同时衡量压缩率与事实保留率。</p></div>
+  <div class="card"><h4>方向 B：多信号主题分割</h4><p>融合注意力、embedding、时间间隔、说话人角色、任务状态和工具调用边界，并以真实标注评估 boundary F1。</p></div>
+  <div class="card"><h4>方向 C：带溯源的记忆更新</h4><p>每条记忆保留来源轮次、时间、置信度和证据片段；离线更新只生成候选变更，经过冲突校验后再提交。</p></div>
+  <div class="card"><h4>方向 D：价值驱动的睡眠调度</h4><p>不采用固定周期，而根据记忆库规模、冲突风险、检索失败率、任务空闲窗口和成本预算触发整合。</p></div>
+</div>
+<h3>13.4 对 Agent Memory 研究的核心启发</h3>
+<p>LightMem 提醒我们：记忆系统的瓶颈不一定只是“检索不到”或“摘要不够好”，也可能是记忆流水线的调度方式不合理。在线 Agent 的目标是及时响应，而记忆库长期维护的目标是全局一致性，两者不必在同一时刻完成。</p>
+<p>因此，一个值得研究的系统问题是：<strong>哪些记忆操作必须在线完成，哪些可以延迟？延迟之后，系统如何保证新信息可见、旧信息不被误删、冲突最终可收敛，并且在成本预算内完成维护？</strong></p>
+</section>
+
+<section class="section" id="glossary">
+<h2>14. 术语表与阅读定位</h2>
+<table>
+<thead><tr><th>术语</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>Memory Bank</td><td>外部记忆库，保存结构化或向量化的长期记忆条目。</td></tr>
+<tr><td>Sensory Memory</td><td>感觉记忆；在 LightMem 中负责预压缩与主题分割前的短暂缓冲。</td></tr>
+<tr><td>STM</td><td>Short-Term Memory，主题片段的暂存与批量摘要缓冲区。</td></tr>
+<tr><td>LTM</td><td>Long-Term Memory，存储摘要 embedding、主题及原始消息等信息的长期记忆库。</td></tr>
+<tr><td>Soft Update</td><td>在线阶段以追加为主，不立即执行复杂覆盖、删除或合并。</td></tr>
+<tr><td>Sleep-time Update</td><td>离线时段进行记忆队列构建和并行整合的机制。</td></tr>
+<tr><td>r</td><td>单次压缩后的 token 保留比例。</td></tr>
+<tr><td>th</td><td>STM 缓冲区触发摘要的 token 容量阈值。</td></tr>
+<tr><td>LLM-as-Judge</td><td>使用大语言模型按提示词判定回答是否正确。</td></tr>
+</tbody>
+</table>
+<div class="callout"><strong>建议阅读顺序：</strong>先读 Figure 2 与 §3 建立架构图景；再读 §4 理解成本模型；随后逐表阅读 §5 的 Table 2、Table 3、Figure 3、Figure 4；最后读 Appendix C–E，核对分割实现、类别结果、参数数据、硬件与评测提示词。</div>
+</section>
+
+<footer class="footer">
+  <p><strong>档案说明：</strong>本报告将论文原文事实、作者解释和独立审查意见分开呈现。公式、表格与图注以归档的 ICLR 2026 会议版 PDF 为准；发现的原文交叉引用、表格数据和参考文献问题均保留并明确标注，不以推测内容静默修订。</p>
+  <p>返回 <a href="../README.md">LightMem 档案说明</a> · 查看 <a href="../translation/index.html">全文双语翻译</a> · 打开 <a href="../source/original.pdf">原始 PDF</a></p>
+</footer>
+</main>
+</div>
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel"><span aria-hidden="true">☷</span><span>目录</span></button>
+<aside id="floating-toc-panel" class="floating-toc-panel" aria-label="浮动章节目录" hidden>
+  <div class="floating-toc-head"><strong>页面目录</strong><button id="toc-close" type="button" aria-label="关闭目录">×</button></div>
+  <nav aria-label="浮动章节目录"><ul id="floating-toc"></ul></nav>
+</aside>
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部">
+  <svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true">
+    <circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle>
+    <circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle>
+  </svg>
+  <span id="progress-label" class="progress-label">↑</span>
+</button>
+<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/report-navigation.js"></script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+</body>
+</html>

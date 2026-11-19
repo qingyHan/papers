@@ -1,0 +1,314 @@
+{
+  "paper_id": "a-mem-2502.12110",
+  "version": "2502.12110v11",
+  "blocks": [
+    {
+      "id": "front-title-001",
+      "kind": "title",
+      "section_id": "frontmatter",
+      "pdf_page": 1,
+      "source": {
+        "language": "en",
+        "text": "A-Mem: Agentic Memory for LLM Agents"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "A-Mem：面向大语言模型智能体的智能体式记忆"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "front-author-001",
+      "kind": "author",
+      "section_id": "frontmatter",
+      "pdf_page": 1,
+      "source": {
+        "language": "en",
+        "text": "Wujiang Xu¹, Zujie Liang², Kai Mei¹, Hang Gao¹, Juntao Tan¹, Yongfeng Zhang¹˒³"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "Wujiang Xu¹、Zujie Liang²、Kai Mei¹、Hang Gao¹、Juntao Tan¹、Yongfeng Zhang¹˒³"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "front-affiliation-001",
+      "kind": "author",
+      "section_id": "frontmatter",
+      "pdf_page": 1,
+      "source": {
+        "language": "en",
+        "text": "¹ Rutgers University; ² Independent Researcher; ³ AIOS Foundation. Email: wujiang.xu@rutgers.edu"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "¹ 罗格斯大学；² 独立研究者；³ AIOS 基金会。电子邮箱：wujiang.xu@rutgers.edu"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "front-arxiv-001",
+      "kind": "p",
+      "section_id": "frontmatter",
+      "pdf_page": 1,
+      "source": {
+        "language": "en",
+        "text": "arXiv:2502.12110v11 [cs.CL] 8 Oct 2025"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "arXiv:2502.12110v11 [cs.CL] 2025 年 10 月 8 日"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "front-status-001",
+      "kind": "p",
+      "section_id": "frontmatter",
+      "pdf_page": 1,
+      "source": {
+        "language": "en",
+        "text": "Preprint."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "预印本。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "abs-p-001",
+      "kind": "p",
+      "section_id": "abstract",
+      "pdf_page": 1,
+      "source": {
+        "language": "en",
+        "text": "While large language model (LLM) agents can effectively use external tools for complex real-world tasks, they require memory systems to leverage historical experiences. Current memory systems enable basic storage and retrieval but lack sophisticated memory organization, despite recent attempts to incorporate graph databases. Moreover, these systems’ fixed operations and structures limit their adaptability across diverse tasks. To address this limitation, this paper proposes a novel agentic memory system for LLM agents that can dynamically organize memories in an agentic way. Following the basic principles of the Zettelkasten method, we designed our memory system to create interconnected knowledge networks through dynamic indexing and linking. When a new memory is added, we generate a comprehensive note containing multiple structured attributes, including contextual descriptions, keywords, and tags. The system then analyzes historical memories to identify relevant connections, establishing links where meaningful similarities exist. Additionally, this process enables memory evolution – as new memories are integrated, they can trigger updates to the contextual representations and attributes of existing historical memories, allowing the memory network to continuously refine its understanding. Our approach combines the structured organization principles of Zettelkasten with the flexibility of agent-driven decision making, allowing for more adaptive and context-aware memory management. Empirical experiments on six foundation models show superior improvement against existing SOTA baselines."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "尽管大语言模型（LLM）智能体能够有效使用外部工具来完成复杂的现实世界任务，但它们仍需要记忆系统来利用历史经验。当前的记忆系统具备基本的存储与检索能力，但缺乏复杂的记忆组织机制，尽管近期已有研究尝试引入图数据库。此外，这些系统固定的操作方式和结构限制了它们在不同任务中的适应能力。为了解决这一局限，本文提出一种面向 LLM 智能体的新型智能体式记忆系统，使记忆能够以智能体方式动态组织。遵循卡片盒笔记法（Zettelkasten）的基本原则，我们设计了该记忆系统，通过动态索引与链接构建相互连接的知识网络。当添加一条新记忆时，系统会生成一份综合性笔记，其中包含多种结构化属性，包括上下文描述、关键词和标签。随后，系统分析历史记忆以识别相关连接，并在存在有意义的相似性时建立链接。此外，这一过程还支持记忆演化——随着新记忆被整合进来，它们能够触发对既有历史记忆的上下文表征及属性的更新，使记忆网络不断完善自身的理解。我们的方法将 Zettelkasten 的结构化组织原则与智能体驱动决策的灵活性结合起来，从而实现更具适应性和上下文感知能力的记忆管理。在六种基础模型上的实证实验表明，与现有 SOTA 基线相比，本方法取得了更优的表现。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "front-code-001",
+      "kind": "code",
+      "section_id": "frontmatter",
+      "pdf_page": 1,
+      "source": {
+        "language": "en",
+        "text": "Code for Benchmark Evaluation: https://github.com/WujiangXu/AgenticMemory\nCode for Production-ready Agentic Memory: https://github.com/WujiangXu/A-mem-sys"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "基准评估代码：https://github.com/WujiangXu/AgenticMemory\n生产就绪的智能体式记忆实现代码：https://github.com/WujiangXu/A-mem-sys"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "sec-1-h-001",
+      "kind": "h",
+      "section_id": "introduction",
+      "pdf_page": 1,
+      "source": {
+        "language": "en",
+        "text": "1 Introduction"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "1 引言"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "sec-1-p-001",
+      "kind": "p",
+      "section_id": "introduction",
+      "pdf_page": 1,
+      "source": {
+        "language": "en",
+        "text": "Large Language Model (LLM) agents have demonstrated remarkable capabilities in various tasks, with recent advances enabling them to interact with environments, execute tasks, and make decisions autonomously [23, 33, 7]. They integrate LLMs with external tools and delicate workflows to improve reasoning and planning abilities. Though LLM agent has strong reasoning performance, it still needs a memory system to provide long-term interaction ability with the external environment [35]."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "大语言模型（LLM）智能体已在各种任务中展现出卓越能力。近期的进展使其能够与环境交互、执行任务并自主做出决策 [23, 33, 7]。它们将 LLM 与外部工具及精细的工作流相结合，以提升推理和规划能力。尽管 LLM 智能体具有较强的推理表现，但仍需要记忆系统来提供与外部环境进行长期交互的能力 [35]。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "sec-1-p-002",
+      "kind": "p",
+      "section_id": "introduction",
+      "pdf_page": 1,
+      "source": {
+        "language": "en",
+        "text": "Existing memory systems [25, 39, 28, 21] for LLM agents provide basic memory storage functionality. These systems require agent developers to predefine memory storage structures, specify storage points within the workflow, and establish retrieval timing. Meanwhile, to improve structured memory organization, Mem0 [8], following the principles of RAG [9, 18, 30], incorporates graph databases for storage and retrieval processes."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "现有面向 LLM 智能体的记忆系统 [25, 39, 28, 21] 提供了基本的记忆存储功能。这些系统要求智能体开发者预先定义记忆存储结构、指定工作流中的存储节点，并确定检索时机。同时，为了改进记忆组织的结构化程度，Mem0 [8] 遵循 RAG [9, 18, 30] 的原则，将图数据库引入存储与检索过程。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "sec-1-p-003",
+      "kind": "p",
+      "section_id": "introduction",
+      "pdf_page": "1–2",
+      "source": {
+        "language": "en",
+        "text": "While graph databases provide structured organization for memory systems, their reliance on predefined schemas and relationships fundamentally limits their adaptability. This limitation manifests clearly in practical scenarios - when an agent learns a novel mathematical solution, current systems can only categorize and link this information within their preset framework, unable to forge innovative connections or develop new organizational patterns as knowledge evolves. Such rigid structures, coupled with fixed agent workflows, severely restrict these systems’ ability to generalize across new environments and maintain effectiveness in long-term interactions. The challenge becomes increasingly critical as LLM agents tackle more complex, open-ended tasks, where flexible knowledge organization and continuous adaptation are essential. Therefore, how to design a flexible and universal memory system that supports LLM agents’ long-term interactions remains a crucial challenge."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "尽管图数据库能够为记忆系统提供结构化的组织方式，但它们对预定义模式和关系的依赖，从根本上限制了系统的适应能力。这一局限在实际场景中表现得尤为明显：当智能体学会一种新的数学解法时，现有系统只能在预设框架内对该信息进行分类和链接，无法随着知识的演进建立创新性的联系或形成新的组织模式。这种僵化的结构与固定的智能体工作流相结合，严重限制了这些系统在新环境中的泛化能力，以及它们在长期交互中维持有效性的能力。随着 LLM 智能体处理更复杂、开放式的任务，灵活的知识组织与持续适应变得愈发重要。因此，如何设计一种支持 LLM 智能体长期交互的灵活、通用的记忆系统，仍然是一个关键挑战。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "sec-1-fig-001",
+      "kind": "fig",
+      "section_id": "introduction",
+      "pdf_page": 2,
+      "source": {
+        "language": "en",
+        "text": "Figure 1: Traditional memory systems require predefined memory access patterns specified in the workflow, limiting their adaptability to diverse scenarios. Contrastly, our A-MEM enhances the flexibility of LLM agents by enabling dynamic memory operations."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "图 1：传统记忆系统需要在工作流中预先指定记忆访问模式，这限制了它们对不同场景的适应能力。相比之下，A-Mem 通过支持动态记忆操作，增强了 LLM 智能体的灵活性。"
+      },
+      "asset_refs": [
+        "assets/figures/figure-01-complete-p2.png"
+      ],
+      "review_status": "cross_checked",
+      "review_note": "图像含原文 (a)、(b) 子图标题；正式图注从 Figure 1 开始，按锁定 PDF 第 2 页核对。"
+    },
+    {
+      "id": "sec-1-p-004",
+      "kind": "p",
+      "section_id": "introduction",
+      "pdf_page": 2,
+      "source": {
+        "language": "en",
+        "text": "In this paper, we introduce a novel agentic memory system, named as A-Mem, for LLM agents that enables dynamic memory structuring without relying on static, predetermined memory operations. Our approach draws inspiration from the Zettelkasten method [15, 1], a sophisticated knowledge management system that creates interconnected information networks through atomic notes and flexible linking mechanisms."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "本文提出一种名为 A-Mem 的新型智能体式记忆系统，面向 LLM 智能体，使其无需依赖静态、预先确定的记忆操作，就能够动态地组织记忆。我们的方法受到卡片盒笔记法（Zettelkasten）[15, 1] 的启发。这是一种精巧的知识管理系统，通过原子笔记和灵活的链接机制构建相互连接的信息网络。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "sec-1-p-005",
+      "kind": "p",
+      "section_id": "introduction",
+      "pdf_page": 2,
+      "source": {
+        "language": "en",
+        "text": "Our system introduces an agentic memory architecture that enables autonomous and flexible memory management for LLM agents. For each new memory, we construct comprehensive notes, which integrates multiple representations: structured textual attributes including several attributes and embedding vectors for similarity matching. Then A-Mem analyzes the historical memory repository to establish meaningful connections based on semantic similarities and shared attributes."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "我们的系统提出了一种智能体式记忆架构，能够为 LLM 智能体实现自主且灵活的记忆管理。对于每条新记忆，我们都会构建内容丰富的笔记，其中整合了多种表示形式：包括若干属性在内的结构化文本属性，以及用于相似度匹配的嵌入向量。随后，A-Mem 分析历史记忆库，依据语义相似性和共享属性建立有意义的连接。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "sec-1-p-006",
+      "kind": "p",
+      "section_id": "introduction",
+      "pdf_page": 2,
+      "source": {
+        "language": "en",
+        "text": "This integration process not only creates new links but also enables dynamic evolution when new memories are incorporated, they can trigger updates to the contextual representations of existing memories, allowing the entire memories to continuously refine and deepen its understanding over time. The contributions are summarized as:"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "这一整合过程不仅会创建新的链接，还支持动态演化：当新记忆被纳入系统时，它们可以触发对已有记忆上下文表征的更新，使整个记忆体系能够随着时间推移持续完善并深化其理解。本文的贡献总结如下："
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "sec-1-list-001",
+      "kind": "list",
+      "section_id": "introduction",
+      "pdf_page": 2,
+      "source": {
+        "language": "en",
+        "text": "We present A-Mem, an agentic memory system for LLM agents that enables autonomous generation of contextual descriptions, dynamic establishment of memory connections, and intelligent evolution of existing memories based on new experiences. This system equips LLM agents with long-term interaction capabilities without requiring predetermined memory operations."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "我们提出 A-Mem，一种面向 LLM 智能体的智能体式记忆系统。该系统能够基于新经验自主生成上下文描述、动态建立记忆连接，并智能地演化已有记忆。它使 LLM 智能体无需预先设定记忆操作，即可具备长期交互能力。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "sec-1-list-002",
+      "kind": "list",
+      "section_id": "introduction",
+      "pdf_page": 2,
+      "source": {
+        "language": "en",
+        "text": "We design an agentic memory update mechanism where new memories automatically trigger two key operations: link generation and memory evolution. Link generation automatically establishes connections between memories by identifying shared attributes and similar contextual descriptions. Memory evolution enables existing memories to dynamically adapt as new experiences are analyzed, leading to the emergence of higher-order patterns and attributes."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "我们设计了一种智能体式记忆更新机制，新记忆会自动触发两个关键操作：链接生成和记忆演化。链接生成通过识别共享属性和相似的上下文描述，自动建立记忆之间的连接。记忆演化使已有记忆能够随着对新经验的分析而动态调整，从而产生更高阶的模式和属性。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    },
+    {
+      "id": "sec-1-list-003",
+      "kind": "list",
+      "section_id": "introduction",
+      "pdf_page": 2,
+      "source": {
+        "language": "en",
+        "text": "We conduct comprehensive evaluations of our system using a long-term conversational dataset, comparing performance across six foundation models using six distinct evaluation metrics, demonstrating significant improvements. Moreover, we provide T-SNE visualizations to illustrate the structured organization of our agentic memory system."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "我们使用一个长期对话数据集对系统进行了全面评估，并在六种基础模型上采用六种不同的评价指标进行性能比较，结果显示出显著提升。此外，我们还提供 t-SNE 可视化，以展示智能体式记忆系统的结构化组织。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 1–2 页逐项核对原文、译文、作者信息、引用、图注、贡献点和页码。"
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="[论文英文标题]（arXiv:[ID]）深度学术论文阅读与实验分析报告">
+<title>[论文英文简称/标题] · 深度学术论文阅读报告</title>
+
+<!-- 统一引入公共学术排版与导航控制样式表 -->
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<link rel="stylesheet" href="../../../_shared/css/analysis-page.css?v=20261119-4">
+
+<!-- 数学公式与语法高亮支持（如论文无公式可精简，有公式时建议保留） -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<!-- 局部边界与响应式补丁 -->
+<style id="paper-library-standard">
+@media (max-width: 640px) {
+  .paper-delivery-status { gap: 6px; margin: 10px 0 16px; }
+  .paper-status-pill { font-size: 11px; padding: 5px 9px; }
+}
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css?v=20261119-2">
+</head>
+<body>
+
+<div class="wrap" id="reader-layout">
+  <!-- 桌面端固定侧边栏目录（由 report-navigation.js 自动依据正文 h2/h3 构建并跟踪高亮） -->
+  <aside class="sidebar" id="sidebar-toc" aria-label="章节目录">
+    <div class="sidebar-head">
+      <p class="side-title">CONTENTS / 目录</p>
+    </div>
+    <nav class="sidebar-nav" aria-label="章节目录">
+      <ul id="toc"></ul>
+    </nav>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main id="report">
+    <!-- 1. 浅色学术封套卡片 -->
+    <header class="cover" id="top">
+      <div class="kicker">[领域大类 · 如 LLM Agents / Long-Term Memory · 报告类别]</div>
+      <h1>[Paper Full Title: Subtitle]</h1>
+      <p class="cn-title">[论文官方或标准中文主旨翻译]</p>
+      <p class="authors">[作者姓名列表 · 顿号分隔]<br>[机构与单位名称 · 顿号分隔]</p>
+      
+      <div class="cover-grid">
+        <div class="cover-meta"><b>ARXIV ID</b><span>[如 2506.06326v1 或 DOI]</span></div>
+        <div class="cover-meta"><b>VERSION DATE</b><span>[发表/发布日期]</span></div>
+        <div class="cover-meta"><b>PDF LENGTH</b><span>[如 12 pages]</span></div>
+        <div class="cover-meta"><b>PAPER TYPE</b><span>[如 System Architecture / Empirical Study]</span></div>
+      </div>
+
+      <!-- 交付入口与外部资源导航 -->
+      <nav class="paper-nav-links" aria-label="论文交付入口">
+        <a href="../source/original.pdf">原始 PDF</a>
+        <a href="../translation/index.html">完整双语翻译</a>
+        <a href="../analysis/index.html">深度解读报告</a>
+        <a href="../translation/QA_REPORT.md">质量审查报告</a>
+        <a href="../../../index.html">返回论文库</a>
+      </nav>
+      <div class="paper-external-links" aria-label="外部资源">
+        <a href="https://arxiv.org/abs/[ID]" target="_blank" rel="noopener">arXiv 页面</a>
+        <a href="[作者代码仓库URL]" target="_blank" rel="noopener">作者代码仓库</a>
+      </div>
+    </header>
+
+    <!-- 2. 标准交付状态数据容器（供机器核验与自动化测试；页面视觉由 CSS 自动隐藏，统一在首页 Portal 呈现） -->
+    <div class="paper-delivery-status" data-paper-id="[paper-id]" data-block-count="[count]" role="group" aria-label="统一交付状态">
+      <span class="paper-status-pill"><strong>原文身份与版本</strong>：已核验</span>
+      <span class="paper-status-pill"><strong>深度解读</strong>：全文报告完成（cross_checked）</span>
+      <span class="paper-status-pill"><strong>双语翻译</strong>：[count]/[count] 内容块原文核验完成（cross_checked）</span>
+      <span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span>
+      <span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：已通过</span>
+    </div>
+
+    <!-- 3. 正文标准章节骨架（依规范包含 14 项核心要素） -->
+    
+    <!-- 第 1 节：核心结论与定位 -->
+    <section class="section" id="executive">
+      <h2>1. 核心结论与论文定位</h2>
+      <p class="lead"><strong>一句话定位：</strong>[简练精要地说明论文在什么背景下提出了什么核心方案，解决了什么核心问题]。</p>
+      
+      <!-- 关键大数字指标卡片 -->
+      <div class="kpi">
+        <div><b>[核心亮点 1]</b><span>[指标说明与上下文]</span></div>
+        <div><b>[核心亮点 2]</b><span>[指标说明与上下文]</span></div>
+        <div><b>[核心亮点 3]</b><span>[指标说明与上下文]</span></div>
+      </div>
+
+      <div class="fact"><strong>论文事实（PDF pp.X–Y）：</strong>[作者在原文中明确写出的核心设计与实验数据]。</div>
+      <div class="interpret"><strong>研究者解读：</strong>[从第一性原理分析这项工作在领域内的真正价值与机制创新]。</div>
+      <div class="warn"><strong>重要边界：</strong>[明确指出论文适用场景、未覆盖边界或与宣称概念的差距]。</div>
+    </section>
+
+    <!-- 第 2 节：论文档案与元数据 -->
+    <section class="section" id="identity">
+      <h2>2. 论文身份、版本与来源</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th>原始标题</th><td>[Paper Title]</td></tr>
+            <tr><th>中文标题</th><td>[中文翻译标题]</td></tr>
+            <tr><th>作者列表</th><td>[作者名单]</td></tr>
+            <tr><th>研究机构</th><td>[机构名单]</td></tr>
+            <tr><th>发表版本</th><td>[arXiv:XXXX.XXXXX / 会议名称]</td></tr>
+            <tr><th>页数与结构</th><td>[正文 X 页，参考文献 Y 条，附录 Z 页]</td></tr>
+            <tr><th>开源代码</th><td><a href="[URL]" target="_blank" rel="noopener">[仓库地址]</a></td></tr>
+            <tr><th>锁定原件</th><td><code>source/original.pdf</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 第 3 节：研究背景与问题定义 -->
+    <section class="section" id="motivation">
+      <h2>3. 研究背景与问题定义</h2>
+      <h3>3.1 现实痛点与研究背景</h3>
+      <p>[阐述现有技术面临的核心挑战与瓶颈]。</p>
+      <h3>3.2 核心问题形式化</h3>
+      <div class="formula">
+        \[\mathcal{L}_{task} = \min_{\theta} \mathbb{E} [ \dots ]\]
+      </div>
+      <div class="fact"><strong>论文事实：</strong>[作者对问题的直接描述与形式化]。</div>
+      <div class="interpret"><strong>问题抽象：</strong>[将实际业务/工程问题抽象为数学或系统输入输出模型]。</div>
+    </section>
+
+    <!-- 第 4 节：系统架构与核心机制 -->
+    <section class="section" id="architecture">
+      <h2>4. 系统架构与核心机制</h2>
+      <figure class="figure">
+        <img src="../assets/figures/[figure1.png]" alt="系统总体架构图">
+        <figcaption><strong>Figure 1（PDF p.X）：</strong>系统总体架构图与处理流水线。[图注解析]。</figcaption>
+      </figure>
+
+      <!-- 流水线卡片 -->
+      <div class="flow">
+        <div class="step"><b>① [阶段 1]</b>[描述该阶段的数据输入与处理逻辑]</div>
+        <div class="step"><b>② [阶段 2]</b>[描述该阶段的数据输入与处理逻辑]</div>
+        <div class="step"><b>③ [阶段 3]</b>[描述该阶段的数据输入与处理逻辑]</div>
+        <div class="step"><b>④ [阶段 4]</b>[描述该阶段的数据输入与处理逻辑]</div>
+      </div>
+    </section>
+
+    <!-- 第 5 节：关键算法与推导细节 -->
+    <section class="section" id="algorithms">
+      <h2>5. 关键算法与推导细节</h2>
+      <p>[详细拆解方法核心公式、推导过程与计算复杂度]。</p>
+      <div class="formula">
+        \[Score(q, d) = \alpha \cdot \cos(\mathbf{e}_q, \mathbf{e}_d) + \beta \cdot Jaccard(K_q, K_d) \tag{1}\]
+      </div>
+      <div class="interpret"><strong>机制理解要点：</strong>[深入剖析公式各项设计意图与量纲含义]。</div>
+    </section>
+
+    <!-- 第 6 节：实验设计与基线 -->
+    <section class="section" id="experiments">
+      <h2>6. 实验设计与评估基线</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>评测基准数据集与任务配置</caption>
+          <thead><tr><th>数据集</th><th>任务类型</th><th>样本/对话规模</th><th>评估指标</th></tr></thead>
+          <tbody>
+            <tr><td>[Dataset A]</td><td>[Task Type]</td><td>[Scale]</td><td>[Metrics]</td></tr>
+            <tr><td>[Dataset B]</td><td>[Task Type]</td><td>[Scale]</td><td>[Metrics]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 第 7 节：核心实验结果复核 -->
+    <section class="section" id="results">
+      <h2>7. 核心实验结果与证据复核</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 1 · 主要性能对比（数值按原文忠实重建）</caption>
+          <thead><tr><th>模型</th><th>基线方法</th><th>[指标 1] ↑</th><th>[指标 2] ↑</th><th>[指标 3] ↑</th></tr></thead>
+          <tbody>
+            <tr><td>Baseline 1</td><td>Method A</td><td class="num">78.5</td><td class="num">65.2</td><td class="num">82.1</td></tr>
+            <tr><td>Baseline 2</td><td>Method B</td><td class="num">82.3</td><td class="num">71.0</td><td class="num">85.4</td></tr>
+            <tr><td><strong>Ours</strong></td><td><strong>[本文方法]</strong></td><td class="num"><strong>91.8</strong></td><td class="num"><strong>84.5</strong></td><td class="num"><strong>90.2</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="interpret"><strong>结果深度分析：</strong>[深入剖析提升主要由哪部分机制贡献，哪些任务提升显著，哪些任务提升微弱或持平]。</div>
+    </section>
+
+    <!-- 第 8 节：消融实验与参数敏感性 -->
+    <section class="section" id="ablation">
+      <h2>8. 消融实验与参数分析</h2>
+      <p>[分析各子组件对最终表现的绝对贡献度与依赖关系]。</p>
+    </section>
+
+    <!-- 第 9 节：批判性审查与局限 -->
+    <section class="section" id="critique">
+      <h2>9. 批判性审查、局限与潜在缺陷</h2>
+      <div class="note warn">
+        <strong>独立审校意见：</strong>
+        <ul>
+          <li><strong>[局限 1]：</strong>[指出评估可能存在的统计显著性、数据泄露或评估器偏差问题]；</li>
+          <li><strong>[局限 2]：</strong>[指出工程落地时的算力、延迟、显存或维护成本开销]；</li>
+          <li><strong>[局限 3]：</strong>[指出在安全、隐私或错误记忆纠偏机制上的不足]。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 第 10 节：可复现性与工程清单 -->
+    <section class="section" id="reproduce">
+      <h2>10. 复现建议与可验证计划</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>项目</th><th>论文披露情况</th><th>复现补充要求</th></tr></thead>
+          <tbody>
+            <tr><td>源码与依赖</td><td>[已公开 / 未公开]</td><td>[环境版本、启动脚本与依赖锁定]</td></tr>
+            <tr><td>评测数据</td><td>[公开数据集 / 合成数据]</td><td>[版本、数据划分与预处理配置]</td></tr>
+            <tr><td>模型与超参</td><td>[部分给出]</td><td>[温度、随机种子、量化版本与 Prompt]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 第 11 节：研究价值与后续方向 -->
+    <section class="section" id="research-value">
+      <h2>11. 研究价值与后续方向</h2>
+      <ol>
+        <li><strong>[方向 1]：</strong>[描述值得深入展开的系统或算法方向]；</li>
+        <li><strong>[方向 2]：</strong>[描述更具挑战性的真实评测场景]；</li>
+        <li><strong>[方向 3]：</strong>[跨模态或动态自适应演化机制]。</li>
+      </ol>
+    </section>
+
+    <!-- 第 12 节：核心术语表 -->
+    <section class="section" id="glossary">
+      <h2>12. 核心术语表</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>术语 (English)</th><th>统一中文译法</th><th>在本文中的学术定义</th></tr></thead>
+          <tbody>
+            <tr><td>[Term 1]</td><td>[译法 1]</td><td>[简明释义]</td></tr>
+            <tr><td>[Term 2]</td><td>[译法 2]</td><td>[简明释义]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 底部版权与免责 -->
+    <footer class="footer" style="text-align:center;color:var(--muted);font-size:12px;padding:24px 0;">
+      <p>[Paper Title] 深度学术论文阅读报告 · 依据归档 <code>source/original.pdf</code> 系统解读</p>
+    </footer>
+  </main>
+</div>
+
+<!-- 移动端左上角悬浮 FAB 目录按钮与展开抽屉 -->
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel">
+  <span aria-hidden="true">☷</span><span>目录</span>
+</button>
+<aside id="floating-toc-panel" class="floating-toc-panel" aria-label="浮动章节目录" hidden>
+  <div class="floating-toc-head">
+    <strong>页面目录</strong>
+    <button id="toc-close" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <nav aria-label="浮动章节目录"><ul id="floating-toc"></ul></nav>
+</aside>
+
+<!-- 右下角 SVG 环形阅读进度条与平滑回顶按钮 -->
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部">
+  <svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true">
+    <circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle>
+    <circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle>
+  </svg>
+  <span id="progress-label" class="progress-label">↑</span>
+</button>
+
+<!-- 统一引入公共交互驱动脚本 -->
+<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/report-navigation.js"></script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+</body>
+</html>
+

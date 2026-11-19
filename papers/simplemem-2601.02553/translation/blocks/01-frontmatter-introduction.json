@@ -1,0 +1,213 @@
+[
+  {
+    "id": "title-001",
+    "kind": "title",
+    "section_id": "frontmatter",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "SimpleMem: Efficient Lifelong Memory for LLM Agents"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "SimpleMem：面向 LLM 智能体的高效终身记忆"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "authors-001",
+    "kind": "paragraph",
+    "section_id": "frontmatter",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "Jiaqi Liu (UNC-Chapel Hill); Yaofeng Su (UNC-Chapel Hill); Peng Xia (UNC-Chapel Hill); Siwei Han (UNC-Chapel Hill); Zeyu Zheng (University of California, Berkeley); Cihang Xie (University of California, Santa Cruz); Mingyu Ding (UNC-Chapel Hill); Huaxiu Yao (UNC-Chapel Hill). Correspondence: jqliu@cs.unc.edu; md@cs.unc.edu; huaxiu@cs.unc.edu. The paper marks equal contribution with †."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "Jiaqi Liu（北卡罗来纳大学教堂山分校）；Yaofeng Su（北卡罗来纳大学教堂山分校）；Peng Xia（北卡罗来纳大学教堂山分校）；Siwei Han（北卡罗来纳大学教堂山分校）；Zeyu Zheng（加利福尼亚大学伯克利分校）；Cihang Xie（加利福尼亚大学圣克鲁兹分校）；Mingyu Ding（北卡罗来纳大学教堂山分校）；Huaxiu Yao（北卡罗来纳大学教堂山分校）。通讯联系邮箱：jqliu@cs.unc.edu；md@cs.unc.edu；huaxiu@cs.unc.edu。论文以 † 标记共同贡献。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "abstract-001",
+    "kind": "paragraph",
+    "section_id": "abstract",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "To support long-term interaction in complex environments, LLM agents require memory systems that manage historical experiences. Existing approaches either retain full interaction histories via passive context extension, leading to substantial redundancy, or rely on iterative reasoning to filter noise, incurring high token costs. To address this challenge, we introduce SimpleMem, an efficient memory framework based on semantic lossless compression. We propose a three-stage pipeline designed to maximize information density and token utilization: (1) Semantic Structured Compression, which distills unstructured interactions into compact, multi-view indexed memory units; (2) Online Semantic Synthesis, an intra-session process that instantly integrates related context into unified abstract representations to eliminate redundancy; and (3) Intent-Aware Retrieval Planning, which infers search intent to dynamically determine retrieval scope and construct precise context efficiently. Experiments on benchmark datasets show that our method consistently outperforms baseline approaches in accuracy, retrieval efficiency, and inference cost, achieving an average F1 improvement of 26.4% in LoCoMo while reducing inference-time token consumption by up to 30×, demonstrating a superior balance between performance and efficiency. Code is available at https://github.com/aiming-lab/SimpleMem."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "为了支持复杂环境中的长期交互，LLM 智能体需要能够管理历史经验的记忆系统。现有方法要么通过被动扩展上下文来保留完整交互历史，从而引入大量冗余；要么依赖迭代推理来过滤噪声，导致较高的 token 成本。为应对这一挑战，我们提出 SimpleMem，一种基于语义无损压缩的高效记忆框架。我们提出一个旨在最大化信息密度和 token 利用率的三阶段流程：（1）语义结构化压缩（Semantic Structured Compression），将非结构化交互提炼为紧凑、具有多视图索引的记忆单元；（2）在线语义综合（Online Semantic Synthesis），在会话内部即时整合相关上下文，形成统一的抽象表示以消除冗余；（3）意图感知检索规划（Intent-Aware Retrieval Planning），推断搜索意图，动态确定检索范围并高效构建精确上下文。基准数据集上的实验表明，该方法在准确性、检索效率和推理成本方面持续优于基线方法：在 LoCoMo 上平均 F1 提升 26.4%，同时将推理阶段的 token 消耗最多降低 30 倍，从而在性能与效率之间实现更优平衡。代码见 https://github.com/aiming-lab/SimpleMem。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "keywords-001",
+    "kind": "paragraph",
+    "section_id": "frontmatter",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "Keywords: Machine Learning, ICML."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "关键词：机器学习（Machine Learning）、ICML。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "intro-heading-001",
+    "kind": "heading",
+    "section_id": "introduction",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "1 Introduction"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "1 引言"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "intro-p-001",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "Large Language Model (LLM) agents have recently demonstrated remarkable capabilities across a wide range of tasks (Xia et al., 2025; Team et al., 2025; Qiu et al., 2025). However, constrained by fixed context windows, existing agents exhibit significant limitations when engaging in long-context and multi-turn interaction scenarios (Liu et al., 2023; Wang et al., 2024a; Liu et al., 2025; Hu et al., 2025; Tu et al., 2025)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "近年来，大语言模型（Large Language Model，LLM）智能体在广泛任务中展现出卓越能力（Xia 等，2025；Team 等，2025；Qiu 等，2025）。然而，受固定上下文窗口限制，现有智能体在处理长上下文和多轮交互场景时仍存在显著局限（Liu 等，2023；Wang 等，2024a；Liu 等，2025；Hu 等，2025；Tu 等，2025）。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "intro-p-002",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "To facilitate reliable long-term interaction, LLM agents require robust memory systems to efficiently manage and utilize historical experience (Dev and Taranjeet, 2024; Fang et al., 2025; Wang and Chen, 2025; Tang et al., 2025; Yang et al., 2025; Ouyang et al., 2025)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "为了实现可靠的长期交互，LLM 智能体需要健壮的记忆系统，以便高效管理和利用历史经验（Dev 与 Taranjeet，2024；Fang 等，2025；Wang 与 Chen，2025；Tang 等，2025；Yang 等，2025；Ouyang 等，2025）。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "intro-p-003",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "While recent research has extensively explored the design of memory modules for LLM agents (Fang et al., 2025; Hu et al., 2025), current systems still suffer from suboptimal retrieval efficiency and low token utilization. On one hand, many existing systems maintain complete interaction histories through full-context extension (Li et al., 2025; Zhong et al., 2024). However, this approach introduces substantial redundant information (Hu et al., 2025)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "尽管近期研究已广泛探索面向 LLM 智能体的记忆模块设计（Fang 等，2025；Hu 等，2025），当前系统仍存在检索效率不理想、token 利用率偏低的问题。一方面，许多现有系统通过扩展完整上下文来维护全部交互历史（Li 等，2025；Zhong 等，2024）。然而，这种方式会引入大量冗余信息（Hu 等，2025）。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "intro-p-004",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "Specifically, during long-horizon interactions, user inputs and model responses accumulate substantial low-entropy noise (e.g., repetitive logs, non-task-oriented dialogue), which degrades the effective information density of the memory buffer. This redundancy adversely affects memory retrieval and downstream reasoning, often leading to middle-context degradation phenomena, while also incurring significant computational overhead during retrieval and secondary inference."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "具体而言，在长时程交互过程中，用户输入和模型响应会积累大量低熵噪声（例如重复日志、与任务无关的对话），从而降低记忆缓冲区的有效信息密度。这种冗余会损害记忆检索和下游推理，往往导致“中间位置退化”（middle-context degradation）现象，同时还会在检索和二次推理过程中带来显著计算开销。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "intro-p-005",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "On the other hand, some agentic frameworks mitigate noise through online filtering based on iterative reasoning procedures (Yan et al., 2025; Packer et al., 2023). Although such approaches improve retrieval relevance, they rely on repeated inference cycles, resulting in substantial computational cost, including increased latency and token usage. As a result, neither paradigm achieves efficient allocation of memory and computation resources."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "另一方面，一些智能体框架通过基于迭代推理过程的在线过滤来缓解噪声（Yan 等，2025；Packer 等，2023）。尽管这些方法能够提高检索相关性，但它们依赖重复的推理循环，因此会产生较高计算成本，包括更长的延迟和更多 token 消耗。因此，这两种范式都未能实现对记忆资源和计算资源的高效分配。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "figure-001",
+    "kind": "figure",
+    "section_id": "introduction",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "Figure 1. Performance vs. Efficiency Trade-off. Comparison of F1 against Token Cost on the LoCoMo benchmark. SimpleMem achieves high accuracy with minimal token consumption."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "图 1. 性能与效率之间的权衡。比较 LoCoMo 基准上 F1 与 token 成本之间的关系。SimpleMem 以最低的 token 消耗实现了较高准确率。"
+    },
+    "review_status": "cross_checked",
+    "asset_url": "../assets/figures/figure-01-p2.png"
+  },
+  {
+    "id": "intro-p-006",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "To address these limitations, we introduce SimpleMem, an efficient memory framework inspired by the Complementary Learning Systems (CLS) theory (Kumaran et al., 2016) and built around structured semantic compression. The objective of SimpleMem is to improve information efficiency under fixed context and token budgets."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "为解决这些局限，我们提出 SimpleMem。这是一种受互补学习系统（Complementary Learning Systems，CLS）理论启发（Kumaran 等，2016）、以结构化语义压缩为核心的高效记忆框架。SimpleMem 的目标是在固定上下文和 token 预算下提高信息效率。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "intro-p-007",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "We develop a three-stage pipeline that supports dynamic memory compression, organization, and adaptive retrieval: (1) Semantic Structured Compression: we apply a semantic density gating mechanism via LLM-based qualitative assessment. The system uses the foundation model as a semantic judge to estimate information gain relative to history, preserving only content with high downstream utility. Retained information is reformulated into compact memory units and indexed jointly using dense semantic embeddings, sparse lexical features, and symbolic metadata. (2) Online Semantic Synthesis: inspired by biological consolidation and optimized for real-time interaction, we introduce an intra-session process that reorganizes memory on-the-fly. Related memory units are synthesized into higher-level abstract representations during the write phase, allowing repetitive or structurally similar experiences to be denoised and compressed immediately. (3) Intent-Aware Retrieval Planning: we employ a planning-based retrieval strategy that infers latent search intent to determine retrieval scope dynamically. The system constructs a precise context by querying multiple indexes (symbolic, semantic, lexical) and unifying results through ID-based deduplication, balancing structural constraints and semantic relevance without complex linear weighting."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "我们构建了一个支持动态记忆压缩、组织和自适应检索的三阶段流程：（1）语义结构化压缩：通过基于 LLM 的定性评估应用语义密度门控机制。系统将基础模型用作语义评判器，估计相对于历史内容的信息增益，只保留对下游任务具有较高效用的内容。保留的信息被重新表述为紧凑记忆单元，并通过稠密语义嵌入、稀疏词法特征和符号元数据进行联合索引。（2）在线语义综合：受生物记忆巩固启发，并针对实时交互进行优化，我们引入一种会话内过程，在写入时即时重组记忆。相关记忆单元在写入阶段被综合为更高层次的抽象表示，使重复或结构相似的经验能够立即去噪和压缩。（3）意图感知检索规划：我们采用基于规划的检索策略，推断潜在搜索意图并动态确定检索范围。系统查询多个索引（符号、语义、词法），再通过基于 ID 的去重统一结果，从而在不采用复杂线性加权的情况下平衡结构约束与语义相关性。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "intro-p-008",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "Our primary contribution is SimpleMem, an efficient memory framework grounded in structured semantic compression, which improves information efficiency through principled memory organization, online synthesis, and intent-aware planning. As shown in Figure 1, our empirical experiments demonstrate that SimpleMem establishes a new state-of-the-art with an F1 score, outperforming strong baselines like Mem0 by 26.4%, while reducing inference token consumption by 30× compared to full-context models."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "我们的主要贡献是提出 SimpleMem——一种以结构化语义压缩为基础的高效记忆框架，通过有原则的记忆组织、在线综合和意图感知规划提高信息效率。如图 1 所示，实验结果表明，SimpleMem 以 F1 分数建立了新的最先进水平：相较于 Mem0 等强基线提升 26.4%，同时与全上下文模型相比，将推理 token 消耗降低了 30 倍。"
+    },
+    "review_status": "cross_checked"
+  }
+]

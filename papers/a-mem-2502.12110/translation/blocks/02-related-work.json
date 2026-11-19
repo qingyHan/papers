@@ -1,0 +1,142 @@
+{
+  "paper_id": "a-mem-2502.12110",
+  "version": "2502.12110v11",
+  "blocks": [
+    {
+      "id": "sec-2-h-001",
+      "kind": "h",
+      "section_id": "related_work",
+      "pdf_page": 2,
+      "source": {
+        "language": "en",
+        "text": "2 Related Work"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "2 相关工作"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 2–3 页核对原文、译文、章节顺序、引用编号和页码。"
+    },
+    {
+      "id": "sec-2-1-h-001",
+      "kind": "h",
+      "section_id": "related_work",
+      "pdf_page": 2,
+      "source": {
+        "language": "en",
+        "text": "2.1 Memory for LLM Agents"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "2.1 LLM 智能体的记忆"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 2–3 页核对原文、译文、章节顺序、引用编号和页码。"
+    },
+    {
+      "id": "sec-2-1-p-001",
+      "kind": "p",
+      "section_id": "related_work",
+      "pdf_page": 2,
+      "source": {
+        "language": "en",
+        "text": "Prior works on LLM agent memory systems have explored various mechanisms for memory management and utilization [23, 21, 8, 39]. Some approaches complete interaction storage, which maintains comprehensive historical records through dense retrieval models [39] or read-write memory structures [24]. Moreover, MemGPT [25] leverages cache-like architectures to prioritize recent information."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "以往关于 LLM 智能体记忆系统的研究探索了多种记忆管理与使用机制 [23, 21, 8, 39]。其中一些方法会完整存储交互内容，通过稠密检索模型 [39] 或读写式记忆结构 [24] 来维护全面的历史记录。此外，MemGPT [25] 利用类似缓存的架构，优先处理近期信息。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 2–3 页核对原文、译文、章节顺序、引用编号和页码。"
+    },
+    {
+      "id": "sec-2-1-p-002",
+      "kind": "p",
+      "section_id": "related_work",
+      "pdf_page": 2,
+      "source": {
+        "language": "en",
+        "text": "Similarly, SCM [32] proposes a Self-Controlled Memory framework that enhances LLMs’ capability to maintain long-term memory through a memory stream and controller mechanism. However, these approaches face significant limitations in handling diverse real-world tasks. While they can provide basic memory functionality, their operations are typically constrained by predefined structures and fixed workflows."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "类似地，SCM [32] 提出了一种自控制记忆（Self-Controlled Memory）框架，通过记忆流和控制器机制增强 LLM 维持长期记忆的能力。然而，这些方法在处理多样化的现实世界任务时面临显著局限。尽管它们能够提供基本的记忆功能，但其操作通常受到预定义结构和固定工作流的约束。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 2–3 页核对原文、译文、章节顺序、引用编号和页码。"
+    },
+    {
+      "id": "sec-2-1-p-003",
+      "kind": "p",
+      "section_id": "related_work",
+      "pdf_page": "2–3",
+      "source": {
+        "language": "en",
+        "text": "These constraints stem from their reliance on rigid operational patterns, particularly in memory writing and retrieval processes. Such inflexibility leads to poor generalization in new environments and limited effectiveness in long-term interactions. Therefore, designing a flexible and universal memory system that supports agents’ long-term interactions remains a crucial challenge."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "这些约束源于它们对僵化操作模式的依赖，尤其体现在记忆写入和检索过程之中。这种缺乏灵活性的特点会导致系统在新环境中的泛化能力较差，并降低其在长期交互中的有效性。因此，设计一种能够支持智能体长期交互的灵活且通用的记忆系统，仍然是一项关键挑战。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 2–3 页核对原文、译文、章节顺序、引用编号和页码。"
+    },
+    {
+      "id": "sec-2-2-h-001",
+      "kind": "h",
+      "section_id": "related_work",
+      "pdf_page": 3,
+      "source": {
+        "language": "en",
+        "text": "2.2 Retrieval-Augmented Generation"
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "2.2 检索增强生成"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 2–3 页核对原文、译文、章节顺序、引用编号和页码。"
+    },
+    {
+      "id": "sec-2-2-p-001",
+      "kind": "p",
+      "section_id": "related_work",
+      "pdf_page": 3,
+      "source": {
+        "language": "en",
+        "text": "Retrieval-Augmented Generation (RAG) has emerged as a powerful approach to enhance LLMs by incorporating external knowledge sources [18, 6, 10]. The standard RAG [37, 34] process involves indexing documents into chunks, retrieving relevant chunks based on semantic similarity, and augmenting the LLM’s prompt with this retrieved context for generation. Advanced RAG systems [20, 12] have evolved to include sophisticated pre-retrieval and post-retrieval optimizations."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "检索增强生成（Retrieval-Augmented Generation，RAG）已成为一种强有力的方法，它通过引入外部知识源来增强 LLM [18, 6, 10]。标准 RAG [37, 34] 流程包括：将文档索引为多个文本块，依据语义相似度检索相关文本块，并将检索到的上下文加入 LLM 的提示词中，以辅助生成。高级 RAG 系统 [20, 12] 已进一步发展，纳入了复杂的检索前优化和检索后优化机制。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 2–3 页核对原文、译文、章节顺序、引用编号和页码。"
+    },
+    {
+      "id": "sec-2-2-p-002",
+      "kind": "p",
+      "section_id": "related_work",
+      "pdf_page": 3,
+      "source": {
+        "language": "en",
+        "text": "Building upon these foundations, recent researches has introduced agentic RAG systems that demonstrate more autonomous and adaptive behaviors in the retrieval process. These systems can dynamically determine when and what to retrieve [4, 14], generate hypothetical responses to guide retrieval, and iteratively refine their search strategies based on intermediate results [31, 29]. However, while agentic RAG approaches demonstrate agency in the retrieval phase by autonomously deciding when and what to retrieve [4, 14, 38], our agentic memory system exhibits agency at a more fundamental level through the autonomous evolution of its memory structure. Inspired by the Zettelkasten method, our system allows memories to actively generate their own contextual descriptions, form meaningful connections with related memories, and evolve both their content and relationships as new experiences emerge. This fundamental distinction in agency between retrieval versus storage and evolution distinguishes our approach from agentic RAG systems, which maintain static knowledge bases despite their sophisticated retrieval mechanisms."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "在这些基础之上，近期研究提出了智能体式 RAG 系统，它们在检索过程中表现出更强的自主性和适应性。这些系统能够动态决定何时检索以及检索什么 [4, 14]，生成假设性回答以引导检索，并根据中间结果迭代优化搜索策略 [31, 29]。然而，智能体式 RAG 方法所体现的智能体能力，主要是在检索阶段自主决定何时检索以及检索什么 [4, 14, 38]；相比之下，我们的智能体式记忆系统在更基础的层面体现了智能体能力，即自主演化其记忆结构。受到卡片盒笔记法（Zettelkasten）的启发，我们的系统允许记忆主动生成自身的上下文描述，与相关记忆建立有意义的联系，并随着新经验的出现而演化其内容及相互关系。智能体能力在“检索”与“存储和演化”之间存在这一根本区别，这使我们的方法有别于智能体式 RAG 系统；后者尽管采用了复杂的检索机制，却仍然维护静态知识库。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 2–3 页核对原文、译文、章节顺序、引用编号和页码。"
+    }
+  ]
+}

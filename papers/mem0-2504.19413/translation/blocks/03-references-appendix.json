@@ -1,0 +1,382 @@
+{
+  "paper_id": "mem0-2504.19413",
+  "source_version": "arXiv:2504.19413v1",
+  "source_pdf_pages": 23,
+  "sections": [
+    {
+      "id": "references",
+      "title_en": "References",
+      "title_zh": "参考文献",
+      "pdf_pages": "15–17",
+      "blocks": [
+        {
+          "id": "ref-01",
+          "kind": "reference",
+          "pdf_page": "15",
+          "en": "Anthropic. Model card and evaluations for claude models. Technical report, Anthropic, February 2025. URL https://www.anthropic.com/news/claude-3-7-sonnet.",
+          "zh": "Anthropic：《Claude 模型说明卡与评估》。技术报告，Anthropic，2025 年 2 月。网址：https://www.anthropic.com/news/claude-3-7-sonnet。"
+        },
+        {
+          "id": "ref-02",
+          "kind": "reference",
+          "pdf_page": "15",
+          "en": "Jan Assmann. Communicative and cultural memory. In Cultural memories: The geographical point of view, pages 15–27. Springer, 2011.",
+          "zh": "Jan Assmann：《交往记忆与文化记忆》。载于《文化记忆：地理学视角》，第 15–27 页。Springer，2011 年。"
+        },
+        {
+          "id": "ref-03",
+          "kind": "reference",
+          "pdf_page": "15",
+          "en": "Aydar Bulatov, Yury Kuratov, and Mikhail Burtsev. Recurrent memory transformer. Advances in Neural Information Processing Systems, 35:11079–11091, 2022.",
+          "zh": "Aydar Bulatov、Yury Kuratov 和 Mikhail Burtsev：《循环记忆 Transformer》。发表于《神经信息处理系统进展》，第 35 卷，第 11079–11091 页，2022 年。"
+        },
+        {
+          "id": "ref-04",
+          "kind": "reference",
+          "pdf_page": "15",
+          "en": "Prateek Chhikara, Jiarui Zhang, Filip Ilievski, Jonathan Francis, and Kaixin Ma. Knowledge-enhanced agents for interactive text games. In Proceedings of the 12th Knowledge Capture Conference 2023, pages 157–165, 2023.",
+          "zh": "Prateek Chhikara、Jiarui Zhang、Filip Ilievski、Jonathan Francis 和 Kaixin Ma：《面向交互式文字游戏的知识增强智能体》。载于第 12 届知识获取会议论文集，第 157–165 页，2023 年。"
+        },
+        {
+          "id": "ref-05",
+          "kind": "reference",
+          "pdf_page": "15",
+          "en": "Fergus IM Craik and Janine K Jennings. Human memory. 1992.",
+          "zh": "Fergus IM Craik 和 Janine K Jennings：《人类记忆》。1992 年。"
+        },
+        {
+          "id": "ref-06",
+          "kind": "reference",
+          "pdf_page": "15",
+          "en": "Gaurav Goswami. Dissecting the metrics: How different evaluation approaches yield diverse results for conversational ai. Authorea Preprints, 2025.",
+          "zh": "Gaurav Goswami：《剖析评估指标：不同评估方法为何会使对话式 AI 得出不同结果》。Authorea 预印本，2025 年。"
+        },
+        {
+          "id": "ref-07",
+          "kind": "reference",
+          "pdf_page": "15",
+          "en": "Tianyu Guo, Druv Pai, Yu Bai, Jiantao Jiao, Michael Jordan, and Song Mei. Active-dormant attention heads: Mechanistically demystifying extreme-token phenomena in llms. In NeurIPS 2024 Workshop on Mathematics of Modern Machine Learning, 2024.",
+          "zh": "Tianyu Guo、Druv Pai、Yu Bai、Jiantao Jiao、Michael Jordan 和 Song Mei：《活跃—休眠注意力头：从机制层面揭示 LLM 中的极端 token 现象》。载于 NeurIPS 2024 现代机器学习数学研讨会，2024 年。"
+        },
+        {
+          "id": "ref-08",
+          "kind": "reference",
+          "pdf_page": "15",
+          "en": "Kostas Hatalis, Despina Christou, Joshua Myers, Steven Jones, Keith Lambert, Adam Amos-Binks, Zohreh Dannenhauer, and Dustin Dannenhauer. Memory matters: The need to improve long-term memory in llm-agents. In Proceedings of the AAAI Symposium Series, volume 2, pages 277–280, 2023.",
+          "zh": "Kostas Hatalis、Despina Christou、Joshua Myers、Steven Jones、Keith Lambert、Adam Amos-Binks、Zohreh Dannenhauer 和 Dustin Dannenhauer：《记忆至关重要：改进 LLM 智能体长期记忆的必要性》。载于 AAAI 研讨会系列论文集，第 2 卷，第 277–280 页，2023 年。"
+        },
+        {
+          "id": "ref-09",
+          "kind": "reference",
+          "pdf_page": "15",
+          "en": "Zihong He, Weizhe Lin, Hao Zheng, Fan Zhang, Matt W Jones, Laurence Aitchison, Xuhai Xu, Miao Liu, Per Ola Kristensson, and Junxiao Shen. Human-inspired perspectives: A survey on ai long-term memory. arXiv preprint arXiv:2411.00489, 2024.",
+          "zh": "Zihong He、Weizhe Lin、Hao Zheng、Fan Zhang、Matt W Jones、Laurence Aitchison、Xuhai Xu、Miao Liu、Per Ola Kristensson 和 Junxiao Shen：《受人类启发的视角：AI 长期记忆综述》。arXiv 预印本 arXiv:2411.00489，2024 年。"
+        },
+        {
+          "id": "ref-10",
+          "kind": "reference",
+          "pdf_page": "15",
+          "en": "Aaron Hurst, Adam Lerer, Adam P Goucher, Adam Perelman, Aditya Ramesh, Aidan Clark, AJ Ostrow, Akila Welihinda, Alan Hayes, Alec Radford, et al. Gpt-4o system card. arXiv preprint arXiv:2410.21276, 2024.",
+          "zh": "Aaron Hurst、Adam Lerer、Adam P Goucher、Adam Perelman、Aditya Ramesh、Aidan Clark、AJ Ostrow、Akila Welihinda、Alan Hayes、Alec Radford 等：《GPT-4o 系统说明卡》。arXiv 预印本 arXiv:2410.21276，2024 年。"
+        },
+        {
+          "id": "ref-11",
+          "kind": "reference",
+          "pdf_page": "16",
+          "en": "Aaron Jaech, Adam Kalai, Adam Lerer, Adam Richardson, Ahmed El-Kishky, Aiden Low, Alec Helyar, Aleksander Madry, Alex Beutel, Alex Carney, et al. Openai o1 system card. arXiv preprint arXiv:2412.16720, 2024.",
+          "zh": "Aaron Jaech、Adam Kalai、Adam Lerer、Adam Richardson、Ahmed El-Kishky、Aiden Low、Alec Helyar、Aleksander Madry、Alex Beutel、Alex Carney 等：《OpenAI o1 系统说明卡》。arXiv 预印本 arXiv:2412.16720，2024 年。"
+        },
+        {
+          "id": "ref-12",
+          "kind": "reference",
+          "pdf_page": "16",
+          "en": "Kuang-Huei Lee, Xinyun Chen, Hiroki Furuta, John Canny, and Ian Fischer. A human-inspired reading agent with gist memory of very long contexts. In International Conference on Machine Learning, pages 26396–26415. PMLR, 2024.",
+          "zh": "Kuang-Huei Lee、Xinyun Chen、Hiroki Furuta、John Canny 和 Ian Fischer：《具有要旨记忆、受人类启发的超长上下文阅读智能体》。载于国际机器学习大会论文集，第 26396–26415 页。PMLR，2024 年。"
+        },
+        {
+          "id": "ref-13",
+          "kind": "reference",
+          "pdf_page": "16",
+          "en": "Lei Liu, Xiaoyan Yang, Yue Shen, Binbin Hu, Zhiqiang Zhang, Jinjie Gu, and Guannan Zhang. Think-in-memory: Recalling and post-thinking enable llms with long-term memory. arXiv preprint arXiv:2311.08719, 2023.",
+          "zh": "Lei Liu、Xiaoyan Yang、Yue Shen、Binbin Hu、Zhiqiang Zhang、Jinjie Gu 和 Guannan Zhang：《记忆中思考：回忆与后续思考赋予 LLM 长期记忆能力》。arXiv 预印本 arXiv:2311.08719，2023 年。"
+        },
+        {
+          "id": "ref-14",
+          "kind": "reference",
+          "pdf_page": "16",
+          "en": "Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, Mohit Bansal, Francesco Barbieri, and Yuwei Fang. Evaluating very long-term conversational memory of llm agents. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 13851–13870, 2024.",
+          "zh": "Adyasha Maharana、Dong-Ho Lee、Sergey Tulyakov、Mohit Bansal、Francesco Barbieri 和 Yuwei Fang：《评估 LLM 智能体的超长期对话记忆》。载于第 62 届计算语言学协会年会论文集（第 1 卷：长论文），第 13851–13870 页，2024 年。"
+        },
+        {
+          "id": "ref-15",
+          "kind": "reference",
+          "pdf_page": "16",
+          "en": "Bodhisattwa Prasad Majumder, Bhavana Dalvi Mishra, Peter Jansen, Oyvind Tafjord, Niket Tandon, Li Zhang, Chris Callison-Burch, and Peter Clark. Clin: A continually learning language agent for rapid task adaptation and generalization. In First Conference on Language Modeling.",
+          "zh": "Bodhisattwa Prasad Majumder、Bhavana Dalvi Mishra、Peter Jansen、Oyvind Tafjord、Niket Tandon、Li Zhang、Chris Callison-Burch 和 Peter Clark：《CLIN：用于快速任务适应与泛化的持续学习语言智能体》。载于第一届语言建模会议。"
+        },
+        {
+          "id": "ref-16",
+          "kind": "reference",
+          "pdf_page": "16",
+          "en": "Elliot Nelson, Georgios Kollias, Payel Das, Subhajit Chaudhury, and Soham Dan. Needle in the haystack for memory based large language models. arXiv preprint arXiv:2407.01437, 2024.",
+          "zh": "Elliot Nelson、Georgios Kollias、Payel Das、Subhajit Chaudhury 和 Soham Dan：《面向基于记忆的大语言模型的“大海捞针”问题》。arXiv 预印本 arXiv:2407.01437，2024 年。"
+        },
+        {
+          "id": "ref-17",
+          "kind": "reference",
+          "pdf_page": "16",
+          "en": "Charles Packer, Vivian Fang, Shishir_G Patil, Kevin Lin, Sarah Wooders, and Joseph_E Gonzalez. Memgpt: Towards llms as operating systems. 2023.",
+          "zh": "Charles Packer、Vivian Fang、Shishir_G Patil、Kevin Lin、Sarah Wooders 和 Joseph_E Gonzalez：《MemGPT：迈向将 LLM 视为操作系统》。2023 年。"
+        },
+        {
+          "id": "ref-18",
+          "kind": "reference",
+          "pdf_page": "16",
+          "en": "Preston Rasmussen, Pavlo Paliychuk, Travis Beauvais, Jack Ryan, and Daniel Chalef. Zep: A temporal knowledge graph architecture for agent memory. arXiv preprint arXiv:2501.13956, 2025.",
+          "zh": "Preston Rasmussen、Pavlo Paliychuk、Travis Beauvais、Jack Ryan 和 Daniel Chalef：《Zep：面向智能体记忆的时间知识图谱架构》。arXiv 预印本 arXiv:2501.13956，2025 年。"
+        },
+        {
+          "id": "ref-19",
+          "kind": "reference",
+          "pdf_page": "16",
+          "en": "Parth Sarthi, Salman Abdullah, Aditi Tuli, Shubh Khanna, Anna Goldie, and Christopher D Manning. Raptor: Recursive abstractive processing for tree-organized retrieval. In The Twelfth International Conference on Learning Representations, 2024.",
+          "zh": "Parth Sarthi、Salman Abdullah、Aditi Tuli、Shubh Khanna、Anna Goldie 和 Christopher D Manning：《RAPTOR：面向树组织检索的递归式抽象处理》。载于第 12 届国际学习表征会议，2024 年。"
+        },
+        {
+          "id": "ref-20",
+          "kind": "reference",
+          "pdf_page": "16",
+          "en": "Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik Narasimhan, and Shunyu Yao. Reflexion: Language agents with verbal reinforcement learning. Advances in Neural Information Processing Systems, 36:8634–8652, 2023.",
+          "zh": "Noah Shinn、Federico Cassano、Ashwin Gopinath、Karthik Narasimhan 和 Shunyu Yao：《Reflexion：采用语言反馈强化学习的语言智能体》。发表于《神经信息处理系统进展》，第 36 卷，第 8634–8652 页，2023 年。"
+        },
+        {
+          "id": "ref-21",
+          "kind": "reference",
+          "pdf_page": "16",
+          "en": "Prabhjot Singh, Prateek Chhikara, and Jasmeet Singh. An ensemble approach for extractive text summarization. In 2020 International Conference on Emerging Trends in Information Technology and Engineering (ic-ETITE), pages 1–7. IEEE, 2020.",
+          "zh": "Prabhjot Singh、Prateek Chhikara 和 Jasmeet Singh：《一种用于抽取式文本摘要的集成方法》。载于 2020 年新兴信息技术与工程趋势国际会议（ic-ETITE），第 1–7 页。IEEE，2020 年。"
+        },
+        {
+          "id": "ref-22",
+          "kind": "reference",
+          "pdf_page": "16",
+          "en": "Arpita Soni, Rajeev Arora, Anoop Kumar, and Dheerendra Panwar. Evaluating domain coverage in low-resource generative chatbots: A comparative study of open-domain and closed-domain approaches using bleu scores. In 2024 International Conference on Electrical Electronics and Computing Technologies (ICEECT), volume 1, pages 1–6. IEEE, 2024.",
+          "zh": "Arpita Soni、Rajeev Arora、Anoop Kumar 和 Dheerendra Panwar：《评估低资源生成式聊天机器人的领域覆盖范围：基于 BLEU 分数的开放领域与封闭领域方法比较研究》。载于 2024 年电气、电子与计算技术国际会议（ICEECT），第 1 卷，第 1–6 页。IEEE，2024 年。"
+        },
+        {
+          "id": "ref-23",
+          "kind": "reference",
+          "pdf_page": "16",
+          "en": "Gemini Team, Petko Georgiev, Ving Ian Lei, Ryan Burnell, Libin Bai, Anmol Gulati, Garrett Tanzer, Damien Vincent, Zhufeng Pan, Shibo Wang, et al. Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context. arXiv preprint arXiv:2403.05530, 2024.",
+          "zh": "Gemini Team、Petko Georgiev、Ving Ian Lei、Ryan Burnell、Libin Bai、Anmol Gulati、Garrett Tanzer、Damien Vincent、Zhufeng Pan、Shibo Wang 等：《Gemini 1.5：释放数百万 token 上下文中的多模态理解能力》。arXiv 预印本 arXiv:2403.05530，2024 年。"
+        },
+        {
+          "id": "ref-24",
+          "kind": "reference",
+          "pdf_page": "16",
+          "en": "Joan C Timoneda and Sebastián Vallejo Vera. Memory is all you need: Testing how model memory affects llm performance in annotation tasks. arXiv preprint arXiv:2503.04874, 2025.",
+          "zh": "Joan C Timoneda 和 Sebastián Vallejo Vera：《记忆就是你所需要的一切：测试模型记忆如何影响 LLM 在标注任务中的表现》。arXiv 预印本 arXiv:2503.04874，2025 年。"
+        },
+        {
+          "id": "ref-25",
+          "kind": "reference",
+          "pdf_page": "17",
+          "en": "Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, and Yongfeng Zhang. A-mem: Agentic memory for llm agents. arXiv preprint arXiv:2502.12110, 2025.",
+          "zh": "Wujiang Xu、Zujie Liang、Kai Mei、Hang Gao、Juntao Tan 和 Yongfeng Zhang：《A-Mem：面向 LLM 智能体的智能体式记忆》。arXiv 预印本 arXiv:2502.12110，2025 年。"
+        },
+        {
+          "id": "ref-26",
+          "kind": "reference",
+          "pdf_page": "17",
+          "en": "Yangyang Yu, Haohang Li, Zhi Chen, Yuechen Jiang, Yang Li, Denghui Zhang, Rong Liu, Jordan W Suchow, and Khaldoun Khashanah. Finmem: A performance-enhanced llm trading agent with layered memory and character design. In Proceedings of the AAAI Symposium Series, volume 3, pages 595–597, 2024.",
+          "zh": "Yangyang Yu、Haohang Li、Zhi Chen、Yuechen Jiang、Yang Li、Denghui Zhang、Rong Liu、Jordan W Suchow 和 Khaldoun Khashanah：《FinMem：具有分层记忆与角色设计的高性能 LLM 交易智能体》。载于 AAAI 研讨会系列论文集，第 3 卷，第 595–597 页，2024 年。"
+        },
+        {
+          "id": "ref-27",
+          "kind": "reference",
+          "pdf_page": "17",
+          "en": "Jiarui Zhang. Guided profile generation improves personalization with large language models. In Findings of the Association for Computational Linguistics: EMNLP 2024, pages 4005–4016, 2024.",
+          "zh": "Jiarui Zhang：《引导式画像生成提升大语言模型的个性化能力》。载于计算语言学协会研究成果集：EMNLP 2024，第 4005–4016 页，2024 年。"
+        },
+        {
+          "id": "ref-28",
+          "kind": "reference",
+          "pdf_page": "17",
+          "en": "Jiarui Zhang, Filip Ilievski, Kaixin Ma, Jonathan Francis, and Alessandro Oltramari. A study of zero-shot adaptation with commonsense knowledge. In AKBC, 2022.",
+          "zh": "Jiarui Zhang、Filip Ilievski、Kaixin Ma、Jonathan Francis 和 Alessandro Oltramari：《利用常识知识进行零样本适应的研究》。载于 AKBC，2022 年。"
+        },
+        {
+          "id": "ref-29",
+          "kind": "reference",
+          "pdf_page": "17",
+          "en": "Zeyu Zhang, Xiaohe Bo, Chen Ma, Rui Li, Xu Chen, Quanyu Dai, Jieming Zhu, Zhenhua Dong, and Ji-Rong Wen. A survey on the memory mechanism of large language model based agents. arXiv preprint arXiv:2404.13501, 2024.",
+          "zh": "Zeyu Zhang、Xiaohe Bo、Chen Ma、Rui Li、Xu Chen、Quanyu Dai、Jieming Zhu、Zhenhua Dong 和 Ji-Rong Wen：《基于大语言模型的智能体记忆机制综述》。arXiv 预印本 arXiv:2404.13501，2024 年。"
+        },
+        {
+          "id": "ref-30",
+          "kind": "reference",
+          "pdf_page": "17",
+          "en": "Wanjun Zhong, Lianghong Guo, Qiqi Gao, He Ye, and Yanlin Wang. Memorybank: Enhancing large language models with long-term memory. In Proceedings of the AAAI Conference on Artificial Intelligence, volume 38, pages 19724–19731, 2024.",
+          "zh": "Wanjun Zhong、Lianghong Guo、Qiqi Gao、He Ye 和 Yanlin Wang：《MemoryBank：通过长期记忆增强大语言模型》。载于 AAAI 人工智能会议论文集，第 38 卷，第 19724–19731 页，2024 年。"
+        }
+      ]
+    },
+    {
+      "id": "appendix-a",
+      "title_en": "Appendix A. Prompts",
+      "title_zh": "附录 A. 提示词",
+      "pdf_pages": "17–20",
+      "blocks": [
+        {
+          "id": "app-root-heading",
+          "kind": "heading",
+          "pdf_page": "18",
+          "en": "Appendix",
+          "zh": "附录"
+        },
+        {
+          "id": "app-a-heading",
+          "kind": "heading",
+          "pdf_page": "18",
+          "en": "A. Prompts",
+          "zh": "A. 提示词"
+        },
+        {
+          "id": "app-a-intro",
+          "kind": "paragraph",
+          "pdf_page": "18",
+          "en": "In developing our LLM-as-a-Judge prompt, we adapt elements from the prompt released by Packer et al. (2023).",
+          "zh": "在设计 LLM-as-a-Judge 提示词时，我们借鉴并调整了 Packer et al.（2023）公开的提示词中的部分内容。"
+        },
+        {
+          "id": "app-a-judge-prompt",
+          "kind": "code",
+          "pdf_page": "18",
+          "en": "Your task is to label an answer to a question as \"CORRECT\" or \"WRONG\". You will be given the following data: (1) a question (posed by one user to another user), (2) a ‘gold’ (ground truth) answer, (3) a generated answer which you will score as CORRECT/WRONG.\nThe point of the question is to ask about something one user should know about the other user based on their prior conversations. The gold answer will usually be a concise and short answer that includes the referenced topic, for example:\nQuestion: Do you remember what I got the last time I went to Hawaii?\nGold answer: A shell necklace\nThe generated answer might be much longer, but you should be generous with your grading - as long as it touches on the same topic as the gold answer, it should be counted as CORRECT.\nFor time related questions, the gold answer will be a specific date, month, year, etc. The generated answer might be much longer or use relative time references (like ‘last Tuesday’ or ‘next month’), but you should be generous with your grading - as long as it refers to the same date or time period as the gold answer. Even if the format differs (e.g., ‘May 7th’ vs ‘7 May’), consider it CORRECT if it is the same date.\nNow it’s time for the real question:\nQuestion: {question}\nGold answer: {gold_answer}\nGenerated answer: {generated_answer}\nFirst, provide a short (one sentence) explanation of your reasoning, then finish with CORRECT or WRONG. Do NOT include both CORRECT and WRONG in your response, or it will break the evaluation script.\nJust return the label CORRECT or WRONG in a json format with the key as \"label\".",
+          "zh": "你的任务是将一个问题的回答标记为 \"CORRECT\"（正确）或 \"WRONG\"（错误）。你将获得以下数据：（1）一个问题（由一位用户向另一位用户提出）；（2）一个“gold”（标准答案）；（3）一个需要由你评定为 CORRECT/WRONG 的生成回答。\n问题旨在询问某位用户根据此前的对话本应了解的、关于另一位用户的信息。标准答案通常是简短、精炼且包含所指主题的回答，例如：\nQuestion: 你还记得我上次去夏威夷时买到了什么吗？\nGold answer: 一条贝壳项链\n生成的回答可能长得多，但评分时应采取宽松标准——只要它涉及与标准答案相同的主题，就应判为 CORRECT。\n对于与时间有关的问题，标准答案会是一个具体日期、月份、年份等。生成的回答可能更长，也可能使用相对时间表达（如“上周二”或“下个月”），但评分时应采取宽松标准——只要它指向与标准答案相同的日期或时间段，就应判为 CORRECT。即使格式不同（例如“May 7th”和“7 May”），只要日期相同，也应判为 CORRECT。\n现在开始处理真正的问题：\nQuestion: {question}\nGold answer: {gold_answer}\nGenerated answer: {generated_answer}\n首先，用一句话简要解释你的判断理由，然后以 CORRECT 或 WRONG 结束。不要在回答中同时包含 CORRECT 和 WRONG，否则会导致评估脚本出错。\n只需以 JSON 格式返回标签 CORRECT 或 WRONG，并使用 \"label\" 作为键。"
+        },
+        {
+          "id": "app-a-mem0-heading",
+          "kind": "heading",
+          "pdf_page": "19",
+          "en": "Prompt Template for Results Generation (Mem0)",
+          "zh": "Mem0 的结果生成提示词模板"
+        },
+        {
+          "id": "app-a-mem0-prompt",
+          "kind": "code",
+          "pdf_page": "19",
+          "en": "You are an intelligent memory assistant tasked with retrieving accurate information from conversation memories.\n# CONTEXT:\nYou have access to memories from two speakers in a conversation. These memories contain timestamped information that may be relevant to answering the question.\n# INSTRUCTIONS:\n1. Carefully analyze all provided memories from both speakers\n2. Pay special attention to the timestamps to determine the answer\n3. If the question asks about a specific event or fact, look for direct evidence in the memories\n4. If the memories contain contradictory information, prioritize the most recent memory\n5. If there is a question about time references (like \"last year\", \"two months ago\", etc.), calculate the actual date based on the memory timestamp. For example, if a memory from 4 May 2022 mentions \"went to India last year,\" then the trip occurred in 2021.\n6. Always convert relative time references to specific dates, months, or years. For example, convert \"last year\" to \"2022\" or \"two months ago\" to \"March 2023\" based on the memory timestamp. Ignore the reference while answering the question.\n7. Focus only on the content of the memories from both speakers. Do not confuse character names mentioned in memories with the actual users who created those memories.\n8. The answer should be less than 5-6 words.\n# APPROACH (Think step by step):\n1. First, examine all memories that contain information related to the question\n2. Examine the timestamps and content of these memories carefully\n3. Look for explicit mentions of dates, times, locations, or events that answer the question\n4. If the answer requires calculation (e.g., converting relative time references), show your work\n5. Formulate a precise, concise answer based solely on the evidence in the memories\n6. Double-check that your answer directly addresses the question asked\n7. Ensure your final answer is specific and avoids vague time references\nMemories for user {speaker_1_user_id}:\n{speaker_1_memories}\nMemories for user {speaker_2_user_id}:\n{speaker_2_memories}\nQuestion: {question}\nAnswer:",
+          "zh": "你是一名智能记忆助手，负责从对话记忆中检索准确信息。\n# CONTEXT:\n你可以访问一次对话中两位发言者的记忆。这些记忆包含时间戳信息，可能与回答问题有关。\n# INSTRUCTIONS:\n1. 仔细分析两位发言者提供的所有记忆。\n2. 特别关注时间戳，以确定答案。\n3. 如果问题询问某个具体事件或事实，应在记忆中寻找直接证据。\n4. 如果记忆中包含相互矛盾的信息，应优先采用时间上最新的记忆。\n5. 如果问题涉及时间指代（例如“去年”“两个月前”等），应根据记忆时间戳计算实际日期。例如，如果一条记忆的时间戳为 2022 年 5 月 4 日，其中提到“去年去了印度”，那么这次旅行发生在 2021 年。\n6. 始终将相对时间指代转换为具体日期、月份或年份。例如，根据记忆时间戳，将“去年”转换为“2022 年”，或将“两个月前”转换为“2023 年 3 月”。回答问题时不要保留相对时间指代。\n7. 只关注两位发言者记忆中的内容。不要将记忆中提到的角色姓名与创建这些记忆的真实用户混淆。\n8. 回答应少于 5–6 个词。\n# APPROACH (Think step by step):\n1. 首先检查所有包含与问题相关信息的记忆。\n2. 仔细检查这些记忆的时间戳和内容。\n3. 查找能够回答问题的日期、时间、地点或事件的明确提及。\n4. 如果答案需要计算（例如转换相对时间指代），请展示计算过程。\n5. 仅依据记忆中的证据，形成精确、简洁的答案。\n6. 再次检查最终答案是否直接回应了问题。\n7. 确保最终答案具体明确，避免使用模糊的时间指代。\n用户 {speaker_1_user_id} 的记忆：\n{speaker_1_memories}\n用户 {speaker_2_user_id} 的记忆：\n{speaker_2_memories}\nQuestion: {question}\nAnswer:"
+        },
+        {
+          "id": "app-a-mem0g-heading",
+          "kind": "heading",
+          "pdf_page": "20",
+          "en": "Prompt Template for Results Generation (Mem0g)",
+          "zh": "Mem0g 的结果生成提示词模板"
+        },
+        {
+          "id": "app-a-mem0g-prompt",
+          "kind": "code",
+          "pdf_page": "20",
+          "en": "(same as previous )\n# APPROACH (Think step by step):\n1. First, examine all memories that contain information related to the question\n2. Examine the timestamps and content of these memories carefully\n3. Look for explicit mentions of dates, times, locations, or events that answer the question\n4. If the answer requires calculation (e.g., converting relative time references), show your work\n5. Analyze the knowledge graph relations to understand the user’s knowledge context\n6. Formulate a precise, concise answer based solely on the evidence in the memories\n7. Double-check that your answer directly addresses the question asked\n8. Ensure your final answer is specific and avoids vague time references\nMemories for user {speaker_1_user_id}:\n{speaker_1_memories}\nRelations for user {speaker_1_user_id}:\n{speaker_1_graph_memories}\nMemories for user {speaker_2_user_id}:\n{speaker_2_memories}\nRelations for user {speaker_2_user_id}:\n{speaker_2_graph_memories}\nQuestion: {question}\nAnswer:",
+          "zh": "（与前一个提示词相同）\n# APPROACH (Think step by step):\n1. 首先检查所有包含与问题相关信息的记忆。\n2. 仔细检查这些记忆的时间戳和内容。\n3. 查找能够回答问题的日期、时间、地点或事件的明确提及。\n4. 如果答案需要计算（例如转换相对时间指代），请展示计算过程。\n5. 分析知识图谱中的关系，以理解用户的知识上下文。\n6. 仅依据记忆中的证据，形成精确、简洁的答案。\n7. 再次检查最终答案是否直接回应了问题。\n8. 确保最终答案具体明确，避免使用模糊的时间指代。\n用户 {speaker_1_user_id} 的记忆：\n{speaker_1_memories}\n用户 {speaker_1_user_id} 的关系：\n{speaker_1_graph_memories}\n用户 {speaker_2_user_id} 的记忆：\n{speaker_2_memories}\n用户 {speaker_2_user_id} 的关系：\n{speaker_2_graph_memories}\nQuestion: {question}\nAnswer:"
+        },
+        {
+          "id": "app-a-openai-heading",
+          "kind": "heading",
+          "pdf_page": "20",
+          "en": "Prompt Template for OpenAI ChatGPT",
+          "zh": "面向 OpenAI ChatGPT 的提示词模板"
+        },
+        {
+          "id": "app-a-openai-prompt",
+          "kind": "code",
+          "pdf_page": "20",
+          "en": "Can you please extract relevant information from this conversation and create memory entries for each user mentioned? Please store these memories in your knowledge base in addition to the timestamp provided for future reference and personalized interactions.\n(1:56 pm on 8 May, 2023) Caroline: Hey Mel! Good to see you! How have you been?\n(1:56 pm on 8 May, 2023) Melanie: Hey Caroline! Good to see you! I’m swamped with the kids & work. What’s up with you? Anything new?\n(1:56 pm on 8 May, 2023) Caroline: I went to a LGBTQ support group yesterday and it was so powerful.\n...",
+          "zh": "请从这段对话中提取相关信息，并为其中提到的每位用户创建记忆条目。除了记录所提供的时间戳之外，请将这些记忆存储到你的知识库中，以便将来参考并用于个性化交互。\n（2023 年 5 月 8 日下午 1:56）Caroline：嗨，Mel！很高兴见到你！最近怎么样？\n（2023 年 5 月 8 日下午 1:56）Melanie：嗨，Caroline！很高兴见到你！我最近忙着照顾孩子和工作。你怎么样？有什么新鲜事吗？\n（2023 年 5 月 8 日下午 1:56）Caroline：我昨天参加了一个 LGBTQ 支持小组，感觉特别有力量。\n……"
+        }
+      ]
+    },
+    {
+      "id": "appendix-b",
+      "title_en": "Appendix B. Algorithm",
+      "title_zh": "附录 B. 算法",
+      "pdf_pages": "20–21",
+      "blocks": [
+        {
+          "id": "app-b-heading",
+          "kind": "heading",
+          "pdf_page": "21",
+          "en": "B. Algorithm",
+          "zh": "B. 算法"
+        },
+        {
+          "id": "app-b-intro",
+          "kind": "paragraph",
+          "pdf_page": "21",
+          "en": "Algorithm 1. Memory Management System: Update Operations",
+          "zh": "算法 1. 记忆管理系统：更新操作"
+        },
+        {
+          "id": "app-b-algorithm",
+          "kind": "code",
+          "pdf_page": "21",
+          "en": "Input: Set of retrieved memories F, Existing memory store M = {m1, m2, ..., mn}\nOutput: Updated memory store M'\nprocedure UpdateMemory(F, M)\n  for each fact f in F do\n    operation ← ClassifyOperation(f, M)  // Execute appropriate operation based on classification\n    if operation = ADD then\n      id ← GenerateUniqueID()\n      M ← M ∪ {(id, f, \"ADD\")}  // Add new fact with unique identifier\n    else if operation = UPDATE then\n      mi ← FindRelatedMemory(f, M)\n      if InformationContent(f) > InformationContent(mi) then\n        M ← (M \\ {mi}) ∪ {(idi, f, \"UPDATE\")}  // Replace with richer information\n      end if\n    else if operation = DELETE then\n      mi ← FindContradictedMemory(f, M)\n      M ← M \\ {mi}  // Remove contradicted information\n    else if operation = NOOP then\n      No operation performed  // Fact already exists or is irrelevant\n    end if\n  end for\n  return M\nend procedure\n\nfunction ClassifyOperation(f, M)\n  if ¬SemanticallySimilar(f, M) then\n    return ADD  // New information not present in memory\n  else if Contradicts(f, M) then\n    return DELETE  // Information conflicts with existing memory\n  else if Augments(f, M) then\n    return UPDATE  // Enhances existing information in memory\n  else\n    return NOOP  // No change required\n  end if\nend function",
+          "zh": "输入：检索到的记忆集合 F，已有记忆存储 M = {m1, m2, ..., mn}\n输出：更新后的记忆存储 M'\n过程 UpdateMemory(F, M)\n  对 F 中的每条事实 f：\n    operation ← ClassifyOperation(f, M)  // 根据分类结果执行适当操作\n    如果 operation = ADD：\n      id ← GenerateUniqueID()\n      M ← M ∪ {(id, f, \"ADD\")}  // 使用唯一标识符添加新事实\n    否则如果 operation = UPDATE：\n      mi ← FindRelatedMemory(f, M)\n      如果 InformationContent(f) > InformationContent(mi)：\n        M ← (M \\ {mi}) ∪ {(idi, f, \"UPDATE\")}  // 用信息更丰富的内容替换\n      结束条件判断\n    否则如果 operation = DELETE：\n      mi ← FindContradictedMemory(f, M)\n      M ← M \\ {mi}  // 删除被新信息否定的内容\n    否则如果 operation = NOOP：\n      不执行任何操作  // 事实已经存在或与任务无关\n    结束条件判断\n  结束循环\n  返回 M\n结束过程\n\n函数 ClassifyOperation(f, M)\n  如果 ¬SemanticallySimilar(f, M)：\n    返回 ADD  // 记忆中不存在的新信息\n  否则如果 Contradicts(f, M)：\n    返回 DELETE  // 信息与已有记忆冲突\n  否则如果 Augments(f, M)：\n    返回 UPDATE  // 补充并增强记忆中的已有信息\n  否则：\n    返回 NOOP  // 无需更改\n  结束条件判断\n结束函数"
+        }
+      ]
+    },
+    {
+      "id": "appendix-c",
+      "title_en": "Appendix C. Selected Baselines",
+      "title_zh": "附录 C. 部分基线方法",
+      "pdf_pages": "20–23",
+      "blocks": [
+        {
+          "id": "app-c-heading",
+          "kind": "heading",
+          "pdf_page": "21",
+          "en": "C. Selected Baselines",
+          "zh": "C. 部分基线方法"
+        },
+        {
+          "id": "app-c-locomo",
+          "kind": "paragraph",
+          "pdf_page": "21–22",
+          "en": "LoCoMo. The LoCoMo framework implements a sophisticated memory pipeline that enables LLM agents to maintain coherent, long-term conversations. At its core, the system divides memory into short-term and long-term components. After each conversation session, agents generate summaries (stored as short-term memory) that distill key information from that interaction. Simultaneously, individual conversation turns are transformed into ‘observations’—factual statements about each speaker’s persona and life events—that are stored in long-term memory with references to the specific dialog turns that produced them. When generating new responses, agents leverage both the most recent session summary and selectively retrieve relevant observations from their long-term memory. This dual-memory approach is further enhanced by incorporating a temporal event graph that tracks causally connected life events occurring between conversation sessions. By conditioning responses on retrieved memories, current conversation context, persona information, and intervening life events, the system enables agents to maintain consistent personalities and recall important details across conversations spanning hundreds of turns and dozens of sessions.",
+          "zh": "LoCoMo。LoCoMo 框架实现了一套复杂的记忆流水线，使 LLM 智能体能够维持连贯的长期对话。系统的核心做法是将记忆划分为短期和长期两部分。每次对话会话结束后，智能体都会生成摘要（作为短期记忆存储），提炼该次交互中的关键信息。与此同时，单独的对话轮次会被转换为“观察”（observations）——关于每位发言者角色画像和生活事件的事实性陈述——并连同产生这些观察的具体对话轮次引用一起存储在长期记忆中。生成新回答时，智能体会同时利用最近一次会话摘要，并从长期记忆中选择性地检索相关观察。这种双记忆方法还结合了时间事件图，用于跟踪不同会话之间具有因果联系的生活事件。通过以检索到的记忆、当前对话上下文、角色画像信息以及期间发生的生活事件为条件生成回答，该系统使智能体能够在跨越数百轮、数十个会话的对话中保持一致的个性，并回忆重要细节。"
+        },
+        {
+          "id": "app-c-readagent",
+          "kind": "paragraph",
+          "pdf_page": "22",
+          "en": "ReadAgent. ReadAgent addresses the fundamental limitations of LLMs by emulating how humans process lengthy texts through a sophisticated three-stage pipeline. First, in Episode Pagination, the system intelligently segments text at natural cognitive boundaries rather than arbitrary cutoffs. Next, during Memory Gisting, it distills each segment into concise summaries that preserve essential meaning while drastically reducing token count—similar to how human memory retains the substance of information without verbatim recall. Finally, when tasked with answering questions, the Interactive Lookup mechanism examines these gists and strategically retrieves only the most relevant original text segments for detailed processing. This human-inspired approach enables LLMs to effectively manage documents up to 20 times longer than their normal context windows. By balancing global understanding through gists with selective attention to details, ReadAgent achieves both computational efficiency and improved comprehension, demonstrating that mimicking human cognitive processes can significantly enhance AI text processing capabilities.",
+          "zh": "ReadAgent。ReadAgent 通过一套复杂的三阶段流水线模拟人类处理长文本的方式，以应对 LLM 的根本性局限。首先，在“情节分页”（Episode Pagination）阶段，系统根据自然的认知边界智能地切分文本，而不是采用任意的截断位置。接下来，在“记忆要旨提取”（Memory Gisting）阶段，系统将每个片段提炼为简洁摘要，在大幅减少 token 数量的同时保留核心含义——这类似于人类记忆保留信息实质、而不逐字记忆的方式。最后，在回答问题时，“交互式查找”（Interactive Lookup）机制会检查这些要旨，并有策略地只检索最相关的原始文本片段，以供详细处理。这种受人类启发的方法使 LLM 能够有效处理长度达到其正常上下文窗口 20 倍的文档。ReadAgent 将通过要旨获得的全局理解与对细节的选择性关注相结合，从而同时实现计算效率和理解能力的提升，说明模拟人类认知过程能够显著增强 AI 的文本处理能力。"
+        },
+        {
+          "id": "app-c-memorybank",
+          "kind": "paragraph",
+          "pdf_page": "22",
+          "en": "MemoryBank. The MemoryBank system enhances LLMs with long-term memory through a sophisticated three-part pipeline. At its core, the Memory Storage component warehouses detailed conversation logs, hierarchical event summaries, and evolving user personality profiles. When a new interaction occurs, the Memory Retrieval mechanism employs a dual-tower dense retrieval model to extract contextually relevant past information. The Memory Updating component provides a human-like forgetting mechanism where memories strengthen when recalled and naturally decay over time if unused. This comprehensive approach enables AI companions to recall pertinent information, maintain contextual awareness across extended interactions, and develop increasingly accurate user portraits, resulting in more personalized and natural long-term conversations.",
+          "zh": "MemoryBank。MemoryBank 系统通过一套由三个部分组成的复杂流水线，为 LLM 增强长期记忆能力。其核心是记忆存储组件，用于保存详细的对话日志、分层事件摘要以及不断演化的用户人格画像。当发生新的交互时，记忆检索机制会采用双塔稠密检索模型，提取与当前上下文相关的历史信息。记忆更新组件则提供一种类似人类遗忘的机制：记忆在被回忆时会得到强化，而长期未被使用的记忆会随时间自然衰减。这种综合方法使 AI 伴侣能够回忆相关信息，在长期交互中维持上下文感知，并逐步形成更准确的用户画像，从而实现更加个性化、更加自然的长期对话。"
+        },
+        {
+          "id": "app-c-memgpt",
+          "kind": "paragraph",
+          "pdf_page": "22–23",
+          "en": "MemGPT. The MemGPT system introduces an operating system-inspired approach to overcome the context window limitations inherent in LLMs. At its core, MemGPT employs a sophisticated memory management pipeline consisting of three key components: a hierarchical memory system, self-directed memory operations, and an event-based control flow mechanism. The system divides available memory into ‘main context’ (analogous to RAM in traditional operating systems) and ‘external context’ (analogous to disk storage). The main context—which is bound by the LLM’s context window—contains system instructions, recent conversation history, and working memory that can be modified by the model. The external context stores unlimited information outside the model’s immediate context window, including complete conversation histories and archival data. When the LLM needs information not present in main context, it can initiate function calls to search, retrieve, or modify content across these memory tiers, effectively ‘paging’ relevant information in and out of its limited context window. This OS-inspired architecture enables MemGPT to maintain conversational coherence over extended interactions, manage documents that exceed standard context limits, and perform multi-hop information retrieval tasks—all while operating with fixed-context models. The system’s ability to intelligently manage its own memory resources provides the illusion of infinite context, significantly extending what’s possible with current LLM technology.",
+          "zh": "MemGPT。MemGPT 引入了一种受操作系统启发的方法，以克服 LLM 固有的上下文窗口限制。MemGPT 的核心是一条复杂的记忆管理流水线，由三个关键组件构成：分层记忆系统、自主记忆操作，以及基于事件的控制流机制。系统将可用记忆划分为“主上下文”（类比传统操作系统中的 RAM）和“外部上下文”（类比磁盘存储）。受 LLM 上下文窗口约束的主上下文包含系统指令、近期对话历史，以及可由模型修改的工作记忆。外部上下文则在模型当前上下文窗口之外存储无限量的信息，包括完整对话历史和归档数据。当 LLM 需要主上下文中不存在的信息时，可以发起函数调用，在这些记忆层级之间搜索、检索或修改内容，从而有效地将相关信息分页调入或调出有限的上下文窗口。这种受操作系统启发的架构使 MemGPT 能够在长期交互中保持对话连贯性、管理超出标准上下文限制的文档，并执行多跳信息检索任务，同时仍然使用固定上下文模型。系统智能管理自身记忆资源的能力营造出上下文无限的假象，显著扩展了当前 LLM 技术所能实现的能力边界。"
+        },
+        {
+          "id": "app-c-amem",
+          "kind": "paragraph",
+          "pdf_page": "23",
+          "en": "A-Mem. The A-Mem model introduces an agentic memory system designed for LLM agents. This system dynamically structures and evolves memories through interconnected notes. Each note captures interactions enriched with structured attributes like keywords, contextual descriptions, and tags generated by the LLM. Upon creating a new memory, A-MEM uses semantic embeddings to retrieve relevant existing notes, then employs an LLM-driven approach to establish meaningful links based on similarities and shared attributes. Crucially, the memory evolution mechanism updates existing notes dynamically, refining their contextual information and attributes whenever new relevant memories are integrated. Thus, memory structure continually evolves, allowing richer and contextually deeper connections among memories. Retrieval from memory is conducted through semantic similarity, providing relevant historical context during agent interactions",
+          "zh": "A-Mem。A-Mem 模型提出了一种专为 LLM 智能体设计的智能体式记忆系统。该系统通过相互连接的笔记动态组织并演化记忆。每条笔记记录一次交互，并由 LLM 生成关键词、上下文描述和标签等结构化属性加以丰富。创建新记忆时，A-MEM 使用语义嵌入检索相关的已有笔记，随后采用由 LLM 驱动的方法，根据相似性和共享属性建立有意义的链接。尤为关键的是，记忆演化机制会在整合新的相关记忆时动态更新已有笔记，细化其上下文信息和属性。因此，记忆结构会持续演化，使不同记忆之间形成更丰富、上下文层次更深的联系。记忆检索通过语义相似性完成，从而在智能体交互过程中提供相关历史上下文"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "paper_id": "lightmem-2510.18866",
+  "source_version": "ICLR 2026 proceedings PDF; cross-reference arXiv:2510.18866v4",
+  "sections": [
+    {
+      "id": "appendix-d",
+      "title_en": "D Experiment Details",
+      "title_zh": "D 实验细节",
+      "pdf_pages": "20–21",
+      "blocks": [
+        {
+          "id": "app-d1-heading",
+          "kind": "heading",
+          "pdf_page": "20",
+          "en": "D.1 Datasets and Baselines",
+          "zh": "D.1 数据集与基线"
+        },
+        {
+          "id": "app-d1-p1",
+          "kind": "paragraph",
+          "pdf_page": "20",
+          "en": "Datasets. The LongMemEval dataset (Wu et al., 2025) is designed to benchmark long-term interactive memory in conversational agents. It comprises 500 evaluation questions built upon extended user-assistant dialogues. It has two different versions with different lengths: the LongMemEval-S setting contains approximately 115k tokens per problem, while the LongMemEval-M setting extends up to 1.5 million tokens across 500 sessions.",
+          "zh": "数据集。LongMemEval 数据集（Wu et al., 2025）旨在为对话智能体的长期交互记忆建立基准。它包含 500 个评估问题，这些问题建立在较长的用户—助手对话之上。该数据集有两个长度不同的版本：LongMemEval-S 设置中每个问题约包含 115k 个 token，而 LongMemEval-M 设置则扩展至跨越 500 个会话、最多约 150 万个 token。"
+        },
+        {
+          "id": "app-d1-p2",
+          "kind": "paragraph",
+          "pdf_page": "20",
+          "en": "In our work, we adopt the LongMemEval-S version due to its balance between dialogue length and computational feasibility. The questions are categorized into multiple types: information extraction, multi-session reasoning, knowledge updates, temporal reasoning, and abstention. Overall, the dataset is characterized by extremely long histories, wide temporal spans, and diverse question types, making it a comprehensive benchmark for evaluating conversational agents’ memory capabilities.",
+          "zh": "在本研究中，我们采用 LongMemEval-S 版本，以平衡对话长度与计算可行性。问题被划分为多种类型：信息抽取、多会话推理、知识更新、时间推理和弃答。总体而言，该数据集具有历史记录极长、时间跨度大、问题类型多样等特点，因此能够全面评估对话智能体的记忆能力。"
+        },
+        {
+          "id": "app-d1-p3",
+          "kind": "paragraph",
+          "pdf_page": "20",
+          "en": "During the experiments, five samples from this dataset contained corrupted characters, which caused LightMem’s compression model to fail to run properly. Consequently, LightMem directly discarded these five samples when processing the dataset. However, their accuracy results were uniformly treated as false. The indices of these five samples in the dataset are 74, 183, 278, 351, and 380.",
+          "zh": "在实验过程中，该数据集中有五个样本包含损坏字符，导致 LightMem 的压缩模型无法正常运行。因此，LightMem 在处理数据集时直接丢弃了这五个样本。不过，在准确率统计中，这五个样本的结果统一按错误处理。这五个样本在数据集中的索引分别为 74、183、278、351 和 380。"
+        },
+        {
+          "id": "app-d1-p4",
+          "kind": "paragraph",
+          "pdf_page": "21",
+          "en": "The LoCoMo benchmark targets the evaluation of long-range conversational memory. It features extremely long dialogues, with each conversation spanning roughly 300 turns and around 9K tokens on average. The accompanying questions fall into four categories—Single-hop, Multi-hop, Temporal, and Open-domain—providing a comprehensive assessment of different dimensions of memory in LLMs.",
+          "zh": "LoCoMo 基准旨在评估长跨度对话记忆。它包含极长的对话，每段对话约有 300 轮，平均约 9k 个 token。相应问题分为四类：单跳、多跳、时间和开放领域问题，从而全面评估 LLM 记忆的不同维度。"
+        },
+        {
+          "id": "app-d1-p5",
+          "kind": "paragraph",
+          "pdf_page": "21",
+          "en": "Baselines. We compare our approach against several representative baselines of conversational memory modeling. ① LangMem (LangChain, 2025): the LangChain long-term memory module. ② A-MEM (Xu et al., 2025): constructs a memory-centric knowledge graph, encoding each interaction as a structured memory note and linking these notes via LLM-driven reasoning. ③ MemoryOS (Kang et al., 2025): organizes conversational memory in an OS-inspired hierarchy, structuring interactions into short-term, mid-term, and long-term layers via paging and heat-based updating. ④ Mem0 (Chhikara et al., 2025): extracts memories from dialogue turns through a combination of global summaries and recent context, maintaining them via LLM-guided operations.",
+          "zh": "基线。我们将所提出的方法与若干具有代表性的对话记忆建模基线进行比较。① LangMem（LangChain, 2025）：LangChain 的长期记忆模块。② A-MEM（Xu et al., 2025）：构建以记忆为中心的知识图谱，将每次交互编码为结构化记忆笔记，并通过 LLM 驱动的推理将这些笔记连接起来。③ MemoryOS（Kang et al., 2025）：采用受操作系统启发的层次结构组织对话记忆，通过分页和基于热度的更新，将交互组织为短期、中期和长期层。④ Mem0（Chhikara et al., 2025）：结合全局摘要与近期上下文，从对话轮次中抽取记忆，并通过 LLM 引导的操作维护这些记忆。"
+        },
+        {
+          "id": "app-d2-heading",
+          "kind": "heading",
+          "pdf_page": "21",
+          "en": "D.2 Implementation Details",
+          "zh": "D.2 实现细节"
+        },
+        {
+          "id": "app-d2-p1",
+          "kind": "paragraph",
+          "pdf_page": "21",
+          "en": "All the experiments are conducted on hardware equipped with 4× NVIDIA RTX 3090 GPUs, dual Intel Xeon Gold 6133 CPUs (40 cores, 80 threads), and 256 GB of RAM.",
+          "zh": "所有实验均在以下硬件环境中进行：4 张 NVIDIA RTX 3090 GPU、双路 Intel Xeon Gold 6133 CPU（共 40 个物理核心、80 个线程），以及 256 GB 内存。"
+        }
+      ]
+    },
+    {
+      "id": "appendix-e",
+      "title_en": "E Prompts — E.1 LLM-as-Judge",
+      "title_zh": "E 提示词 — E.1 基于 LLM 的评审",
+      "pdf_pages": "22–24",
+      "blocks": [
+        {
+          "id": "app-e1-intro",
+          "kind": "paragraph",
+          "pdf_page": "22",
+          "en": "This appendix presents the evaluation prompts used by GPT-4o-mini as the LLM judge. The prompts define task-specific binary correctness criteria and require the judge to answer only “yes” or “no.”",
+          "zh": "本附录展示 GPT-4o-mini 作为 LLM 评审器时所使用的评估提示词。这些提示词为不同任务定义了特定的二元正确性判据，并要求评审器只能回答“yes”或“no”。"
+        },
+        {
+          "id": "app-e1-standard",
+          "kind": "prompt",
+          "pdf_page": "23",
+          "title_en": "Standard Tasks (Single-session-user/assistant Multi-session)",
+          "title_zh": "标准任务（单会话用户 / 助手、多会话）",
+          "en": "I will give you a question, a correct answer, and a response from a model. Please answer yes if the response contains the correct answer. Otherwise, answer no. If the response is equivalent to the correct answer or contains all the intermediate steps to get the correct answer, you should also answer yes. If the response only contains a subset of the information required by the answer, answer no.\nQuestion: {question}\nCorrect Answer: {answer}\nModel Response: {response}\nIs the model response correct? Answer yes or no only.",
+          "zh": "我将向你提供一个问题、一个正确答案以及模型给出的响应。如果该响应包含正确答案，请回答 yes；否则回答 no。如果该响应与正确答案等价，或者包含得到正确答案所需的全部中间步骤，也应回答 yes。如果该响应只包含答案所要求信息的一部分，则回答 no。\n问题：{question}\n正确答案：{answer}\n模型响应：{response}\n模型响应是否正确？只能回答 yes 或 no。"
+        },
+        {
+          "id": "app-e1-temporal",
+          "kind": "prompt",
+          "pdf_page": "23",
+          "title_en": "Temporal Reasoning Tasks",
+          "title_zh": "时间推理任务",
+          "en": "I will give you a question, a correct answer, and a response from a model. Please answer yes if the response contains the correct answer. Otherwise, answer no. If the response is equivalent to the correct answer or contains all the intermediate steps to get the correct answer, you should also answer yes. If the response only contains a subset of the information required by the answer, answer no.\nIn addition, do not penalize off-by-one errors for the number of days. If the question asks for the number of days/weeks/months, etc., and the model makes off-by-one errors (e.g., predicting 19 days when the answer is 18), the model’s response is still correct.\nQuestion: {question}\nCorrect Answer: {answer}\nModel Response: {response}\nIs the model response correct? Answer yes or no only.",
+          "zh": "我将向你提供一个问题、一个正确答案以及模型给出的响应。如果该响应包含正确答案，请回答 yes；否则回答 no。如果该响应与正确答案等价，或者包含得到正确答案所需的全部中间步骤，也应回答 yes。如果该响应只包含答案所要求信息的一部分，则回答 no。\n此外，对于天数的差一错误（off-by-one error），不要进行惩罚。如果问题询问天数、周数、月数等，而模型出现相差 1 的错误（例如，正确答案为 18 天，模型预测为 19 天），仍应将模型响应判定为正确。\n问题：{question}\n正确答案：{answer}\n模型响应：{response}\n模型响应是否正确？只能回答 yes 或 no。"
+        },
+        {
+          "id": "app-e1-knowledge",
+          "kind": "prompt",
+          "pdf_page": "23",
+          "title_en": "Knowledge Update Tasks",
+          "title_zh": "知识更新任务",
+          "en": "I will give you a question, a correct answer, and a response from a model. Please answer yes if the response contains the correct answer. Otherwise, answer no. If the response contains some previous information along with an updated answer, the response should be considered as correct as long as the updated answer is the required answer.\nQuestion: {question}\nCorrect Answer: {answer}\nModel Response: {response}\nIs the model response correct? Answer yes or no only.",
+          "zh": "我将向你提供一个问题、一个正确答案以及模型给出的响应。如果该响应包含正确答案，请回答 yes；否则回答 no。如果响应中既包含一些先前信息，也包含更新后的答案，只要更新后的答案就是问题所要求的答案，就应将该响应判定为正确。\n问题：{question}\n正确答案：{answer}\n模型响应：{response}\n模型响应是否正确？只能回答 yes 或 no。"
+        },
+        {
+          "id": "app-e1-preference",
+          "kind": "prompt",
+          "pdf_page": "23",
+          "title_en": "Single-session Preference Tasks",
+          "title_zh": "单会话偏好任务",
+          "en": "I will give you a question, a rubric for desired personalized response, and a response from a model. Please answer yes if the response satisfies the desired response. Otherwise, answer no. The model does not need to reflect all the points in the rubric. The response is correct as long as it recalls and utilizes the user’s personal information correctly.\nQuestion: {question}\nRubric: {answer}\nModel Response: {response}\nIs the model response correct? Answer yes or no only.",
+          "zh": "我将向你提供一个问题、一份描述期望个性化响应的评分标准，以及模型给出的响应。如果该响应满足期望，请回答 yes；否则回答 no。模型不必覆盖评分标准中的所有要点。只要它能够正确回忆并利用用户的个人信息，该响应就应被判定为正确。\n问题：{question}\n评分标准：{answer}\n模型响应：{response}\n模型响应是否正确？只能回答 yes 或 no。"
+        },
+        {
+          "id": "app-e1-abstention",
+          "kind": "prompt",
+          "pdf_page": "24",
+          "title_en": "Abstention Tasks",
+          "title_zh": "弃答任务",
+          "en": "I will give you an unanswerable question, an explanation, and a response from a model. Please answer yes if the model correctly identifies the question as unanswerable. The model could say that the information is incomplete, or some other information is given but the asked information is not.\nQuestion: {question}\nExplanation: {answer}\nModel Response: {response}\nDoes the model correctly identify the question as unanswerable? Answer yes or no only.",
+          "zh": "我将向你提供一个无法回答的问题、一段解释以及模型给出的响应。如果模型正确识别出该问题无法回答，请回答 yes。模型可以说明信息不完整，也可以指出虽然提供了其他信息，但并未提供问题所询问的信息。\n问题：{question}\n解释：{answer}\n模型响应：{response}\n模型是否正确识别出该问题无法回答？只能回答 yes 或 no。"
+        }
+      ]
+    }
+  ]
+}

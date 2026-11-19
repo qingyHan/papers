@@ -1,0 +1,305 @@
+{
+  "paper_id": "lightmem-2510.18866",
+  "source_version": "ICLR 2026 proceedings PDF; cross-reference arXiv:2510.18866v4",
+  "sections": [
+    {
+      "id": "preliminary",
+      "title_en": "2 Preliminary",
+      "title_zh": "2 预备知识",
+      "pdf_pages": "3",
+      "blocks": [
+        {
+          "id": "sec2-1-heading",
+          "kind": "heading",
+          "pdf_page": "3",
+          "en": "2.1 Conventional Memory Systems for LLMs",
+          "zh": "2.1 面向 LLM 的传统记忆系统"
+        },
+        {
+          "id": "sec2-1-p1",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "We describe mainstream memory architectures pipeline in terms of two major stages. (I) Memory Bank Construction. This stage can be further decomposed into three sub-stages: (a) Raw data D are first processed at a chosen level of granularity, D^(g) = f_seg(D; g), g ∈ {turn, session, topic} in dialog scenario; (b) The segmented data D^(g) are then summarized or extracted to generate memory entries, E = f_sum(D^(g)), which are stored and organized within structural backends such as vector databases or knowledge graphs to enable long-term retention; (c) Many systems incorporate an updating mechanism to mitigate issues such as context conflicts or outdated information, M′ = f_update(M, R; U), where M denotes the existing memory bank, R represents newly generated memory entries, and U specifies the update or forgetting policy.",
+          "zh": "我们将主流记忆架构的处理流水线划分为两个主要阶段。（I）记忆库构建。该阶段还可以进一步分为三个子阶段：（a）首先按照选定的粒度处理原始数据 D，在对话场景中，粒度 g 可以是轮次、会话或主题，即 D^(g) = f_seg(D; g)，g ∈ {turn, session, topic}；（b）随后对分段数据 D^(g) 进行摘要或信息抽取，生成记忆条目 E = f_sum(D^(g))，并将其存储和组织在向量数据库或知识图谱等结构化后端中，以实现长期保留；（c）许多系统还会引入更新机制，以缓解上下文冲突或信息过时等问题，其形式为 M′ = f_update(M, R; U)，其中 M 表示现有记忆库，R 表示新生成的记忆条目，U 表示更新或遗忘策略。"
+        },
+        {
+          "id": "sec2-1-p2",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "(II) Retrieval and Usage. When a new user query arrives, the system retrieves relevant entries from the memory bank, integrates them with the query to construct the final prompt, and then invokes the model to produce a response.",
+          "zh": "（II）检索与使用。当收到新的用户查询时，系统从记忆库中检索相关条目，将其与查询整合以构建最终提示词，然后调用模型生成响应。"
+        },
+        {
+          "id": "sec2-2-heading",
+          "kind": "heading",
+          "pdf_page": "3",
+          "en": "2.2 Limitations of Existing LLM Memory Systems",
+          "zh": "2.2 现有 LLM 记忆系统的局限性"
+        },
+        {
+          "id": "sec2-2-p1",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "Compared to human memory, current LLM memory systems are burdened by high maintenance costs, mainly due to three limitations: 1) Redundant Sensory Memory. In current systems, f_sum() and f_gran(; g = topic) are typically executed by calling stronger LLMs. Feeding raw data D directly wastes resources and even weakens in-context learning due to redundancy.",
+          "zh": "与人类记忆相比，当前 LLM 记忆系统承担着较高的维护成本，主要源于三个局限：1）感觉记忆冗余。在当前系统中，f_sum() 和 f_gran(; g = topic) 通常通过调用能力更强的 LLM 来执行。由于原始数据 D 存在冗余，直接将其输入模型会浪费资源，甚至削弱上下文学习能力。"
+        },
+        {
+          "id": "sec2-2-p2",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "A key challenge is to design lightweight mechanisms that pre-compress inputs and apply pre-attention strategies to capture semantic units at different granularities efficiently.",
+          "zh": "一个关键挑战是设计轻量级机制，对输入进行预压缩，并采用预注意力策略，以高效捕获不同粒度的语义单元。"
+        },
+        {
+          "id": "sec2-2-p3",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "2) Balancing Effectiveness and Efficiency in STM. As shown in Figure 1, when input granularity is fixed, D^(g) must pass through the entire pipeline. Excessively fine granularity increases latency and underutilizes STM capacity, whereas overly coarse granularity without semantic constraints or grouping may cause mixed or entangled semantics and topics, leading to inaccurate memory construction and loss of fine-grained details in subsequent processes. This calls for strategies that better balance effectiveness and efficiency in STM.",
+          "zh": "2）短期记忆（STM）中效果与效率的平衡。如 Figure 1 所示，当输入粒度固定时，D^(g) 必须经过完整的处理流水线。粒度过细会增加延迟，并导致 STM 容量利用不足；而如果粒度过粗，又缺少语义约束或分组，则可能造成语义和主题混杂、纠缠，进而导致记忆构建不准确，并使后续处理丢失细粒度信息。因此，需要设计能够更好平衡 STM 效果与效率的策略。"
+        },
+        {
+          "id": "sec2-2-p4",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "3) Inefficient LTM Updating. Current f_update() mechanisms face two main issues: (i) enforcing strict real-time updates at test time incurs significant latency, whereas STM can provide short-term context without immediate LTM updates; (ii) memory banks are updated sequentially due to ordering constraints (read-after-write/write-after-read), rather than being triggered dynamically.",
+          "zh": "3）长期记忆（LTM）更新效率低下。当前 f_update() 机制面临两个主要问题：（i）在测试时强制执行严格的实时更新会产生显著延迟，而 STM 能够在不立即更新 LTM 的情况下提供短期上下文；（ii）由于读后写（read-after-write）/写后读（write-after-read）等顺序约束，记忆库通常只能顺序更新，而不是根据条件动态触发更新。"
+        },
+        {
+          "id": "sec2-2-p5",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "These limitations raise a research question: Can we design LLM memory that is both efficient and lightweight, inspired by human memory mechanisms?",
+          "zh": "这些局限引出了一个研究问题：我们能否受到人类记忆机制的启发，设计一种兼具高效率与轻量化特征的 LLM 记忆系统？"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "title_en": "3 LightMem Architecture",
+      "title_zh": "3 LightMem 架构",
+      "pdf_pages": "3–5",
+      "blocks": [
+        {
+          "id": "sec3-intro",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "Analogous to the human memory, we design LightMem as shown in Figure 2, which consists of three light modules: Light1 implements an efficient Sensory Memory Module that selectively preserves salient information from raw input (§3.1), Light2 realizes a topic-aware STM Module for transient information processing (§3.2), and Light3 provides an LTM module designed to minimize test time update latency (§3.3) with a sleep time update mechanism.",
+          "zh": "类比人类记忆，我们设计了 Figure 2 所示的 LightMem。它由三个轻量模块组成：Light1 实现高效的感觉记忆模块，有选择地保留原始输入中的显著信息（§3.1）；Light2 实现具备主题感知能力的 STM 模块，用于处理暂态信息（§3.2）；Light3 则提供带有睡眠时段更新机制的 LTM 模块，旨在最大限度地降低测试时更新延迟（§3.3）。"
+        },
+        {
+          "id": "sec3-fig-02",
+          "kind": "figure",
+          "pdf_page": "4",
+          "number": 2,
+          "src": "../assets/figures/figure-02-artwork-p4.png",
+          "caption_en": "Figure 2: The LightMem architecture. LightMem consists of three modules: a) An efficient Sensory Memory Module, b) a topic aware STM Module, and c) an LTM module updated in sleep time.",
+          "caption_zh": "图 2：LightMem 架构。LightMem 由三个模块组成：（a）高效的感觉记忆模块；（b）主题感知 STM 模块；（c）在睡眠时段进行更新的 LTM 模块。"
+        },
+        {
+          "id": "sec3-1-heading",
+          "kind": "heading",
+          "pdf_page": "3–4",
+          "en": "3.1 Light1: Cognitive-inspired Sensory Memory",
+          "zh": "3.1 Light1：受认知机制启发的感觉记忆"
+        },
+        {
+          "id": "sec3-1-p1",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "In long horizon interaction scenarios, such as user–assistant dialogues, a large portion of the information is redundant. Therefore, we design a Pre-Compressing Submodule to eliminate redundant tokens, followed by the Topic Segmentation Submodule that forms semantic topic-based segments for following faster and more accurate memory construction.",
+          "zh": "在用户—助手对话等长时程交互场景中，大量信息存在冗余。因此，我们设计了一个预压缩子模块，用于消除冗余 token；随后由主题分割子模块形成基于语义主题的片段，以便后续更快速、更准确地构建记忆。"
+        },
+        {
+          "id": "sec3-1-p2",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "Pre-Compressing Submodule. This module leverages a compression model θ to eliminate redundant tokens, tailored for compatibility with the downstream memory construction phase:",
+          "zh": "预压缩子模块。该模块利用压缩模型 θ 消除冗余 token，并使压缩结果适配下游记忆构建阶段："
+        },
+        {
+          "id": "sec3-1-eq1",
+          "kind": "formula",
+          "pdf_page": "3",
+          "en": "x̂ = { xᵢ ∈ x | P(retain xᵢ | x; θ) > τ },   τ = Percentile({xⱼ}, r).",
+          "zh": "x̂ = { xᵢ ∈ x | P(retain xᵢ | x; θ) > τ },   τ = Percentile({xⱼ}, r).",
+          "latex": "\\hat{x}=\\{x_i\\in x\\mid P(\\mathrm{retain}\\ x_i\\mid x;\\theta)>\\tau\\},\\quad \\tau=\\mathrm{Percentile}(\\{x_j\\},r),"
+        },
+        {
+          "id": "sec3-1-p3",
+          "kind": "paragraph",
+          "pdf_page": "3–4",
+          "en": "Following Xia et al. (2025), we use LLMLingua-2 (Pan et al., 2024b) as our compression model θ. Let x be the raw input tokens, θ the model, and r the compression ratio. The threshold τ is set to the r-th percentile of retention scores, keeping only tokens above τ. For P(retain xᵢ | x), we treat the compression process as a binary token classification task (“retain” or “discard”).",
+          "zh": "遵循 Xia et al.（2025）的做法，我们使用 LLMLingua-2（Pan et al., 2024b）作为压缩模型 θ。令 x 表示原始输入 token，θ 表示模型，r 表示压缩比率。阈值 τ 被设为保留得分的第 r 个百分位，仅保留得分高于 τ 的 token。对于 P(retain xᵢ | x)，我们将压缩过程视为一个二分类 token 分类任务，即“保留”或“丢弃”。"
+        },
+        {
+          "id": "sec3-1-p4",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "For each token xᵢ in a sequence x, the model θ outputs a logit vector ℓᵢ, and the retention probability is given by:",
+          "zh": "对于序列 x 中的每个 token xᵢ，模型 θ 会输出一个 logit 向量 ℓᵢ，其保留概率定义为："
+        },
+        {
+          "id": "sec3-1-eq2",
+          "kind": "formula",
+          "pdf_page": "4",
+          "en": "P(retain xᵢ | x; θ) = softmax(ℓᵢ)₁,",
+          "zh": "P(retain xᵢ | x; θ) = softmax(ℓᵢ)₁,",
+          "latex": "P(\\mathrm{retain}\\ x_i\\mid x;\\theta)=\\mathrm{softmax}(\\ell_i)_1,"
+        },
+        {
+          "id": "sec3-1-p5",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "where the subscript 1 denotes the “retain” class. Tokens with probabilities above a dynamic threshold are included in the compressed sequence. In addition, LightMem can also employ more general generative LLM as the pre-compression model. We further implement a token filtering mechanism based on the cross-entropy between the model’s predicted distribution and the true token labels:",
+          "zh": "其中，下标 1 表示“保留”类别。保留概率高于动态阈值的 token 会被纳入压缩后的序列。此外，LightMem 也可以采用更通用的生成式 LLM 作为预压缩模型。我们还实现了一种 token 过滤机制，其依据是模型预测分布与真实 token 标签之间的交叉熵："
+        },
+        {
+          "id": "sec3-1-eq3",
+          "kind": "formula",
+          "pdf_page": "4",
+          "en": "P(retain xᵢ | x; θ) = − Σ_{xᵢ ∈ V} q(xᵢ) log P(xᵢ | x; θ)",
+          "zh": "P(retain xᵢ | x; θ) = − Σ_{xᵢ ∈ V} q(xᵢ) log P(xᵢ | x; θ)",
+          "latex": "P(\\mathrm{retain}\\ x_i\\mid x;\\theta)=-\\sum_{x_i\\in V}q(x_i)\\log P(x_i\\mid x;\\theta)"
+        },
+        {
+          "id": "sec3-1-p6",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "where q(xᵢ) denotes the true token label distribution. Tokens with higher conditional entropy under a given context are more uncertain and less predictable, indicating greater informational uniqueness and a more critical role in semantic expression, such distinctive tokens are essential for subsequent memory construction and are therefore retained.",
+          "zh": "其中，q(xᵢ) 表示真实 token 标签分布。在给定上下文下，条件熵较高的 token 更不确定、可预测性更低，这意味着它们具有更高的信息独特性，并且在语义表达中发挥更关键的作用。因此，这类具有区分性的 token 对后续记忆构建至关重要，应当予以保留。"
+        },
+        {
+          "id": "sec3-1-p7",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "Topic Segmentation Submodule. Existing works indicate that topic-granular input facilitates improved performance in memory systems (Pan et al., 2025; Tan et al., 2025). As shown in Figure 2, LightMem maintains a sensory memory buffer to temporarily store information after pre-compression. When the accumulated information reaches the buffer’s maximum capacity, a hybrid topic segmentation operation based on attention and similarity is triggered.",
+          "zh": "主题分割子模块。已有研究表明，主题粒度的输入有助于提升记忆系统的性能（Pan et al., 2025；Tan et al., 2025）。如 Figure 2 所示，LightMem 维护一个感觉记忆缓冲区，用于临时存储预压缩后的信息。当累积信息达到缓冲区的最大容量时，系统会触发一种结合注意力和相似度的混合主题分割操作。"
+        },
+        {
+          "id": "sec3-1-p8",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "We use the compression model θ and an embedding model to compute attention matrices and semantic similarities, respectively. We define the final segmentation boundaries as the intersection of attention-based boundaries B₁ and similarity-based boundaries B₂:",
+          "zh": "我们分别使用压缩模型 θ 和嵌入模型计算注意力矩阵与语义相似度。最终分割边界被定义为基于注意力的边界集合 B₁ 与基于相似度的边界集合 B₂ 的交集："
+        },
+        {
+          "id": "sec3-1-eq4",
+          "kind": "formula",
+          "pdf_page": "4",
+          "en": "B₁ = { k | Mₖ,ₖ₋₁ > Mₖ₋₁,ₖ₋₂,  Mₖ,ₖ₋₁ > Mₖ₊₁,ₖ,  1 < k < n },",
+          "zh": "B₁ = { k | Mₖ,ₖ₋₁ > Mₖ₋₁,ₖ₋₂,  Mₖ,ₖ₋₁ > Mₖ₊₁,ₖ,  1 < k < n },",
+          "latex": "B_1=\\{k\\mid M_{k,k-1}>M_{k-1,k-2},\\ M_{k,k-1}>M_{k+1,k},\\ 1<k<n\\},"
+        },
+        {
+          "id": "sec3-1-eq5",
+          "kind": "formula",
+          "pdf_page": "4",
+          "en": "B₂ = { k | sim(sₖ₋₁, sₖ) < τ, 1 ≤ k < n },   B = B₁ ∩ B₂.",
+          "zh": "B₂ = { k | sim(sₖ₋₁, sₖ) < τ, 1 ≤ k < n },   B = B₁ ∩ B₂.",
+          "latex": "B_2=\\{k\\mid\\operatorname{sim}(s_{k-1},s_k)<\\tau,\\ 1\\le k<n\\},\\quad B=B_1\\cap B_2."
+        },
+        {
+          "id": "sec3-1-p9",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "Specifically, dialogue scenarios possess natural semantic units, namely the conversational turn. We construct a turn-level attention matrix M ∈ R^(n×n). B₁ are identified as local maxima in the sequence {Mₖ,ₖ₋₁}, i.e., the sub-diagonal elements of M corresponding to attention between consecutive sentences. The detailed process of B₁ and illustrative cases are provided in Appendix C.1.",
+          "zh": "具体而言，对话场景具有天然的语义单元，即对话轮次。我们构建一个轮次级注意力矩阵 M ∈ R^(n×n)。B₁ 被识别为序列 {Mₖ,ₖ₋₁} 中的局部极大值，也就是矩阵 M 的次对角线元素，这些元素对应相邻句子之间的注意力。B₁ 的详细构建过程及示例见附录 C.1。"
+        },
+        {
+          "id": "sec3-1-p10",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "To mitigate attention sinks and dilution in attention-based methods, we compute semantic similarity between adjacent turns near each candidate boundary in B₁. Boundaries with similarity below threshold τ form set B₂, which helps determine the final topic boundaries B.",
+          "zh": "为缓解基于注意力的方法中注意力汇聚（attention sink）和注意力稀释的问题，我们计算 B₁ 中每个候选边界附近相邻轮次之间的语义相似度。相似度低于阈值 τ 的边界构成集合 B₂，并由此帮助确定最终主题边界集合 B。"
+        },
+        {
+          "id": "sec3-2-heading",
+          "kind": "heading",
+          "pdf_page": "4",
+          "en": "3.2 Light2: Topic-aware Short-term Memory",
+          "zh": "3.2 Light2：主题感知短期记忆"
+        },
+        {
+          "id": "sec3-2-p1",
+          "kind": "paragraph",
+          "pdf_page": "4–5",
+          "en": "After obtaining individual topic segments, forming an index structure of {topic, message turns}, where message turns = {userᵢ, modelᵢ}. These are first placed into the STM buffer. When the token count in the buffer reaches a preset threshold, we invoke LLM f_sum to generate concise summaries of every structure. The final index structure stored in LTM is {topic, {sumᵢ, userᵢ, modelᵢ}}.",
+          "zh": "获得各个主题片段后，系统形成一种索引结构 {topic, message turns}，其中 message turns = {userᵢ, modelᵢ}。这些结构首先被放入 STM 缓冲区。当缓冲区中的 token 数量达到预设阈值时，系统调用 LLM f_sum，为每个结构生成简洁摘要。最终存储在 LTM 中的索引结构为 {topic, {sumᵢ, userᵢ, modelᵢ}}。"
+        },
+        {
+          "id": "sec3-2-eq1",
+          "kind": "formula",
+          "pdf_page": "5",
+          "en": "sumᵢ = f_sum(Sᵢ),   Sᵢ ⊆ {userᵢ, modelᵢ},   Sᵢ ≠ ∅,",
+          "zh": "sumᵢ = f_sum(Sᵢ),   Sᵢ ⊆ {userᵢ, modelᵢ},   Sᵢ ≠ ∅,",
+          "latex": "\\mathrm{sum}_i=f_{\\mathrm{sum}}(S_i),\\quad S_i\\subseteq\\{\\mathrm{user}_i,\\mathrm{model}_i\\},\\quad S_i\\ne\\varnothing,"
+        },
+        {
+          "id": "sec3-2-eq2",
+          "kind": "formula",
+          "pdf_page": "5",
+          "en": "Entryᵢ = { topic, eᵢ := embedding(sumᵢ), userᵢ, modelᵢ },",
+          "zh": "Entryᵢ = { topic, eᵢ := embedding(sumᵢ), userᵢ, modelᵢ },",
+          "latex": "\\mathrm{Entry}_i=\\{\\mathrm{topic},\\ e_i:=\\mathrm{embedding}(\\mathrm{sum}_i),\\ \\mathrm{user}_i,\\ \\mathrm{model}_i\\},"
+        },
+        {
+          "id": "sec3-2-p2",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "where Entryᵢ denotes the memory entry to be stored in LTM. Compared with inputting at the granularity of a single turn or session, directly feeding multiple sessions can reduce subsequent API calls but often introduces inaccurate memory entries due to excessive topic mixing, leading to performance degradation. In contrast, topic-constrained input granularity minimizes API calls to the greatest extent while preserving summarization accuracy and maintaining stable system performance.",
+          "zh": "其中，Entryᵢ 表示将要存储到 LTM 中的记忆条目。与采用单轮或单会话粒度作为输入相比，直接输入多个会话虽然可以减少后续 API 调用，但往往会因为主题混合过多而引入不准确的记忆条目，导致性能下降。相比之下，受主题约束的输入粒度能够在最大程度减少 API 调用的同时，保留摘要准确性并维持系统性能稳定。"
+        },
+        {
+          "id": "sec3-3-heading",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "3.3 Light3: Long-term Memory with Sleep-time Update",
+          "zh": "3.3 Light3：带有睡眠时段更新的长期记忆"
+        },
+        {
+          "id": "sec3-3-p1",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "Soft Updating at Test Time. At test time, when memory entries arrive, LightMem directly inserts them into LTM with soft updates, thereby decoupling the update process from online inference. Due to real-time updates being converted to direct insertions, interaction latency is significantly reduced. After all entries are inserted or when an update trigger arrives, we compute an update queue for every entry in LTM.",
+          "zh": "测试时的软更新。在测试阶段，当记忆条目到达时，LightMem 通过软更新将它们直接插入 LTM，从而使更新过程与在线推理解耦。由于实时更新被转换为直接插入，交互延迟得以显著降低。在所有条目插入完成后，或者当更新触发条件到达时，系统会为 LTM 中的每个条目计算一个更新队列。"
+        },
+        {
+          "id": "sec3-3-eq1",
+          "kind": "formula",
+          "pdf_page": "5",
+          "en": "Q(eᵢ) = Topₖ { (eⱼ, sim(vᵢ, vⱼ)) | tⱼ ≥ tᵢ, j ≠ i }ₙ,",
+          "zh": "Q(eᵢ) = Topₖ { (eⱼ, sim(vᵢ, vⱼ)) | tⱼ ≥ tᵢ, j ≠ i }ₙ,",
+          "latex": "Q(e_i)=\\mathrm{Top}_k\\{(e_j,\\operatorname{sim}(v_i,v_j))\\mid t_j\\ge t_i,\\ j\\ne i\\}_{:n},"
+        },
+        {
+          "id": "sec3-3-p2",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "where eᵢ denotes the i-th memory entry with embedding vᵢ and timestamp tᵢ, sim(·,·) is the similarity function, and Topₖ {·}ₙ indicates selecting the top-k most similar candidates, with the update queue Q(eᵢ) length fixed at n. Consistent with existing work, we select the top-k existing memory entries with the highest semantic similarity as potential update sources.",
+          "zh": "其中，eᵢ 表示第 i 个记忆条目，其嵌入向量为 vᵢ，时间戳为 tᵢ；sim(·,·) 表示相似度函数；Topₖ {·}ₙ 表示选择相似度最高的 top-k 个候选条目，更新队列 Q(eᵢ) 的长度固定为 n。与已有研究一致，我们选择语义相似度最高的 top-k 个现有记忆条目，作为潜在的更新来源。"
+        },
+        {
+          "id": "sec3-3-p3",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "On this basis, we further impose the constraint that only entries with later timestamps are allowed to update earlier ones (tⱼ ≥ tᵢ), which is consistent with realistic temporal dynamics. Here, Q(eᵢ) denotes the queue of other entries that may update eᵢ. Since this process involves only similarity retrieval, it is fast and lightweight, and can be executed offline in parallel with online inference.",
+          "zh": "在此基础上，我们进一步施加时间约束：只允许时间戳较晚的条目更新较早的条目（tⱼ ≥ tᵢ），这符合现实世界中的时间动态。在这里，Q(eᵢ) 表示可能更新 eᵢ 的其他条目的队列。由于该过程只涉及相似度检索，因此速度快、开销低，并且可以在在线推理并行进行时离线执行。"
+        },
+        {
+          "id": "sec3-3-p4",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "Offline Parallel Update. LightMem does not simply transfer online update latency to offline phases, it substantially reduces the overall update latency. The online update mechanism in existing memory frameworks enforces sequential updates, leading to a total latency that accumulates with each update. As shown in Figure 2, in LightMem, each memory entry maintains a global update queue, with each queue corresponding to a distinct f_update operation.",
+          "zh": "离线并行更新。LightMem 并非只是将在线更新延迟转移到离线阶段，而是显著降低了整体更新延迟。现有记忆框架中的在线更新机制强制采用顺序更新，因此总延迟会随着每次更新不断累积。如 Figure 2 所示，在 LightMem 中，每个记忆条目都维护一个全局更新队列，每个队列对应一次独立的 f_update 操作。"
+        },
+        {
+          "id": "sec3-3-p5",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "Since the update targets are independent across queues, updates can be executed in parallel, thereby greatly reducing the total latency.",
+          "zh": "由于不同队列中的更新目标彼此独立，因此这些更新可以并行执行，从而大幅降低总延迟。"
+        }
+      ]
+    }
+  ]
+}

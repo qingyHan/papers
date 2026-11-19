@@ -1,0 +1,266 @@
+{
+  "paper_id": "mem0-2504.19413",
+  "source_version": "arXiv:2504.19413v1",
+  "source_pdf_pages": 23,
+  "sections": [
+    {
+      "id": "frontmatter",
+      "title_en": "Front matter",
+      "title_zh": "论文首页信息",
+      "pdf_pages": "1",
+      "blocks": [
+        {
+          "id": "fm-title",
+          "kind": "heading",
+          "pdf_page": "1",
+          "en": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+          "zh": "Mem0：构建具备可扩展长期记忆能力、面向生产环境的 AI 智能体"
+        },
+        {
+          "id": "fm-authors",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh, and Deshraj Yadav. Contact: research@mem0.ai.",
+          "zh": "Prateek Chhikara、Dev Khant、Saket Aryan、Taranjeet Singh 和 Deshraj Yadav。联系邮箱：research@mem0.ai。"
+        },
+        {
+          "id": "fm-arxiv",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "arXiv:2504.19413v1 [cs.CL] 28 Apr 2025",
+          "zh": "arXiv:2504.19413v1 [cs.CL]，2025 年 4 月 28 日"
+        },
+        {
+          "id": "fm-abstract",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Large Language Models (LLMs) have demonstrated remarkable prowess in generating contextually coherent responses, yet their fixed context windows pose fundamental challenges for maintaining consistency over prolonged multi-session dialogues. We introduce Mem0, a scalable memory-centric architecture that addresses this issue by dynamically extracting, consolidating, and retrieving salient information from ongoing conversations. Building on this foundation, we further propose an enhanced variant that leverages graph-based memory representations to capture complex relational structures among conversational elements. Through comprehensive evaluations on the LOCOMO benchmark, we systematically compare our approaches against six baseline categories: (i) established memory-augmented systems, (ii) retrieval-augmented generation (RAG) with varying chunk sizes and k-values, (iii) a full-context approach that processes the entire conversation history, (iv) an open-source memory solution, (v) a proprietary model system, and (vi) a dedicated memory management platform. Empirical results demonstrate that our methods consistently outperform all existing memory systems across four question categories: single-hop, temporal, multi-hop, and open-domain. Notably, Mem0 achieves 26% relative improvements in the LLM-as-a-Judge metric over OpenAI, while Mem0 with graph memory achieves around 2% higher overall score than the base Mem0 configuration. Beyond accuracy gains, we also markedly reduce computational overhead compared to the full-context approach. In particular, Mem0 attains a 91% lower p95 latency and saves more than 90% token cost, thereby offering a compelling balance between advanced reasoning capabilities and practical deployment constraints. Our findings highlight the critical role of structured, persistent memory mechanisms for long-term conversational coherence, paving the way for more reliable and efficient LLM-driven AI agents.",
+          "zh": "大语言模型（Large Language Models，LLMs）在生成上下文连贯的回答方面展现出卓越能力，但其固定的上下文窗口给长期、多会话对话中的一致性维护带来了根本性挑战。我们提出 Mem0，这是一种以记忆为中心、具备可扩展性的架构，通过动态抽取、整合和检索持续对话中的关键信息来解决这一问题。在此基础上，我们进一步提出一种增强变体，利用基于图的记忆表示来捕获对话元素之间复杂的关系结构。我们在 LOCOMO 基准上开展了全面评估，并将所提出的方法与六类基线系统进行系统比较：（i）已有的记忆增强系统；（ii）采用不同分块大小和 k 值的检索增强生成（Retrieval-Augmented Generation，RAG）；（iii）处理完整对话历史的全上下文方法；（iv）一种开源记忆解决方案；（v）一种专有模型系统；以及（vi）一个专门的记忆管理平台。实证结果表明，在单跳、时间、多跳和开放领域四类问题上，我们的方法始终优于所有现有记忆系统。值得注意的是，在 LLM-as-a-Judge 指标上，Mem0 相较于 OpenAI 实现了 26% 的相对提升；带有图记忆的 Mem0，其总体得分又比基础 Mem0 配置高约 2%。除了准确率提升之外，与全上下文方法相比，我们还显著降低了计算开销。具体而言，Mem0 的 p95 延迟降低了 91%，token 成本节省超过 90%，从而在高级推理能力与实际部署约束之间取得了有吸引力的平衡。我们的研究结果凸显了结构化、持久化记忆机制对于维持长期对话连贯性的关键作用，并为构建更可靠、更高效的 LLM 驱动智能体开辟了道路。"
+        },
+        {
+          "id": "fm-code",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Code can be found at: https://mem0.ai/research",
+          "zh": "代码获取地址：https://mem0.ai/research"
+        }
+      ]
+    },
+    {
+      "id": "introduction",
+      "title_en": "1. Introduction",
+      "title_zh": "1. 引言",
+      "pdf_pages": "1–3",
+      "blocks": [
+        {
+          "id": "intro-001",
+          "kind": "paragraph",
+          "pdf_page": "1–2",
+          "en": "Human memory is a foundation of intelligence—it shapes our identity, guides decision-making, and enables us to learn, adapt, and form meaningful relationships (Craik and Jennings, 1992). Among its many roles, memory is essential for communication: we recall past interactions, infer preferences, and construct evolving mental models of those we engage with (Assmann, 2011). This ability to retain and retrieve information over extended periods enables coherent, contextually rich exchanges that span days, weeks, or even months. AI agents, powered by large language models (LLMs), have made remarkable progress in generating fluent, contextually appropriate responses (Yu et al., 2024, Zhang et al., 2024). However, these systems are fundamentally limited by their reliance on fixed context windows, which severely restrict their ability to maintain coherence over extended interactions (Bulatov et al., 2022, Liu et al., 2023). This limitation stems from LLMs’ lack of persistent memory mechanisms that can extend beyond their finite context windows. While humans naturally accumulate and organize experiences over time, forming a continuous narrative of interactions, AI systems cannot inherently persist information across separate sessions or after context overflow.",
+          "zh": "人类记忆是智能的基础——它塑造我们的身份、指导决策，并使我们能够学习、适应和建立有意义的人际关系（Craik and Jennings, 1992）。记忆还承担着许多其他作用，其中对沟通尤为重要：我们会回忆过去的互动、推断他人的偏好，并逐步构建关于交往对象的动态心理模型（Assmann, 2011）。这种在较长时间跨度内保留和检索信息的能力，使跨越数天、数周乃至数月的交流仍能保持连贯，并具有丰富的上下文。由大语言模型（LLM）驱动的 AI 智能体，在生成流畅且符合上下文的回答方面已取得显著进展（Yu et al., 2024；Zhang et al., 2024）。然而，这些系统从根本上受制于固定上下文窗口，因而难以在长期交互中维持连贯性（Bulatov et al., 2022；Liu et al., 2023）。这一局限源于 LLM 缺乏能够延伸至有限上下文窗口之外的持久化记忆机制。人类会随着时间推移自然地积累和组织经历，并形成连续的互动叙事；而 AI 系统无法天然地在不同会话之间，或上下文溢出之后，持续保留信息。"
+        },
+        {
+          "id": "intro-002",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "The absence of persistent memory creates a fundamental disconnect in human-AI interaction. Without memory, AI agents forget user preferences, repeat questions, and contradict previously established facts. Consider a simple example illustrated in Figure 1, where a user mentions being vegetarian and avoiding dairy products in an initial conversation. In a subsequent session, when the user asks for dinner recommendations, a system without persistent memory might suggest chicken, completely contradicting the established dietary preferences. In contrast, a system with persistent memory would maintain this critical user information across sessions and suggest appropriate vegetarian, dairy-free options. This common scenario highlights how memory failures can fundamentally undermine user experience and trust.",
+          "zh": "缺乏持久化记忆会在人与 AI 的交互中造成根本性的脱节。没有记忆的 AI 智能体会忘记用户偏好、重复提问，甚至与此前已经确立的事实相矛盾。图 1 展示了一个简单例子：用户在最初的对话中提到自己是素食者，并且避免食用乳制品；在后续会话中，当用户询问晚餐推荐时，缺乏持久化记忆的系统可能会推荐鸡肉，完全违背此前确立的饮食偏好。相反，具备持久化记忆的系统会在不同会话之间保留这一关键信息，并推荐符合素食偏好且不含乳制品的选项。这个常见场景说明，记忆失效会从根本上损害用户体验和信任。"
+        },
+        {
+          "id": "intro-fig-01",
+          "kind": "figure",
+          "pdf_page": "2",
+          "number": 1,
+          "caption_en": "Illustration of memory importance in AI agents. Left: Without persistent memory, the system forgets critical user information (vegetarian, dairy-free preferences) between sessions, resulting in inappropriate recommendations. Right: With effective memory, the system maintains these dietary preferences across interactions, enabling contextually appropriate suggestions that align with previously established constraints.",
+          "caption_zh": "AI 智能体中记忆重要性的示意图。左：缺乏持久化记忆时，系统会在不同会话之间遗忘用户的关键信息（素食、无乳制品偏好），从而给出不恰当的推荐。右：具备有效记忆时，系统能够在多次交互中保留这些饮食偏好，进而给出符合上下文、与此前已确立约束一致的建议。",
+          "image": "../assets/figures/figure-01.png"
+        },
+        {
+          "id": "intro-003",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "Beyond conversational settings, memory mechanisms have been shown to dramatically enhance agent performance in interactive environments (Majumder et al., Shinn et al., 2023). Agents equipped with memory of past experiences can better anticipate user needs, learn from previous mistakes, and generalize knowledge across tasks (Chhikara et al., 2023). Research demonstrates that memory-augmented agents improve decision-making by leveraging causal relationships between actions and outcomes, leading to more effective adaptation in dynamic scenarios (Rasmussen et al., 2025). Hierarchical memory architectures (Packer et al., 2023, Sarthi et al., 2024) and agentic memory systems capable of autonomous evolution (Xu et al., 2025) have further shown that memory enables more coherent, long-term reasoning across multiple dialogue sessions.",
+          "zh": "除对话场景外，研究也表明，记忆机制能够显著提升智能体在交互式环境中的表现（Majumder et al., Shinn et al., 2023）。具备过往经验记忆的智能体能够更好地预判用户需求、从先前的错误中学习，并将知识泛化到不同任务中（Chhikara et al., 2023）。已有研究表明，记忆增强型智能体能够利用行动与结果之间的因果关系改善决策，从而在动态场景中实现更有效的适应（Rasmussen et al., 2025）。分层记忆架构（Packer et al., 2023；Sarthi et al., 2024）以及能够自主演化的智能体记忆系统（Xu et al., 2025）进一步说明，记忆有助于智能体跨多个对话会话开展更连贯的长期推理。"
+        },
+        {
+          "id": "intro-004",
+          "kind": "paragraph",
+          "pdf_page": "2–3",
+          "en": "Unlike humans, who dynamically integrate new information and revise outdated beliefs, LLMs effectively “reset” once information falls outside their context window (Zhang, 2024, Timoneda and Vera, 2025). Even as models like OpenAI’s GPT-4 (128K tokens) (Hurst et al., 2024), o1 (200K context) (Jaech et al., 2024), Anthropic’s Claude 3.7 Sonnet (200K tokens) (Anthropic, 2025), and Google’s Gemini (at least 10M tokens) (Team et al., 2024) push the boundaries of context length, these improvements merely delay rather than solve the fundamental limitation. In practical applications, even these extended context windows prove insufficient for two critical reasons. First, as meaningful human-AI relationships develop over weeks or months, conversation history inevitably exceeds even the most generous context limits. Second, and perhaps more importantly, real-world conversations rarely maintain thematic continuity. A user might mention dietary preferences (being vegetarian), then engage in hours of unrelated discussion about programming tasks, before returning to food-related queries about dinner options. In such scenarios, a full-context approach would need to reason through mountains of irrelevant information, with the critical dietary preferences potentially buried among thousands of tokens of coding discussions. Moreover, simply presenting longer contexts does not ensure effective retrieval or utilization of past information, as attention mechanisms degrade over distant tokens (Guo et al., 2024, Nelson et al., 2024).",
+          "zh": "与人类能够动态整合新信息并修正过时认知不同，LLM 一旦遇到信息超出上下文窗口的情况，实际上就会发生“重置”（Zhang, 2024；Timoneda and Vera, 2025）。即使 OpenAI 的 GPT-4（128K tokens）（Hurst et al., 2024）、o1（200K 上下文）（Jaech et al., 2024）、Anthropic 的 Claude 3.7 Sonnet（200K tokens）（Anthropic, 2025）以及 Google 的 Gemini（至少 10M tokens）（Team et al., 2024）等模型不断突破上下文长度的边界，这些改进也只是推迟了根本性限制的出现，并没有真正解决它。在实际应用中，即使是这些扩展后的上下文窗口，也仍然会因两个关键原因而显得不足。第一，当有意义的人机关系持续数周或数月时，对话历史最终必然会超出即使最宽裕的上下文限制。第二，也可能更重要的是，真实世界中的对话很少始终围绕同一主题展开。用户可能先提到自己的饮食偏好（例如素食），随后花数小时讨论无关的编程任务，之后又回到晚餐推荐等饮食相关问题。在这种情况下，全上下文方法必须处理大量无关信息，而关键的饮食偏好可能被埋没在数千个编程讨论 token 之中。此外，仅仅提供更长的上下文并不能保证有效检索或利用历史信息，因为注意力机制对远距离 token 的利用能力会下降（Guo et al., 2024；Nelson et al., 2024）。"
+        },
+        {
+          "id": "intro-005",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "This limitation is particularly problematic in high-stakes domains such as healthcare, education, and enterprise support, where maintaining continuity and trust is crucial (Hatalis et al., 2023). To address these challenges, AI agents must adopt memory systems that go beyond static context extension. A robust AI memory should selectively store important information, consolidate related concepts, and retrieve relevant details when needed—mirroring human cognitive processes (He et al., 2024). By integrating such mechanisms, we can develop AI agents that maintain consistent personas, track evolving user preferences, and build upon prior exchanges. This shift will transform AI from transient, forgetful responders into reliable, long-term collaborators, fundamentally redefining the future of conversational intelligence.",
+          "zh": "这一局限在医疗、教育和企业支持等高风险领域尤其突出，因为在这些领域中，保持交互连续性和信任至关重要（Hatalis et al., 2023）。为应对这些挑战，AI 智能体必须采用超越静态扩展上下文的记忆系统。一个稳健的 AI 记忆系统应当能够选择性地存储重要信息、整合相关概念，并在需要时检索相关细节——这一过程与人类认知机制相似（He et al., 2024）。通过整合这些机制，我们可以构建能够保持角色一致性、跟踪不断变化的用户偏好，并在以往交流基础上持续推进交互的 AI 智能体。这一转变将使 AI 从短暂、健忘的应答者转变为可靠的长期协作者，从根本上重塑对话智能的未来。"
+        },
+        {
+          "id": "intro-006",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "In this paper, we address a fundamental limitation in AI systems: their inability to maintain coherent reasoning across extended conversations across different sessions, which severely restricts meaningful long-term interactions with users. We introduce Mem0 (pronounced as mem-zero), a novel memory architecture that dynamically captures, organizes, and retrieves salient information from ongoing conversations. Building on this foundation, we develop Mem0g, which enhances the base architecture with graph-based memory representations to better model complex relationships between conversational elements. Our experimental results on the LOCOMO benchmark demonstrate that our approaches consistently outperform existing memory systems—including memory-augmented architectures, retrieval-augmented generation (RAG) methods, and both open-source and proprietary solutions—across diverse question types, while simultaneously requiring significantly lower computational resources. Latency measurements further reveal that Mem0 operates with 91% lower response times than full-context approaches, striking an optimal balance between sophisticated reasoning capabilities and practical deployment constraints.",
+          "zh": "本文针对 AI 系统的一项根本性局限展开研究：系统无法在跨会话的长期对话中维持连贯推理，这严重限制了与用户开展有意义的长期交互。我们提出 Mem0（读作 mem-zero），一种新型记忆架构，能够动态捕获、组织并检索持续对话中的关键信息。在此基础上，我们开发了 Mem0g，通过基于图的记忆表示增强基础架构，以更好地建模对话元素之间的复杂关系。在 LOCOMO 基准上的实验结果表明，与记忆增强架构、检索增强生成（RAG）方法以及开源和专有解决方案相比，我们的方法在多种问题类型上始终取得更好的表现，同时所需计算资源显著更少。延迟测量进一步表明，与全上下文方法相比，Mem0 的响应时间降低了 91%，在复杂推理能力与实际部署约束之间取得了较好的平衡。"
+        },
+        {
+          "id": "intro-007",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "These contributions represent a meaningful step toward AI systems that can maintain coherent, context-aware conversations over extended durations—mirroring human communication patterns and opening new possibilities for applications in personal tutoring, healthcare, and personalized assistance.",
+          "zh": "这些贡献推动 AI 系统朝着能够在较长时间跨度内维持连贯、具备上下文感知能力的对话迈进一步，使其更接近人类的沟通模式，并为个性化辅导、医疗健康和个性化协助等应用开辟了新的可能性。"
+        }
+      ]
+    },
+    {
+      "id": "proposed-methods",
+      "title_en": "2. Proposed Methods",
+      "title_zh": "2. 所提出的方法",
+      "pdf_pages": "3–6",
+      "blocks": [
+        {
+          "id": "method-001",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "We introduce two memory architectures for AI agents. (1) Mem0 implements a novel paradigm that extracts, evaluates, and manages salient information from conversations through dedicated modules for memory extraction and updation. The system processes a pair of messages between either two user participants or a user and an assistant. (2) Mem0g extends this foundation by incorporating graph-based memory representations, where memories are stored as directed labeled graphs with entities as nodes and relationships as edges. This structure enables a deeper understanding of the connections between entities. By explicitly modeling both entities and their relationships, Mem0g supports more advanced reasoning across interconnected facts, especially for queries that require navigating complex relational paths across multiple memories.",
+          "zh": "我们为 AI 智能体提出了两种记忆架构。（1）Mem0 通过专门的记忆抽取与更新模块，从对话中抽取、评估并管理关键信息，实现一种新的记忆管理范式。系统处理一对消息，这对消息可以来自两位用户参与者之间，也可以来自用户与助手之间。（2）Mem0g 在此基础上引入基于图的记忆表示，将记忆存储为有向标记图，其中实体作为节点、关系作为边。这种结构能够更深入地理解实体之间的联系。通过显式建模实体及其关系，Mem0g 能够围绕相互关联的事实开展更高级的推理，尤其适用于需要跨多条记忆遍历复杂关系路径的查询。"
+        },
+        {
+          "id": "mem0-subsection",
+          "kind": "heading",
+          "pdf_page": "3",
+          "en": "2.1. Mem0",
+          "zh": "2.1. Mem0"
+        },
+        {
+          "id": "mem0-001",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "Our architecture follows an incremental processing paradigm, enabling it to operate seamlessly within ongoing conversations. As illustrated in Figure 2, the complete pipeline architecture consists of two phases: extraction and update.",
+          "zh": "我们的架构遵循增量式处理范式，因此能够在持续进行的对话中无缝运行。如图 2 所示，完整的流水线架构由两个阶段组成：抽取阶段和更新阶段。"
+        },
+        {
+          "id": "method-fig-02",
+          "kind": "figure",
+          "pdf_page": "4",
+          "number": 2,
+          "caption_en": "Architectural overview of the Mem0 system showing extraction and update phase. The extraction phase processes messages and historical context to create new memories. The update phase evaluates these extracted memories against similar existing ones, applying appropriate operations through a Tool Call mechanism. The database serves as the central repository, providing context for processing and storing updated memories.",
+          "caption_zh": "Mem0 系统的架构总览，展示了抽取阶段和更新阶段。抽取阶段处理消息及其历史上下文，以创建新的记忆。更新阶段将抽取出的记忆与已有的相似记忆进行评估，并通过工具调用（Tool Call）机制执行适当的操作。数据库充当中央存储库，为处理过程提供上下文，并保存更新后的记忆。",
+          "image": "../assets/figures/figure-02.png"
+        },
+        {
+          "id": "mem0-002",
+          "kind": "paragraph",
+          "pdf_page": "3–4",
+          "en": "The extraction phase initiates upon ingestion of a new message pair (m_{t-1}, m_t), where m_t represents the current message and m_{t-1} the preceding one. This pair typically consists of a user message and an assistant response, capturing a complete interaction unit. To establish appropriate context for memory extraction, the system employs two complementary sources: (1) a conversation summary S retrieved from the database that encapsulates the semantic content of the entire conversation history, and (2) a sequence of recent messages {m_{t-m}, m_{t-m+1}, ..., m_{t-2}} from the conversation history, where m is a hyperparameter controlling the recency window. To support context-aware memory extraction, we implement an asynchronous summary generation module that periodically refreshes the conversation summary. This component operates independently of the main processing pipeline, ensuring that memory extraction consistently benefits from up-to-date contextual information without introducing processing delays. While S provides global thematic understanding across the entire conversation, the recent message sequence offers granular temporal context that may contain relevant details not consolidated in the summary. This dual contextual information, combined with the new message pair, forms a comprehensive prompt P = (S, {m_{t-m}, ..., m_{t-2}}, m_{t-1}, m_t) for an extraction function φ implemented via an LLM. The function φ(P) then extracts a set of salient memories Ω = {ω_1, ω_2, ..., ω_n} specifically from the new exchange while maintaining awareness of the conversation’s broader context, resulting in candidate facts for potential inclusion in the knowledge base.",
+          "zh": "当系统接收到一对新的消息 (m_{t-1}, m_t) 时，抽取阶段便会启动，其中 m_t 表示当前消息，m_{t-1} 表示前一条消息。这对消息通常由一条用户消息和一条助手响应组成，代表一个完整的交互单元。为了为记忆抽取建立适当的上下文，系统使用两个互补的信息来源：（1）从数据库中取回的对话摘要 S，它概括了整个对话历史的语义内容；（2）从对话历史中选取的一段近期消息序列 {m_{t-m}, m_{t-m+1}, ..., m_{t-2}}，其中 m 是控制近期窗口范围的超参数。为支持具备上下文感知能力的记忆抽取，我们实现了一个异步摘要生成模块，定期刷新对话摘要。该组件独立于主处理流水线运行，确保记忆抽取能够持续利用最新的上下文信息，同时不会引入处理延迟。S 提供对整个对话的全局主题理解，而近期消息序列则提供更细粒度的时间上下文，其中可能包含尚未被整合进摘要的相关细节。这两类上下文信息与新消息对相结合，构成供抽取函数使用的完整提示 P = (S, {m_{t-m}, ..., m_{t-2}}, m_{t-1}, m_t)。该抽取函数 φ 由 LLM 实现。随后，函数 φ(P) 从这次新的交互中抽取一组关键信息 Ω = {ω_1, ω_2, ..., ω_n}，同时保留对整个对话更广泛上下文的感知，从而得到可能纳入知识库的候选事实。"
+        },
+        {
+          "id": "mem0-005",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "Following extraction, the update phase evaluates each candidate fact against existing memories to maintain consistency and avoid redundancy. This phase determines the appropriate memory management operation for each extracted fact ω_i ∈ Ω. Algorithm 1, mentioned in Appendix B, illustrates this process. For each fact, the system first retrieves the top s semantically similar memories using vector embeddings from the database. These retrieved memories, along with the candidate fact, are then presented to the LLM through a function-calling interface we refer to as a ‘tool call.’ The LLM itself determines which of four distinct operations to execute: ADD for creation of new memories when no semantically equivalent memory exists; UPDATE for augmentation of existing memories with complementary information; DELETE for removal of memories contradicted by new information; and NOOP when the candidate fact requires no modification to the knowledge base. Rather than using a separate classifier, we leverage the LLM’s reasoning capabilities to directly select the appropriate operation based on the semantic relationship between the candidate fact and existing memories. Following this determination, the system executes the provided operations, thereby maintaining knowledge base coherence and temporal consistency.",
+          "zh": "完成抽取后，更新阶段会将每条候选事实与已有记忆进行比较，以维持一致性并避免冗余。该阶段需要为每条抽取出的事实 ω_i ∈ Ω 确定适当的记忆管理操作。附录 B 中的算法 1 展示了这一过程。对于每条事实，系统首先利用数据库中的向量嵌入检索语义上最相似的前 s 条记忆。随后，系统通过一种函数调用接口（文中称为“工具调用”），将这些检索到的记忆与候选事实一起提交给 LLM。由 LLM 自身决定执行以下四种不同操作中的哪一种：当不存在语义等价的记忆时，执行 ADD 以创建新记忆；当新信息能够补充已有记忆时，执行 UPDATE 以扩充已有记忆；当新信息与某些记忆相矛盾时，执行 DELETE 以删除被新信息否定的记忆；当候选事实不需要对知识库进行任何修改时，执行 NOOP。系统不使用单独的分类器，而是利用 LLM 的推理能力，根据候选事实与已有记忆之间的语义关系，直接选择适当的操作。确定操作后，系统执行相应操作，从而维持知识库的一致性和时间一致性。"
+        },
+        {
+          "id": "mem0-007",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "In our experimental evaluation, we configured the system with ‘m’ = 10 previous messages for contextual reference and ‘s’ = 10 similar memories for comparative analysis. All language model operations utilized GPT-4o-mini as the inference engine. The vector database employs dense embeddings to facilitate efficient similarity search during the update phase.",
+          "zh": "在实验评估中，我们将系统配置为：用于上下文参考的先前消息数量 m = 10，用于比较分析的相似记忆数量 s = 10。所有语言模型操作均使用 GPT-4o-mini 作为推理引擎。向量数据库采用稠密嵌入，以支持更新阶段的高效相似性搜索。"
+        },
+        {
+          "id": "mem0g-subsection",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "2.2. Mem0g",
+          "zh": "2.2. Mem0g"
+        },
+        {
+          "id": "mem0g-001",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "The Mem0g pipeline, illustrated in Figure 3, implements a graph-based memory approach that effectively captures, stores, and retrieves contextual information from natural language interactions (Zhang et al., 2022). In this framework, memories are represented as a directed labeled graph G = (V, E, L), where:",
+          "zh": "如图 3 所示，Mem0g 流水线实现了一种基于图的记忆方法，用于有效捕获、存储和检索自然语言交互中的上下文信息（Zhang et al., 2022）。在这一框架中，记忆被表示为有向带标签图 G = (V, E, L)，其中："
+        },
+        {
+          "id": "mem0g-list",
+          "kind": "list",
+          "pdf_page": "5",
+          "items": [
+            {
+              "en": "Nodes V represent entities (e.g., Alice, San_Francisco).",
+              "zh": "节点集合 V 表示实体（例如 Alice、San_Francisco）。"
+            },
+            {
+              "en": "Edges E represent relationships between entities (e.g., lives_in).",
+              "zh": "边集合 E 表示实体之间的关系（例如 lives_in）。"
+            },
+            {
+              "en": "Labels L assign semantic types to nodes (e.g., Alice - Person, San_Francisco - City).",
+              "zh": "标签集合 L 为节点赋予语义类型（例如 Alice - Person、San_Francisco - City）。"
+            }
+          ]
+        },
+        {
+          "id": "method-fig-03",
+          "kind": "figure",
+          "pdf_page": "5",
+          "number": 3,
+          "caption_en": "Graph-based memory architecture of Mem0g illustrating entity extraction and update phase. The extraction phase uses LLMs to convert conversation messages into entities and relation triplets. The update phase employs conflict detection and resolution mechanisms when integrating new information into the existing knowledge graph.",
+          "caption_zh": "Mem0g 的基于图的记忆架构，展示了实体抽取阶段和更新阶段。抽取阶段使用 LLM 将对话消息转换为实体和关系三元组。更新阶段在将新信息整合进现有知识图谱时，采用冲突检测与冲突解决机制。",
+          "image": "../assets/figures/figure-03.png"
+        },
+        {
+          "id": "mem0g-002",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "Each entity node v ∈ V contains three components: (1) an entity type classification that categorizes the entity (e.g., Person, Location, Event), (2) an embedding vector e_v that captures the entity’s semantic meaning, and (3) metadata including a creation timestamp t_v. Relationships in our system are structured as triplets in the form (v_s, r, v_d), where v_s and v_d are source and destination entity nodes, respectively, and r is the labeled edge connecting them.",
+          "zh": "每个实体节点 v ∈ V 包含三个组成部分：（1）用于对实体分类的实体类型，例如 Person、Location、Event；（2）用于捕获实体语义含义的嵌入向量 e_v；以及（3）包括创建时间戳 t_v 在内的元数据。系统中的关系以三元组 (v_s, r, v_d) 的形式组织，其中 v_s 和 v_d 分别是源实体节点与目标实体节点，r 则是连接二者的带标签边。"
+        },
+        {
+          "id": "mem0g-003",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "The extraction process employs a two-stage pipeline leveraging LLMs to transform unstructured text into structured graph representations. First, an entity extractor module processes the input text to identify a set of entities along with their corresponding types. In our framework, entities represent the key information elements in conversations—including people, locations, objects, concepts, events, and attributes that merit representation in the memory graph. The entity extractor identifies these diverse information units by analyzing the semantic importance, uniqueness, and persistence of elements in the conversation. For instance, in a conversation about travel plans, entities might include destinations (cities, countries), transportation modes, dates, activities, and participant preferences—essentially any discrete information that could be relevant for future reference or reasoning.",
+          "zh": "抽取过程采用一个两阶段流水线，借助 LLM 将非结构化文本转换为结构化图表示。首先，实体抽取模块处理输入文本，识别一组实体及其对应类型。在我们的框架中，实体代表对话中的关键信息元素，包括人物、地点、物体、概念、事件，以及值得在记忆图中表示的属性。实体抽取器通过分析对话中各元素的语义重要性、独特性和持久性，识别这些不同的信息单元。例如，在讨论旅行计划的对话中，实体可能包括目的地（城市、国家）、交通方式、日期、活动和参与者偏好——本质上，任何可能对未来参考或推理有用的离散信息都可以成为实体。"
+        },
+        {
+          "id": "mem0g-004",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "Next, a relationship generator component derives meaningful connections between these entities, establishing a set of relationship triplets that capture the semantic structure of the information. This LLM-based module analyzes the extracted entities and their context within the conversation to identify semantically significant connections. It works by examining linguistic patterns, contextual cues, and domain knowledge to determine how entities relate to one another. For each potential entity pair, the generator evaluates whether a meaningful relationship exists and, if so, classifies this relationship with an appropriate label (e.g., ‘lives_in’, ‘prefers’, ‘owns’, ‘happened_on’). The module employs prompt engineering techniques that guide the LLM to reason about both explicit statements and implicit information in the dialogue, resulting in relationship triplets that form the edges in our memory graph and enable complex reasoning across interconnected information.",
+          "zh": "接下来，关系生成组件推导这些实体之间有意义的联系，并建立一组三元关系，以捕获信息的语义结构。该基于 LLM 的模块分析已抽取实体及其在对话中的上下文，以识别具有语义意义的联系。它通过检查语言模式、上下文线索和领域知识，判断实体之间如何关联。对于每一对可能的实体，生成器都会评估二者之间是否存在有意义的关系；如果存在，则使用适当的标签对该关系进行分类，例如 lives_in、prefers、owns 和 happened_on。该模块采用提示工程技术，引导 LLM 同时推理对话中的显式陈述和隐含信息，最终生成关系三元组，作为记忆图中的边，使系统能够围绕相互关联的信息开展复杂推理。"
+        },
+        {
+          "id": "mem0g-005",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "When integrating new information, Mem0g employs a sophisticated storage and update strategy. For each new relationship triple, we compute embeddings for both source and destination entities, then search for existing nodes with semantic similarity above a defined threshold ‘t’. Based on node existence, the system may create both nodes, create only one node, or use existing nodes before establishing the relationship with appropriate metadata. To maintain a consistent knowledge graph, we implement a conflict detection mechanism that identifies potentially conflicting existing relationships when new information arrives. An LLM-based update resolver determines if certain relationships should be obsolete, marking them as invalid rather than physically removing them to enable temporal reasoning.",
+          "zh": "在整合新信息时，Mem0g 采用较为复杂的存储与更新策略。对于每一个新的关系三元组，系统分别计算源实体和目标实体的嵌入，然后搜索语义相似度高于指定阈值 t 的已有节点。根据节点是否存在，系统可以创建两个节点、只创建其中一个节点，或者复用已有节点，然后建立带有适当元数据的关系。为维持知识图谱的一致性，系统实现了冲突检测机制，以便在新信息到来时识别可能发生冲突的已有关系。基于 LLM 的更新解析器会判断某些关系是否应当失效，并将其标记为无效，而不是从物理存储中直接删除，以支持时间推理。"
+        },
+        {
+          "id": "mem0g-006",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "The memory retrieval functionality in Mem0g implements a dual-approach strategy for optimal information access. The entity-centric method first identifies key entities within a query, then leverages semantic similarity to locate corresponding nodes in the knowledge graph. It systematically explores both incoming and outgoing relationships from these anchor nodes, constructing a comprehensive subgraph that captures relevant contextual information. Complementing this, the semantic triplet approach takes a more holistic view by encoding the entire query as a dense embedding vector. This query representation is then matched against textual encodings of each relationship triplet in the knowledge graph. The system calculates fine-grained similarity scores between the query and all available triplets, returning only those that exceed a configurable relevance threshold, ranked in order of decreasing similarity. This dual retrieval mechanism enables Mem0g to handle both targeted entity-focused questions and broader conceptual queries with equal effectiveness.",
+          "zh": "Mem0g 的记忆检索功能采用双路径策略，以实现更有效的信息访问。以实体为中心的方法首先识别查询中的关键实体，然后利用语义相似性在知识图谱中定位相应节点。系统会系统地探索这些锚点节点的入边和出边，构建一个能够捕获相关上下文信息的完整子图。与之互补的是语义三元组方法：它采用更整体的视角，将整个查询编码为稠密嵌入向量，再将该查询表示与知识图谱中每个关系三元组的文本编码进行匹配。系统计算查询与所有可用三元组之间的细粒度相似度分数，仅返回超过可配置相关性阈值的三元组，并按相似度从高到低排序。这种双路径检索机制使 Mem0g 能够同样有效地处理以特定实体为中心的问题和更宽泛的概念性查询。"
+        },
+        {
+          "id": "mem0g-007",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "From an implementation perspective, the system utilizes Neo4j¹ as the underlying graph database. LLM-based extractors and update module leverage GPT-4o-mini with function calling capabilities, allowing for structured extraction of information from unstructured text. By combining graph-based representations with semantic embeddings and LLM-based information extraction, Mem0g achieves both the structural richness needed for complex reasoning and the semantic flexibility required for natural language understanding.",
+          "zh": "在实现层面，系统使用 Neo4j¹ 作为底层图数据库。基于 LLM 的抽取器和更新模块利用 GPT-4o-mini 的函数调用能力，从非结构化文本中进行结构化信息抽取。通过将基于图的表示、语义嵌入和基于 LLM 的信息抽取相结合，Mem0g 同时获得了复杂推理所需的结构丰富性，以及自然语言理解所需的语义灵活性。"
+        },
+        {
+          "id": "footnote-01",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "1 https://neo4j.com/",
+          "zh": "¹ Neo4j 官方网站：https://neo4j.com/"
+        }
+      ]
+    }
+  ]
+}

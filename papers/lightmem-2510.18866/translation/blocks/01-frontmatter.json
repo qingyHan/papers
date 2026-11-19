@@ -1,0 +1,193 @@
+{
+  "paper_id": "lightmem-2510.18866",
+  "source_version": "ICLR 2026 proceedings PDF; cross-reference arXiv:2510.18866v4",
+  "source_pdf_pages": 24,
+  "sections": [
+    {
+      "id": "front-matter",
+      "title_en": "Title, Authors and Abstract",
+      "title_zh": "标题、作者与摘要",
+      "pdf_pages": "1",
+      "blocks": [
+        {
+          "id": "fm-title",
+          "kind": "heading",
+          "pdf_page": "1",
+          "en": "LIGHTMEM: LIGHTWEIGHT AND EFFICIENT MEMORY-AUGMENTED GENERATION",
+          "zh": "LightMem：轻量且高效的记忆增强生成"
+        },
+        {
+          "id": "fm-authors",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Jizhan Fang♠, Xinle Deng♠, Haoming Xu♠, Ziyan Jiang♠, Yuqi Tang♠, Ziwen Xu♠, Shumin Deng◇, Yunzhi Yao♠, Mengru Wang♠, Shuofei Qiao♠, Huajun Chen♠, and Ningyu Zhang♠♣*. ♠ Zhejiang University; ◇ National University of Singapore; ♣ State Key Lab. for Novel Software Technology, Nanjing University, P.R. China. Corresponding author: Ningyu Zhang. Email: {fangjizhan, zhangningyu}@zju.edu.cn.",
+          "zh": "作者：Jizhan Fang、Xinle Deng、Haoming Xu、Ziyan Jiang、Yuqi Tang、Ziwen Xu、Shumin Deng、Yunzhi Yao、Mengru Wang、Shuofei Qiao、Huajun Chen、Ningyu Zhang。♠ 浙江大学；◇ 新加坡国立大学；♣ 中国南京大学新软件技术国家重点实验室。Ningyu Zhang 为通讯作者。邮箱：{fangjizhan, zhangningyu}@zju.edu.cn。"
+        },
+        {
+          "id": "fm-abstract-001",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Despite their remarkable capabilities, Large Language Models (LLMs) struggle to effectively leverage historical interaction information in dynamic and complex environments. Memory systems enable LLMs to move beyond stateless interactions by introducing persistent information storage, retrieval, and utilization mechanisms. However, existing memory systems often introduce substantial time and computational overhead.",
+          "zh": "尽管大语言模型（LLM）具有卓越的能力，但在动态、复杂的环境中，它们仍难以有效利用历史交互信息。记忆系统通过引入持久化的信息存储、检索和利用机制，使 LLM 能够摆脱无状态交互的限制。然而，现有记忆系统往往会带来显著的时间开销和计算开销。"
+        },
+        {
+          "id": "fm-abstract-002",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "To this end, we introduce a new memory system called LightMem, which strikes a balance between the performance and efficiency of memory systems. Inspired by the Atkinson–Shiffrin model of human memory, LightMem organizes memory into three complementary stages. First, cognition-inspired sensory memory rapidly filters irrelevant information through lightweight compression and groups information according to their topics.",
+          "zh": "为此，我们提出一种名为 LightMem 的新型记忆系统，旨在平衡记忆系统的性能与效率。LightMem 受到人类记忆的 Atkinson–Shiffrin 模型启发，将记忆组织为三个互补阶段。首先，受认知机制启发的感觉记忆通过轻量级压缩快速过滤无关信息，并按照主题对信息进行分组。"
+        },
+        {
+          "id": "fm-abstract-003",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Next, topic-aware short-term memory consolidates these topic-based groups, organizing and summarizing content for more structured access. Finally, long-term memory with sleep-time update employs an offline procedure that decouples consolidation from online inference.",
+          "zh": "其次，具备主题感知能力的短期记忆对这些主题分组进行整合，组织并总结内容，以便以更有结构的方式访问。最后，带有睡眠时段更新机制的长期记忆采用离线流程，将记忆整合过程与在线推理解耦。"
+        },
+        {
+          "id": "fm-abstract-004",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "On LongMemEval and LoCoMo, using GPT and Qwen backbones, LightMem consistently surpasses strong baselines, improving QA accuracy by up to 7.7% / 29.3%, reducing total token usage by up to 38× / 20.9× and API calls by up to 30× / 55.5×, while purely online test-time costs are even lower, achieving up to 106× / 117× token reduction and 159× / 310× fewer API calls. The code is available at https://github.com/zjunlp/LightMem.",
+          "zh": "在 LongMemEval 和 LoCoMo 数据集上，使用 GPT 和 Qwen 作为骨干模型时，LightMem 持续优于有竞争力的基线方法：问答（QA）准确率最高分别提升 7.7% / 29.3%，总 token 用量最高分别降低 38 倍 / 20.9 倍，API 调用次数最高分别降低 30 倍 / 55.5 倍。若只计算在线测试时开销，成本降幅更大：token 用量最高分别降低 106 倍 / 117 倍，API 调用次数最高分别减少 159 倍 / 310 倍。代码已公开于 https://github.com/zjunlp/LightMem。"
+        }
+      ]
+    },
+    {
+      "id": "introduction",
+      "title_en": "1 Introduction",
+      "title_zh": "1 引言",
+      "pdf_pages": "1–2",
+      "blocks": [
+        {
+          "id": "intro-001",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Memory is fundamental to intelligent agent, enabling the assimilation of prior experiences, contextual cues, and task-specific knowledge that underpin robust reasoning and decision-making (Wang et al., 2024; Behrouz et al., 2024; Du et al., 2025; Zhang et al., 2024).",
+          "zh": "记忆是智能体的基础能力，它使智能体能够吸收先前经验、上下文线索和任务特定知识，而这些信息构成了稳健推理与决策的基础（Wang et al., 2024；Behrouz et al., 2024；Du et al., 2025；Zhang et al., 2024）。"
+        },
+        {
+          "id": "intro-002",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "While Large Language Models (LLMs) (DeepSeek-AI et al., 2025; Achiam et al., 2023) demonstrate remarkable capabilities across a wide range of tasks, they exhibit significant limitations when engaged in long-context or multi-turn interaction scenarios due to fixed context windows and the “lost in the middle” problem (Liu et al., 2024). Memory systems are pivotal for overcoming these limitations, as they allow LLMs to maintain a persistent state across extended interactions.",
+          "zh": "尽管大语言模型（LLM）（DeepSeek-AI et al., 2025；Achiam et al., 2023）在广泛任务中展现出卓越能力，但由于上下文窗口固定以及“中间信息遗失”（lost in the middle）问题，它们在长上下文或多轮交互场景中仍存在明显局限（Liu et al., 2024）。记忆系统对于克服这些局限至关重要，因为它能够使 LLM 在持续交互过程中维持持久状态。"
+        },
+        {
+          "id": "intro-003",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Recent works (Li et al., 2025b; Yang et al., 2024; Chhikara et al., 2025; Kang et al., 2025) address this challenge by building explicit external memory through sequential summarization and long term storage, enabling models to retain and retrieve relevant information over long horizons.",
+          "zh": "近期研究（Li et al., 2025b；Yang et al., 2024；Chhikara et al., 2025；Kang et al., 2025）通过顺序式摘要和长期存储构建显式外部记忆，以应对这一挑战，使模型能够在较长时间跨度内保留并检索相关信息。"
+        },
+        {
+          "id": "intro-004",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Note that a typical LLM memory system processes raw interaction data into manageable chunks, such as turn- or session-level in dialogue scenarios (Xu et al., 2025; Li et al., 2025a), organizes them into long-term memory (e.g., databases or knowledge graphs) by indexing them into memory units, and continuously updates by adding new information and discarding outdated or conflicting content (Zhong et al., 2024).",
+          "zh": "需要注意的是，典型的 LLM 记忆系统会先将原始交互数据处理为可管理的数据块，例如对话场景中的轮次级或会话级数据（Xu et al., 2025；Li et al., 2025a）；随后通过将其索引为记忆单元，把这些数据组织到长期记忆中（例如数据库或知识图谱）；并通过添加新信息、丢弃过时或冲突的内容来持续更新记忆（Zhong et al., 2024）。"
+        },
+        {
+          "id": "intro-005",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "This enables retrieval of relevant memories, improving coherence, and personalization in long-context, multi-turn scenarios.",
+          "zh": "这一过程使系统能够检索相关记忆，从而提升长上下文、多轮交互场景中的连贯性和个性化能力。"
+        },
+        {
+          "id": "intro-006",
+          "kind": "paragraph",
+          "pdf_page": "1–2",
+          "en": "Challenges. Despite these advances, as shown in Figure 1, contemporary memory systems still suffer from significant inefficiencies and consistency issues. First, in long interactions (e.g., dialogue scenarios), both user inputs and model responses often contain substantial redundant information (Maharana et al., 2024; Wu et al., 2025).",
+          "zh": "挑战。尽管已经取得上述进展，如 Figure 1 所示，当代记忆系统仍存在显著的效率低下和一致性问题。首先，在长时间交互（例如对话场景）中，用户输入和模型响应往往都包含大量冗余信息（Maharana et al., 2024；Wu et al., 2025）。"
+        },
+        {
+          "id": "intro-007",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "Such information is typically irrelevant to downstream tasks or subsequent memory construction, and in some cases, may even negatively affect the model’s in-context learning capability (Liu et al., 2023; Pan et al., 2025). However, current mainstream memory-related studies generally process the raw information directly without any filtering or refinement, leading to high overhead from noisy or irrelevant data. This inflates token consumption without proportional gains in reasoning quality or coherence.",
+          "zh": "这些信息通常与下游任务或后续记忆构建无关，在某些情况下甚至可能对模型的上下文学习能力产生负面影响（Liu et al., 2023；Pan et al., 2025）。然而，目前主流的记忆研究通常直接处理原始信息，而不进行任何过滤或精炼，因此噪声或无关数据会带来较高开销。这会增加 token 消耗，却无法按比例提升推理质量或连贯性。"
+        },
+        {
+          "id": "intro-008",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "Second, memory construction typically treats each turn in isolation or relies on rigid context-window boundaries, failing to model semantic connections across different turns (Tan et al., 2025). As a result, during subsequent memory item construction, the backbone LLM may generate inaccurate or incomplete item representations due to overly entangled topics or semantics, leading to the loss of crucial contextual details.",
+          "zh": "其次，记忆构建通常将每一轮交互孤立处理，或者依赖僵化的上下文窗口边界，因而无法建模不同轮次之间的语义联系（Tan et al., 2025）。因此，在后续记忆条目构建过程中，骨干 LLM 可能由于主题或语义过度纠缠而生成不准确或不完整的条目表示，进而丢失关键上下文细节。"
+        },
+        {
+          "id": "intro-009",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "Third, memory updates and forgetting are usually performed directly during inference and task execution. This tight coupling introduces long test-time latency in long-horizon tasks and prevents deeper, reflective processing of past experiences.",
+          "zh": "第三，记忆更新和遗忘通常直接在推理和任务执行期间进行。这种紧密耦合会在长时程任务中引入较高的测试时延迟，并阻碍系统对过往经验进行更深入、更具反思性的处理。"
+        },
+        {
+          "id": "intro-fig-01",
+          "kind": "figure",
+          "pdf_page": "2",
+          "number": 1,
+          "src": "../assets/figures/figure-01-artwork-p2.png",
+          "caption_en": "Figure 1: Comparison of previous works and LightMem.",
+          "caption_zh": "图 1：以往研究与 LightMem 的对比。"
+        },
+        {
+          "id": "intro-010",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "Building Lightweight Memory. Inspired by the efficiency and structure of human memory, we introduce LightMem. In particular, LightMem emulates human memory through three key components: (1) A pre-compression sensory memory module that filters redundant or low-value tokens from raw input and buffers the distilled content. (2) A topic-aware short-term memory that leverages semantic and topical similarity to dynamically group related utterances into coherent segments.",
+          "zh": "构建轻量记忆。受到人类记忆效率和结构的启发，我们提出 LightMem。具体而言，LightMem 通过三个关键组件模拟人类记忆：（1）预压缩感觉记忆模块，从原始输入中过滤冗余或低价值 token，并对提炼后的内容进行缓冲；（2）主题感知短期记忆，利用语义相似性和主题相似性，动态地将相关话语分组为连贯的片段。"
+        },
+        {
+          "id": "intro-011",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "By adaptively determining segment boundaries based on content instead of fixed window sizes, this module produces more concentrated and meaningful memory units. This not only reduces the frequency of memory construction but also enables more precise and efficient retrieval during inference. (3) A sleep-time update mechanism for long-term memory maintenance. New memory entries are initially stored with timestamps to support immediate (“soft”) updates for real-time responsiveness.",
+          "zh": "该模块不是采用固定窗口大小，而是根据内容自适应地确定片段边界，从而生成更加集中且有意义的记忆单元。这不仅降低了记忆构建的频率，也使推理期间的检索更加精确、高效。（3）用于长期记忆维护的睡眠时段更新机制。新的记忆条目最初会带有时间戳存储，以支持即时的（“软”）更新，从而保持实时响应能力。"
+        },
+        {
+          "id": "intro-012",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "Later, during designated offline periods (i.e., “sleep”), the system reorganizes, de-duplicates, and abstracts these entries, resolving inconsistencies and strengthening cross-knowledge connections. Crucially, this decouples expensive memory maintenance from real-time inference, enabling reflective, high-fidelity updates without introducing latency.",
+          "zh": "随后，在指定的离线时段（即“睡眠”期间），系统会重新组织这些条目、去除重复内容并进行抽象，解决不一致之处并强化跨知识联系。关键在于，这一设计将开销较大的记忆维护与实时推理解耦，使系统能够进行反思式、高保真度的更新，同时不引入在线延迟。"
+        },
+        {
+          "id": "intro-013",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "By systematically filtering, organizing, and consolidating relevant information, LightMem substantially reduces computational overhead and API costs while sustaining accurate, coherent reasoning over extended interactions. We detail each component in §3.",
+          "zh": "通过系统地过滤、组织和整合相关信息，LightMem 在保持长时间交互中推理准确性与连贯性的同时，显著降低了计算开销和 API 成本。我们将在第 3 节详细介绍各个组件。"
+        },
+        {
+          "id": "intro-014",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "Results and Evaluation. On LongMemEval (Wu et al., 2025), LightMem consistently outperforms the strongest baseline, improving accuracy by 2.09%–6.40% with GPT and up to 7.67% with Qwen. In terms of overall efficiency (online + offline), LightMem reduces total token usage by up to 38× for GPT and 21.8× for Qwen, lowers API calls by up to 30× and 17.1×, and accelerates runtime by up to 12.4× and 6.3×, respectively.",
+          "zh": "结果与评估。在 LongMemEval（Wu et al., 2025）上，LightMem 持续优于最强基线：使用 GPT 时准确率提升 2.09%–6.40%，使用 Qwen 时最高提升 7.67%。从整体效率（在线 + 离线）来看，LightMem 使用 GPT 时总 token 用量最高降低 38 倍，使用 Qwen 时最高降低 21.8 倍；API 调用次数分别最高降低 30 倍和 17.1 倍；运行时间分别最高加速 12.4 倍和 6.3 倍。"
+        },
+        {
+          "id": "intro-015",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "If considering only online test-time costs, the gains become even larger: LightMem cuts token usage by up to 105.9× (GPT) and 117.1× (Qwen), and reduces API calls by up to 159.4× and 309.9×.",
+          "zh": "如果只考虑在线测试时成本，收益会更大：LightMem 的 token 用量最高可降低 105.9 倍（GPT）和 117.1 倍（Qwen），API 调用次数最高可减少 159.4 倍和 309.9 倍。"
+        },
+        {
+          "id": "intro-016",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "On the LoCoMo benchmark (Maharana et al., 2024), LightMem maintains strong advantages, achieving 6.10%–29.29% higher accuracy and substantial efficiency improvements—boosting token efficiency by up to 20.92×, reducing API calls by up to 55.48×, and speeding up runtime by up to 8.21× across GPT and Qwen backbones.",
+          "zh": "在 LoCoMo 基准（Maharana et al., 2024）上，LightMem 同样保持明显优势，准确率高出 6.10%–29.29%，并在效率方面取得显著改进：在 GPT 和 Qwen 骨干模型上，token 效率最高提升 20.92 倍，API 调用次数最高减少 55.48 倍，运行时间最高加速 8.21 倍。"
+        },
+        {
+          "id": "intro-017",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "Furthermore, case studies in §5.6 show that the offline “sleep-time” consolidation enhances long-term memory reliability, mitigating information loss.",
+          "zh": "此外，第 5.6 节中的案例研究表明，离线“睡眠时段”整合能够增强长期记忆的可靠性，并缓解信息丢失问题。"
+        }
+      ]
+    }
+  ]
+}

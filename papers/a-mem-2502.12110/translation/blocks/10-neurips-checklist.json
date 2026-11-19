@@ -1,0 +1,295 @@
+{
+  "paper_id": "a-mem-2502.12110",
+  "version": "2502.12110v11",
+  "blocks": [
+    {
+      "id": "checklist-intro-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "22",
+      "source": {
+        "language": "en",
+        "text": "NeurIPS Paper Checklist\nThe checklist is designed to encourage best practices for responsible machine learning research, addressing issues of reproducibility, transparency, research ethics, and societal impact. Do not remove the checklist: The papers not including the checklist will be desk rejected. The checklist should follow the references and follow the (optional) supplemental material. The checklist does NOT count towards the page limit.\nPlease read the checklist guidelines carefully for information on how to answer these questions. For each question in the checklist:\n• You should answer [Yes], [No], or [NA].\n• [NA] means either that the question is Not Applicable for that particular paper or the relevant information is Not Available.\n• Please provide a short (1–2 sentence) justification right after your answer (even for NA).\nThe checklist answers are an integral part of your paper submission. They are visible to the reviewers, area chairs, senior area chairs, and ethics reviewers. You will be asked to also include it (after eventual revisions) with the final version of your paper, and its final version will be published with the paper.\nThe reviewers of your paper will be asked to use the checklist as one of the factors in their evaluation. While “[Yes]” is generally preferable to “[No]”, it is perfectly acceptable to answer “[No]” provided a proper justification is given (e.g., “error bars are not reported because it would be too computationally expensive” or “we were unable to find the license for the dataset we used”). In general, answering “[No]” or “[NA]” is not grounds for rejection. While the questions are phrased in a binary way, we acknowledge that the true answer is often more nuanced, so please use your best judgment and write a justification to elaborate. All supporting evidence can appear either in the main paper or the supplemental material, provided in appendix. If you answer [Yes] to a question, in the justification please point to the section(s) where related material for the question can be found.\nIMPORTANT, please:\n• Delete this instruction block, but keep the section heading “NeurIPS Paper Checklist”.\n• Keep the checklist subsection headings, questions/answers and guidelines below.\n• Do not modify the questions and only use the provided macros for your answers."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "NeurIPS 论文检查清单\n本检查清单旨在鼓励机器学习研究遵循负责任研究的最佳实践，重点关注可复现性、透明度、研究伦理和社会影响。请勿删除本检查清单：未包含检查清单的论文将被直接拒稿。检查清单应放在参考文献之后，并位于（可选的）补充材料之后。本检查清单不计入论文页数限制。\n请仔细阅读检查清单指南，以了解如何回答这些问题。对于清单中的每个问题：\n• 应回答 [Yes]、[No] 或 [NA]。\n• [NA] 表示该问题不适用于这篇论文，或者相关信息不可获得。\n• 请在回答之后立即提供简短的（1–2 句）理由，即使回答为 NA 也应如此。\n检查清单的回答是论文投稿材料的组成部分，会向审稿人、领域主席、高级领域主席和伦理审查人员公开。论文完成后续修改后，还需要在最终版本中包含该清单，最终版本也会随论文一同发表。\n审稿人将把检查清单作为评估论文的因素之一。虽然通常更倾向于 [Yes]，但只要提供适当理由，回答 [No] 也是完全可以接受的（例如，“由于计算成本过高，未报告误差条”，或者“我们无法找到所用数据集的许可证”）。一般而言，回答 [No] 或 [NA] 并不构成拒稿理由。尽管问题采用二元形式表述，我们也承认实际情况往往更加复杂，因此请根据最佳判断作答，并给出理由说明。所有支持性证据都可以出现在论文正文或附录中的补充材料里。如果某个问题回答 [Yes]，请在理由中指出相关内容所在的章节。\n重要事项：\n• 删除本说明文字块，但保留“NeurIPS Paper Checklist”章节标题。\n• 保留下面的检查清单小节标题、问题、答案和指南。\n• 不要修改问题，只使用提供的宏来填写答案。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q01-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "22",
+      "source": {
+        "language": "en",
+        "text": "1. Claims\nQuestion: Do the main claims made in the abstract and introduction accurately reflect the paper’s contributions and scope?\nAnswer: [Yes]\nJustification: The abstract and the introduction summarizes our main contributions.\nGuidelines:\n• The answer NA means that the abstract and introduction do not include the claims made.\n• The abstract and/or introduction should clearly state the claims made, including the contributions made in the paper and important assumptions and limitations. A No or NA answer to this question will not be perceived well by the reviewers.\n• The claims made should match theoretical and experimental results, and reflect how much the results can be expected to generalize to other settings.\n• It is fine to include aspirational goals as motivation as long as it is clear that these goals are not attained by the paper."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "1. 研究主张\n问题：摘要和引言中提出的主要主张，是否准确反映了论文的贡献和研究范围？\n答案：[Yes]\n理由：摘要和引言总结了我们的主要贡献。\n指南：\n• 回答 NA 表示摘要和引言中没有提出论文主张。\n• 摘要和／或引言应清楚说明论文提出的主张，包括论文贡献以及重要假设和局限性。对这一问题回答 No 或 NA 不会给审稿人留下良好印象。\n• 所提出的主张应与理论和实验结果相符，并反映结果在其他设置下可能具有多大程度的泛化能力。\n• 可以将愿景性目标作为研究动机，但必须明确说明这些目标并未由本文实现。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q02-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "22",
+      "source": {
+        "language": "en",
+        "text": "2. Limitations\nQuestion: Does the paper discuss the limitations of the work performed by the authors?\nAnswer: [Yes]\nJustification: This paper cover a section of the limiations.\nGuidelines:\n• The answer NA means that the paper has no limitation while the answer No means that the paper has limitations, but those are not discussed in the paper.\n• The authors are encouraged to create a separate “Limitations” section in their paper.\n• The paper should point out any strong assumptions and how robust the results are to violations of these assumptions (e.g., independence assumptions, noiseless settings, model well-specification, asymptotic approximations only holding locally). The authors should reflect on how these assumptions might be violated in practice and what the implications would be.\n• The authors should reflect on the scope of the claims made, e.g., if the approach was only tested on a few datasets or with a few runs. In general, empirical results often depend on implicit assumptions, which should be articulated.\n• The authors should reflect on the factors that influence the performance of the approach. For example, a facial recognition algorithm may perform poorly when image resolution is low or images are taken in low lighting. Or a speech-to-text system might not be used reliably to provide closed captions for online lectures because it fails to handle technical jargon.\n• The authors should discuss the computational efficiency of the proposed algorithms and how they scale with dataset size.\n• If applicable, the authors should discuss possible limitations of their approach to address problems of privacy and fairness.\n• While the authors might fear that complete honesty about limitations might be used by reviewers as grounds for rejection, a worse outcome might be that reviewers discover limitations that aren’t acknowledged in the paper. The authors should use their best judgment and recognize that individual actions in favor of transparency play an important role in developing norms that preserve the integrity of the community. Reviewers will be specifically instructed to not penalize honesty concerning limitations."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "2. 局限性\n问题：论文是否讨论了作者所开展工作的局限性？\n答案：[Yes]\n理由：本文包含一个讨论局限性的章节。\n指南：\n• 回答 NA 表示论文不存在局限性；回答 No 则表示论文存在局限性，但没有在论文中讨论。\n• 鼓励作者在论文中单独设置“局限性”章节。\n• 论文应指出任何强假设，并说明当这些假设不成立时结果具有多强的鲁棒性（例如独立性假设、无噪声设置、模型设定正确性，以及仅在局部成立的渐近近似）。作者应反思这些假设在实践中可能如何被违反，以及可能产生什么影响。\n• 作者应反思其主张的适用范围，例如方法是否只在少量数据集或少数几次运行中测试。一般而言，实证结果往往依赖隐含假设，这些假设应明确说明。\n• 作者应反思影响方法性能的因素。例如，人脸识别算法在图像分辨率较低或光照不足时可能表现较差；语音转文本系统可能无法可靠地为在线课程生成字幕，因为它无法处理技术术语。\n• 作者应讨论所提出算法的计算效率，以及其随数据集规模增长时的扩展特性。\n• 如果适用，作者应讨论其方法在隐私和公平性方面可能存在的局限。\n• 作者可能担心坦诚说明局限性会被审稿人用作拒稿理由，但更糟糕的情况是审稿人发现论文没有承认的局限。作者应根据最佳判断作出说明，并认识到每个人为透明度所作的努力，有助于建立维护学术共同体诚信的规范。审稿人将被明确要求不要因作者诚实披露局限性而给予负面评价。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q03-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "22",
+      "source": {
+        "language": "en",
+        "text": "3. Theory assumptions and proofs\nQuestion: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?\nAnswer: [NA]\nJustification: N/A\nGuidelines:\n• The answer NA means that the paper does not include theoretical results.\n• All the theorems, formulas, and proofs in the paper should be numbered and cross-referenced.\n• All assumptions should be clearly stated or referenced in the statement of any theorems.\n• The proofs can either appear in the main paper or the supplemental material, but if they appear in the supplemental material, the authors are encouraged to provide a short proof sketch to provide intuition.\n• Inversely, any informal proof provided in the core of the paper should be complemented by formal proofs provided in appendix or supplemental material.\n• Theorems and Lemmas that the proof relies upon should be properly referenced."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "3. 理论假设与证明\n问题：对于每一项理论结果，论文是否提供了完整的假设集合，以及完整且正确的证明？\n答案：[NA]\n理由：不适用。\n指南：\n• 回答 NA 表示论文不包含理论结果。\n• 论文中的所有定理、公式和证明都应编号并相互交叉引用。\n• 所有假设都应在定理陈述中清楚说明或引用。\n• 证明可以出现在正文或补充材料中；如果出现在补充材料中，鼓励作者提供简短的证明思路，以帮助读者理解直觉。\n• 反过来，如果正文核心部分给出了非形式化证明，则应在附录或补充材料中补充形式化证明。\n• 证明所依赖的定理和引理应得到恰当引用。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q04-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "22–23",
+      "source": {
+        "language": "en",
+        "text": "4. Experimental result reproducibility\nQuestion: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?\nAnswer: [Yes]\nJustification: Both code and datasets are available.\nGuidelines:\n• The answer NA means that the paper does not include experiments.\n• If the paper includes experiments, a No answer to this question will not be perceived well by the reviewers: Making the paper reproducible is important, regardless of whether the code and data are provided or not.\n• If the contribution is a dataset and/or model, the authors should describe the steps taken to make their results reproducible or verifiable.\n• Depending on the contribution, reproducibility can be accomplished in various ways. For example, if the contribution is a novel architecture, describing the architecture fully might suffice, or if the contribution is a specific model and empirical evaluation, it may be necessary to either make it possible for others to replicate the model with the same dataset, or provide access to the model. In general, releasing code and data is often one good way to accomplish this, but reproducibility can also be provided via detailed instructions for how to replicate the results, access to a hosted model (e.g., in the case of a large language model), releasing of a model checkpoint, or other means that are appropriate to the research performed.\n• While NeurIPS does not require releasing code, the conference does require all submissions to provide some reasonable avenue for reproducibility, which may depend on the nature of the research performed. For example:\n(a) If the contribution is primarily a new algorithm, the paper should make it clear how to reproduce that algorithm.\n(b) If the contribution is primarily a new model architecture, the paper should describe the architecture clearly and fully.\n(c) If the contribution is a new model (e.g., a large language model), then there should either be a way to access this model for reproducing the results or a way to reproduce the model (e.g., with an open-source dataset or instructions for how to construct the dataset).\n(d) We recognize that reproducibility may be tricky in some cases, in which case authors are welcome to describe the particular way they provide for reproducibility. In the case of closed-source models, it may be that access to the model is limited in some way (e.g., to registered users), but it should be possible for other researchers to have some path to reproducing or verifying the results."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "4. 实验结果的可复现性\n问题：无论是否提供代码和数据，论文是否充分披露了复现主要实验结果所需的全部信息，达到足以影响论文主要主张和／或结论的程度？\n答案：[Yes]\n理由：代码和数据集均可获得。\n指南：\n• 回答 NA 表示论文不包含实验。\n• 如果论文包含实验，对这一问题回答 No 不会给审稿人留下良好印象。无论是否提供代码和数据，使研究具有可复现性都很重要。\n• 如果论文的贡献是数据集和／或模型，作者应描述为使结果可复现或可验证而采取的步骤。\n• 根据具体贡献的不同，可通过多种方式实现可复现性。例如，如果贡献主要是新架构，完整描述架构可能就足够；如果贡献是特定模型及其经验评估，则可能需要使他人能够使用相同数据集复现模型，或提供模型访问途径。通常，发布代码和数据是实现可复现性的一种良好方式，但也可以通过详细的复现说明、提供托管模型访问方式（例如大语言模型）、发布模型检查点，或其他适合该研究的方式来实现。\n• NeurIPS 不要求必须发布代码，但要求所有投稿提供合理的可复现途径，具体方式取决于研究类型。例如：\n(a) 如果贡献主要是一种新算法，论文应明确说明如何复现该算法。\n(b) 如果贡献主要是一种新模型架构，论文应清楚且完整地描述该架构。\n(c) 如果贡献是一种新模型（例如大语言模型），则应提供访问该模型以复现结果的途径，或者提供复现模型的方法（例如开放数据集或数据集构建说明）。\n(d) 我们认识到某些情况下实现可复现性可能较为困难。此时，作者可以说明其提供可复现性的具体方式。对于闭源模型，访问可能受到一定限制（例如需要注册），但其他研究人员仍应有某种途径来复现或验证结果。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q05-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "23–24",
+      "source": {
+        "language": "en",
+        "text": "5. Open access to data and code\nQuestion: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?\nAnswer: [Yes]\nJustification: We provide the code link in the abstract.\nGuidelines:\n• The answer NA means that paper does not include experiments requiring code.\n• Please see the NeurIPS code and data submission guidelines (https://nips.cc/public/guides/CodeSubmissionPolicy) for more details.\n• While we encourage the release of code and data, we understand that this might not be possible, so “No” is an acceptable answer. Papers cannot be rejected simply for not including code, unless this is central to the contribution (e.g., for a new open-source benchmark).\n• The instructions should contain the exact command and environment needed to run to reproduce the results.\n• The authors should provide instructions on data access and preparation, including how to access the raw data, preprocessed data, intermediate data, and generated data, etc.\n• The authors should provide scripts to reproduce all experimental results for the new proposed method and baselines. If only a subset of experiments are reproducible, they should state which ones are omitted from the script and why.\n• At submission time, to preserve anonymity, the authors should release anonymized versions (if applicable).\n• Providing as much information as possible in supplemental material (appended to the paper) is recommended, but including URLs to data and code is permitted."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "5. 数据和代码的开放访问\n问题：论文是否开放提供数据和代码，并附有足够的说明，使他人能够忠实复现主要实验结果（如补充材料中所述）？\n答案：[Yes]\n理由：我们在摘要中提供了代码链接。\n指南：\n• 回答 NA 表示论文不包含需要代码的实验。\n• 更多细节请参阅 NeurIPS 代码和数据提交指南：https://nips.cc/public/guides/CodeSubmissionPolicy。\n• 我们鼓励发布代码和数据，但也理解某些情况下可能无法做到，因此回答 No 也是可以接受的。除非代码是论文贡献的核心部分（例如新的开源基准），否则论文不会仅仅因为未包含代码而被拒稿。\n• 说明中应包含复现结果所需的确切命令和运行环境。\n• 作者应提供数据访问和准备说明，包括如何获取原始数据、预处理数据、中间数据和生成数据等。\n• 作者应提供脚本，以复现所提出方法和基线方法的全部实验结果。如果只能复现部分实验，应说明哪些实验未包含在脚本中以及原因。\n• 在投稿阶段，为保护匿名性，作者应在适用时发布匿名版本。\n• 建议在补充材料（附于论文之后）中尽可能提供详细信息，但也允许直接提供数据和代码的 URL。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q06-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "24",
+      "source": {
+        "language": "en",
+        "text": "6. Experimental setting/details\nQuestion: Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer, etc.) necessary to understand the results?\nAnswer: [Yes]\nJustification: We cover all the details in the paper.\nGuidelines:\n• The answer NA means that the paper does not include experiments.\n• The experimental setting should be presented in the core of the paper to a level of detail that is necessary to appreciate the results and make sense of them.\n• The full details can be provided either with the code, in appendix, or as supplemental material."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "6. 实验设置／细节\n问题：论文是否说明了理解实验结果所必需的全部训练和测试细节（例如数据划分、超参数及其选择方式、优化器类型等）？\n答案：[Yes]\n理由：我们在论文中涵盖了所有细节。\n指南：\n• 回答 NA 表示论文不包含实验。\n• 正文核心部分应以足够的细节呈现实验设置，使读者能够理解并合理解释结果。\n• 完整细节可以通过代码、附录或补充材料提供。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q07-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "24",
+      "source": {
+        "language": "en",
+        "text": "7. Experiment statistical significance\nQuestion: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?\nAnswer: [No]\nJustification: The experiments utilize the API of Large Language Models. Multiple calls will significantly increase costs.\nGuidelines:\n• The answer NA means that the paper does not include experiments.\n• The authors should answer “Yes” if the results are accompanied by error bars, confidence intervals, or statistical significance tests, at least for the experiments that support the main claims of the paper.\n• The factors of variability that the error bars are capturing should be clearly stated (for example, train/test split, initialization, random drawing of some parameter, or overall run with given experimental conditions).\n• The method for calculating the error bars should be explained (closed form formula, call to a library function, bootstrap, etc.).\n• The assumptions made should be given (e.g., Normally distributed errors).\n• It should be clear whether the error bar is the standard deviation or the standard error of the mean.\n• It is OK to report 1-sigma error bars, but one should state it. The authors should preferably report a 2-sigma error bar than state that it is a 96% CI, if the hypothesis of Normality of errors is not verified.\n• For asymmetric distributions, the authors should be careful not to show in tables or figures symmetric error bars that would yield results that are out of range (e.g. negative error rates).\n• If error bars are reported in tables or plots, the authors should explain in the text how they were calculated and reference the corresponding figures or tables in the text."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "7. 实验统计显著性\n问题：论文是否以适当且定义正确的方式报告误差条，或提供其他适当信息来说明实验的统计显著性？\n答案：[No]\n理由：实验使用了大语言模型 API。多次调用将显著增加成本。\n指南：\n• 回答 NA 表示论文不包含实验。\n• 如果结果附有误差条、置信区间或统计显著性检验，至少对支持论文主要主张的实验，作者应回答 Yes。\n• 应明确说明误差条所反映的变异因素（例如训练／测试划分、初始化、参数随机抽样，或给定实验条件下的整体运行结果）。\n• 应解释误差条的计算方法（闭式公式、调用库函数、Bootstrap 等）。\n• 应给出所作出的假设（例如误差服从正态分布）。\n• 应明确误差条表示标准差还是均值标准误。\n• 可以报告 1-sigma 误差条，但应明确说明。若正态性假设未经验证，作者最好报告 2-sigma 误差条，而不是直接声称其为 96% 置信区间。\n• 对于非对称分布，作者应注意不要在表格或图中绘制可能导致结果超出合理范围（例如出现负错误率）的对称误差条。\n• 如果表格或图中报告了误差条，作者应在正文中解释其计算方法，并引用相应图表。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q08-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "24–25",
+      "source": {
+        "language": "en",
+        "text": "8. Experiments compute resources\nQuestion: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?\nAnswer: [Yes]\nJustification: It could be found in the experimental part.\nGuidelines:\n• The answer NA means that the paper does not include experiments.\n• The paper should indicate the type of compute workers CPU or GPU, internal cluster, or cloud provider, including relevant memory and storage.\n• The paper should provide the amount of compute required for each of the individual experimental runs as well as estimate the total compute.\n• The paper should disclose whether the full research project required more compute than the experiments reported in the paper (e.g., preliminary or failed experiments that didn’t make it into the paper)."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "8. 实验计算资源\n问题：对于每项实验，论文是否提供了足够的计算资源信息（计算设备类型、内存、运行时间），以便复现实验？\n答案：[Yes]\n理由：相关信息可以在实验部分找到。\n指南：\n• 回答 NA 表示论文不包含实验。\n• 论文应说明使用的计算设备类型（CPU 或 GPU、内部集群或云服务提供商），并给出相关内存和存储信息。\n• 论文应说明每次独立实验所需的计算量，并估算总计算量。\n• 论文应披露整个研究项目是否使用了比论文中报告的实验更多的计算资源（例如未纳入论文的初步实验或失败实验）。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q09-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "25",
+      "source": {
+        "language": "en",
+        "text": "9. Code of ethics\nQuestion: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics https://neurips.cc/public/EthicsGuidelines?\nAnswer: [NA]\nJustification: N/A\nGuidelines:\n• The answer NA means that the authors have not reviewed the NeurIPS Code of Ethics.\n• If the authors answer No, they should explain the special circumstances that require a deviation from the Code of Ethics.\n• The authors should make sure to preserve anonymity (e.g., if there is a special consideration due to laws or regulations in their jurisdiction)."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "9. 学术伦理准则\n问题：论文所开展的研究是否在所有方面都符合 NeurIPS 学术伦理准则：https://neurips.cc/public/EthicsGuidelines？\n答案：[NA]\n理由：不适用。\n指南：\n• 回答 NA 表示作者尚未审阅 NeurIPS 学术伦理准则。\n• 如果作者回答 No，应解释需要偏离该伦理准则的特殊情况。\n• 作者应确保保持匿名性（例如，所在司法管辖区的法律或法规可能带来特殊考虑）。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q10-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "25",
+      "source": {
+        "language": "en",
+        "text": "10. Broader impacts\nQuestion: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?\nAnswer: [No]\nJustification: We don’t discuss this aspect because we provide only the memory system for LLM agents. Different LLM agents may create varying societal impacts, which are beyond the scope of our work.\nGuidelines:\n• The answer NA means that there is no societal impact of the work performed.\n• If the authors answer NA or No, they should explain why their work has no societal impact or why the paper does not address societal impact.\n• Examples of negative societal impacts include potential malicious or unintended uses (e.g., disinformation, generating fake profiles, surveillance), fairness considerations (e.g., deployment of technologies that could make decisions that unfairly impact specific groups), privacy considerations, and security considerations.\n• The conference expects that many papers will be foundational research and not tied to particular applications, let alone deployments. However, if there is a direct path to any negative applications, the authors should point it out. For example, it is legitimate to point out that an improvement in the quality of generative models could be used to generate deepfakes for disinformation. On the other hand, it is not needed to point out that a generic algorithm for optimizing neural networks could enable people to train models that generate Deepfakes faster.\n• The authors should consider possible harms that could arise when the technology is being used as intended and functioning correctly, harms that could arise when the technology is being used as intended but gives incorrect results, and harms following from (intentional or unintentional) misuse of the technology.\n• If there are negative societal impacts, the authors could also discuss possible mitigation strategies (e.g., gated release of models, providing defenses in addition to attacks, mechanisms for monitoring misuse, mechanisms to monitor how a system learns from feedback over time, improving the efficiency and accessibility of ML)."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "10. 更广泛的社会影响\n问题：论文是否讨论了所开展工作可能产生的积极社会影响和消极社会影响？\n答案：[No]\n理由：我们没有讨论这一方面，因为我们只提供面向 LLM 智能体的记忆系统。不同的 LLM 智能体可能产生不同的社会影响，这超出了本文的研究范围。\n指南：\n• 回答 NA 表示所开展的工作不存在社会影响。\n• 如果作者回答 NA 或 No，应解释为什么其工作没有社会影响，或者为什么论文没有讨论社会影响。\n• 消极社会影响的例子包括潜在的恶意或非预期用途（例如虚假信息、生成虚假个人资料、监控）、公平性问题（例如部署可能对特定群体产生不公平影响的技术）、隐私问题和安全问题。\n• 会议预期许多论文属于基础研究，并不直接关联具体应用，更不一定涉及实际部署。但是，如果存在通向任何负面应用的直接路径，作者应指出。例如，指出生成模型质量提升可能被用于制造传播虚假信息的深度伪造内容是合理的。另一方面，则没有必要指出通用神经网络优化算法可能使人们更快训练出能够生成深度伪造内容的模型。\n• 作者应考虑以下情况可能产生的危害：技术按预期使用且正常运行时产生的危害；技术按预期使用但给出错误结果时产生的危害；以及有意或无意滥用技术所产生的危害。\n• 如果存在负面社会影响，作者还可以讨论可能的缓解策略（例如限制模型发布、在攻击方法之外提供防御措施、监控滥用的机制、监控系统如何随时间从反馈中学习的机制，以及提升机器学习效率和可及性的措施）。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q11-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "25–26",
+      "source": {
+        "language": "en",
+        "text": "11. Safeguards\nQuestion: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pretrained language models, image generators, or scraped datasets)?\nAnswer: [NA]\nJustification: N/A\nGuidelines:\n• The answer NA means that the paper poses no such risks.\n• Released models that have a high risk for misuse or dual-use should be released with necessary safeguards to allow for controlled use of the model, for example by requiring that users adhere to usage guidelines or restrictions to access the model or implementing safety filters.\n• Datasets that have been scraped from the Internet could pose safety risks. The authors should describe how they avoided releasing unsafe images.\n• We recognize that providing effective safeguards is challenging, and many papers do not require this, but we encourage authors to take this into account and make a best faith effort."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "11. 安全防护措施\n问题：对于具有较高滥用风险的数据或模型（例如预训练语言模型、图像生成器或抓取的数据集），论文是否描述了为负责任地发布这些资源而采取的防护措施？\n答案：[NA]\n理由：不适用。\n指南：\n• 回答 NA 表示论文不涉及此类风险。\n• 对于具有较高滥用风险或双重用途风险的已发布模型，应采取必要的防护措施以实现受控使用，例如要求用户遵守使用指南、限制模型访问，或实施安全过滤器。\n• 从互联网抓取的数据集可能带来安全风险。作者应说明如何避免发布不安全图像。\n• 我们认识到提供有效防护措施具有挑战性，而且许多论文并不需要此类措施，但仍鼓励作者考虑这一问题，并尽最大努力采取适当措施。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q12-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "26",
+      "source": {
+        "language": "en",
+        "text": "12. Licenses for existing assets\nQuestion: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?\nAnswer: [Yes]\nJustification: Their contribution has already been properly acknowledged and credited.\nGuidelines:\n• The answer NA means that the paper does not use existing assets.\n• The authors should cite the original paper that produced the code package or dataset.\n• The authors should state which version of the asset is used and, if possible, include a URL.\n• The name of the license (e.g., CC-BY 4.0) should be included for each asset.\n• For scraped data from a particular source (e.g., website), the copyright and terms of service of that source should be provided.\n• If assets are released, the license, copyright information, and terms of use in the package should be provided. For popular datasets, paperswithcode.com/datasets has curated licenses for some datasets. Their licensing guide can help determine the license of a dataset.\n• For existing datasets that are re-packaged, both the original license and the license of the derived asset (if it has changed) should be provided.\n• If this information is not available online, the authors are encouraged to reach out to the assets’ creators."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "12. 现有资源的许可证\n问题：论文中使用的资源（例如代码、数据和模型）的创建者或原始所有者是否得到了适当署名？许可证和使用条款是否被明确说明并得到妥善遵守？\n答案：[Yes]\n理由：相关贡献已经得到了适当承认和署名。\n指南：\n• 回答 NA 表示论文没有使用现有资源。\n• 作者应引用最初发布相关代码包或数据集的论文。\n• 作者应说明所使用资源的版本，并尽可能提供 URL。\n• 对每项资源，都应注明许可证名称（例如 CC-BY 4.0）。\n• 对于从特定来源（例如网站）抓取的数据，应提供该来源的版权和服务条款。\n• 如果发布资源，应在资源包中提供许可证、版权信息和使用条款。对于常见数据集，paperswithcode.com/datasets 已整理部分许可证信息，其许可证指南可以帮助确定数据集许可证。\n• 对于重新打包的现有数据集，应同时提供原始许可证，以及派生资源（如果许可证发生变化）的许可证。\n• 如果无法在线获得这些信息，鼓励作者联系资源创建者。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q13-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "26",
+      "source": {
+        "language": "en",
+        "text": "13. New assets\nQuestion: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?\nAnswer: [NA]\nJustification: N/A\nGuidelines:\n• The answer NA means that the paper does not release new assets.\n• Researchers should communicate the details of the dataset/code/model as part of their submissions via structured templates. This includes details about training, license, limitations, etc.\n• The paper should discuss whether and how consent was obtained from people whose asset is used.\n• At submission time, remember to anonymize your assets (if applicable). You can either create an anonymized URL or include an anonymized zip file."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "13. 新资源\n问题：论文中引入的新资源是否有完善的文档说明，并且是否随资源一同提供这些文档？\n答案：[NA]\n理由：不适用。\n指南：\n• 回答 NA 表示论文没有发布新资源。\n• 研究人员应在投稿时通过结构化模板说明数据集／代码／模型的详细信息，包括训练、许可证、局限性等。\n• 论文应讨论是否以及如何获得了资源中相关人员的同意。\n• 在投稿阶段，若适用，请记得对资源进行匿名化。可以创建匿名 URL，或提供匿名化的压缩文件。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q14-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "26–27",
+      "source": {
+        "language": "en",
+        "text": "14. Crowdsourcing and research with human subjects\nQuestion: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation (if any)?\nAnswer: [NA]\nJustification: N/A\nGuidelines:\n• The answer NA means that the paper does not involve crowdsourcing nor research with human subjects.\n• Including this information in the supplemental material is fine, but if the main contribution of the paper involves human subjects, then as much detail as possible should be included in the main paper.\n• According to the NeurIPS Code of Ethics, workers involved in data collection, curation, or other labor should be paid at least the minimum wage in the country of the data collector."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "14. 众包与涉及人类受试者的研究\n问题：对于众包实验和涉及人类受试者的研究，论文是否包含提供给参与者的完整说明文本（以及适用时的截图），并说明报酬情况（如有）？\n答案：[NA]\n理由：不适用。\n指南：\n• 回答 NA 表示论文不涉及众包，也不涉及人类受试者研究。\n• 可以将这些信息放在补充材料中；但如果论文的主要贡献涉及人类受试者，则应尽可能在正文中提供详细信息。\n• 根据 NeurIPS 学术伦理准则，参与数据收集、整理或其他劳动的工作人员，至少应获得数据收集者所在国家的最低工资。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q15-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "27",
+      "source": {
+        "language": "en",
+        "text": "15. Institutional review board (IRB) approvals or equivalent for research with human subjects\nQuestion: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?\nAnswer: [NA]\nJustification: N/A\nGuidelines:\n• The answer NA means that the paper does not involve crowdsourcing nor research with human subjects.\n• Depending on the country in which research is conducted, IRB approval (or equivalent) may be required for any human subjects research. If you obtained IRB approval, you should clearly state this in the paper.\n• We recognize that the procedures for this may vary significantly between institutions and locations, and we expect authors to adhere to the NeurIPS Code of Ethics and the guidelines for their institution.\n• For initial submissions, do not include any information that would break anonymity (if applicable), such as the institution conducting the review."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "15. 涉及人类受试者研究的机构审查委员会（IRB）批准或同等审查\n问题：论文是否说明了研究参与者可能遭受的风险、这些风险是否已向受试者披露，以及是否获得了机构审查委员会（IRB）批准（或根据所在国家／机构要求获得的同等批准／审查）？\n答案：[NA]\n理由：不适用。\n指南：\n• 回答 NA 表示论文不涉及众包，也不涉及人类受试者研究。\n• 根据研究开展所在国家的不同，任何涉及人类受试者的研究都可能需要 IRB 批准或同等审查。如果获得了 IRB 批准，应在论文中明确说明。\n• 我们认识到不同机构和地区的程序可能存在显著差异，并期望作者遵守 NeurIPS 学术伦理准则及其所在机构的相关指南。\n• 对于初始投稿，不要包含任何可能破坏匿名性的信息（如适用），例如负责审查的机构名称。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    },
+    {
+      "id": "checklist-q16-001",
+      "kind": "checklist",
+      "section_id": "neurips_checklist",
+      "pdf_page": "28",
+      "source": {
+        "language": "en",
+        "text": "16. Declaration of LLM usage\nQuestion: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research? Note that if the LLM is used only for writing, editing, or formatting purposes and does not impact the core methodology, scientific rigorousness, or originality of the research, declaration is not required.\nAnswer: [NA]\nJustification: N/A\nGuidelines:\n• The answer NA means that the core method development in this research does not involve LLMs as any important, original, or non-standard components.\n• Please refer to our LLM policy (https://neurips.cc/Conferences/2025/LLM) for what should or should not be described."
+      },
+      "translation": {
+        "language": "zh-CN",
+        "text": "16. 大语言模型（LLM）使用声明\n问题：如果 LLM 是本研究核心方法中的重要、原创或非标准组成部分，论文是否描述了 LLM 的使用情况？请注意，如果 LLM 仅用于写作、编辑或格式调整，且不会影响核心方法、科学严谨性或研究原创性，则无需声明。\n答案：[NA]\n理由：不适用。\n指南：\n• 回答 NA 表示本研究的核心方法开发并未将 LLM 作为任何重要、原创或非标准组成部分。\n• 关于哪些使用情况应当或不应当进行说明，请参阅 LLM 政策：https://neurips.cc/Conferences/2025/LLM。"
+      },
+      "asset_refs": [],
+      "review_status": "cross_checked",
+      "review_note": "已对照锁定 arXiv v11 PDF 第 22–28 页逐项核对题目、问题、作者答案、理由、指南文本、顺序与页码；作者原始答案和理由忠实保留，不作代作者修订。"
+    }
+  ]
+}

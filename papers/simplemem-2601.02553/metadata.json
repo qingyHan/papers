@@ -1,0 +1,127 @@
+{
+  "paper_id": "simplemem-2601.02553",
+  "short_title": "SimpleMem",
+  "title": "SimpleMem: Efficient Lifelong Memory for LLM Agents",
+  "title_zh": "SimpleMem：面向 LLM 智能体的高效终身记忆",
+  "authors": [
+    {
+      "name": "Jiaqi Liu",
+      "affiliation": "UNC-Chapel Hill",
+      "corresponding": true
+    },
+    {
+      "name": "Yaofeng Su",
+      "affiliation": "UNC-Chapel Hill"
+    },
+    {
+      "name": "Peng Xia",
+      "affiliation": "UNC-Chapel Hill"
+    },
+    {
+      "name": "Siwei Han",
+      "affiliation": "UNC-Chapel Hill"
+    },
+    {
+      "name": "Zeyu Zheng",
+      "affiliation": "University of California, Berkeley"
+    },
+    {
+      "name": "Cihang Xie",
+      "affiliation": "University of California, Santa Cruz"
+    },
+    {
+      "name": "Mingyu Ding",
+      "affiliation": "UNC-Chapel Hill",
+      "corresponding": true
+    },
+    {
+      "name": "Huaxiu Yao",
+      "affiliation": "UNC-Chapel Hill",
+      "corresponding": true
+    }
+  ],
+  "equal_contribution_note": "The arXiv PDF marks equal contribution with dagger symbols; the extracted author line does not unambiguously identify the marked names, so no individual attribution is inferred.",
+  "corresponding_emails": [
+    "jqliu@cs.unc.edu",
+    "md@cs.unc.edu",
+    "huaxiu@cs.unc.edu"
+  ],
+  "source": {
+    "type": "arXiv",
+    "id": "2601.02553",
+    "version": "v3",
+    "version_date": "2026-01-29",
+    "category": "cs.AI",
+    "abstract_url": "https://arxiv.org/abs/2601.02553",
+    "version_html_url": "https://arxiv.org/html/2601.02553v3",
+    "version_pdf_url": "https://arxiv.org/pdf/2601.02553v3"
+  },
+  "source_pdf": {
+    "path": "source/original.pdf",
+    "original_filename": "SimpleMem.pdf",
+    "pages": 14,
+    "size_bytes": 844453,
+    "github_blob_sha": "bdc2ee1d8bc083943aa6abe5a7e11b4097e575d9",
+    "preservation": "The existing source PDF blob was moved to the normalized paper-id path without changing its content."
+  },
+  "code_repository": "https://github.com/aiming-lab/SimpleMem",
+  "status": {
+    "metadata": "verified",
+    "translation": "cross_checked",
+    "analysis": "cross_checked",
+    "publication": "pending_independent_human_review"
+  },
+  "deliverables": {
+    "translation": "translation/index.html",
+    "translation_blocks": "translation/blocks/",
+    "translation_qa": "translation/QA_REPORT.md",
+    "analysis": "analysis/index.html",
+    "analysis_qa": "analysis/QA_REPORT.md",
+    "figures": "assets/figures/"
+  },
+  "quality_boundary": {
+    "independent_human_review": false,
+    "browser_acceptance": "passed",
+    "figure_storage": "Official arXiv HTML figure URLs are referenced; local binary copies are not bundled in this delivery.",
+    "benchmark_reproduction": false,
+    "browser_acceptance_run_id": 41993784099,
+    "browser_acceptance_run_url": "https://github.com/qingyHan/paper/actions/runs/41993784099",
+    "browser_acceptance_viewports": {
+      "desktop": "1440x1000",
+      "narrow": "375x812"
+    }
+  },
+  "version_note": "This archive follows the repository's original 14-page PDF, which matches the title, author list, arXiv identifier and v3 date. The paper's claims and experiments are translated from this version only. The current official code repository has subsequently evolved; its later multimodal and self-evolving features are not attributed to this paper.",
+  "workflow_status": {
+    "schema_version": 2,
+    "source_identity": {
+      "state": "verified"
+    },
+    "analysis": {
+      "completion": "complete",
+      "evidence_review": "cross_checked"
+    },
+    "translation": {
+      "completion": "complete",
+      "total_blocks": 127,
+      "reviewed_blocks": 127,
+      "review_level": "cross_checked"
+    },
+    "human_academic_review": {
+      "state": "pending_independent_signoff",
+      "scope": "No independent human academic sign-off recorded."
+    },
+    "browser_acceptance": {
+      "state": "passed",
+      "workflow": "paper-library-acceptance"
+    },
+    "benchmark_reproduction": "not_run",
+    "display": {
+      "source": "已核验",
+      "analysis": "全文报告完成（cross_checked）",
+      "translation": "127/127 内容块原文核验完成（cross_checked）",
+      "human_review": "待独立学术签字",
+      "browser": "Chromium 桌面／窄屏通过（2026-11-19）"
+    }
+  }
+}

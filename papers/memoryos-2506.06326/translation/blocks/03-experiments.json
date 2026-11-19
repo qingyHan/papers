@@ -1,0 +1,1018 @@
+{
+  "paper_id": "memoryos-2506.06326",
+  "source_version": "arXiv:2506.06326v1",
+  "source_pdf_pages": 9,
+  "sections": [
+    {
+      "id": "experiments",
+      "title_en": "4 Experiments",
+      "title_zh": "4 实验",
+      "pdf_pages": "5–8",
+      "blocks": [
+        {
+          "id": "exp-001",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "4.1 Experimental Settings",
+          "zh": "4.1 实验设置",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-002",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "Datasets.",
+          "zh": "数据集。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-003",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "We conduct our experiments on GVD (Zhong et al., 2024) and LoCoMo benchmark (Maharana et al., 2024) datasets. The GVD dataset consists of multi-turn dialogues simulated from interactions between 15 virtual users and an assistant over a 10-day period, covering at least two topics per day. The LoCoMo benchmark is specifically designed for assessing long-term conversational memory capabilities, consisting of ultra-long dialogues averaging 300 turns and about 9K tokens per conversation. Questions are categorized into four types: Single-hop, Multi-hop, Temporal, and Open-domain, to systematically evaluate the memory abilities of LLMs.",
+          "zh": "我们在 GVD（Zhong et al., 2024）和 LoCoMo 基准数据集（Maharana et al., 2024）上开展实验。GVD 数据集由多轮对话组成，这些对话模拟了 15 位虚拟用户与一名助手在 10 天内的交互，每天至少涉及两个主题。LoCoMo 基准专门用于评估长期对话记忆能力，由超长对话组成，平均每段对话约有 300 轮、约 9K 个 token。问题被划分为四种类型：单跳（Single-hop）、多跳（Multi-hop）、时间型（Temporal）和开放域（Open-domain），以系统评估 LLM 的记忆能力。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-004",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "Evaluation Metrics.",
+          "zh": "评估指标。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-005",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "For the GVD dataset, we use three evaluation metrics: Memory Retrieval Accuracy (Acc.), Response Correctness (Corr.), and Contextual Coherence (Cohe.). Memory Retrieval Accuracy is evaluated as a binary indicator (0 or 1), while Correctness and Coherence are assessed on a three-point scale (0, 0.5, or 1). All evaluations on the GVD dataset are automatically scored by the DeepSeek-R1 (DeepSeek-AI et al., 2025). On the LoCoMo benchmark, standard F1 and BLEU-1 (Papineni et al., 2002) are employed to evaluate the model’s performance.",
+          "zh": "对于 GVD 数据集，我们采用三个评估指标：记忆检索准确率（Memory Retrieval Accuracy，Acc.）、回答正确性（Response Correctness，Corr.）和上下文连贯性（Contextual Coherence，Cohe.）。记忆检索准确率采用二元指标（0 或 1）评估，而正确性和连贯性采用三档评分尺度（0、0.5 或 1）评估。GVD 数据集上的所有评估均由 DeepSeek-R1（DeepSeek-AI et al., 2025）自动评分。在 LoCoMo 基准上，采用标准 F1 和 BLEU-1（Papineni et al., 2002）评估模型表现。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-006",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "Compared Methods.",
+          "zh": "对比方法。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-007",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "We compare MemoryOS with representative memory methods, including:",
+          "zh": "我们将 MemoryOS 与具有代表性的记忆方法进行比较，包括：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-008",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "TiM (Think-in-Memory) (Liu et al., 2023):",
+          "zh": "TiM（Think-in-Memory，Liu et al., 2023）：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-009",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "This approach mimics human memory by storing reasoning outcomes instead of raw dialogues. It uses locality-sensitive hashing (LSH) to retrieve relevant context before generating responses and updates memory through post-hoc reflection. TiM manages memory via insertion, forgetting, and merging to reduce redundant reasoning and improve consistency.",
+          "zh": "该方法通过存储推理结果而非原始对话来模拟人类记忆。它使用局部敏感哈希（Locality-Sensitive Hashing，LSH）在生成回答前检索相关上下文，并通过事后反思更新记忆。TiM 通过插入、遗忘和合并来管理记忆，以减少冗余推理并提高一致性。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-010",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "MemoryBank (Zhong et al., 2024):",
+          "zh": "MemoryBank（Zhong et al., 2024）：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-011",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "This framework dynamically adjusts memory strength based on the Ebbinghaus Forgetting Curve, prioritizing important content over time. It further builds a user portrait through continuous interaction analysis to support personalized responses.",
+          "zh": "该框架基于艾宾浩斯遗忘曲线动态调整记忆强度，使重要内容能够随时间得到优先保留。此外，它通过持续分析交互构建用户画像，以支持个性化回答。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-012",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "MemGPT (Packer et al., 2023):",
+          "zh": "MemGPT（Packer et al., 2023）：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-013",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "This method introduces a dual-tier memory, featuring a main context for fast access and an external context for long-term storage. This design aims to enable scalable memory extension beyond the fixed context window of LLMs.",
+          "zh": "该方法引入双层记忆结构，其中主上下文用于快速访问，外部上下文用于长期存储。这一设计旨在使记忆容量能够扩展到 LLM 固定上下文窗口之外。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-014",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "A-Mem (Agentic Memory) (Xu et al., 2025):",
+          "zh": "A-Mem（Agentic Memory，Xu et al., 2025）：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-015",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "It dynamically generates structured notes and links them to form interconnected knowledge networks, enabling continuous memory evolution and adaptive management for LLMs.",
+          "zh": "该方法动态生成结构化笔记并为其建立链接，形成相互连接的知识网络，使 LLM 能够持续演化记忆并进行自适应管理。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-016",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "MemoryOS:",
+          "zh": "MemoryOS：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-017",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "It is a comprehensive memory management framework. Through coordinated collaboration with four core functional modules: memory Storage, Updating, Retrieval, and Generation. MemoryOS achieves dialogue coherence and user persona persistence in long interactions.",
+          "zh": "它是一种综合记忆管理框架。通过记忆存储、更新、检索和生成四个核心功能模块的协同合作，MemoryOS 实现了长时间交互中的对话连贯性和用户人格持续保持。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-018",
+          "kind": "heading",
+          "pdf_page": "5–6",
+          "en": "Implementation Details.",
+          "zh": "实现细节。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-019",
+          "kind": "paragraph",
+          "pdf_page": "5–6",
+          "en": "The experiments are conducted on hardware equipped with 8-H20 GPUs. The fixed length of the dialogue page queue in STM is 7. The maximum length of segments in MTM is set to 200. The maximum capacity for both the User KB and Agent Traits is set to 100 entries. The predefined Heat threshold τ, which controls the information from the MTM to the LPM, is set to 5. The values of α, β, and γ in Eq. 4 are equality set to 1. For memory retrieval, the number of retrieval top-m segments was set to 5, and the hyperparameter top-k for retrieved dialogue page was set to 5 and 10 on the GVD and LoCoMo datasets. The similarity value of θ in Eq. 2 is 0.6, and the time constant μ is 1e+7.",
+          "zh": "实验在配备 8 张 H20 GPU 的硬件上进行。STM 中对话页队列的固定长度设为 7。MTM 中记忆段的最大长度设为 200。User KB 和 Agent Traits 的最大容量均设为 100 个条目。控制信息从 MTM 转移到 LPM 的预设 Heat 阈值 τ 设为 5。公式（4）中的 α、β 和 γ 均设为 1。在记忆检索方面，检索的 top-m 个记忆段数量设为 5；在 GVD 和 LoCoMo 数据集上，检索对话页的超参数 top-k 分别设为 5 和 10。公式（2）中的相似度阈值 θ 设为 0.6，时间常数 μ 设为 1e+7。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-020",
+          "kind": "table",
+          "pdf_page": "6",
+          "en": "Table 1: Comparison results on the GVD dataset.",
+          "zh": "表 1：GVD 数据集上的对比结果。",
+          "review_status": "cross_checked",
+          "number": 1,
+          "title_en": "Table 1: Comparison results on the GVD dataset.",
+          "title_zh": "表 1：GVD 数据集上的对比结果。",
+          "headers_en": [
+            "Model",
+            "Method",
+            "Acc. ↑",
+            "Corr. ↑",
+            "Cohe. ↑"
+          ],
+          "headers_zh": [
+            "模型",
+            "方法",
+            "检索准确率 Acc. ↑",
+            "回答正确性 Corr. ↑",
+            "上下文连贯性 Cohe. ↑"
+          ],
+          "rows_en": [
+            [
+              "GPT-4o-mini",
+              "TiM",
+              "84.5",
+              "78.8",
+              "90.8"
+            ],
+            [
+              "GPT-4o-mini",
+              "MemoryBank",
+              "78.4",
+              "73.3",
+              "91.2"
+            ],
+            [
+              "GPT-4o-mini",
+              "MemGPT",
+              "87.9",
+              "83.2",
+              "89.6"
+            ],
+            [
+              "GPT-4o-mini",
+              "A-Mem",
+              "90.4",
+              "86.5",
+              "91.4"
+            ],
+            [
+              "GPT-4o-mini",
+              "Ours",
+              "93.3",
+              "91.2",
+              "92.3"
+            ],
+            [
+              "GPT-4o-mini",
+              "Improvement (%)",
+              "3.2% ↑",
+              "5.4% ↑",
+              "1.0% ↑"
+            ],
+            [
+              "Qwen2.5-7B",
+              "TiM",
+              "82.2",
+              "73.2",
+              "85.5"
+            ],
+            [
+              "Qwen2.5-7B",
+              "MemoryBank",
+              "76.3",
+              "70.3",
+              "82.7"
+            ],
+            [
+              "Qwen2.5-7B",
+              "MemGPT",
+              "85.1",
+              "80.2",
+              "86.9"
+            ],
+            [
+              "Qwen2.5-7B",
+              "A-Mem",
+              "87.2",
+              "79.5",
+              "87.8"
+            ],
+            [
+              "Qwen2.5-7B",
+              "Ours",
+              "91.8",
+              "82.3",
+              "90.5"
+            ],
+            [
+              "Qwen2.5-7B",
+              "Improvement (%)",
+              "5.3% ↑",
+              "3.5% ↑",
+              "3.1% ↑"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "GPT-4o-mini",
+              "TiM",
+              "84.5",
+              "78.8",
+              "90.8"
+            ],
+            [
+              "GPT-4o-mini",
+              "MemoryBank",
+              "78.4",
+              "73.3",
+              "91.2"
+            ],
+            [
+              "GPT-4o-mini",
+              "MemGPT",
+              "87.9",
+              "83.2",
+              "89.6"
+            ],
+            [
+              "GPT-4o-mini",
+              "A-Mem",
+              "90.4",
+              "86.5",
+              "91.4"
+            ],
+            [
+              "GPT-4o-mini",
+              "本文方法",
+              "93.3",
+              "91.2",
+              "92.3"
+            ],
+            [
+              "GPT-4o-mini",
+              "提升幅度",
+              "3.2% ↑",
+              "5.4% ↑",
+              "1.0% ↑"
+            ],
+            [
+              "Qwen2.5-7B",
+              "TiM",
+              "82.2",
+              "73.2",
+              "85.5"
+            ],
+            [
+              "Qwen2.5-7B",
+              "MemoryBank",
+              "76.3",
+              "70.3",
+              "82.7"
+            ],
+            [
+              "Qwen2.5-7B",
+              "MemGPT",
+              "85.1",
+              "80.2",
+              "86.9"
+            ],
+            [
+              "Qwen2.5-7B",
+              "A-Mem",
+              "87.2",
+              "79.5",
+              "87.8"
+            ],
+            [
+              "Qwen2.5-7B",
+              "本文方法",
+              "91.8",
+              "82.3",
+              "90.5"
+            ],
+            [
+              "Qwen2.5-7B",
+              "提升幅度",
+              "5.3% ↑",
+              "3.5% ↑",
+              "3.1% ↑"
+            ]
+          ]
+        },
+        {
+          "id": "exp-021",
+          "kind": "heading",
+          "pdf_page": "6",
+          "en": "4.2 Main Results",
+          "zh": "4.2 主要结果",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-022",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "The experimental results in GVD and LoCoMo benchmark datasets are shown in Table 1 and Table 2. We have the following observations:",
+          "zh": "GVD 和 LoCoMo 基准数据集上的实验结果如表 1 和表 2 所示。我们得到以下观察：",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-023",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "(1) Among all memory methods, MemoryBank performs the worst. This indicates that simply applying memory decay mechanisms is insufficient for managing conversational memory effectively. TiM outperforms MemoryBank by mitigating repetitive reasoning by saving “thoughts” rather than raw turns, but its single-stage hash retrieval cannot preserve cross-topic dependencies.",
+          "zh": "（1）在所有记忆方法中，MemoryBank 的表现最差。这表明，仅仅应用记忆衰减机制不足以有效管理对话记忆。TiM 通过保存“思考结果”而非原始对话轮次来减少重复推理，因此优于 MemoryBank；但其单阶段哈希检索无法保留跨主题依赖关系。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-024",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "(2) A-Mem and MemGPT demonstrate relatively strong performance in long-form dialogue, but both of them lack systematic memory management mechanisms, giving rise to certain issues. For instance, MemGPT extends context via OS-style paging, yet its flat FIFO queue causes topic mixing as dialogue length grows; A-Mem organizes memories into a graph that enriches semantics, but the heavy, multi-step link generation inflates latency and error accumulation. By contrast, our Memory OS fuses a hierarchical STM/MTM/LPM architecture via segmented paging with heat-based eviction and a persona module, thereby ensuring that topic-aligned content remains accessible while maintaining consistency with users’ specific preferences.",
+          "zh": "（2）A-Mem 和 MemGPT 在长篇对话中表现相对较强，但二者都缺乏系统化的记忆管理机制，因此存在一些问题。例如，MemGPT 通过操作系统式分页扩展上下文，但其扁平 FIFO 队列会随着对话长度增长而导致主题混杂；A-Mem 将记忆组织成图结构以丰富语义，但多步骤链接生成的开销较大，会增加延迟并累积错误。相比之下，我们的 MemoryOS 将层级化 STM/MTM/LPM 架构、基于热度的驱逐机制以及人格模块结合起来，并通过分段分页组织记忆，从而确保主题一致的内容始终可访问，同时维持与用户特定偏好的一致性。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-025",
+          "kind": "paragraph",
+          "pdf_page": "6–7",
+          "en": "(3) Our proposed MemoryOS achieves superior performance across all benchmark datasets due to its hierarchical storage design, semantic retrieval capabilities, and persona-driven dynamic updating, which ensure coherent and accurate memory management. Notably, the model’s advantages are particularly pronounced in more challenging memory management tasks. For example, on the LoCoMo benchmark with GPT-4o-mini, it achieves average improvements of 49.11% on F1 score and 46.18% on BLEU-1, while on the easier GVD dataset, in which all methods achieve higher baseline accuracy, our MemoryOS still surpasses the SOTA baseline A-Mem by 3.2% in accuracy, showing robust handling of complex long-context tasks requiring semantic consistency.",
+          "zh": "（3）得益于层级化存储设计、语义检索能力以及由人格信息驱动的动态更新机制，我们提出的 MemoryOS 在所有基准数据集上均取得了更优表现，从而实现连贯、准确的记忆管理。值得注意的是，该模型在更具挑战性的记忆管理任务中优势尤为明显。例如，在 LoCoMo 基准上使用 GPT-4o-mini 时，其 F1 分数平均提升 49.11%，BLEU-1 平均提升 46.18%；而在相对容易、所有方法基线准确率都较高的 GVD 数据集上，MemoryOS 仍比当前最优基线 A-Mem 的准确率高 3.2%，表明其能够稳健处理需要语义一致性的复杂长上下文任务。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-026",
+          "kind": "table",
+          "pdf_page": "7",
+          "en": "Table 2: LoCoMo dataset comparison with per-category scores and average ranks. A-Mem refers to the results reported in the original paper. A-Mem* represents our implementation results under the same experimental environment as our model.",
+          "zh": "表 2：LoCoMo 数据集上按类别划分的对比得分和平均排名。A-Mem 指原论文报告的结果；A-Mem* 指我们在与本文方法相同的实验环境下得到的实现结果。",
+          "review_status": "cross_checked",
+          "number": 2,
+          "title_en": "Table 2: LoCoMo dataset comparison with per-category scores and average ranks.",
+          "title_zh": "表 2：LoCoMo 数据集上按类别划分的对比得分和平均排名。A-Mem 为原论文结果；A-Mem* 为相同实验环境下的复现结果。",
+          "headers_en": [
+            "Model",
+            "Method",
+            "Single Hop F1 ↑",
+            "Single Hop BLEU-1 ↑",
+            "Multi Hop F1 ↑",
+            "Multi Hop BLEU-1 ↑",
+            "Temporal F1 ↑",
+            "Temporal BLEU-1 ↑",
+            "Open Domain F1 ↑",
+            "Open Domain BLEU-1 ↑",
+            "Avg. Rank (F1) ↓",
+            "Avg. Rank (BLEU-1) ↓"
+          ],
+          "headers_zh": [
+            "模型",
+            "方法",
+            "单跳 F1 ↑",
+            "单跳 BLEU-1 ↑",
+            "多跳 F1 ↑",
+            "多跳 BLEU-1 ↑",
+            "时间型 F1 ↑",
+            "时间型 BLEU-1 ↑",
+            "开放域 F1 ↑",
+            "开放域 BLEU-1 ↑",
+            "平均排名（F1）↓",
+            "平均排名（BLEU-1）↓"
+          ],
+          "rows_en": [
+            [
+              "GPT-4o-mini",
+              "TiM",
+              "16.25",
+              "13.12",
+              "18.43",
+              "17.35",
+              "8.35",
+              "7.32",
+              "23.74",
+              "22.05",
+              "3.8",
+              "4.0"
+            ],
+            [
+              "GPT-4o-mini",
+              "MemoryBank",
+              "5.00",
+              "4.77",
+              "9.68",
+              "6.99",
+              "5.56",
+              "5.94",
+              "6.61",
+              "5.16",
+              "5.0",
+              "5.0"
+            ],
+            [
+              "GPT-4o-mini",
+              "MemGPT",
+              "26.65",
+              "17.72",
+              "25.52",
+              "19.44",
+              "9.15",
+              "7.44",
+              "41.04",
+              "34.34",
+              "2.2",
+              "2.5"
+            ],
+            [
+              "GPT-4o-mini",
+              "A-Mem",
+              "27.02",
+              "20.09",
+              "45.85",
+              "36.67",
+              "12.14",
+              "12.00",
+              "44.65",
+              "37.06",
+              "–",
+              "–"
+            ],
+            [
+              "GPT-4o-mini",
+              "A-Mem*",
+              "22.61",
+              "15.25",
+              "33.23",
+              "29.11",
+              "8.04",
+              "7.81",
+              "34.13",
+              "27.73",
+              "3.0",
+              "2.5"
+            ],
+            [
+              "GPT-4o-mini",
+              "Ours",
+              "35.27",
+              "25.22",
+              "41.15",
+              "30.76",
+              "20.02",
+              "16.52",
+              "48.62",
+              "42.99",
+              "1.0",
+              "1.0"
+            ],
+            [
+              "GPT-4o-mini",
+              "Improvement (%)",
+              "32.35% ↑",
+              "42.33% ↑",
+              "23.83% ↑",
+              "5.67% ↑",
+              "118.80% ↑",
+              "111.52% ↑",
+              "18.47% ↑",
+              "25.19% ↑",
+              "–",
+              "–"
+            ],
+            [
+              "Qwen2.5-3B",
+              "TiM",
+              "4.37",
+              "5.01",
+              "2.54",
+              "3.21",
+              "6.20",
+              "5.37",
+              "6.35",
+              "7.34",
+              "4.3",
+              "3.5"
+            ],
+            [
+              "Qwen2.5-3B",
+              "MemoryBank",
+              "3.60",
+              "3.39",
+              "1.72",
+              "1.97",
+              "6.63",
+              "6.58",
+              "4.11",
+              "3.32",
+              "4.8",
+              "4.8"
+            ],
+            [
+              "Qwen2.5-3B",
+              "MemGPT",
+              "5.07",
+              "4.31",
+              "2.94",
+              "2.95",
+              "7.04",
+              "7.10",
+              "7.26",
+              "5.52",
+              "2.8",
+              "3.8"
+            ],
+            [
+              "Qwen2.5-3B",
+              "A-Mem",
+              "12.57",
+              "9.01",
+              "27.59",
+              "25.07",
+              "7.12",
+              "7.28",
+              "17.23",
+              "13.12",
+              "–",
+              "–"
+            ],
+            [
+              "Qwen2.5-3B",
+              "A-Mem*",
+              "10.31",
+              "8.76",
+              "16.31",
+              "11.07",
+              "6.94",
+              "7.31",
+              "12.34",
+              "10.62",
+              "2.3",
+              "2.0"
+            ],
+            [
+              "Qwen2.5-3B",
+              "Ours",
+              "23.26",
+              "15.39",
+              "21.44",
+              "14.95",
+              "10.18",
+              "8.18",
+              "26.23",
+              "22.39",
+              "1.0",
+              "1.0"
+            ],
+            [
+              "Qwen2.5-3B",
+              "Improvement (%)",
+              "125.61% ↑",
+              "75.68% ↑",
+              "31.45% ↑",
+              "35.05% ↑",
+              "46.69% ↑",
+              "11.90% ↑",
+              "112.56% ↑",
+              "110.83% ↑",
+              "–",
+              "–"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "GPT-4o-mini",
+              "TiM",
+              "16.25",
+              "13.12",
+              "18.43",
+              "17.35",
+              "8.35",
+              "7.32",
+              "23.74",
+              "22.05",
+              "3.8",
+              "4.0"
+            ],
+            [
+              "GPT-4o-mini",
+              "MemoryBank",
+              "5.00",
+              "4.77",
+              "9.68",
+              "6.99",
+              "5.56",
+              "5.94",
+              "6.61",
+              "5.16",
+              "5.0",
+              "5.0"
+            ],
+            [
+              "GPT-4o-mini",
+              "MemGPT",
+              "26.65",
+              "17.72",
+              "25.52",
+              "19.44",
+              "9.15",
+              "7.44",
+              "41.04",
+              "34.34",
+              "2.2",
+              "2.5"
+            ],
+            [
+              "GPT-4o-mini",
+              "A-Mem",
+              "27.02",
+              "20.09",
+              "45.85",
+              "36.67",
+              "12.14",
+              "12.00",
+              "44.65",
+              "37.06",
+              "–",
+              "–"
+            ],
+            [
+              "GPT-4o-mini",
+              "A-Mem*",
+              "22.61",
+              "15.25",
+              "33.23",
+              "29.11",
+              "8.04",
+              "7.81",
+              "34.13",
+              "27.73",
+              "3.0",
+              "2.5"
+            ],
+            [
+              "GPT-4o-mini",
+              "本文方法",
+              "35.27",
+              "25.22",
+              "41.15",
+              "30.76",
+              "20.02",
+              "16.52",
+              "48.62",
+              "42.99",
+              "1.0",
+              "1.0"
+            ],
+            [
+              "GPT-4o-mini",
+              "提升幅度",
+              "32.35% ↑",
+              "42.33% ↑",
+              "23.83% ↑",
+              "5.67% ↑",
+              "118.80% ↑",
+              "111.52% ↑",
+              "18.47% ↑",
+              "25.19% ↑",
+              "–",
+              "–"
+            ],
+            [
+              "Qwen2.5-3B",
+              "TiM",
+              "4.37",
+              "5.01",
+              "2.54",
+              "3.21",
+              "6.20",
+              "5.37",
+              "6.35",
+              "7.34",
+              "4.3",
+              "3.5"
+            ],
+            [
+              "Qwen2.5-3B",
+              "MemoryBank",
+              "3.60",
+              "3.39",
+              "1.72",
+              "1.97",
+              "6.63",
+              "6.58",
+              "4.11",
+              "3.32",
+              "4.8",
+              "4.8"
+            ],
+            [
+              "Qwen2.5-3B",
+              "MemGPT",
+              "5.07",
+              "4.31",
+              "2.94",
+              "2.95",
+              "7.04",
+              "7.10",
+              "7.26",
+              "5.52",
+              "2.8",
+              "3.8"
+            ],
+            [
+              "Qwen2.5-3B",
+              "A-Mem",
+              "12.57",
+              "9.01",
+              "27.59",
+              "25.07",
+              "7.12",
+              "7.28",
+              "17.23",
+              "13.12",
+              "–",
+              "–"
+            ],
+            [
+              "Qwen2.5-3B",
+              "A-Mem*",
+              "10.31",
+              "8.76",
+              "16.31",
+              "11.07",
+              "6.94",
+              "7.31",
+              "12.34",
+              "10.62",
+              "2.3",
+              "2.0"
+            ],
+            [
+              "Qwen2.5-3B",
+              "本文方法",
+              "23.26",
+              "15.39",
+              "21.44",
+              "14.95",
+              "10.18",
+              "8.18",
+              "26.23",
+              "22.39",
+              "1.0",
+              "1.0"
+            ],
+            [
+              "Qwen2.5-3B",
+              "提升幅度",
+              "125.61% ↑",
+              "75.68% ↑",
+              "31.45% ↑",
+              "35.05% ↑",
+              "46.69% ↑",
+              "11.90% ↑",
+              "112.56% ↑",
+              "110.83% ↑",
+              "–",
+              "–"
+            ]
+          ]
+        },
+        {
+          "id": "exp-027",
+          "kind": "table",
+          "pdf_page": "7",
+          "en": "Table 3: Efficiency analysis on LoCoMo benchmark (quantified by LLM call and recalled tokens counts).",
+          "zh": "表 3：LoCoMo 基准上的效率分析（以 LLM 调用次数和召回 token 数量衡量）。",
+          "review_status": "cross_checked",
+          "number": 3,
+          "title_en": "Table 3: Efficiency analysis on LoCoMo benchmark (quantified by LLM call and recalled tokens counts).",
+          "title_zh": "表 3：LoCoMo 基准上的效率分析（以 LLM 调用次数和召回 token 数量衡量）。",
+          "headers_en": [
+            "Method",
+            "Tokens",
+            "Avg. Calls",
+            "Avg. F1"
+          ],
+          "headers_zh": [
+            "方法",
+            "Token 数量",
+            "平均调用次数",
+            "平均 F1"
+          ],
+          "rows_en": [
+            [
+              "MemoryBank",
+              "432",
+              "3.0",
+              "6.84"
+            ],
+            [
+              "TiM",
+              "1,274",
+              "2.6",
+              "18.01"
+            ],
+            [
+              "MemGPT",
+              "16,977",
+              "4.3",
+              "29.13"
+            ],
+            [
+              "A-Mem*",
+              "2,712",
+              "13.0",
+              "26.55"
+            ],
+            [
+              "Ours",
+              "3,874",
+              "4.9",
+              "36.23"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "MemoryBank",
+              "432",
+              "3.0",
+              "6.84"
+            ],
+            [
+              "TiM",
+              "1,274",
+              "2.6",
+              "18.01"
+            ],
+            [
+              "MemGPT",
+              "16,977",
+              "4.3",
+              "29.13"
+            ],
+            [
+              "A-Mem*",
+              "2,712",
+              "13.0",
+              "26.55"
+            ],
+            [
+              "本文方法",
+              "3,874",
+              "4.9",
+              "36.23"
+            ]
+          ]
+        },
+        {
+          "id": "fig-002",
+          "kind": "figure",
+          "pdf_page": "7",
+          "en": "Figure 2: The ablation study on the GVD and LoCoMo benchmark datasets.",
+          "zh": "图 2：GVD 和 LoCoMo 基准数据集上的消融实验。",
+          "review_status": "cross_checked",
+          "number": 2,
+          "src": "../assets/figures/figure-02-p7.png",
+          "caption_en": "The ablation study on the GVD and LoCoMo benchmark datasets.",
+          "caption_zh": "GVD 和 LoCoMo 基准数据集上的消融实验。"
+        },
+        {
+          "id": "fig-003",
+          "kind": "figure",
+          "pdf_page": "7",
+          "en": "Figure 3: Impact of hyperparameter k (retrieved pages in MTM) on LoCoMo benchmark.",
+          "zh": "图 3：超参数 k（MTM 中检索的页面数量）对 LoCoMo 基准表现的影响。",
+          "review_status": "cross_checked",
+          "number": 3,
+          "src": "../assets/figures/figure-03-p7.png",
+          "caption_en": "Impact of hyperparameter k (retrieved pages in MTM) on LoCoMo benchmark.",
+          "caption_zh": "超参数 k（MTM 中检索的页面数量）对 LoCoMo 基准表现的影响。"
+        },
+        {
+          "id": "exp-028",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "(4) To evaluate model efficiency, we employed two metrics: tokens consumed (in memory retrieval) and average LLM calls in each response. As shown in Table 3, our method outperforms the Top-2 baselines (i.e., MemGPT and A-Mem) in both aspects, requiring significantly fewer LLM calls than A-Mem* (4.9 vs. 13) and much lower token consumption than MemGPT (3,874 vs. 16,977).",
+          "zh": "（4）为了评估模型效率，我们采用两个指标：消耗的 token 数量（记忆检索过程中）以及每次回答的平均 LLM 调用次数。如表 3 所示，我们的方法在这两个方面均优于排名前二的基线方法（即 MemGPT 和 A-Mem）：与 A-Mem* 相比，LLM 调用次数显著更少（4.9 对 13）；与 MemGPT 相比，token 消耗量则大幅降低（3,874 对 16,977）。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-029",
+          "kind": "heading",
+          "pdf_page": "7",
+          "en": "4.3 Ablation Study",
+          "zh": "4.3 消融实验",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-030",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "To assess the contribution of each core module in our framework, we perform an ablation study by individually removing three key components: the Mid-Term Memory (-MTM), the Long-term Persona Module (-LPM), and the Diague page Chain (-Chain) and the entire memory system (-MemoryOS). The results are presented in Figure 2. We can see that the memory system plays a pivotal role in the quality of responses during long dialogues. Without MemoryOS, the model’s performance drastically reduces. In MemoryOS, the Mid-Term Memory (MTM) has the most significant impact, followed by the Long-Term Memory (LPM), while the Chain has the least impact.",
+          "zh": "为了评估框架中各核心模块的贡献，我们开展了消融实验，分别移除三个关键组件：中期记忆（-MTM）、长期人格模块（-LPM）、对话页链（-Chain；原文此处拼写为“Diague page Chain”），以及整个记忆系统（-MemoryOS）。实验结果如图 2 所示。可以看出，记忆系统对长对话中的回答质量起着关键作用；移除 MemoryOS 后，模型性能会大幅下降。在 MemoryOS 中，中期记忆（MTM）的影响最大，其次是长期记忆（LPM），对话链的影响最小。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-031",
+          "kind": "heading",
+          "pdf_page": "7",
+          "en": "4.4 Hyperparameter Analysis",
+          "zh": "4.4 超参数分析",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-032",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "We analyze the impact of top-k retrieved dialogue pages from Mid-Term Memory (MTM) on model performance. As shown in Fig. 3, by setting the hyperparameter k with different values k = {5, 10, 20, 30, 40} on the LoCoMo benchmark, we can see that the model’s performance improves as k increases, but the improvements diminish when exceeding a threshold. Retrieving more pages can enhance model performance, but excessive content may introduce noise, adversely affecting performance. We set k = 10 to achieve a relatively favorable performance while minimizing computational overhead.",
+          "zh": "我们分析了从中期记忆（MTM）中检索的对话页数量 top-k 对模型性能的影响。如图 3 所示，在 LoCoMo 基准上将超参数 k 分别设为 5、10、20、30 和 40，可以看到模型性能会随着 k 增大而提升，但超过某个阈值后，提升幅度会逐渐减小。检索更多页面有助于提升模型性能，但过多内容也可能引入噪声，从而对性能产生不利影响。我们将 k 设为 10，以在计算开销较低的情况下取得相对有利的性能。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-033",
+          "kind": "heading",
+          "pdf_page": "8",
+          "en": "4.5 Case Study",
+          "zh": "4.5 案例研究",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "exp-034",
+          "kind": "paragraph",
+          "pdf_page": "8",
+          "en": "To visually demonstrate the role of our memory system, specifically how user long-term memory maintenance enhances conversational consistency, we present case studies in Fig. 4. Based on the conversation history, we show the responses of default LLMs and our LLMs with MemoryOS. We can see that MemoryOS exhibits excellent capabilities in recalling users’ long-term conversations and preferences. For example, MemoryOS recalls details like “seeing the scenery, running, and spotting squirrels in the wetland park” from the initially mentioned a few weeks ago, “I went to the wetland park ...”. These details are retrieved through the interplay and mutual support of mid-term memory’s segment-page storage and the dialogue page chain. In addition, since the system integrates a personalization module, it can remember the user’s goal of “wanting to get fit” and later proactively reminds the user when they express a desire to eat a burger: “Don’t forget you want to get slimmer”. This highlights the crucial role of the memory module in enhancing dialogue coherence and user experience.",
+          "zh": "为了直观展示记忆系统的作用，尤其是长期维护用户记忆如何增强对话一致性，我们在图 4 中给出了案例研究。基于对话历史，我们展示了默认 LLM 与结合 MemoryOS 的 LLM 所生成的回答。可以看到，MemoryOS 能够较好地回忆用户长期对话中的内容和偏好。例如，MemoryOS 能够回忆起用户几周前最初提到的“我上周去了湿地公园……”中的细节，包括“看到了美丽的风景、去跑步、在湿地公园里看到了松鼠”。这些细节通过中期记忆的分段分页存储与对话页链之间的协同和相互支持被检索出来。此外，由于系统集成了个性化模块，它能够记住用户“希望健身、保持体形”的目标，并在用户后来表示想吃汉堡时主动提醒：“别忘了你想变得更苗条。”这凸显了记忆模块在增强对话连贯性和用户体验方面的重要作用。",
+          "review_status": "cross_checked"
+        },
+        {
+          "id": "fig-004",
+          "kind": "figure",
+          "pdf_page": "8",
+          "en": "Figure 4: Case study demonstrating the positive impact of introducing our memory management system. Left: default LLMs; Right: with MemoryOS.",
+          "zh": "图 4：展示引入记忆管理系统所带来的积极影响的案例研究。左侧：默认 LLM；右侧：结合 MemoryOS 的 LLM。",
+          "review_status": "cross_checked",
+          "number": 4,
+          "src": "../assets/figures/figure-04-p8.png",
+          "caption_en": "Case study demonstrating the positive impact of introducing our memory management system. Left: default LLMs; Right: with MemoryOS.",
+          "caption_zh": "展示引入记忆管理系统所带来的积极影响的案例研究。左侧：默认 LLM；右侧：结合 MemoryOS 的 LLM。"
+        }
+      ]
+    }
+  ]
+}

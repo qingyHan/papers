@@ -1,0 +1,489 @@
+[
+  {
+    "id": "sec2-heading-001",
+    "kind": "heading",
+    "section_id": "architecture",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "2 The SimpleMem Architecture"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "2 SimpleMem 架构"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec2-p-001",
+    "kind": "paragraph",
+    "section_id": "architecture",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "In this section, we present SimpleMem, which operates through a three-stage pipeline (see Figure 2 for the detailed architecture). Specifically, we first describe the Semantic Structured Compression, which utilizes implicit semantic gating to filter redundant interaction content and reformulate raw dialogue streams into compact memory units. Next, we describe Online Semantic Synthesis, an on-the-fly mechanism that instantly synthesizes related memory units into higher-level abstract representations, ensuring a compact and noise-free memory topology. Finally, we present Intent-Aware Retrieval Planning, which infers latent search intent to dynamically adjust retrieval scope, constructing precise and token-efficient contexts for downstream reasoning."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "本节介绍 SimpleMem。它采用三阶段流水线运行（详细架构见图 2）。首先，我们介绍语义结构化压缩：该机制利用隐式语义门控过滤冗余交互内容，并将原始对话流重新组织为紧凑的记忆单元。接着，我们介绍在线语义综合：这是一种即时机制，能够将相关记忆单元迅速综合为更高层次的抽象表示，从而维持紧凑、低噪声的记忆拓扑。最后，我们介绍意图感知检索规划：该机制推断潜在搜索意图，动态调整检索范围，为下游推理构建精确且节省 token 的上下文。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "figure-002",
+    "kind": "figure",
+    "section_id": "architecture",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "Figure 2. The SimpleMem Architecture. SimpleMem follows a three-stage pipeline: (1) Semantic Structured Compression filters low-utility dialogue and converts informative windows into compact, context-independent memory units. (2) Online Semantic Synthesis consolidates related fragments during writing, maintaining a compact and coherent memory topology. (3) Intent-Aware Retrieval Planning infers search intent to adapt retrieval scope and query forms, enabling parallel multi-view retrieval and token-efficient context construction."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "图 2. SimpleMem 架构。SimpleMem 遵循三阶段流水线：（1）语义结构化压缩过滤低效用对话，并将包含信息的窗口转换为紧凑、独立于上下文的记忆单元。（2）在线语义综合在写入过程中整合相关片段，维持紧凑且连贯的记忆拓扑。（3）意图感知检索规划推断搜索意图，以调整检索范围和查询形式，从而实现并行多视图检索和高 token 效率的上下文构建。"
+    },
+    "review_status": "cross_checked",
+    "asset_url": "../assets/figures/figure-02-p3.png"
+  },
+  {
+    "id": "sec21-heading-001",
+    "kind": "heading",
+    "section_id": "semantic-compression",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "2.1 Semantic Structured Compression"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "2.1 语义结构化压缩"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec21-p-001",
+    "kind": "paragraph",
+    "section_id": "semantic-compression",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "A primary bottleneck in long-term interaction is context inflation, the accumulation of raw, low-entropy dialogue. For example, a large portion of interaction segments in the real-world consists of phatic chit-chat or redundant confirmations, which contribute little to downstream reasoning but consume substantial context capacity. To address this, we introduce a mechanism to actively filter and restructure information at the source."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "长期交互中的一个主要瓶颈是上下文膨胀，即原始、低熵对话不断累积。例如，现实世界中的大量交互片段由寒暄闲聊或冗余确认组成，它们对下游推理贡献很小，却消耗大量上下文容量。为解决这一问题，我们引入一种机制，在信息源头主动过滤并重构信息。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec21-p-002",
+    "kind": "paragraph",
+    "section_id": "semantic-compression",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "Specifically, first, incoming dialogue is segmented into overlapping sliding windows \\(W\\) of fixed length, where each window represents a short contiguous span of recent interaction. These windows serve as the basic units for processing."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "具体而言，首先将输入对话切分为长度固定、彼此重叠的滑动窗口 \\(W\\)，每个窗口代表近期交互中的一个短连续片段。这些窗口作为处理的基本单元。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec21-p-003",
+    "kind": "paragraph",
+    "section_id": "semantic-compression",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "Unlike traditional approaches that rely on rigid heuristic filters or separate classification models, we employ an implicit semantic density gating mechanism integrated directly into the generation process. We model the information assessment as an instruction-following task performed by the foundation model itself. The system leverages the attention mechanism of the LLM \\(f\\) to identify high-entropy spans within the window \\(W\\) relative to the immediate history \\(H\\)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "不同于依赖僵化启发式过滤器或独立分类模型的传统方法，我们采用一种直接集成在生成过程中的隐式语义密度门控机制。我们将信息评估建模为由基础模型自身执行的指令遵循任务。系统利用 LLM \\(f\\) 的注意力机制，识别窗口 \\(W\\) 中相对于即时历史 \\(H\\) 具有高熵的片段。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec21-eq-001",
+    "kind": "equation",
+    "section_id": "semantic-compression",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "(1) \\(\\Phi_{\\text{gate}}(W)\\to\\{m_k\\}\\quad\\text{s.t.}\\quad |\\{m_k\\}|\\geq 0\\)"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "（1）\\(\\Phi_{\\text{gate}}(W)\\to\\{m_k\\}\\quad\\text{s.t.}\\quad |\\{m_k\\}|\\geq 0\\)。"
+    },
+    "review_status": "cross_checked",
+    "math_latex": "\\Phi_{\\text{gate}}(W)\\to\\{m_k\\}\\quad\\text{s.t.}\\quad |\\{m_k\\}|\\geq 0\\tag{1}"
+  },
+  {
+    "id": "sec21-p-004",
+    "kind": "paragraph",
+    "section_id": "semantic-compression",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "Here, the generation of an empty set (∅) inherently signifies a low-density window (e.g., pure phatic chitchat), effectively discarding it without explicit threshold tuning. This instruction-driven gating allows the system to capture subtle semantic nuances while naturally filtering redundancy through the model’s semantic compression objectives."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "在这里，生成空集合（∅）本身就意味着该窗口的信息密度较低（例如纯粹的寒暄闲聊），系统因此能够在不显式调节阈值的情况下将其丢弃。这种由指令驱动的门控使系统能够捕捉细微的语义差异，同时通过模型的语义压缩目标自然过滤冗余。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec21-p-005",
+    "kind": "paragraph",
+    "section_id": "semantic-compression",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "For windows containing valid semantic content, the system performs a unified De-linearization Transformation \\(\\mathcal{F}_{\\theta}\\). Instead of sequential independent modules, we optimize the extraction, coreference resolution, and temporal anchoring as a joint generation task. The transformation projects the raw dialogue window \\(W\\) directly into a set of context-independent memory units \\(\\{m_k\\}\\):"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "对于包含有效语义内容的窗口，系统执行统一的去线性化变换（De-linearization Transformation）\\(\\mathcal{F}_{\\theta}\\)。我们不采用依次运行的独立模块，而是将信息抽取、共指消解和时间锚定优化为一个联合生成任务。该变换将原始对话窗口 \\(W\\) 直接映射为一组独立于上下文的记忆单元 \\(\\{m_k\\}\\)："
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec21-eq-002",
+    "kind": "equation",
+    "section_id": "semantic-compression",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "(2) \\(\\{m_k\\}=\\mathcal{F}_{\\theta}(W;H)\\approx(g_{\\text{time}}\\circ g_{\\text{coref}}\\circ g_{\\text{ext}})(W)\\)"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "（2）\\(\\{m_k\\}=\\mathcal{F}_{\\theta}(W;H)\\approx(g_{\\text{time}}\\circ g_{\\text{coref}}\\circ g_{\\text{ext}})(W)\\)。"
+    },
+    "review_status": "cross_checked",
+    "math_latex": "\\{m_k\\}=\\mathcal{F}_{\\theta}(W;H)\\approx(g_{\\text{time}}\\circ g_{\\text{coref}}\\circ g_{\\text{ext}})(W)\\tag{2}"
+  },
+  {
+    "id": "sec21-p-006",
+    "kind": "paragraph",
+    "section_id": "semantic-compression",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "In this unified pass, the model follows strict instructional constraints to: (1) resolve ambiguous pronouns to specific entity names (\\(g_{\\text{coref}}\\)), (2) convert relative temporal expressions into absolute ISO-8601 timestamps (\\(g_{\\text{time}}\\)), and (3) atomize complex dialogue flows into self-contained factual statements. By aggregating all resulting units \\(m_k\\) across sliding windows, we obtain the complete memory set \\(\\mathcal{M}\\)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "在这一统一处理过程中，模型遵循严格的指令约束，完成以下任务：（1）将有歧义的代词解析为具体实体名称（\\(g_{\\text{coref}}\\)）；（2）将相对时间表达转换为绝对 ISO-8601 时间戳（\\(g_{\\text{time}}\\)）；（3）将复杂对话流原子化为自包含的事实陈述。将所有滑动窗口产生的记忆单元 \\(m_k\\) 汇总后，即可得到完整记忆集合 \\(\\mathcal{M}\\)。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec21-p-007",
+    "kind": "paragraph",
+    "section_id": "semantic-compression",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "Following compression, the system organizes the memory units to support storage and retrieval. This stage consists of two synergistic processes: (i) structured multi-view indexing for precise access, and (ii) online semantic synthesis for minimizing redundancy at the point of creation."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "完成压缩后，系统会组织这些记忆单元，以支持存储和检索。该阶段包含两个相互协同的过程：（i）通过结构化多视图索引实现精确访问；（ii）通过在线语义综合，在记忆创建时尽可能减少冗余。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec21-p-008",
+    "kind": "paragraph",
+    "section_id": "semantic-compression",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "To support flexible and high-fidelity retrieval, each memory unit is indexed through three complementary representations. First, at the Semantic Layer, we map the entry to a dense vector space \\(s_k\\) using embedding models, capturing abstract meaning to enable fuzzy matching (e.g., retrieving “latte” when querying “hot drink”). Second, the Lexical Layer utilizes an inverted index-based sparse representation. This acts as a high-dimensional sparse vector \\(l_k\\) focusing on exact keyword matches and rare proper nouns, ensuring that specific entities are not diluted in dense vector space. Third, the Symbolic Layer extracts structured metadata, such as timestamps and entity types, to enable deterministic filtering logic. Formally, for a given memory unit \\(m_k\\), these projections form the comprehensive indexing \\(\\mathcal{I}\\):"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "为支持灵活且高保真的检索，每个记忆单元通过三种互补表示建立索引。首先，在语义层（Semantic Layer），我们使用嵌入模型将条目映射到稠密向量空间 \\(s_k\\)，捕捉抽象语义以支持模糊匹配（例如，查询“热饮”时检索到“拿铁”）。其次，词法层（Lexical Layer）使用基于倒排索引的稀疏表示。它构成高维稀疏向量 \\(l_k\\)，专注于精确关键词匹配和罕见专有名词，确保具体实体不会在稠密向量空间中被稀释。第三，符号层（Symbolic Layer）提取时间戳、实体类型等结构化元数据，以支持确定性过滤逻辑。形式化地，对于给定记忆单元 \\(m_k\\)，这些投影共同构成完整索引 \\(\\mathcal{I}\\)："
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec21-eq-003",
+    "kind": "equation",
+    "section_id": "semantic-compression",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "(3) \\(\\mathcal{I}(m_{t,k})=\\begin{cases}s_k=E_{\\text{dense}}(m_k)&\\text{(Semantic Layer)}\\\\l_k=E_{\\text{sparse}}(m_k)&\\text{(Lexical Layer)}\\\\r_k=E_{\\text{sym}}(m_k)&\\text{(Symbolic Layer)}\\end{cases}\\)"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "（3）\\(\\mathcal{I}(m_{t,k})=\\begin{cases}s_k=E_{\\text{dense}}(m_k)&\\text{（语义层）}\\\\l_k=E_{\\text{sparse}}(m_k)&\\text{（词法层）}\\\\r_k=E_{\\text{sym}}(m_k)&\\text{（符号层）}\\end{cases}\\)。"
+    },
+    "review_status": "cross_checked",
+    "math_latex": "\\mathcal{I}(m_{t,k})=\\begin{cases}s_k=E_{\\text{dense}}(m_k)&\\text{(Semantic Layer)}\\\\l_k=E_{\\text{sparse}}(m_k)&\\text{(Lexical Layer)}\\\\r_k=E_{\\text{sym}}(m_k)&\\text{(Symbolic Layer)}\\end{cases}\\tag{3}"
+  },
+  {
+    "id": "sec21-p-009",
+    "kind": "paragraph",
+    "section_id": "semantic-compression",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "This architecture allows the system to flexibly query information based on conceptual similarity, exact keyword matches, or structured metadata constraints."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "这种架构使系统能够根据概念相似性、精确关键词匹配或结构化元数据约束，灵活地查询信息。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec22-heading-001",
+    "kind": "heading",
+    "section_id": "online-synthesis",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "2.2 Online Semantic Synthesis"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "2.2 在线语义综合"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec22-p-001",
+    "kind": "paragraph",
+    "section_id": "online-synthesis",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "While this multi-view indexing strategy facilitates access, naively accumulating raw extractions leads to fragmentation, causing the memory structure to grow in a purely additive and unregulated manner that fails to adapt in real time to the evolving semantic context of an ongoing interaction. To address this, we introduce Online Semantic Synthesis, an intra-session consolidation mechanism."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "尽管这种多视图索引策略有助于访问记忆，但简单地累积原始抽取结果会造成碎片化，使记忆结构以纯粹累加且缺乏控制的方式增长，无法实时适应持续交互中不断演化的语义上下文。为解决这一问题，我们引入在线语义综合机制，作为一种会话内巩固机制。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec22-p-002",
+    "kind": "paragraph",
+    "section_id": "online-synthesis",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "Unlike traditional systems that rely on asynchronous background maintenance, SimpleMem performs synthesis on-the-fly during the write phase. The model analyzes the stream of extracted facts within the current session scope and synthesizes related fragments into unified, high-density entries before they are committed to the database."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "不同于依赖异步后台维护的传统系统，SimpleMem 在写入阶段即时执行综合。模型分析当前会话范围内抽取出的事实流，并在将其提交到数据库之前，把相关片段综合为统一的高密度条目。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec22-p-003",
+    "kind": "paragraph",
+    "section_id": "online-synthesis",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "Formally, we define this synthesis as a transformation function \\(\\mathcal{F}_{\\text{syn}}\\) that maps a set of new observations \\(O_{\\text{session}}\\) to a consolidated memory entry \\(\\mathcal{F}_{\\text{syn}}(O_{\\text{session}},\\mathcal{C}_{\\text{context}};f)\\), where \\(\\mathcal{C}_{\\text{context}}\\) represents the current conversational context. This operation denoises the input by merging scattered details into a coherent whole."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "形式化地，我们将这一综合过程定义为变换函数 \\(\\mathcal{F}_{\\text{syn}}\\)，它将一组新观察 \\(O_{\\text{session}}\\) 映射为一个巩固后的记忆条目 \\(\\mathcal{F}_{\\text{syn}}(O_{\\text{session}},\\mathcal{C}_{\\text{context}};f)\\)，其中 \\(\\mathcal{C}_{\\text{context}}\\) 表示当前对话上下文。该操作通过合并分散的细节，将输入去噪并整合为一个连贯整体。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec22-p-004",
+    "kind": "paragraph",
+    "section_id": "online-synthesis",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "For instance, rather than storing three separate fragments like “User wants coffee”, “User prefers oat milk”, and “User likes it hot”, the synthesis layer consolidates them into a single, comprehensive entry: “User prefers hot coffee with oat milk”. This proactive synthesis ensures that the memory topology remains compact and free of redundant fragmentation, significantly reducing the burden on the retrieval system during future interactions."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "例如，综合层不会分别存储“用户想喝咖啡”“用户偏好燕麦奶”和“用户喜欢热饮”这三个片段，而是将它们整合为一条完整记录：“用户喜欢加燕麦奶的热咖啡”。这种主动综合确保记忆拓扑保持紧凑，避免冗余碎片化，从而显著减轻未来交互中检索系统的负担。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec23-heading-001",
+    "kind": "heading",
+    "section_id": "retrieval-planning",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "2.3 Intent-Aware Retrieval Planning"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "2.3 意图感知检索规划"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec23-p-001",
+    "kind": "paragraph",
+    "section_id": "retrieval-planning",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "After memory entries are organized, the final challenge is to retrieve relevant information under constrained context budgets. Standard retrieval approaches typically fetch a fixed number of entries, which often results in recall failure for complex queries or token wastage for simple ones. To address this, we introduce Intent-Aware Retrieval Planning, a mechanism that dynamically determines the retrieval scope and depth by inferring the user’s latent search intent."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "在记忆条目完成组织后，最后一个挑战是在受限上下文预算下检索相关信息。标准检索方法通常获取固定数量的条目，这往往会导致复杂查询的召回失败，或在简单查询中浪费 token。为解决这一问题，我们引入意图感知检索规划机制，通过推断用户潜在的搜索意图，动态确定检索范围和深度。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec23-p-002",
+    "kind": "paragraph",
+    "section_id": "retrieval-planning",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "Unlike systems that rely on scalar complexity classifiers, SimpleMem leverages the reasoning capabilities of the LLM to generate a comprehensive retrieval plan. Given a query \\(q\\) and history \\(H\\), the planning module \\(\\mathcal{P}\\) acts as a reasoner to decompose the information needs and estimate the necessary search depth \\(d\\):"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "不同于依赖标量复杂度分类器的系统，SimpleMem 利用 LLM 的推理能力生成完整的检索计划。给定查询 \\(q\\) 和历史 \\(H\\)，规划模块 \\(\\mathcal{P}\\) 充当推理器，将信息需求分解，并估计所需的搜索深度 \\(d\\)："
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec23-eq-004",
+    "kind": "equation",
+    "section_id": "retrieval-planning",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "(4) \\(\\{q_{\\text{sem}},q_{\\text{lex}},q_{\\text{sym}},d\\}\\sim\\mathcal{P}(q,H)\\)"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "（4）\\(\\{q_{\\text{sem}},q_{\\text{lex}},q_{\\text{sym}},d\\}\\sim\\mathcal{P}(q,H)\\)。"
+    },
+    "review_status": "cross_checked",
+    "math_latex": "\\{q_{\\text{sem}},q_{\\text{lex}},q_{\\text{sym}},d\\}\\sim\\mathcal{P}(q,H)\\tag{4}"
+  },
+  {
+    "id": "sec23-p-003",
+    "kind": "paragraph",
+    "section_id": "retrieval-planning",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "where \\(q_{\\text{sem}}\\), \\(q_{\\text{lex}}\\), and \\(q_{\\text{sym}}\\) are optimized queries for semantic, lexical, and symbolic retrieval respectively. The parameter \\(d\\) represents the adaptive retrieval depth, which reflects the estimated complexity of the query. Based on \\(d\\), the system utilizes a candidate limit \\(n\\) (where \\(n\\propto d\\)) to balance recall coverage against context window constraints."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "其中，\\(q_{\\text{sem}}\\)、\\(q_{\\text{lex}}\\) 和 \\(q_{\\text{sym}}\\) 分别是针对语义、词法和符号检索优化的查询。参数 \\(d\\) 表示自适应检索深度，反映查询的估计复杂度。系统根据 \\(d\\) 设置候选数量上限 \\(n\\)（其中 \\(n\\propto d\\)），以平衡召回覆盖率与上下文窗口约束。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec23-p-004",
+    "kind": "paragraph",
+    "section_id": "retrieval-planning",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "Guided by this plan, the system executes a parallel multi-view retrieval. We simultaneously query all three index layers defined in Section 2.1, imposing the quantity limit \\(n\\) on each path:"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "在该计划的指导下，系统执行并行多视图检索。我们同时查询第 2.1 节定义的三个索引层，并对每条检索路径施加数量上限 \\(n\\)："
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec23-eq-005",
+    "kind": "equation",
+    "section_id": "retrieval-planning",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "(5) \\[\\begin{aligned}\\mathcal{R}_{\\text{sem}}&=\\operatorname{Top-}n(\\cos(E(q_{\\text{sem}}),E(m_i))\\mid m_i\\in\\mathcal{M})\\\\\\mathcal{R}_{\\text{lex}}&=\\operatorname{Top-}n(\\operatorname{BM25}(q_{\\text{lex}},m_i)\\mid m_i\\in\\mathcal{M})\\\\\\mathcal{R}_{\\text{sym}}&=\\operatorname{Top-}n(\\{m_i\\in\\mathcal{M}\\mid\\operatorname{Meta}(m_i)\\models q_{\\text{sym}}\\})\\end{aligned}\\]"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "（5）\\[\\begin{aligned}\\mathcal{R}_{\\text{sem}}&=\\operatorname{Top-}n(\\cos(E(q_{\\text{sem}}),E(m_i))\\mid m_i\\in\\mathcal{M})\\\\\\mathcal{R}_{\\text{lex}}&=\\operatorname{Top-}n(\\operatorname{BM25}(q_{\\text{lex}},m_i)\\mid m_i\\in\\mathcal{M})\\\\\\mathcal{R}_{\\text{sym}}&=\\operatorname{Top-}n(\\{m_i\\in\\mathcal{M}\\mid\\operatorname{Meta}(m_i)\\models q_{\\text{sym}}\\})\\end{aligned}\\]"
+    },
+    "review_status": "cross_checked",
+    "math_latex": "\\begin{aligned}\\mathcal{R}_{\\text{sem}}&=\\operatorname{Top-}n(\\cos(E(q_{\\text{sem}}),E(m_i))\\mid m_i\\in\\mathcal{M})\\\\\\mathcal{R}_{\\text{lex}}&=\\operatorname{Top-}n(\\operatorname{BM25}(q_{\\text{lex}},m_i)\\mid m_i\\in\\mathcal{M})\\\\\\mathcal{R}_{\\text{sym}}&=\\operatorname{Top-}n(\\{m_i\\in\\mathcal{M}\\mid\\operatorname{Meta}(m_i)\\models q_{\\text{sym}}\\})\\end{aligned}\\tag{5}"
+  },
+  {
+    "id": "sec23-p-005",
+    "kind": "paragraph",
+    "section_id": "retrieval-planning",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "Here, each view captures distinct relevance signals: \\(\\mathcal{R}_{\\text{sem}}\\) retrieves based on dense embedding similarity; \\(\\mathcal{R}_{\\text{lex}}\\) matches exact keywords or proper nouns; and \\(\\mathcal{R}_{\\text{sym}}\\) filters entries based on structured metadata constraints."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "这里，每个视图捕捉不同的相关性信号：\\(\\mathcal{R}_{\\text{sem}}\\) 根据稠密嵌入相似度进行检索；\\(\\mathcal{R}_{\\text{lex}}\\) 匹配精确关键词或专有名词；\\(\\mathcal{R}_{\\text{sym}}\\) 则根据结构化元数据约束过滤条目。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec23-p-006",
+    "kind": "paragraph",
+    "section_id": "retrieval-planning",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "Finally, we construct the context \\(\\mathcal{C}_q\\) by merging the results from these three views using a set union operation. This step naturally deduplicates overlapping entries, ensuring a comprehensive yet compact context:"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "最后，我们通过集合并运算合并这三个视图的结果，构建上下文 \\(\\mathcal{C}_q\\)。这一步会自然地对重叠条目去重，从而确保上下文既全面又紧凑："
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec23-eq-006",
+    "kind": "equation",
+    "section_id": "retrieval-planning",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "(6) \\(\\mathcal{C}_q=\\mathcal{R}_{\\text{sem}}\\cup\\mathcal{R}_{\\text{lex}}\\cup\\mathcal{R}_{\\text{sym}}\\)"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "（6）\\(\\mathcal{C}_q=\\mathcal{R}_{\\text{sem}}\\cup\\mathcal{R}_{\\text{lex}}\\cup\\mathcal{R}_{\\text{sym}}\\)。"
+    },
+    "review_status": "cross_checked",
+    "math_latex": "\\mathcal{C}_q=\\mathcal{R}_{\\text{sem}}\\cup\\mathcal{R}_{\\text{lex}}\\cup\\mathcal{R}_{\\text{sym}}\\tag{6}"
+  },
+  {
+    "id": "sec23-p-007",
+    "kind": "paragraph",
+    "section_id": "retrieval-planning",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "This hybrid approach ensures that strong signals from any view are preserved, allowing the system to adaptively scale its retrieval volume \\(n\\) based on the inferred depth \\(d\\)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "这种混合方法确保任一视图中的强相关信号都能得到保留，使系统能够根据推断出的深度 \\(d\\) 自适应调整检索量 \\(n\\)。"
+    },
+    "review_status": "cross_checked"
+  }
+]

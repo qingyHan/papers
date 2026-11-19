@@ -1,0 +1,1432 @@
+[
+  {
+    "id": "sec3-heading-001",
+    "kind": "heading",
+    "section_id": "experiments",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "3 Experiments"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "3 实验"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec3-p-001",
+    "kind": "paragraph",
+    "section_id": "experiments",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "In this section, we evaluate SimpleMem on the benchmark to answer the following research questions: (1) Does SimpleMem outperform other memory systems in complex long-term reasoning understanding tasks? (2) Can SimpleMem achieve a superior trade-off between retrieval accuracy and token consumption? (3) How effective are the proposed components? (4) What factors account for the observed performance and efficiency gains?"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "本节在基准数据集上评估 SimpleMem，以回答以下研究问题：（1）在复杂的长期推理理解任务中，SimpleMem 是否优于其他记忆系统？（2）SimpleMem 能否在检索准确率与 token 消耗之间实现更优权衡？（3）所提出的各个组件有多有效？（4）哪些因素解释了观察到的性能和效率提升？"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec31-heading-001",
+    "kind": "heading",
+    "section_id": "experimental-setup",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "3.1 Experimental Setup"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "3.1 实验设置"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec31-p-001",
+    "kind": "paragraph",
+    "section_id": "experimental-setup",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "Benchmark Dataset. We evaluate performance on the LoCoMo (Maharana et al., 2024) and LongMemEval-S (Wu et al., 2024) benchmarks. Brief descriptions are provided below, with additional details in Appendix B."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "基准数据集。我们在 LoCoMo（Maharana 等，2024）和 LongMemEval-S（Wu 等，2024）两个基准上评估性能。下面给出简要说明，更多细节见附录 B。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec31-p-002",
+    "kind": "paragraph",
+    "section_id": "experimental-setup",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "LoCoMo (Maharana et al., 2024) is specifically designed to test the limits of LLMs in processing long-term conversational dependencies. The dataset comprises conversation samples ranging from 200 to 400 turns, containing complex temporal shifts and interleaved topics. The evaluation set consists of 1,986 questions categorized into four distinct reasoning types: (1) multi-hop reasoning; (2) temporal reasoning; (3) open Domain; (4) single hop."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "LoCoMo（Maharana 等，2024）专门用于测试 LLM 处理长期对话依赖关系的能力上限。该数据集包含 200 至 400 轮的对话样本，其中存在复杂的时间变化和交错主题。评测集包含 1,986 个问题，分为四种不同的推理类型：（1）多跳推理；（2）时间推理；（3）开放域；（4）单跳。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec31-p-003",
+    "kind": "paragraph",
+    "section_id": "experimental-setup",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "LongMemEval-S (Wu et al., 2024) features extreme context lengths that pose severe challenges for memory systems. Unlike standard benchmarks, it requires precise answer localization across multiple sub-categories (e.g., temporal events, user preferences) within exceptionally long interaction histories. We use gpt-4.1-mini to evaluate answer correctness against ground-truth references, labeling responses as Correct or Wrong based on semantic and temporal alignment. The full evaluation prompt is provided in Appendix A.4."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "LongMemEval-S（Wu 等，2024）的突出特点是上下文长度极长，对记忆系统构成严峻挑战。与标准基准不同，它要求系统在极长的交互历史中，跨多个子类别（例如时间事件、用户偏好）精确定位答案。我们使用 gpt-4.1-mini 将回答与真实参考答案进行比较，并根据语义和时间一致性将回答标记为 Correct 或 Wrong。完整评测提示词见附录 A.4。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec31-p-004",
+    "kind": "paragraph",
+    "section_id": "experimental-setup",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "Baselines. We compare SimpleMem with representative memory-augmented systems: LoCoMo (Maharana et al., 2024), ReadAgent (Lee et al., 2024), MemoryBank (Zhong et al., 2024), MemGPT (Packer et al., 2023), A-Mem (Xu et al., 2025), LightMem (Fang et al., 2025), and Mem0 (Dev and Taranjeet, 2024)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "基线方法。我们将 SimpleMem 与具有代表性的记忆增强系统进行比较：LoCoMo（Maharana 等，2024）、ReadAgent（Lee 等，2024）、MemoryBank（Zhong 等，2024）、MemGPT（Packer 等，2023）、A-Mem（Xu 等，2025）、LightMem（Fang 等，2025）以及 Mem0（Dev 与 Taranjeet，2024）。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec31-p-005",
+    "kind": "paragraph",
+    "section_id": "experimental-setup",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "Backbone Models. To test robustness across capability scales, we instantiate each baseline and SimpleMem on multiple LLM backends: GPT-4o, GPT-4.1-mini, Qwen-Plus, Qwen2.5 (1.5B/3B), and Qwen3 (1.7B/8B)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "骨干模型。为测试系统在不同能力规模下的鲁棒性，我们在多个 LLM 后端上实例化各基线方法和 SimpleMem：GPT-4o、GPT-4.1-mini、Qwen-Plus、Qwen2.5（1.5B/3B）以及 Qwen3（1.7B/8B）。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec31-p-006",
+    "kind": "paragraph",
+    "section_id": "experimental-setup",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "Implementation Details. For semantic structured compression, we use a sliding window of size \\(W=20\\). Memory indexing is implemented using LanceDB with a multi-view design: Qwen3-embedding-0.6b (1024 dimensions) for dense semantic embeddings, BM25 for sparse lexical indexing, and SQL-based metadata storage for symbolic attributes. During retrieval, we employ adaptive query-aware retrieval, where the retrieval depth is dynamically adjusted based on estimated query complexity, ranging from \\(k_{\\min}=3\\) for simple lookups to \\(k_{\\max}=20\\) for complex reasoning queries."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "实现细节。对于语义结构化压缩，我们使用窗口大小 \\(W=20\\) 的滑动窗口。记忆索引通过 LanceDB 实现，并采用多视图设计：使用 Qwen3-embedding-0.6b（1024 维）生成稠密语义嵌入，使用 BM25 实现稀疏词法索引，并使用基于 SQL 的元数据存储来保存符号属性。在检索阶段，我们采用自适应查询感知检索，根据估计的查询复杂度动态调整检索深度：简单查找时 \\(k_{\\min}=3\\)，复杂推理查询时 \\(k_{\\max}=20\\)。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec31-p-007",
+    "kind": "paragraph",
+    "section_id": "experimental-setup",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "Evaluation Metrics. For LoCoMo, we report F1 and BLEU-1 (accuracy), Adversarial Success Rate (robustness to distractors), and Token Cost (retrieval efficiency). For LongMemEval-S, we use its standard accuracy-style metric."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "评估指标。对于 LoCoMo，我们报告 F1 和 BLEU-1（准确性）、对抗成功率（Adversarial Success Rate，用于衡量对干扰项的鲁棒性）以及 token 成本（检索效率）。对于 LongMemEval-S，我们使用其标准准确率类指标。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "table-001",
+    "kind": "table",
+    "section_id": "results",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "Table 1. Performance on the LoCoMo benchmark with High-Capability Models (GPT-4.1 series and Qwen3-Plus). SimpleMem achieves superior efficiency-performance balance."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "表 1. 高能力模型（GPT-4.1 系列和 Qwen3-Plus）在 LoCoMo 基准上的性能。SimpleMem 实现了更优的效率—性能平衡。"
+    },
+    "review_status": "cross_checked",
+    "table": {
+      "headers_source": [
+        "Model",
+        "Method",
+        "MultiHop F1",
+        "MultiHop BLEU",
+        "Temporal F1",
+        "Temporal BLEU",
+        "OpenDomain F1",
+        "OpenDomain BLEU",
+        "SingleHop F1",
+        "SingleHop BLEU",
+        "Average F1",
+        "Average BLEU",
+        "Token Cost"
+      ],
+      "headers_translation": [
+        "模型",
+        "方法",
+        "多跳 F1",
+        "多跳 BLEU",
+        "时间推理 F1",
+        "时间推理 BLEU",
+        "开放域 F1",
+        "开放域 BLEU",
+        "单跳 F1",
+        "单跳 BLEU",
+        "平均 F1",
+        "平均 BLEU",
+        "Token 成本"
+      ],
+      "rows": [
+        [
+          "GPT-4.1-mini",
+          "LoCoMo",
+          "25.02",
+          "21.62",
+          "12.04",
+          "10.63",
+          "19.05",
+          "17.07",
+          "18.68",
+          "15.87",
+          "18.70",
+          "16.30",
+          "16,910"
+        ],
+        [
+          "GPT-4.1-mini",
+          "ReadAgent",
+          "6.48",
+          "5.60",
+          "5.31",
+          "4.23",
+          "7.66",
+          "6.62",
+          "9.18",
+          "7.91",
+          "7.16",
+          "6.09",
+          "643"
+        ],
+        [
+          "GPT-4.1-mini",
+          "MemoryBank",
+          "5.00",
+          "4.68",
+          "5.94",
+          "4.78",
+          "5.16",
+          "4.52",
+          "5.72",
+          "4.86",
+          "5.46",
+          "4.71",
+          "432"
+        ],
+        [
+          "GPT-4.1-mini",
+          "MemGPT",
+          "17.72",
+          "16.02",
+          "19.44",
+          "16.54",
+          "11.29",
+          "10.18",
+          "25.59",
+          "24.25",
+          "18.51",
+          "16.75",
+          "16,977"
+        ],
+        [
+          "GPT-4.1-mini",
+          "A-Mem",
+          "25.06",
+          "17.32",
+          "51.01",
+          "44.75",
+          "13.22",
+          "14.75",
+          "41.02",
+          "36.99",
+          "32.58",
+          "28.45",
+          "2,520"
+        ],
+        [
+          "GPT-4.1-mini",
+          "LightMem",
+          "24.96",
+          "21.66",
+          "20.55",
+          "18.39",
+          "19.21",
+          "17.68",
+          "33.79",
+          "29.66",
+          "24.63",
+          "21.85",
+          "612"
+        ],
+        [
+          "GPT-4.1-mini",
+          "Mem0",
+          "30.14",
+          "27.62",
+          "48.91",
+          "44.82",
+          "16.43",
+          "14.94",
+          "41.30",
+          "36.17",
+          "34.20",
+          "30.89",
+          "973"
+        ],
+        [
+          "GPT-4.1-mini",
+          "SimpleMem",
+          "43.46",
+          "38.82",
+          "58.62",
+          "50.10",
+          "19.76",
+          "18.04",
+          "51.12",
+          "43.53",
+          "43.24",
+          "37.62",
+          "531"
+        ],
+        [
+          "GPT-4o",
+          "LoCoMo",
+          "28.00",
+          "18.47",
+          "9.09",
+          "5.78",
+          "16.47",
+          "14.80",
+          "61.56",
+          "54.19",
+          "28.78",
+          "23.31",
+          "16,910"
+        ],
+        [
+          "GPT-4o",
+          "ReadAgent",
+          "14.61",
+          "9.95",
+          "4.16",
+          "3.19",
+          "8.84",
+          "8.37",
+          "12.46",
+          "10.29",
+          "10.02",
+          "7.95",
+          "805"
+        ],
+        [
+          "GPT-4o",
+          "MemoryBank",
+          "6.49",
+          "4.69",
+          "2.47",
+          "2.43",
+          "6.43",
+          "5.30",
+          "8.28",
+          "7.10",
+          "5.92",
+          "4.88",
+          "569"
+        ],
+        [
+          "GPT-4o",
+          "MemGPT",
+          "30.36",
+          "22.83",
+          "17.29",
+          "13.18",
+          "12.24",
+          "11.87",
+          "40.16",
+          "36.35",
+          "25.01",
+          "21.06",
+          "16,987"
+        ],
+        [
+          "GPT-4o",
+          "A-Mem",
+          "32.86",
+          "23.76",
+          "39.41",
+          "31.23",
+          "17.10",
+          "15.84",
+          "44.43",
+          "38.97",
+          "33.45",
+          "27.45",
+          "1,216"
+        ],
+        [
+          "GPT-4o",
+          "LightMem",
+          "28.15",
+          "21.83",
+          "36.53",
+          "29.12",
+          "13.38",
+          "11.54",
+          "33.76",
+          "28.02",
+          "27.96",
+          "22.63",
+          "645"
+        ],
+        [
+          "GPT-4o",
+          "Mem0",
+          "35.13",
+          "27.56",
+          "52.38",
+          "44.15",
+          "17.73",
+          "15.92",
+          "39.12",
+          "35.43",
+          "36.09",
+          "30.77",
+          "985"
+        ],
+        [
+          "GPT-4o",
+          "SimpleMem",
+          "35.89",
+          "32.83",
+          "56.71",
+          "20.57",
+          "18.23",
+          "16.34",
+          "45.41",
+          "39.25",
+          "39.06",
+          "27.25",
+          "550"
+        ],
+        [
+          "Qwen3-Plus",
+          "LoCoMo",
+          "24.15",
+          "18.94",
+          "16.57",
+          "13.28",
+          "11.81",
+          "10.58",
+          "38.58",
+          "28.16",
+          "22.78",
+          "17.74",
+          "16,910"
+        ],
+        [
+          "Qwen3-Plus",
+          "ReadAgent",
+          "9.52",
+          "6.83",
+          "11.22",
+          "8.15",
+          "5.41",
+          "5.23",
+          "9.85",
+          "7.96",
+          "9.00",
+          "7.04",
+          "742"
+        ],
+        [
+          "Qwen3-Plus",
+          "MemoryBank",
+          "5.25",
+          "4.94",
+          "1.77",
+          "6.26",
+          "5.88",
+          "6.00",
+          "6.90",
+          "5.57",
+          "4.95",
+          "5.69",
+          "302"
+        ],
+        [
+          "Qwen3-Plus",
+          "MemGPT",
+          "25.80",
+          "17.50",
+          "24.10",
+          "18.50",
+          "9.50",
+          "7.80",
+          "40.20",
+          "42.10",
+          "24.90",
+          "21.48",
+          "16,958"
+        ],
+        [
+          "Qwen3-Plus",
+          "A-Mem",
+          "26.50",
+          "19.80",
+          "46.10",
+          "35.10",
+          "11.90",
+          "11.50",
+          "43.80",
+          "36.50",
+          "32.08",
+          "25.73",
+          "1,427"
+        ],
+        [
+          "Qwen3-Plus",
+          "LightMem",
+          "28.95",
+          "24.13",
+          "42.58",
+          "38.52",
+          "16.54",
+          "13.23",
+          "40.78",
+          "36.52",
+          "32.21",
+          "28.10",
+          "606"
+        ],
+        [
+          "Qwen3-Plus",
+          "Mem0",
+          "32.42",
+          "21.24",
+          "47.53",
+          "39.82",
+          "17.18",
+          "14.53",
+          "46.25",
+          "37.52",
+          "35.85",
+          "28.28",
+          "1,020"
+        ],
+        [
+          "Qwen3-Plus",
+          "SimpleMem",
+          "33.74",
+          "29.04",
+          "50.87",
+          "43.31",
+          "18.41",
+          "16.24",
+          "46.94",
+          "38.16",
+          "37.49",
+          "31.69",
+          "583"
+        ]
+      ],
+      "note": "原表按模型分组并采用合并单元格；此处为便于网页横向滚动，将模型名称在每一行重复显示，所有数值保持原文。"
+    }
+  },
+  {
+    "id": "table-002",
+    "kind": "table",
+    "section_id": "results",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "Table 2. Performance comparison on the LongMemEval benchmark. The evaluation uses gpt-4.1-mini as the judge. SimpleMem achieves the best overall performance while maintaining balanced capabilities across different sub-tasks."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "表 2. LongMemEval 基准上的性能比较。评估使用 gpt-4.1-mini 作为评判器。SimpleMem 在不同子任务上保持均衡能力的同时，取得了最佳整体表现。"
+    },
+    "review_status": "cross_checked",
+    "table": {
+      "headers_source": [
+        "Model",
+        "Method",
+        "Temporal",
+        "Multi-Session",
+        "Knowledge-Update",
+        "Single-Session-User",
+        "Single-Session-Assistant",
+        "Single-Session-Preference",
+        "Average"
+      ],
+      "headers_translation": [
+        "模型",
+        "方法",
+        "时间推理",
+        "多会话",
+        "知识更新",
+        "单会话-用户",
+        "单会话-助手",
+        "单会话-偏好",
+        "平均准确率"
+      ],
+      "rows": [
+        [
+          "GPT-4.1-mini",
+          "Full-context",
+          "27.06%",
+          "30.08%",
+          "41.03%",
+          "47.14%",
+          "32.14%",
+          "60.00%",
+          "39.57%"
+        ],
+        [
+          "GPT-4.1-mini",
+          "Mem0",
+          "40.60%",
+          "50.37%",
+          "69.23%",
+          "87.14%",
+          "48.21%",
+          "63.33%",
+          "59.81%"
+        ],
+        [
+          "GPT-4.1-mini",
+          "LightMem",
+          "85.71%",
+          "47.37%",
+          "92.30%",
+          "88.57%",
+          "21.43%",
+          "76.67%",
+          "68.67%"
+        ],
+        [
+          "GPT-4.1-mini",
+          "SimpleMem",
+          "83.46%",
+          "60.92%",
+          "79.48%",
+          "85.71%",
+          "75.00%",
+          "76.67%",
+          "76.87%"
+        ],
+        [
+          "GPT-4.1",
+          "Full-context",
+          "51.88%",
+          "39.10%",
+          "70.51%",
+          "65.71%",
+          "96.43%",
+          "16.67%",
+          "56.72%"
+        ],
+        [
+          "GPT-4.1",
+          "Mem0",
+          "43.61%",
+          "54.89%",
+          "75.64%",
+          "54.29%",
+          "39.29%",
+          "83.33%",
+          "58.51%"
+        ],
+        [
+          "GPT-4.1",
+          "LightMem",
+          "84.96%",
+          "57.89%",
+          "89.74%",
+          "87.14%",
+          "71.43%",
+          "70.00%",
+          "76.86%"
+        ],
+        [
+          "GPT-4.1",
+          "SimpleMem",
+          "86.47%",
+          "81.20%",
+          "80.76%",
+          "98.57%",
+          "76.79%",
+          "80.00%",
+          "83.97%"
+        ]
+      ],
+      "note": ""
+    }
+  },
+  {
+    "id": "sec32-heading-001",
+    "kind": "heading",
+    "section_id": "results",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "3.2 Results and Analysis"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "3.2 结果与分析"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec32-p-001",
+    "kind": "paragraph",
+    "section_id": "results",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "Tables 1 and 3 present detailed performance comparisons on the LoCoMo benchmark across different model scales, while Table 2 reports results on LongMemEval-S."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "表 1 和表 3 展示了不同模型规模下 LoCoMo 基准的详细性能比较，而表 2 报告了 LongMemEval-S 上的结果。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec32-p-002",
+    "kind": "paragraph",
+    "section_id": "results",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "Performance on High-Capability Models. Across LoCoMo and LongMemEval-S, SimpleMem consistently outperforms existing memory systems across model scales, achieving strong and robust gains in accuracy."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "高能力模型上的性能。在 LoCoMo 和 LongMemEval-S 两个基准上，SimpleMem 在不同模型规模下均持续优于现有记忆系统，取得了显著且稳健的准确率提升。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec32-p-003",
+    "kind": "paragraph",
+    "section_id": "results",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "On LoCoMo (Table 1), SimpleMem leads all baselines. Using GPT-4.1-mini, it achieves an Average F1 of 43.24, substantially exceeding Mem0 (34.20) and the full-context baseline (18.70). The largest gains are observed in Temporal Reasoning, where SimpleMem reaches 58.62 F1 compared to 48.91 for Mem0, underscoring the effectiveness of semantic structured compression in resolving complex temporal dependencies."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "在 LoCoMo（表 1）上，SimpleMem 领先于所有基线。使用 GPT-4.1-mini 时，其平均 F1 达到 43.24，显著高于 Mem0（34.20）和全上下文基线（18.70）。最大提升出现在时间推理任务中：SimpleMem 的 F1 达到 58.62，而 Mem0 为 48.91。这凸显了语义结构化压缩在解决复杂时间依赖方面的有效性。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec32-p-004",
+    "kind": "paragraph",
+    "section_id": "results",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "These improvements persist at larger scales: on GPT-4o, SimpleMem attains the highest Average F1 (39.06), outperforming Mem0 (36.09) and A-Mem (33.45)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "在更大规模模型上，这些提升仍然存在：在 GPT-4o 上，SimpleMem 的平均 F1 最高，为 39.06，优于 Mem0（36.09）和 A-Mem（33.45）。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec32-p-005",
+    "kind": "paragraph",
+    "section_id": "results",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "A task-level breakdown on LoCoMo further highlights the balanced capabilities of SimpleMem. In SingleHop QA, SimpleMem consistently achieves the best performance (e.g., 51.12 F1 on GPT-4.1-mini), demonstrating precise factual retrieval. In more challenging MultiHop settings, SimpleMem significantly outperforms Mem0 and LightMem on GPT-4.1-mini, indicating its ability to bridge disconnected facts and support deep reasoning without relying on expensive iterative retrieval loops."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "LoCoMo 的任务级细分结果进一步凸显了 SimpleMem 能力的均衡性。在单跳问答（SingleHop QA）中，SimpleMem 始终取得最佳表现（例如在 GPT-4.1-mini 上达到 51.12 F1），体现出精确事实检索能力。在更具挑战性的多跳（MultiHop）场景中，SimpleMem 在 GPT-4.1-mini 上显著优于 Mem0 和 LightMem，表明它能够连接彼此分离的事实并支持深度推理，而无需依赖成本高昂的迭代检索循环。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec32-p-006",
+    "kind": "paragraph",
+    "section_id": "results",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "Results on LongMemEval-S (Table 2) further demonstrate the robustness of SimpleMem under extreme context lengths. Using the gpt-4.1-mini backbone, SimpleMem achieves the highest average accuracy of 76.87%, outperforming LightMem (68.67%) and substantially exceeding Mem0 (59.81%) and the full-context baseline (39.57%)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "LongMemEval-S 上的结果（表 2）进一步证明了 SimpleMem 在极端上下文长度下的鲁棒性。使用 gpt-4.1-mini 作为骨干模型时，SimpleMem 的平均准确率最高，达到 76.87%，优于 LightMem（68.67%），并显著超过 Mem0（59.81%）和全上下文基线（39.57%）。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec32-p-007",
+    "kind": "paragraph",
+    "section_id": "results",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "Gains are most pronounced in the challenging Multi-Session category, where SimpleMem attains 60.92% accuracy, compared to 47.37% for LightMem and 30.08% for full-context, highlighting its effectiveness in cross-session information integration under severe context constraints."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "在具有挑战性的多会话（Multi-Session）类别中，提升最为明显：SimpleMem 的准确率为 60.92%，而 LightMem 为 47.37%，全上下文方法为 30.08%。这凸显了它在严格上下文约束下整合跨会话信息的有效性。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec32-p-008",
+    "kind": "paragraph",
+    "section_id": "results",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "When scaled to the more capable gpt-4.1 backbone, SimpleMem maintains its state-of-the-art performance with an average accuracy of 83.97%. It is particularly strong in the Single-Session User task (98.57%), demonstrating near-perfect recall of immediate user-provided details."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "当扩展到能力更强的 gpt-4.1 骨干模型时，SimpleMem 仍保持最先进性能，平均准确率为 83.97%。它在单会话用户任务（Single-Session User）上尤其突出，准确率达到 98.57%，表现出对用户即时提供细节近乎完美的回忆能力。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec32-p-009",
+    "kind": "paragraph",
+    "section_id": "results",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "While LightMem exhibits strong performance on temporally specific queries, SimpleMem offers a more balanced profile: it avoids catastrophic failures in assistant-focused recall (where LightMem drop significantly on the mini model) while maintaining high accuracy in complex multi-session retrieval. This balance suggests that SimpleMem’s structured indexing strategy effectively disentangles episodic noise from salient facts, providing a reliable memory substrate for long-term interaction."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "尽管 LightMem 在时间特定查询上表现强劲，SimpleMem 的性能分布更加均衡：它避免了以助手内容为中心的回忆任务出现灾难性失败（LightMem 在 mini 模型上于该任务中明显下降），同时在复杂多会话检索中保持较高准确率。这种平衡表明，SimpleMem 的结构化索引策略能够有效地将情景噪声与显著事实区分开来，为长期交互提供可靠的记忆基础。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "table-003",
+    "kind": "table",
+    "section_id": "results",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "Table 3. Performance on the LoCoMo benchmark with Efficient Models (Small parameters). SimpleMem demonstrates robust performance even on 1.5B/3B models, often surpassing larger models using baseline memory systems."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "表 3. 高效模型（小参数量）在 LoCoMo 基准上的性能。即使在 1.5B/3B 模型上，SimpleMem 仍表现稳健，且经常超过采用基线记忆系统的更大模型。"
+    },
+    "review_status": "cross_checked",
+    "table": {
+      "headers_source": [
+        "Model",
+        "Method",
+        "MultiHop F1",
+        "MultiHop BLEU",
+        "Temporal F1",
+        "Temporal BLEU",
+        "OpenDomain F1",
+        "OpenDomain BLEU",
+        "SingleHop F1",
+        "SingleHop BLEU",
+        "Average F1",
+        "Average BLEU",
+        "Token Cost"
+      ],
+      "headers_translation": [
+        "模型",
+        "方法",
+        "多跳 F1",
+        "多跳 BLEU",
+        "时间推理 F1",
+        "时间推理 BLEU",
+        "开放域 F1",
+        "开放域 BLEU",
+        "单跳 F1",
+        "单跳 BLEU",
+        "平均 F1",
+        "平均 BLEU",
+        "Token 成本"
+      ],
+      "rows": [
+        [
+          "Qwen2.5-1.5b",
+          "LoCoMo",
+          "9.05",
+          "6.55",
+          "4.25",
+          "4.04",
+          "9.91",
+          "8.50",
+          "11.15",
+          "8.67",
+          "8.59",
+          "6.94",
+          "16,910"
+        ],
+        [
+          "Qwen2.5-1.5b",
+          "ReadAgent",
+          "6.61",
+          "4.93",
+          "2.55",
+          "2.51",
+          "5.31",
+          "12.24",
+          "10.13",
+          "7.54",
+          "6.15",
+          "6.81",
+          "752"
+        ],
+        [
+          "Qwen2.5-1.5b",
+          "MemoryBank",
+          "11.14",
+          "8.25",
+          "4.46",
+          "2.87",
+          "8.05",
+          "6.21",
+          "13.42",
+          "11.01",
+          "9.27",
+          "7.09",
+          "284"
+        ],
+        [
+          "Qwen2.5-1.5b",
+          "MemGPT",
+          "10.44",
+          "7.61",
+          "4.21",
+          "3.89",
+          "13.42",
+          "11.64",
+          "9.56",
+          "7.34",
+          "9.41",
+          "7.62",
+          "16,953"
+        ],
+        [
+          "Qwen2.5-1.5b",
+          "A-Mem",
+          "18.23",
+          "11.94",
+          "24.32",
+          "19.74",
+          "16.48",
+          "14.31",
+          "23.63",
+          "19.23",
+          "20.67",
+          "16.31",
+          "1,300"
+        ],
+        [
+          "Qwen2.5-1.5b",
+          "LightMem",
+          "16.43",
+          "11.39",
+          "22.92",
+          "18.56",
+          "15.06",
+          "11.23",
+          "23.28",
+          "19.24",
+          "19.42",
+          "15.11",
+          "605"
+        ],
+        [
+          "Qwen2.5-1.5b",
+          "Mem0",
+          "20.18",
+          "14.53",
+          "27.42",
+          "22.14",
+          "19.83",
+          "15.68",
+          "27.63",
+          "23.42",
+          "23.77",
+          "18.94",
+          "942"
+        ],
+        [
+          "Qwen2.5-1.5b",
+          "SimpleMem",
+          "21.85",
+          "16.10",
+          "29.12",
+          "23.50",
+          "21.05",
+          "16.80",
+          "28.90",
+          "24.50",
+          "25.23",
+          "20.23",
+          "678"
+        ],
+        [
+          "Qwen2.5-3b",
+          "LoCoMo",
+          "4.61",
+          "4.29",
+          "3.11",
+          "2.71",
+          "4.55",
+          "5.97",
+          "7.03",
+          "5.69",
+          "4.83",
+          "4.67",
+          "16,910"
+        ],
+        [
+          "Qwen2.5-3b",
+          "ReadAgent",
+          "2.47",
+          "1.78",
+          "3.01",
+          "3.01",
+          "5.57",
+          "5.22",
+          "3.25",
+          "2.51",
+          "3.58",
+          "3.13",
+          "776"
+        ],
+        [
+          "Qwen2.5-3b",
+          "MemoryBank",
+          "3.60",
+          "3.39",
+          "1.72",
+          "1.97",
+          "6.63",
+          "6.58",
+          "4.11",
+          "3.32",
+          "4.02",
+          "3.82",
+          "298"
+        ],
+        [
+          "Qwen2.5-3b",
+          "MemGPT",
+          "5.07",
+          "4.31",
+          "2.94",
+          "2.95",
+          "7.04",
+          "7.10",
+          "7.26",
+          "5.52",
+          "5.58",
+          "4.97",
+          "16,961"
+        ],
+        [
+          "Qwen2.5-3b",
+          "A-Mem",
+          "12.57",
+          "9.01",
+          "27.59",
+          "25.07",
+          "7.12",
+          "7.28",
+          "17.23",
+          "13.12",
+          "16.13",
+          "13.62",
+          "1,137"
+        ],
+        [
+          "Qwen2.5-3b",
+          "LightMem",
+          "16.43",
+          "11.39",
+          "6.92",
+          "4.56",
+          "8.06",
+          "7.23",
+          "18.28",
+          "15.24",
+          "12.42",
+          "9.61",
+          "605"
+        ],
+        [
+          "Qwen2.5-3b",
+          "Mem0",
+          "16.89",
+          "11.54",
+          "8.52",
+          "6.23",
+          "10.24",
+          "8.82",
+          "16.47",
+          "12.43",
+          "13.03",
+          "9.76",
+          "965"
+        ],
+        [
+          "Qwen2.5-3b",
+          "SimpleMem",
+          "17.03",
+          "11.87",
+          "21.47",
+          "19.50",
+          "12.52",
+          "10.19",
+          "20.90",
+          "18.01",
+          "17.98",
+          "14.89",
+          "572"
+        ],
+        [
+          "Qwen3-1.7b",
+          "LoCoMo",
+          "10.28",
+          "8.82",
+          "6.45",
+          "5.78",
+          "10.42",
+          "9.02",
+          "11.16",
+          "10.35",
+          "9.58",
+          "8.49",
+          "16,910"
+        ],
+        [
+          "Qwen3-1.7b",
+          "ReadAgent",
+          "7.50",
+          "5.60",
+          "3.15",
+          "2.95",
+          "6.10",
+          "12.45",
+          "10.80",
+          "8.15",
+          "6.89",
+          "7.29",
+          "784"
+        ],
+        [
+          "Qwen3-1.7b",
+          "MemoryBank",
+          "11.50",
+          "8.65",
+          "4.95",
+          "3.20",
+          "8.55",
+          "6.80",
+          "13.90",
+          "11.50",
+          "9.73",
+          "7.54",
+          "290"
+        ],
+        [
+          "Qwen3-1.7b",
+          "MemGPT",
+          "11.50",
+          "8.20",
+          "4.65",
+          "4.10",
+          "13.85",
+          "11.90",
+          "10.25",
+          "7.85",
+          "10.06",
+          "8.01",
+          "16,954"
+        ],
+        [
+          "Qwen3-1.7b",
+          "A-Mem",
+          "18.45",
+          "11.80",
+          "25.82",
+          "18.45",
+          "10.90",
+          "9.95",
+          "21.58",
+          "16.72",
+          "19.19",
+          "14.23",
+          "1,258"
+        ],
+        [
+          "Qwen3-1.7b",
+          "LightMem",
+          "14.84",
+          "11.56",
+          "9.35",
+          "7.85",
+          "13.76",
+          "10.59",
+          "28.14",
+          "22.89",
+          "16.52",
+          "13.22",
+          "679"
+        ],
+        [
+          "Qwen3-1.7b",
+          "Mem0",
+          "18.23",
+          "13.44",
+          "18.54",
+          "14.22",
+          "16.82",
+          "13.54",
+          "31.15",
+          "26.42",
+          "21.19",
+          "16.91",
+          "988"
+        ],
+        [
+          "Qwen3-1.7b",
+          "SimpleMem",
+          "20.85",
+          "15.42",
+          "26.75",
+          "18.63",
+          "17.92",
+          "14.15",
+          "32.85",
+          "26.46",
+          "24.59",
+          "18.67",
+          "730"
+        ],
+        [
+          "Qwen3-8b",
+          "LoCoMo",
+          "13.50",
+          "9.20",
+          "6.80",
+          "5.50",
+          "10.10",
+          "8.80",
+          "14.50",
+          "11.20",
+          "11.23",
+          "8.68",
+          "16,910"
+        ],
+        [
+          "Qwen3-8b",
+          "ReadAgent",
+          "7.20",
+          "5.10",
+          "3.50",
+          "3.10",
+          "5.50",
+          "5.40",
+          "8.10",
+          "6.20",
+          "6.08",
+          "4.95",
+          "721"
+        ],
+        [
+          "Qwen3-8b",
+          "MemoryBank",
+          "9.50",
+          "7.10",
+          "3.80",
+          "2.50",
+          "7.50",
+          "6.50",
+          "9.20",
+          "7.50",
+          "7.50",
+          "5.90",
+          "287"
+        ],
+        [
+          "Qwen3-8b",
+          "MemGPT",
+          "14.20",
+          "9.80",
+          "5.50",
+          "4.20",
+          "12.50",
+          "10.80",
+          "11.50",
+          "9.10",
+          "10.93",
+          "8.48",
+          "16,943"
+        ],
+        [
+          "Qwen3-8b",
+          "A-Mem",
+          "20.50",
+          "13.80",
+          "22.50",
+          "18.20",
+          "13.20",
+          "10.50",
+          "26.80",
+          "21.50",
+          "20.75",
+          "16.00",
+          "1,087"
+        ],
+        [
+          "Qwen3-8b",
+          "LightMem",
+          "18.53",
+          "14.23",
+          "26.78",
+          "21.52",
+          "14.12",
+          "11.24",
+          "29.48",
+          "23.83",
+          "22.23",
+          "17.71",
+          "744"
+        ],
+        [
+          "Qwen3-8b",
+          "Mem0",
+          "22.42",
+          "16.83",
+          "32.48",
+          "26.13",
+          "15.23",
+          "12.54",
+          "33.05",
+          "27.24",
+          "25.80",
+          "20.69",
+          "1,015"
+        ],
+        [
+          "Qwen3-8b",
+          "SimpleMem",
+          "28.97",
+          "24.93",
+          "42.85",
+          "36.49",
+          "15.35",
+          "13.90",
+          "46.62",
+          "40.69",
+          "33.45",
+          "29.00",
+          "621"
+        ]
+      ],
+      "note": "按原文逐项保留表格数值。ReadAgent 在 Qwen2.5-1.5B 与 Qwen3-1.7B 行中出现 OpenDomain BLEU 高于对应 F1 的数值（12.24、12.45）；已按原表保留，不擅自更正。"
+    }
+  },
+  {
+    "id": "sec32-token-heading-001",
+    "kind": "subheading",
+    "section_id": "results",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "Token Efficiency."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "Token 效率。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec32-token-p-001",
+    "kind": "paragraph",
+    "section_id": "results",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "A key strength of SimpleMem lies in its inference-time efficiency. As reported in the rightmost columns of Tables 1 and 3, full-context approaches such as LoCoMo and MemGPT consume approximately 16,900 tokens per query. In contrast, SimpleMem reduces token usage by roughly 30×, averaging 530–580 tokens per query. Furthermore, compared to optimized retrieval baselines like Mem0 (approximately 980 tokens) and A-Mem (approximately 1,200+ tokens), SimpleMem reduces token usage by 40–50% while delivering superior accuracy. For instance, on GPT-4.1-mini, SimpleMem uses only 531 tokens to achieve state-of-the-art performance, whereas ReadAgent consumes more (643 tokens) but achieves far lower accuracy (7.16 F1). This validates the effectiveness of SimpleMem in strictly controlling context bandwidth without sacrificing information density."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "SimpleMem 的一项关键优势在于推理阶段的效率。如表 1 和表 3 最右侧列所示，LoCoMo 和 MemGPT 等全上下文方法每次查询约消耗 16,900 个 token。相比之下，SimpleMem 将 token 使用量降低约 30 倍，每次查询平均仅需 530–580 个 token。此外，与经过优化的检索基线 Mem0（约 980 个 token）和 A-Mem（约 1,200 个以上 token）相比，SimpleMem 在取得更高准确率的同时，将 token 使用量降低了 40%–50%。例如，在 GPT-4.1-mini 上，SimpleMem 仅使用 531 个 token 就取得了最先进的性能；而 ReadAgent 消耗更多 token（643 个），准确率却低得多（F1 为 7.16）。这验证了 SimpleMem 在不牺牲信息密度的前提下严格控制上下文带宽的有效性。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec32-small-heading-001",
+    "kind": "subheading",
+    "section_id": "results",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "Performance on Smaller Models."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "小模型上的性能。"
+    },
+    "review_status": "cross_checked"
+  },
+  {
+    "id": "sec32-small-p-001",
+    "kind": "paragraph",
+    "section_id": "results",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "Table 3 highlights the ability of SimpleMem to empower smaller parameter models. On Qwen3-8b, SimpleMem achieves an impressive Average F1 of 33.45, significantly surpassing Mem0 (25.80) and LightMem (22.23). Crucially, a 3B-parameter model (Qwen2.5-3b) paired with SimpleMem achieves 17.98 F1, outperforming the same model with Mem0 (13.03) by nearly 5 points. Even on the extremely lightweight Qwen2.5-1.5b, SimpleMem maintains robust performance (25.23 F1), beating larger models using inferior memory strategies (e.g., Qwen3-1.7b with Mem0 scores 21.19)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "表 3 展示了 SimpleMem 赋能小参数量模型的能力。在 Qwen3-8B 上，SimpleMem 的平均 F1 达到 33.45，显著超过 Mem0（25.80）和 LightMem（22.23）。尤其值得注意的是，3B 参数模型 Qwen2.5-3B 与 SimpleMem 配合时，F1 达到 17.98，比同一模型配合 Mem0（13.03）高出近 5 个点。即使在极轻量的 Qwen2.5-1.5B 上，SimpleMem 仍保持稳健表现（F1 为 25.23），超过了采用较弱记忆策略的更大模型（例如，Qwen3-1.7B 配合 Mem0 的得分为 21.19）。"
+    },
+    "review_status": "cross_checked"
+  }
+]

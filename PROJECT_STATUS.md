@@ -1,0 +1,32 @@
+# 项目状态
+
+此文件是当前独立仓库的状态快照，长期规范见 `README.md` 与 [`docs/DELIVERY.md`](docs/DELIVERY.md)。状态值取自各论文 metadata；其历史审校声明尚需结合具体证据核验。
+
+| Paper ID | 原文身份与版本 | 深度解读 | 双语翻译 | 独立人工学术审校 | Chromium 桌面／窄屏验收 | 实验复现 |
+|---|---|---|---|---|---|---|
+| `a-mem-2502.12110` | 已核验 | 全文报告完成（cross_checked） | 227/227 内容块原文核验完成（cross_checked） | 待独立学术签字 | 已通过（2026-11-19） | not_run |
+| `lightmem-2510.18866` | 已核验 | 全文报告完成（cross_checked） | 209/209 内容块原文核验完成（cross_checked） | 待独立学术签字 | 已通过（2026-11-19） | not_run |
+| `mem0-2504.19413` | 已核验 | 全文报告完成（cross_checked） | 125/125 内容块原文核验完成（cross_checked） | 待独立学术签字 | 已通过（2026-11-19） | not_run |
+| `memgpt-2310.08560` | 已核验 | 全文报告完成（cross_checked） | 131/131 内容块原文核验完成（human_reviewed） | 部分完成（仅翻译已审） | 已通过（2026-11-19） | not_run |
+| `memoryos-2506.06326` | 已核验 | 全文报告完成（cross_checked） | 122/122 内容块原文核验完成（cross_checked） | 待独立学术签字 | 已通过（2026-11-19） | not_run |
+| `simplemem-2601.02553` | 已核验 | 全文报告完成（cross_checked） | 127/127 内容块原文核验完成（cross_checked） | 待独立学术签字 | 已通过（2026-11-19） | not_run |
+
+## 已知问题与后续工作
+
+- 近期发现各论文公式、图像裁切、图注和页码存在历史错误，已按各论文 translation/README 记录部分修复。**全库正文行内公式、图注中英对应和逐页忠实性复核尚未完成**；历史 cross_checked 声明不能替代对这些问题的复核。
+- 翻译页的目录列表已统一由 `_shared/js/toc-tree.js` 生成（中文标签、两级缩进），但悬浮按钮、折叠与进度环仍保留各页内联逻辑，尚未整体迁移到 `_shared/js/report-navigation.js`；修改导航时必须检查重复事件及键盘行为。
+- 原始 PDF 副本保存在 `papers_pdf_original/`；新增文件不自动进入索引。统一 Chromium 验收已于 2026-11-19 在本地执行（1440×1000 / 375×812，24 个页面组合）；独立仓库仍未配置 CI。
+- 独立人工学术审校与实验复现范围以论文 metadata 和审查记录为准，不以机器检查或本文件代替。
+
+## 文档体系（2026-11-19 重构）
+
+- 根目录只保留 `README.md`、`AGENTS.md`、`PROJECT_STATUS.md`；原根目录 9 份规范与 `docs/` 3 份说明合并为 `docs/` 下五份：WORKFLOW、TRANSLATION、ANALYSIS、DELIVERY、GOVERNANCE。
+- `templates/` 只保留两个页面骨架与 `INTAKE.md`；论文内的重复说明（SimpleMem blocks 清单、A-Mem 审查报告）已归入对应 README 与 `translation/QA_REPORT.md`。
+- `tools/validate_docs.py` 校验根目录白名单、文档地图、本地链接、论文档案必备文档与 `blocks/` 内不得放 Markdown；文档地图维护在 `README.md`。
+
+## 阅读器近期调整
+
+- 翻译页与解读页的目录统一为中文标签、两级层级（章节 → 小节），由 `_shared/js/toc-tree.js` 生成；移除侧栏“目录自动生成”说明，收起后仅保留紧凑展开按钮。
+- 深度解读页公式统一以 MathJax 排版：LightMem、Mem0 补齐 MathJax 并把 Unicode 近似公式改写为 LaTeX；公式块内只保留公式本体，中文标签、出处与页码移到块外；每个公式块一个“复制”按钮，可复制完整 LaTeX。
+- 六篇翻译页已接入常见行内记号排版与参考文献显示；可唯一匹配的引用提供站内跳转。自动识别不覆盖全部数学表达式，也不能代替对锁定 PDF 的逐式核对；存在歧义的作者—年份引用不会自动关联到某一条目。
+- 翻译页和解读页页首去除了来源锁定说明，版本和审校证据保留于论文档案与质量报告；解读封面改为浅色。

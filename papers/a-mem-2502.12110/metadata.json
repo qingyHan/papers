@@ -1,0 +1,196 @@
+{
+  "paper_id": "a-mem-2502.12110",
+  "short_title": "A-Mem",
+  "title": "A-Mem: Agentic Memory for LLM Agents",
+  "title_zh": "A-Mem：面向大语言模型智能体的智能体式记忆",
+  "authors": [
+    "Wujiang Xu",
+    "Zujie Liang",
+    "Kai Mei",
+    "Hang Gao",
+    "Juntao Tan",
+    "Yongfeng Zhang"
+  ],
+  "affiliations": [
+    "Rutgers University",
+    "Independent Researcher",
+    "AIOS Foundation"
+  ],
+  "arxiv": {
+    "id": "2502.12110",
+    "version": "v11",
+    "submitted_at": "2025-02-17",
+    "revised_at": "2025-10-08",
+    "url": "https://arxiv.org/abs/2502.12110",
+    "version_url": "https://arxiv.org/abs/2502.12110v11"
+  },
+  "venue": "Advances in Neural Information Processing Systems 38 (NeurIPS 2025), Main Conference Track",
+  "doi": "10.52202/085713-0593",
+  "source_pdf": "source/original.pdf",
+  "source_pdf_integrity": {
+    "page_count": 28,
+    "size_bytes": 1015164,
+    "git_blob_sha": "7293f7fe13cf85ccf4f07f5f3306d48d9b756212",
+    "matches_read_only_original": "papers_pdf/A-Mem.pdf",
+    "same_git_blob_as_read_only_original": true
+  },
+  "code": {
+    "benchmark_evaluation": "https://github.com/WujiangXu/AgenticMemory",
+    "production_ready_system": "https://github.com/WujiangXu/A-mem-sys"
+  },
+  "status": {
+    "intake": "verified",
+    "analysis": "cross_checked",
+    "translation": "cross_checked",
+    "glossary": "completed",
+    "quality_review": "cross_checked",
+    "human_review": "independent_human_signoff_pending",
+    "publication": "ready_for_owner_review"
+  },
+  "metadata_status": "verified_from_archived_pdf_and_official_neurips_proceedings",
+  "extraction_progress": {
+    "structure_inventory": "completed",
+    "figures": {
+      "archived": [
+        "Figure 1(a)",
+        "Figure 1(b)",
+        "Figure 2",
+        "Figure 3",
+        "Figure 4",
+        "Figure 5"
+      ],
+      "locally_extracted_from_locked_pdf": [
+        "Figure 3",
+        "Figure 4",
+        "Figure 5"
+      ],
+      "manifest": "assets/figures/extraction-manifest.json",
+      "source_pdf_sha256": "fec32b521c4a1f793442bf1aeb26139c583078350d1cd4ab8f4eccc54a0694f0",
+      "remote_image_fallbacks_removed_from_translation_blocks": true
+    },
+    "tables": "Table 1-8 values, units, precision, footnotes, bold/highlight emphasis and original header/row grouping cross-checked; grouped HTML rendering restored",
+    "equations": "Equations 1-25 cross-checked; all MathJax tags normalized to \\\\tag{n}; MathJax 3 rendering enabled",
+    "page_coverage": "28_pages_mapped"
+  },
+  "translation_plan": {
+    "glossary": "drafts/03-glossary-and-block-plan.md",
+    "block_schema": "drafts/03-glossary-and-block-plan.md",
+    "translation_readme": "translation/README.md",
+    "scope": "full-paper"
+  },
+  "translation_progress": {
+    "phase": "cross_checked",
+    "block_files": [
+      "translation/blocks/01-frontmatter-introduction.json",
+      "translation/blocks/02-related-work.json",
+      "translation/blocks/03-methodology.json",
+      "translation/blocks/04-experiment-dataset-table1.json",
+      "translation/blocks/05-main-experiments.json",
+      "translation/blocks/06-appendix-a-metrics.json",
+      "translation/blocks/07-appendix-a-results-tables.json",
+      "translation/blocks/08-references.json",
+      "translation/blocks/09-appendix-b-prompts.json",
+      "translation/blocks/10-neurips-checklist.json"
+    ],
+    "draft_block_count": 0,
+    "unique_block_ids": 227,
+    "review_status": "all_227_blocks_cross_checked",
+    "covered_scope": [
+      "title_and_author_information",
+      "abstract",
+      "introduction",
+      "related_work",
+      "methodology",
+      "equations_1_to_25",
+      "figures_1_to_5_captions_and_labels",
+      "tables_1_to_8",
+      "conclusion_and_limitations",
+      "references_1_to_39",
+      "contents_page",
+      "appendix_A_1_to_A_5",
+      "appendix_B_1_to_B_4",
+      "neurips_checklist"
+    ],
+    "remaining_scope": [
+      "independent_human_academic_signoff"
+    ],
+    "full_paper_translation_status": "cross_checked",
+    "cross_checked_block_count": 227,
+    "total_block_count": 227,
+    "reviewed_scope": [
+      "title_and_author_metadata",
+      "abstract",
+      "all_body_sections_1_to_6",
+      "related_work",
+      "methodology",
+      "equations_1_to_25",
+      "figures_1_to_5_captions_and_labels",
+      "tables_1_to_8",
+      "all_experiment_results_and_ablation_sections",
+      "conclusion_and_limitations",
+      "references_1_to_39",
+      "contents_page",
+      "appendix_A_1_to_A_5",
+      "appendix_B_1_to_B_4",
+      "neurips_checklist_16_items"
+    ],
+    "language_review": "AI-assisted terminology and numerical consistency pass completed; independent human signoff pending"
+  },
+  "analysis_progress": {
+    "report": "analysis/index.html",
+    "status": "cross_checked",
+    "evidence_review": "completed_against_locked_arxiv_v11_pdf"
+  },
+  "quality_review": {
+    "report": "translation/QA_REPORT.md",
+    "status": "cross_checked",
+    "cross_checked_blocks": 227,
+    "draft_blocks": 0,
+    "human_academic_review": "independent_human_signoff_pending",
+    "browser_acceptance": "automated_playwright_ci",
+    "visual_pdf_pages_checked": "Key method, experiment, table, formula, prompt and checklist pages visually cross-checked; all 227 source blocks retain PDF page references",
+    "final_audit": {
+      "reviewed_at": "2026-11-05",
+      "translation_blocks": "227/227 cross_checked",
+      "equations": "25/25",
+      "tables": "8/8",
+      "references": "39/39",
+      "checklist_questions": "16/16",
+      "figures": "5/5 archived",
+      "browser_workflow": ".github/workflows/a-mem-acceptance.yml",
+      "browser_test": "Playwright Chromium desktop and narrow-screen acceptance"
+    }
+  },
+  "workflow_status": {
+    "schema_version": 2,
+    "source_identity": {
+      "state": "verified"
+    },
+    "analysis": {
+      "completion": "complete",
+      "evidence_review": "cross_checked"
+    },
+    "translation": {
+      "completion": "complete",
+      "total_blocks": 227,
+      "reviewed_blocks": 227,
+      "review_level": "cross_checked"
+    },
+    "human_academic_review": {
+      "state": "pending_independent_signoff",
+      "scope": "No independent human academic sign-off recorded."
+    },
+    "browser_acceptance": {
+      "state": "passed",
+      "workflow": "paper-library-acceptance"
+    },
+    "benchmark_reproduction": "not_run",
+    "display": {
+      "source": "已核验",
+      "analysis": "全文报告完成（cross_checked）",
+      "translation": "227/227 内容块原文核验完成（cross_checked）",
+      "human_review": "待独立学术签字",
+      "browser": "Chromium 桌面／窄屏通过（2026-11-19）"
+    }
+  }
+}

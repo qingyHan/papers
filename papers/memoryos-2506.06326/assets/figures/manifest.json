@@ -1,0 +1,36 @@
+{
+  "source": "arXiv:2506.06326v1",
+  "source_pdf": "../../source/original.pdf",
+  "source_pdf_blob_sha": "a4dc6731649d29f5b5f52e1c81a88176743d2119",
+  "extraction_status": "remote_official_source_references_only",
+  "figures": [
+    {
+      "number": 1,
+      "pdf_page": 3,
+      "file": "mem_pipline.png",
+      "url": "https://arxiv.org/html/2506.06326v1/mem_pipline.png",
+      "caption": "The overview architecture of MemoryOS, including memory Store, Updating, Retrieval, Response."
+    },
+    {
+      "number": 2,
+      "pdf_page": 7,
+      "file": "abla.png",
+      "url": "https://arxiv.org/html/2506.06326v1/abla.png",
+      "caption": "The ablation study on the GVD and LoCoMo benchmark datasets."
+    },
+    {
+      "number": 3,
+      "pdf_page": 7,
+      "file": "topk.png",
+      "url": "https://arxiv.org/html/2506.06326v1/topk.png",
+      "caption": "Impact of hyperparameter k (retrieved pages in MTM) on LoCoMo benchmark."
+    },
+    {
+      "number": 4,
+      "pdf_page": 8,
+      "file": "mem_case.png",
+      "url": "https://arxiv.org/html/2506.06326v1/mem_case.png",
+      "caption": "Case study demonstrating the positive impact of introducing our memory management system. Left: default LLMs; Right: with MemoryOS."
+    }
+  ]
+}
