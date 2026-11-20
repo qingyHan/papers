@@ -1,0 +1,463 @@
+[
+  {
+    "id": "c0124",
+    "kind": "heading",
+    "section_id": "appendix-d",
+    "pdf_page": 28,
+    "source": {
+      "language": "en",
+      "text": "D Datasets and Benchmarks"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "D 数据集与基准"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0125",
+    "kind": "paragraph",
+    "section_id": "appendix-d",
+    "pdf_page": 28,
+    "source": {
+      "language": "en",
+      "text": "Recently, the research community has developed various datasets to evaluate the consistency over the long term and the capacity for self evolution of LLM agents within dynamic environments. However, existing benchmarks still primarily assess the storage and retrieval of static data, which results in a lack of evaluation for other critical capabilities of memory within scenarios of dynamic interaction. Following our proposed path of evolution (§4), we categorize these benchmarks into stages of storage, reflection, and experience according to their primary areas of focus. Detailed information for these benchmarks is provided in Table 2. Storage Stage. The storage stage serves as the cornerstone for mechanisms of memory, primarily evaluating the capacity of LLM agents for the accurate storage and retrieval of information over long distances across various scenarios, tasks, and modalities."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "近来，研究社区开发了多种数据集，以评估 LLM 智能体在动态环境中的长期一致性和自我演化能力。然而，现有基准仍主要评估静态数据的存储与检索，因而缺少对动态交互场景中记忆其他关键能力的评价。遵循我们所提出的演化路径（§4），我们按这些基准的主要关注点，把它们分为存储、反思和经验阶段。这些基准的详细信息见表 2。存储阶段。存储阶段是记忆机制的基石，主要评估 LLM 智能体在各种场景、任务和模态上对信息进行长距离准确存储与检索的能力。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0126",
+    "kind": "paragraph",
+    "section_id": "appendix-d",
+    "pdf_page": 28,
+    "source": {
+      "language": "en",
+      "text": "• Extreme Context: Extreme context types focus on probing the physical limits of memory in LLM agents, specifically the capacity for extracting and processing minute facts within massive volumes of distracting information. For instance, these benchmarks define the actual effective window of the model through the retrieval of multiple needles (Hsieh et al., 2024), assess the capabilities of agents by embedding reasoning tasks within backgrounds of a million words (Kuratov et al., 2024) and assessing the reliability of memory within a long context (Yen et al., 2024), or extend these challenges to the domain of vision (Wang et al., 2024a). The core of this area is the evaluation of the authentic capacity for memory in the model."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "• 极端上下文：极端上下文类型聚焦于探测 LLM 智能体记忆的物理极限，具体是在大量干扰信息中抽取和处理微小事实的能力。例如，这些基准通过检索多根针来定义模型的实际有效窗口（Hsieh 等，2024），通过把推理任务嵌入百万词背景来评估智能体能力（Kuratov 等，2024），并评估长上下文中记忆的可靠性（Yen 等，2024），或把这些挑战扩展到视觉领域（Wang 等，2024a）。这一领域的核心是评价模型真实的记忆容量。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0127",
+    "kind": "paragraph",
+    "section_id": "appendix-d",
+    "pdf_page": 28,
+    "source": {
+      "language": "en",
+      "text": "• Interactive Consistency: Research regarding the category of Interactive Consistency is based on interaction across sessions, which requires LLM agents to maintain memory with consistency throughout such interactions. Examples include the provision of frameworks for coherent dialogue at the scale of ten million words (Tavakoli et al., 2025), the direct evaluation of the update of knowledge and the capacity for rejection during continuous interaction (Maharana et al., 2024), and the detection of how consistency and accuracy for personas are maintained over histories of long duration (Jia et al., 2025; Zhong et al., 2023). The core of this stage is the assessment of the capacity for memory with consistency over long distances."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "• 交互一致性：交互一致性这一类别的研究基于跨会话交互，要求 LLM 智能体在此类交互中维持一致的记忆。例子包括提供千万词规模的连贯对话框架（Tavakoli 等，2025），直接评估持续交互期间的知识更新与拒绝能力（Maharana 等，2024），以及检测人格在长时段历史上如何保持一致性与准确性（Jia 等，2025；Zhong 等，2023）。这一阶段的核心是评估长距离上保持一致记忆的能力。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0128",
+    "kind": "paragraph",
+    "section_id": "appendix-d",
+    "pdf_page": 28,
+    "source": {
+      "language": "en",
+      "text": "• Relational Fact: Benchmarks of the relational fact category primarily evaluate the capacity of LLM agents for semantic association and reasoning across multiple hops. This involves testing the ability of the model for the integration of facts across documents and reasoning in multiple steps within the context of personal trivia (Zhang et al., 2025k; Yang et al., 2018), while adjacent fact-checking evaluation frameworks have also involved knowledge recall and evidence integration during multi-step factual reasoning (Lin et al., 2025a, 2026). Furthermore, certain frameworks focus on emotional support and interactive scenarios to evaluate the model’s capacity for memory recall across proactive and passive paradigms (He et al., 2024b)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "• 关系事实：关系事实类别的基准主要评估 LLM 智能体的语义关联和多跳推理能力。这包括在个人琐事的上下文中测试模型跨文档整合事实和多步推理的能力（Zhang 等，2025k；Yang 等，2018），而相邻的事实核查评价框架也涉及多步事实推理中的知识回忆与证据整合（Lin 等，2025a，2026）。此外，某些框架聚焦于情感支持与交互场景，以评估模型在主动与被动范式下的记忆回忆能力（He 等，2024b）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0129",
+    "kind": "paragraph",
+    "section_id": "appendix-d",
+    "pdf_page": "28–29",
+    "source": {
+      "language": "en",
+      "text": "Reflection Stage. The core of the Reflection stage is the evaluation of how agents transform raw trajectories into memory of high quality, with an emphasis on the denoising and fidelity of memory, the deep alignment with characteristics of users, and the support for perception within complex environments."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "反思阶段。反思阶段的核心是评价智能体如何把原始轨迹转化为高质量记忆，重点在于记忆的去噪与保真、与用户特征的深层对齐，以及对复杂环境中感知的支持。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0130",
+    "kind": "paragraph",
+    "section_id": "appendix-d",
+    "pdf_page": 29,
+    "source": {
+      "language": "en",
+      "text": "• Error Correction: Error correction primarily evaluates whether errors or hallucinations emerge during the lifecycle of the memory system. For instance, it involves testing operations for the search, editing, and matching of memory (Xia et al., 2025a), examining the presence of hallucinations during the stages of extraction or update (Chen et al., 2025b)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "• 错误纠正：错误纠正主要评估记忆系统生命周期中是否出现错误或幻觉。例如，它涉及测试记忆的搜索、编辑和匹配操作（Xia 等，2025a），以及检查抽取或更新阶段是否存在幻觉（Chen 等，2025b）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0131",
+    "kind": "paragraph",
+    "section_id": "appendix-d",
+    "pdf_page": 29,
+    "source": {
+      "language": "en",
+      "text": "• Personalization: Personalization focuses on the capacity for the extraction of deep personalization from the history of the agent, which includes the mining of latent information through reflection to identify implicit preferences (Jiang et al., 2025a; Huang et al., 2025c), traits of users (Du et al., 2024; Zhao et al., 2025), key information (Yuan et al., 2023; Li et al., 2025c), and shared components (Tsaknakis et al., 2025; Kim et al., 2024a)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "• 个性化：个性化聚焦于从智能体历史中抽取深层个性化的能力，包括通过反思挖掘潜在信息以识别隐式偏好（Jiang 等，2025a；Huang 等，2025c）、用户特质（Du 等，2024；Zhao 等，2025）、关键信息（Yuan 等，2023；Li 等，2025c）和共享成分（Tsaknakis 等，2025；Kim 等，2024a）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0132",
+    "kind": "paragraph",
+    "section_id": "appendix-d",
+    "pdf_page": 29,
+    "source": {
+      "language": "en",
+      "text": "• Dynamic Reasoning: Dynamic reasoning emphasizes the critical role of memory in reasoning across multiple steps and the perception of environments with high complexity. This involves the selective forgetting of memory (Hu et al., 2025a), backtracking on decisions (Wan and Ma, 2025), scenarios in the real world (Deng et al., 2024; Miyai et al., 2025), and the mechanisms for summarization and transition (Maharana et al., 2024)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "• 动态推理：动态推理强调记忆在多步推理和对高复杂度环境的感知中的关键作用。这涉及记忆的选择性遗忘（Hu 等，2025a）、决策回溯（Wan 与 Ma，2025）、真实世界场景（Deng 等，2024；Miyai 等，2025），以及摘要与转移机制（Maharana 等，2024）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0133",
+    "kind": "paragraph",
+    "section_id": "appendix-d",
+    "pdf_page": 29,
+    "source": {
+      "language": "en",
+      "text": "Experience Stage. The Experience Stage represents the pinnacle of the evolutionary path of memory mechanisms; at this phase, the focus shifts toward how LLM agents abstract general experience from fragmented trajectories within dynamic environments to facilitate continuous evolution through practical application. While benchmarks for this stage are relatively scarce, they possess a strong empirical character: Wu et al. (2024) and Ai et al. (2025) simulate environments for authentic deployment to evaluate the capacity of LLM agents for the extraction and internalization of experience within cycles of input and feedback; conversely, Wei et al. (2025a) and Zheng et al. (2025) emphasize the capacity for the transfer of experience, measuring levels of abstraction and generalization by assessing the transfer of acquired experience to a diverse range of other tasks."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "经验阶段。经验阶段代表记忆机制演化路径的顶峰；在这一阶段，焦点转向 LLM 智能体如何在动态环境中从碎片化轨迹里抽象出一般经验，以通过实际应用促进持续演化。尽管这一阶段的基准相对稀少，它们具有很强的经验特征：Wu 等（2024）和 Ai 等（2025）模拟真实部署环境，以评估 LLM 智能体在输入与反馈循环中抽取并内化经验的能力；相反，Wei 等（2025a）和 Zheng 等（2025）强调经验迁移的能力，通过评估把已获得的经验迁移到多种其他任务来测量抽象与泛化水平。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "table-002",
+    "kind": "table",
+    "section_id": "appendix-d",
+    "pdf_page": 30,
+    "source": {
+      "language": "en",
+      "text": "Table 2: Representative datasets for benchmarking LLM agent memory mechanisms."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "表 2：用于评测大语言模型智能体记忆机制的代表性数据集。"
+    },
+    "table": {
+      "headers_source": [
+        "Stage",
+        "Dataset",
+        "Reference",
+        "Size",
+        "Description"
+      ],
+      "headers_translation": [
+        "阶段",
+        "数据集",
+        "文献",
+        "规模",
+        "说明"
+      ],
+      "rows": [
+        [
+          "Storage / 存储",
+          "LongBench",
+          "Bai et al. (2023)",
+          "4.7k",
+          "Evaluate faithful memory preservation and retrieval by performing information extraction and reasoning across multiple tasks with sequences up to 32k tokens. 在长度至多 32k token 的序列上，通过多任务的信息抽取与推理，评估记忆保存与检索是否忠实。"
+        ],
+        [
+          "Storage / 存储",
+          "LongBenchv2",
+          "Bai et al. (2024)",
+          "503",
+          "Answer complex multiple-choice questions through the processing of extremely long sequences with lengths between 8k and 2M words for the purpose of evaluating the capacity of memory and the precision of reasoning. 处理长度在 8k 到 2M 词之间的极长序列，回答复杂选择题，以评估记忆容量与推理精度。"
+        ],
+        [
+          "Storage / 存储",
+          "RULER",
+          "Hsieh et al. (2024)",
+          "Scalable",
+          "Evaluate the effectiveness of retrieval and synthesis within long contexts through tasks such as multi-needle extraction or multi-hop reasoning to identify true memory capacity. 用多针抽取或多跳推理等长上下文任务，评估检索与综合的有效性，以识别真实记忆容量。"
+        ],
+        [
+          "Storage / 存储",
+          "MMNeedle",
+          "Wang et al. (2024a)",
+          "280k",
+          "Identify a target sub image within a massive collection of images through the analysis of textual descriptions and visual contents for the purpose of measuring the limits of multimodal retrieval. 在大规模图像集合中，依据文本描述和视觉内容找出目标子图，以测量多模态检索的极限。"
+        ],
+        [
+          "Storage / 存储",
+          "HotpotQA",
+          "Yang et al. (2018)",
+          "113k",
+          "Answer questions by performing reasoning across multiple hops over information scattered in diverse documents based on Wikipedia to provide accurate results and supporting facts. 对散落在多篇维基文档中的信息做多跳推理来回答问题，并给出准确结果与支持事实。"
+        ],
+        [
+          "Storage / 存储",
+          "MemoryBank",
+          "Zhong et al. (2023)",
+          "194",
+          "Answer questions by recalling pertinent information and summarizing user traits across a history of interactions spanning ten days to evaluate the precision of retrieval and the maintenance of user portraits for long-term dialogues. 在长达十天的交互历史中回忆相关信息并概括用户特质，以评估长期对话的检索精度和用户画像维护。"
+        ],
+        [
+          "Storage / 存储",
+          "BABILong",
+          "Kuratov et al. (2024)",
+          "Scalable",
+          "Answer questions by performing reasoning on facts scattered across extremely long documents of natural language to test the limits of memory and retrieval for contexts with length up to one million tokens. 对散落在极长自然语言文档中的事实做推理，测试长度至多一百万 token 时记忆与检索的极限。"
+        ],
+        [
+          "Storage / 存储",
+          "DialSim",
+          "Kim et al. (2024b)",
+          "1.3k",
+          "Evaluate the precision of retrieval for memory by answering spontaneous questions across sessions of dialogue involving multiple parties with long durations. 在长时间、多方参与的对话会话中回答突发性问题，以评估记忆检索精度。"
+        ],
+        [
+          "Storage / 存储",
+          "LongMemEval",
+          "Maharana et al. (2024)",
+          "500",
+          "Answer questions through the extraction of information from histories of interactive chat with multiple sessions for the purpose of evaluating the performance of retrieval and reasoning across dependencies of long range. 从多会话交互聊天历史中抽取信息来回答问题，以评估长程依赖上的检索与推理。"
+        ],
+        [
+          "Storage / 存储",
+          "BEAM",
+          "Tavakoli et al. (2025)",
+          "100",
+          "Evaluate the capacity of memory and the precision of retrieval by answering questions based on coherent and topically diverse conversations with length up to ten million tokens. 基于连贯且话题多样、长度至多一千万 token 的对话回答问题，以评估记忆容量与检索精度。"
+        ],
+        [
+          "Storage / 存储",
+          "MPR",
+          "Zhang et al. (2025k)",
+          "108k",
+          "Answer complex questions by conducting reasoning across multiple hops of factual information specific to a user within a framework of explicit or implicit memory for the purpose of evaluating the precision of retrieval. 在显式或隐式记忆框架中，对用户特定事实做多跳推理来回答复杂问题，以评估检索精度。"
+        ],
+        [
+          "Storage / 存储",
+          "LOCCO",
+          "Jia et al. (2025)",
+          "1.6k",
+          "Evaluate the persistence of memory and the retrieval of historical facts by analyzing chronological conversations across extended periods of time for the purpose of measuring information decay. 分析跨越较长时间的编年对话，评估记忆持久性与历史事实检索，用以测量信息衰减。"
+        ],
+        [
+          "Storage / 存储",
+          "MADial-Bench",
+          "He et al. (2024b)",
+          "160",
+          "Evaluate the effectiveness of retrieval and recognition for historical events across multiple turns of interaction by simulating paradigms of passive and proactive recall for the purpose of providing emotional support. 模拟被动与主动回忆，评估多轮交互中对历史事件的检索与识别，目的是提供情感支持。"
+        ],
+        [
+          "Storage / 存储",
+          "HELMET",
+          "Yen et al. (2024)",
+          "Scalable",
+          "Evaluate the effectiveness of models for long-context by performing information extraction and reasoning across seven diverse categories for sequences with lengths up to 128k tokens to provide a thorough assessment of memory capacity. 在七类任务、长度至多 128k token 的序列上做信息抽取与推理，以全面评估长上下文模型的记忆容量。"
+        ]
+      ],
+      "note": "PDF p.30. Storage-stage rows printed on this page. Descriptions are joined from wrapped lines."
+    },
+    "review_status": "cross_checked",
+    "review_note": "Rows read from the Table 2 grid. Stage labels follow their vertical position on the page."
+  },
+  {
+    "id": "table-003",
+    "kind": "table",
+    "section_id": "appendix-d",
+    "pdf_page": "30–31",
+    "source": {
+      "language": "en",
+      "text": "Table 2: Representative datasets for benchmarking LLM agent memory mechanisms (continued)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "表 2（续）：用于评测大语言模型智能体记忆机制的代表性数据集。"
+    },
+    "table": {
+      "headers_source": [
+        "Stage",
+        "Dataset",
+        "Reference",
+        "Size",
+        "Description"
+      ],
+      "headers_translation": [
+        "阶段",
+        "数据集",
+        "文献",
+        "规模",
+        "说明"
+      ],
+      "rows": [
+        [
+          "Storage / 存储",
+          "Minerva",
+          "Xia et al. (2025a)",
+          "Scalable",
+          "Analyze the proficiency of LLMs in utilizing and manipulating context memory through a programmable framework of atomic and composite tasks for the purpose of pinpointing specific functional deficiencies and providing actionable insights. 用可编程的原子任务与组合任务，分析大语言模型使用和操作上下文记忆的能力，以定位功能缺陷并给出可操作的观察。"
+        ],
+        [
+          "Storage / 存储",
+          "HaluMem",
+          "Chen et al. (2025b)",
+          "3.5k",
+          "Evaluate the fidelity of memory by quantifying the occurrence of fabrication and omission during the stages of storage and retrieval across dialogues of multiple turns. 在多轮对话的存储与检索阶段，量化捏造与遗漏，以评估记忆保真度。"
+        ],
+        [
+          "Storage / 存储",
+          "MABench",
+          "Hu et al. (2025a)",
+          "2.1k",
+          "Evaluate the competencies of accurate retrieval and learning at test time across sequences of incremental interactions with multiple turns. 在多轮增量交互序列上，评估测试时准确检索与学习的能力。"
+        ],
+        [
+          "Storage / 存储",
+          "PRM",
+          "Yuan et al. (2023)",
+          "700",
+          "Evaluate the capability of personalized assistants to maintain a dynamic memory bank by preserving evolving user knowledge and experiences across long term dialogues for the purpose of generating tailored responses. 评估个性化助手能否在长期对话中维持动态记忆库，保存不断变化的用户知识与经历，并生成针对性回复。"
+        ],
+        [
+          "Storage / 存储",
+          "PersonMemv2",
+          "Jiang et al. (2025a)",
+          "1k",
+          "Generate personalized responses through the extraction of implicit personas from interactions with long context and thousands of preferences of users to evaluate the adaptation of agents. 从长上下文交互和成千上万条用户偏好中抽取隐式人格并生成个性化回复，以评估智能体的适应。"
+        ],
+        [
+          "Reflection / 反思",
+          "LoCoMo",
+          "Maharana et al. (2024)",
+          "50",
+          "Evaluate the reliability of memory by executing question answering and event summarization across sequences of conversation with lengths of up to nine thousand tokens spanning thirty-five sessions. 在长达约九千 token、跨三十五个会话的对话上做问答和事件摘要，以评估记忆可靠性。"
+        ],
+        [
+          "Reflection / 反思",
+          "WebChoreArena",
+          "Miyai et al. (2025)",
+          "451",
+          "Analyze the performance of memory for information retrieval and complex aggregation by performing multiple steps of navigation and reasoning across hundreds of web pages. 在数百个网页上做多步导航与推理，分析记忆在信息检索和复杂聚合上的表现。"
+        ],
+        [
+          "Reflection / 反思",
+          "MT-Mind2Web",
+          "Deng et al. (2024)",
+          "720",
+          "Evaluate the performance of conversational web navigation via multiturn instruction following across sequential interactions with both users and environment for the purpose of managing context dependency and limited memory space. 通过多轮指令跟随，评估对话式网页导航；交互同时涉及用户与环境，用于处理上下文依赖和有限记忆空间。"
+        ],
+        [
+          "Reflection / 反思",
+          "StoryBench",
+          "Wan and Ma (2025)",
+          "80",
+          "Evaluate the capacity for reflection and sequential reasoning by navigating hierarchical decision trees within interactive fiction games to trace back and revise earlier choices independently across multiple turns. 在互动小说的层次决策树中回溯并独立修改先前选择，评估多轮反思与顺序推理。"
+        ],
+        [
+          "Reflection / 反思",
+          "PerLTQA",
+          "Du et al. (2024)",
+          "8.6k",
+          "Answer personalized questions by retrieving and synthesizing semantic and episodic information from a memory bank of thirty characters to evaluate the accuracy of retrieval for memory. 从三十个人物的记忆库中检索并综合语义与情景信息，回答个性化问题，以评估记忆检索准确性。"
+        ],
+        [
+          "Reflection / 反思",
+          "ImplexConv",
+          "Li et al. (2025c)",
+          "2.5k",
+          "Evaluate implicit reasoning in personalized dialogues by retrieving and synthesizing subtle or semantically distant information from history encompassing 100 sessions to test the efficiency of hierarchical memory structures. 从覆盖 100 个会话的历史中检索并综合细微或语义距离较远的信息，评估个性化对话中的隐式推理，并检验层次记忆结构的效率。"
+        ],
+        [
+          "Reflection / 反思",
+          "Share",
+          "Kim et al. (2024a)",
+          "3.2k",
+          "Improve the quality of interactions across long durations by extracting persona data and memories of shared history from scripts of movies to sustain a consistent relationship between two individuals. 从电影剧本中抽取人格数据和共享历史记忆，以改善长期交互质量，并维持两个人之间的一致关系。"
+        ],
+        [
+          "Reflection / 反思",
+          "Mem-PAL",
+          "Huang et al. (2025c)",
+          "100",
+          "Evaluate the capability of personalization for assistants oriented toward service by identifying subjective traits and preferences of users from histories of dialogue and behavioral logs across multiple sessions for the purpose of generating tailored responses. 从多会话对话和行为日志中识别用户的主观特质与偏好，评估面向服务的助手的个性化能力，以便生成针对性回复。"
+        ],
+        [
+          "Reflection / 反思",
+          "PrefEval",
+          "Zhao et al. (2025)",
+          "3k",
+          "Quantify the robustness of proactive preference following by evaluating the ability of models to infer and satisfy explicit or implicit user traits amidst long context distractions for sequences with length up to 100k tokens. 在长度至多 100k token 的长上下文干扰中，评估模型推断并满足显式或隐式用户特质的能力，以量化主动偏好遵循的稳健性。"
+        ],
+        [
+          "Reflection / 反思",
+          "LIDB",
+          "Tsaknakis et al. (2025)",
+          "210",
+          "Discover the latent preferences of users and generate personalized responses through interactions across multiple turns within a framework of three agents for the purpose of evaluating the efficiency of elicitation and adaptation. 在三智能体框架的多轮交互中发现用户的潜在偏好并生成个性化回复，以评估引出与适应的效率。"
+        ],
+        [
+          "Reflection / 反思",
+          "StreamBench",
+          "Wu et al. (2024)",
+          "9.7k",
+          "Evaluate the capacity for continuous improvement and online learning via iterative feedback processing across diverse task streams to measure the adaptation of agents after deployment. 在多样任务流上通过迭代反馈处理，评估持续改进和在线学习能力，以测量部署后的适应。"
+        ],
+        [
+          "Experience / 经验",
+          "MemoryBench",
+          "Ai et al. (2025)",
+          "20k",
+          "Evaluate the capacity for continual learning of Large Language Model systems by simulating the accumulation of feedback from users across multiple domains to measure the effectiveness of procedural memory. 模拟用户反馈在多个领域中的积累，评估大语言模型系统的持续学习能力，以测量程序性记忆的有效性。"
+        ],
+        [
+          "Experience / 经验",
+          "Evo-Memory",
+          "Wei et al. (2025a)",
+          "3.7k",
+          "Evaluate the capacity for learning at test time and the evolution of memory by processing continuous streams of tasks for the purpose of reuse of experience across diverse scenarios. 处理连续任务流，评估测试时学习与记忆演化，以便在不同场景中复用经验。"
+        ],
+        [
+          "Experience / 经验",
+          "LABench",
+          "Zheng et al. (2025)",
+          "1.4k",
+          "Evaluate the lifelong learning ability and transfer of knowledge across sequences of interdependent tasks in dynamic environments for the purpose of measuring the acquisition and retention of skills. 在动态环境里评估相互依赖任务序列上的终身学习与知识迁移，以测量技能的获得与保持。"
+        ]
+      ],
+      "note": "The first five rows are the Storage continuation at the top of PDF p.31, before the Reflection label. Reflection and Experience follow that label."
+    },
+    "review_status": "cross_checked",
+    "review_note": "Rows read from the Table 2 grid. Stage labels follow their vertical position on the page."
+  }
+]

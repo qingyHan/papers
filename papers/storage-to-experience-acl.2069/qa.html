@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从存储到经验 · 质量审查报告</title>
+<meta name="description" content="ACL 2026 Findings 综述《从存储到经验》的质量审查，区分交叉核对、浏览器验收和独立人工签字。">
+<link rel="stylesheet" href="../../_shared/css/report-navigation.css">
+<style>
+:root { --ink:#334155; --navy:#183b56; --blue:#2563eb; --line:#e2e8f0; --wash:#f8fafc; }
+body { margin:0; background:var(--wash); color:var(--ink); font:14.5px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC",sans-serif; }
+a { color:var(--blue); }
+.page-head, .container { max-width:1080px; margin:0 auto; padding:28px 24px 12px; }
+.container { padding-top:8px; padding-bottom:48px; }
+.report-card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:28px 32px; }
+h1 { color:var(--navy); font-size:26px; margin:8px 0 12px; }
+h2 { color:var(--navy); font-size:18px; margin:26px 0 10px; }
+.paper-nav-links { display:flex; flex-wrap:wrap; gap:8px; }
+.paper-nav-links a { border:1px solid var(--line); border-radius:999px; padding:6px 12px; text-decoration:none; color:#2b5273; background:#fff; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { border-bottom:1px solid var(--line); text-align:left; padding:8px 6px; vertical-align:top; }
+@media (max-width:768px) { .report-card, .page-head, .container { padding-left:16px; padding-right:16px; } }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <h1>从存储到经验 · 质量审查</h1>
+  <p>锁定证据是 31 页 ACL 2026 Findings PDF。交叉核对不等于独立人工签字，也不等于浏览器验收或实验复现。</p>
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+    <a href="source/original.pdf">原始 PDF</a>
+    <a href="translation/index.html">完整双语翻译</a>
+    <a href="analysis/index.html">深度解读报告</a>
+    <a href="translation/QA_REPORT.md">质量审查报告</a>
+    <a href="../../index.html">返回论文库</a>
+  </nav>
+</header>
+<main class="container">
+  <article class="report-card">
+    <h2>五项状态</h2>
+    <table>
+      <tbody>
+        <tr><th>原文身份与版本</th><td>已核验。SHA-256 与用户原件一致。</td></tr>
+        <tr><th>深度解读</th><td>全文报告完成（cross_checked）。</td></tr>
+        <tr><th>双语翻译</th><td>381/381 内容块原文核验完成（cross_checked）。</td></tr>
+        <tr><th>独立人工学术审校</th><td>待独立学术签字。</td></tr>
+        <tr><th>Chromium 桌面／窄屏验收</th><td>已通过（2026-11-20，1440×1000 / 375×812）。另通过 reader、analysis layout、translation boundary 三项回归。</td></tr>
+      </tbody>
+    </table>
+    <h2>阶段复核</h2>
+    <ul>
+      <li>建档：<a href="drafts/stage-01-intake-review.md">stage-01-intake-review.md</a>。DOI 不在 PDF 上，不当作正文证据。</li>
+      <li>翻译：<a href="drafts/stage-02-translation-review.md">stage-02-translation-review.md</a>。删除了截断的重复参考文献，脚注移回作者旁。</li>
+      <li>图表：<a href="drafts/stage-03-figure-review.md">stage-03-figure-review.md</a>。四张图从锁定 PDF 裁切，正式图注不在图内。</li>
+      <li>解读：<a href="drafts/stage-04-analysis-review.md">stage-04-analysis-review.md</a>。14 节骨架完整，且写明本文没有新实验。</li>
+    </ul>
+    <h2>需要主人判断的点</h2>
+    <ul>
+      <li>若干长节的 PDF 段落被合并，句子完整，但边界比另外六篇粗。</li>
+      <li>参考文献中文题名是对照英文题名补上的，没有第二位研究者逐条签字。</li>
+      <li>Table 2 第 31 页标签上方的五行归入存储组，依据是标签的垂直位置。</li>
+      <li>作者姓名行写作 Kim and won Hwang，按 PDF 保留。</li>
+    </ul>
+    <p>完整记录见 <a href="translation/QA_REPORT.md">translation/QA_REPORT.md</a>。</p>
+  </article>
+</main>
+</body>
+</html>

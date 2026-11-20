@@ -1,0 +1,163 @@
+[
+  {
+    "id": "c0034",
+    "kind": "heading",
+    "section_id": "drivers",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "3 Evolutionary Drivers"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "3 演化驱动力"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0035",
+    "kind": "paragraph",
+    "section_id": "drivers",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "To facilitate a comprehensive understanding regarding the evolution of memory mechanisms for LLM agents, we first address the fundamental question RQ1: Why do memory mechanisms evolve? In this section, we examine three core requirements for LLM agents to investigate how they drive the progression of memory mechanisms, thereby bridging the gap between models from pretraining and the real world."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "为促进关于 LLM 智能体记忆机制演化的全面理解，我们首先回应这一根本问题 RQ1：记忆机制为何演化？在本节中，我们考察 LLM 智能体的三项核心需求，以探究它们如何驱动记忆机制的推进，从而弥合来自预训练的模型与现实世界之间的差距。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0036",
+    "kind": "heading",
+    "section_id": "consistency",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "3.1 Long-Term Consistency"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "3.1 长期一致性"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0037",
+    "kind": "paragraph",
+    "section_id": "consistency",
+    "pdf_page": "3–4",
+    "source": {
+      "language": "en",
+      "text": "Consistency across long horizons constitutes a prerequisite for the deployment of LLM agents within the real world and serves as the primary impetus for the early evolution of memory mechanisms. Although large language models exhibit robust local coherence within the context window, they frequently encounter issues such as redundant exploration, accumulation of errors, and discontinuities in reasoning during interactions involving multiple steps. We analyze the necessity of consistency over long durations through two dimensions: consistency of state and consistency of goals. Consistency of State. The inherent statelessness of LLM agents results in a deficiency of internal mechanisms for explicit anchoring, which has catalyzed the emergence of modules for memory (Huang et al., 2023b; Sumers et al., 2023; Packer et al., 2023). First, these modules maintain internal states for reasoning to ensure the coherence of thought (Yao et al., 2023; Sun et al., 2025c); second, they synchronize the cognition of the agent with the external world to prevent erroneous decisions arising from inaccurate internal perceptions (Majumder et al., 2023; Yang et al., 2025b); finally, they internalize interactions into persistent traits of the persona to ensure uniformity in behavior (Park et al., 2023; Westhäußer et al., 2025; Liang et al., 2025). Consistency of Goals. Due to the inherent nature of planning by the agent, LLM agents frequently optimize for actions with local consistency, which results in a departure from objectives at the global level (Huang et al., 2024; Everitt et al., 2025). Memory mechanisms mitigate this drift by providing persistent and explicit goals at a high level (Hu et al., 2024; Li et al., 2025e). Furthermore, in systems with multiple agents, shared memory regarding goals can transform isolated behaviors into coordinated execution by the collective, thereby maintaining the unity of the final objective (Gao et al., 2024; Liu et al., 2025c)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "跨长视野的一致性构成 LLM 智能体在现实世界中部署的一项前提，并充当记忆机制早期演化的首要推动力。尽管大语言模型在上下文窗口内表现出稳健的局部连贯性，它们在涉及多个步骤的交互中仍经常遇到诸如冗余探索、误差累积以及推理中的不连续之类的问题。我们通过两个维度来分析长时段上一致性的必要性：状态一致性与目标一致性。状态一致性。LLM 智能体固有的无状态性导致其缺乏用于显式锚定的内部机制，这已经催化了记忆模块的出现（Huang 等，2023b；Sumers 等，2023；Packer 等，2023）。首先，这些模块维持用于推理的内部状态，以确保思维的连贯性（Yao 等，2023；Sun 等，2025c）；其次，它们将智能体的认知与外部世界加以同步，以防止由不准确的内部感知所引起的错误决策（Majumder 等，2023；Yang 等，2025b）；最后，它们将交互内化为人格的持久特质，以确保行为的统一性（Park 等，2023；Westhäußer 等，2025；Liang 等，2025）。目标一致性。由于智能体进行规划所固有的性质，LLM 智能体经常针对具有局部一致性的动作进行优化，从而导致偏离全局层面的目标（Huang 等，2024；Everitt 等，2025）。记忆机制通过提供高层次上持久且显式的目标来缓解这种漂移（Hu 等，2024；Li 等，2025e）。此外，在包含多个智能体的系统中，关于目标的共享记忆能够将孤立的行为转化为由集体进行的协同执行，从而维持最终目标的统一性（Gao 等，2024；Liu 等，2025c）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0038",
+    "kind": "heading",
+    "section_id": "dynamic-environments",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "3.2 Dynamic Environments"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "3.2 动态环境"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0039",
+    "kind": "paragraph",
+    "section_id": "dynamic-environments",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "The dynamic characteristics of the environment constitute a more enduring impetus for the evolution of memory mechanisms. In contrast to static benchmarks, the interplay between temporal validity and causality in real-world settings renders fixed patterns for reasoning and static forms of storage rapidly fragile. The Temporal Validity of Knowledge. Knowledge within environments of a dynamic nature is typically conditional rather than eternally valid (Lazaridou et al., 2021; Jang et al., 2022; Ko et al., 2024). As the environment progresses, strategies for action that were once correct may experience a gradual loss of utility. Crucially, knowledge that is outdated often fails without overt indication (Luu et al., 2022; Kalai and Vempala, 2023; Kasai et al., 2024); although factually incorrect, such information may still exhibit significant relevance in its semantic representation. This necessity propels the evolution of memory mechanisms from the paradigm of static storage toward that of active management, integrating awareness of temporal factors, policies for decay, and methods for retrieval with enhanced flexibility (Zhong et al., 2023; Siyue et al., 2024; Salama et al., 2025; Du et al., 2025a; Houichime et al., 2025). The Causal Structure of the Environment. Causal relationships within the complex real world involve delayed outcomes and cascading effects (Joshi et al., 2024; Cui et al., 2025; Liu et al., 2025f). This necessitates that memory mechanisms transcend the mere documentation of interactions to construct dependencies for causality of a complex nature across steps in time (Majumder et al., 2023; Du et al., 2025c; Raman et al., 2025). Consequently, planning with robustness is achieved through the realization of internal worlds characterized by consistency in causality (Tang et al., 2024a; Kim and won Hwang, 2025; Bohnet et al., 2025)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "环境的动态特性构成记忆机制演化的一种更为持久的推动力。与静态基准相对，现实世界情境中时间有效性与因果性之间的相互作用，使固定的推理模式与静态的存储形式迅速变得脆弱。知识的时间有效性。具有动态性质的环境中的知识通常是有条件的，而非永恒有效（Lazaridou 等，2021；Jang 等，2022；Ko 等，2024）。随着环境向前推进，曾经正确的行动策略可能会经历效用的逐渐丧失。至关重要的是，过时的知识常常在没有明显外在迹象的情况下失效（Luu 等，2022；Kalai 与 Vempala，2023；Kasai 等，2024）；尽管在事实上并不正确，此类信息在其语义表示中仍可能表现出显著的相关性。这一必要性推动记忆机制从静态存储范式走向主动管理范式，并整合对时间因素的觉察、衰减策略以及灵活性得到增强的检索方法（Zhong 等，2023；Siyue 等，2024；Salama 等，2025；Du 等，2025a；Houichime 等，2025）。环境的因果结构。复杂现实世界中的因果关系涉及延迟的结果与级联效应（Joshi 等，2024；Cui 等，2025；Liu 等，2025f）。这就要求记忆机制超越对交互的单纯记录，去构建跨越时间步骤的、具有复杂性质的因果依赖（Majumder 等，2023；Du 等，2025c；Raman 等，2025）。因此，具有稳健性的规划通过实现以因果一致性为特征的内部世界而得以达成（Tang 等，2024a；Kim 与 won Hwang，2025；Bohnet 等，2025）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0040",
+    "kind": "figure",
+    "section_id": "dynamic-environments",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "Figure 2: The Drivers in Dynamic Environments."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "图 2：动态环境中的驱动力。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded.",
+    "asset_url": "../assets/figures/figure-02-p4.png"
+  },
+  {
+    "id": "c0041",
+    "kind": "heading",
+    "section_id": "continual-learning",
+    "pdf_page": 4,
+    "source": {
+      "language": "en",
+      "text": "3.3 Continual Learning"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "3.3 持续学习"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0042",
+    "kind": "paragraph",
+    "section_id": "continual-learning",
+    "pdf_page": "4–5",
+    "source": {
+      "language": "en",
+      "text": "Continual learning represents the ultimate requirement for LLM agents. Deployment within an open world inevitably involves encountering patterns that reside outside of the distribution of training. Without the effective internalization of these memories into actionable knowledge for reuse, the LLM agent will remain confined to repetitive cycles of trial and error. Therefore, memory mechanisms must not only enable the reproduction of historical trajectories but also address the bottlenecks of scaling and the requirements for abstraction inherent in dense memory. Constraints on The Storage of Memory. Interaction with the real world over extended durations results in the linear expansion of memory in storage (Hu et al., 2023; Packer et al., 2023). Early memory mechanisms utilized techniques such as vectorization to scale storage capacity. However, recent research indicates that the unrestricted expansion of memory is detrimental to the performance of LLM agents, as errors propagate within the system for memory and contaminate the efficacy of learning (Xiong et al., 2025; Srivastava and He, 2025). This necessitates the exploration of more strategic policies for the addition and deletion of information within memory mechanisms (Du et al., 2025b; Liu et al., 2025e). The Requirement for Experience. The memory of most LLM agents is of an episodic nature and remains restricted to specific tasks (Shinn et al., 2023; Wang et al., 2023). This limitation necessitates the transformation of raw clusters of memory into experience to provide guidance for behavior across future scenarios. Consequently, research on memory mechanisms has begun to explore various methodologies for the abstraction of experience (Tang et al., 2025; Cai et al., 2025b; Xia et al., 2025b; Alakuijala et al., 2025; Guo et al., 2025)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "持续学习代表着 LLM 智能体的最终需求。在开放世界中进行部署，不可避免地涉及遭遇那些位于训练分布之外的模式。若不能将这些记忆有效地内化为可供复用的可行动知识，LLM 智能体就将仍然局限于重复的试错循环。因此，记忆机制不仅必须使历史轨迹的再现成为可能，还必须应对规模扩展的瓶颈，以及稠密记忆所固有的抽象需求。记忆存储的约束。在较长时段内与现实世界交互，会导致存储中的记忆线性扩张（Hu 等，2023；Packer 等，2023）。早期的记忆机制利用了诸如向量化之类的技术来扩展存储容量。然而，近期研究表明，记忆不受限制的扩张有损于 LLM 智能体的性能，因为误差在用于记忆的系统中传播，并污染学习的效能（Xiong 等，2025；Srivastava 与 He，2025）。这就要求探索记忆机制内部针对信息添加与删除的、更具策略性的策略（Du 等，2025b；Liu 等，2025e）。对 Experience（经验）的需求。大多数 LLM 智能体的记忆具有情景性质，并且仍然局限于特定任务（Shinn 等，2023；Wang 等，2023）。这一局限使得有必要将记忆的原始簇转化为经验，以便为横跨未来场景的行为提供引导。因此，关于记忆机制的研究已经开始探索多种用于经验抽象的方法论（Tang 等，2025；Cai 等，2025b；Xia 等，2025b；Alakuijala 等，2025；Guo 等，2025）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0043",
+    "kind": "paragraph",
+    "section_id": "continual-learning",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "Summary & Ideas - Evolutionary Drivers [ Consistency over long durations, dynamic environments, and the capacity for continual learning drive the evolution of LLM agents from static models into autonomous systems capable of operation within the real world over extended horizons. • The driving force for the evolution of memory mechanisms stems from a leap in research vision: from maintaining logical consistency in complex reasoning, to dynamic adaptation in environmental perception, and finally to the autonomous evolution of LLM agents."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "总结与观点 - 演化驱动力 [ 长时段上的一致性、动态环境，以及持续学习的能力，驱动 LLM 智能体从静态模型演化为能够在延展视野上于现实世界中运行的自主系统。 • 记忆机制演化的驱动力源于研究视野的一次跃迁：从在复杂推理中维持逻辑一致性，到环境感知中的动态适应，并最终到 LLM 智能体的自主演化。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  }
+]

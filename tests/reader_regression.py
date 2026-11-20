@@ -67,7 +67,7 @@ try:
         assert page.locator("#toc-fab").is_hidden()
         assert page.locator(".sidebar p.small").count() == 0, "analysis sidebar still shows the auto-build note"
         assert page.locator("#toc ul.toc-sub").count() > 0, "analysis TOC is not nested"
-        for slug in ("a-mem-2502.12110", "lightmem-2510.18866", "mem0-2504.19413", "memgpt-2310.08560", "memoryos-2506.06326", "simplemem-2601.02553"):
+        for slug in ("a-mem-2502.12110", "lightmem-2510.18866", "mem0-2504.19413", "memgpt-2310.08560", "memoryos-2506.06326", "simplemem-2601.02553", "storage-to-experience-acl.2069"):
             page.set_viewport_size({"width": 1200, "height": 900})
             errors = []
             handler = lambda error: errors.append(str(error))

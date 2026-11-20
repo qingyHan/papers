@@ -1,0 +1,131 @@
+[
+  {
+    "id": "c0054",
+    "kind": "heading",
+    "section_id": "transformative",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "5 Transformative Experience"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "5 变革性经验"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0055",
+    "kind": "paragraph",
+    "section_id": "transformative",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "Following the exposition of the evolutionary trajectory for memory mechanisms, we address RQ3: What changes does Experience bring? In this section, we elucidate the distinct technical characteristics of experience as a novel stage in the development of memory mechanisms."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "继对记忆机制演化轨迹的阐述之后，我们回应 RQ3：经验带来了哪些变化？在本节中，我们阐明经验作为记忆机制发展中的一个新颖阶段所具有的特有技术特征。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0056",
+    "kind": "heading",
+    "section_id": "exploration",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "5.1 Active Exploration"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "5.1 主动探索"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0057",
+    "kind": "paragraph",
+    "section_id": "exploration",
+    "pdf_page": "6–7",
+    "source": {
+      "language": "en",
+      "text": "Active exploration leverages memory mechanisms to transform LLM agents from passive recorders of information into collectors of experience driven by goals. In the stage of Experience, the core capability of memory mechanisms is no longer confined to the storage of history, but extends to the acquisition of valuable experience through the active exploration of the environment. Here, exploration is framed as a memory-centric process, where prior experience guides its direction and its outcomes are abstracted back into memory. Exploration Mechanisms. The driving mechanisms for active exploration have transitioned from traditional strategies of random exploration toward more profound drivers of intrinsic motivation and feedback. Drivers based on signals of reward guide LLM agents to explore state spaces of greater value through the design and optimization of immediate reward functions (Zheng et al., 2024; Pan et al., 2025; Sun et al., 2025a); drivers based on curricula facilitate exploration tasks of increasing difficulty through the dynamic generation and adjustment of sequences for tasks (Wei et al., 2025c; Ahn et al., 2022); and drivers based on reuse enable exploration of high efficiency through the abstraction and reuse of trajectories from history (Wang et al., 2025f; Cai et al., 2025b). Exploration Dimensions. The core of active exploration resides in the utilization of memory mechanisms to facilitate the expansion of the boundaries of capability for LLM agents. This process can be categorized into three critical dimensions: exploration of breadth aims to alleviate cognitive deficiencies of LLM agents in unfamiliar environments, transforming memory into experience that is structured through mechanisms of curiosity (Qi et al., 2025; Zhai et al., 2025; Cheng et al., 2025a); exploration of depth focuses on the extraction of skills of a high order within vertical tasks, driving the evolution of memory from the basic following of instructions to complex experiential strategies (Xia et al., 2025b; Liu et al., 2025a); and exploration of strategy centers on the dynamic optimization of paths for decision making, leveraging the accumulation of experience to enhance the precision of decisions for LLM agents during planning over long horizons (Shi et al., 2025b; Bidochko and Vyklyuk, 2026)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "主动探索借助记忆机制，将 LLM 智能体从被动的信息记录者转变为由目标驱动的经验收集者。在经验阶段，记忆机制的核心能力不再局限于对历史的存储，而是扩展到通过主动探索环境来获取有价值的经验。在此，探索被框定为一个以记忆为中心的过程，其中先前经验引导其方向，而其结果被抽象回记忆之中。探索机制。主动探索的驱动机制已经从传统的随机探索策略，转向更为深刻的内在动机与反馈驱动因素。基于奖励信号的驱动因素，通过即时奖励函数的设计与优化，引导 LLM 智能体探索价值更大的状态空间（Zheng 等，2024；Pan 等，2025；Sun 等，2025a）；基于课程的驱动因素，通过任务序列的动态生成与调整，促成难度递增的探索任务（Wei 等，2025c；Ahn 等，2022）；基于复用的驱动因素，则通过对历史轨迹的抽象与复用，使高效率的探索成为可能（Wang 等，2025f；Cai 等，2025b）。探索维度。主动探索的核心在于利用记忆机制来促进 LLM 智能体能力边界的扩展。这一过程可被划分为三个关键维度：广度探索旨在缓解 LLM 智能体在不熟悉环境中的认知缺陷，将记忆转化为经由好奇心机制加以结构化的经验（Qi 等，2025；Zhai 等，2025；Cheng 等，2025a）；深度探索聚焦于在垂直任务中提取高阶技能，推动记忆从基本的指令遵循演化为复杂的经验性策略（Xia 等，2025b；Liu 等，2025a）；策略探索则以决策路径的动态优化为中心，借助经验的积累来提升 LLM 智能体在长程规划期间的决策精度（Shi 等，2025b；Bidochko 和 Vyklyuk，2026）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0058",
+    "kind": "figure",
+    "section_id": "exploration",
+    "pdf_page": 7,
+    "source": {
+      "language": "en",
+      "text": "Figure 3: Overview of Cross-Trajectory Abstraction."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "图 3：跨轨迹抽象概览。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded.",
+    "asset_url": "../assets/figures/figure-03-p7.png"
+  },
+  {
+    "id": "c0059",
+    "kind": "heading",
+    "section_id": "abstraction",
+    "pdf_page": 7,
+    "source": {
+      "language": "en",
+      "text": "5.2 Cross-Trajectory Abstraction"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "5.2 跨轨迹抽象"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0060",
+    "kind": "paragraph",
+    "section_id": "abstraction",
+    "pdf_page": "7–8",
+    "source": {
+      "language": "en",
+      "text": "Cross-trajectory abstraction compresses isolated trajectories into universal patterns, transforming scattered and episodic experiences into stable priors for policy. This enables LLM agents to transcend specific sequences of actions and engage in decision making at higher dimensions of abstraction, which provides prospective guidance for tasks that are unknown and facilitates an understanding of underlying regularities. Abstraction Mechanisms. The mechanism for abstraction serves as the core operator for the transformation of groups of raw interaction trajectories into experience that is universal. In contrast to mechanisms for reflection that focus on the correction of errors within single trajectories, abstraction during the stage of experience emphasizes the execution of inductive operations across trajectories. According to its operational logic, this process includes contrastive induction, which utilizes the opposition between successful and failed trajectories to delineate the boundaries of policy with precision (Forouzandeh et al., 2025; He et al., 2024c); the distillation of actions of fine granularity into patterns of thought of a high order through the chunking and aggregation of behavioral sequences across multiple levels of granularity (Fang et al., 2025b; Latimer et al., 2025); the encapsulation of recurring patterns of behavior into program functions that are reusable by leveraging the compositionality of code (Yang et al., 2025c; Zhang et al., 2025e; Wang et al., 2025g); and the internalization of groups of trajectories into the parameters of the model through techniques for fine-tuning (Ding et al., 2025; Chen et al., 2025c). Abstraction Granularity. The hierarchy of abstraction for memory mechanisms determines the boundaries for generalization and the degree of interpretability for experience. Based on the degree to which the results of abstraction deviate from original trajectories, these can be categorized into three progressive levels: abstraction at the shallow level retains a portion of semantic logic, utilizing “rules” described in natural language as experience (Cao et al., 2025; Chen et al., 2025d; Wei et al., 2025a; Hayashi et al., 2025); abstraction at the intermediate level completely removes redundancies of natural language, extracting only modular skeletons for execution as experience (Wang et al., 2024d; Liu et al., 2025g; Yu et al., 2025a); and abstraction at the deep level compresses the distribution of trajectories into the weights of the model, enabling the complete transformation of experience into intuition for decision making (Cheng et al., 2025b; Luo et al., 2025b; Wang et al., 2025b)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "跨轨迹抽象将孤立的轨迹压缩为普遍模式，把分散且情景式的经验转化为稳定的策略先验。这使 LLM 智能体能够超越特定的动作序列，并在更高的抽象维度上进行决策，从而为未知的任务提供前瞻性指导，并促进对底层规律的理解。抽象机制。抽象机制充当核心算子，用以将成组的原始交互轨迹转化为普遍的经验。与聚焦于单条轨迹之内错误校正的反思机制不同，经验阶段的抽象强调跨轨迹执行归纳操作。按照其操作逻辑，这一过程包括对比归纳，其利用成功轨迹与失败轨迹之间的对立来精确划定策略边界（Forouzandeh 等，2025；He 等，2024c）；通过跨多个粒度层级对行为序列加以分块与聚合，将细粒度动作蒸馏为高阶思维模式（Fang 等，2025b；Latimer 等，2025）；借助代码的组合性，将反复出现的行为模式封装为可复用的程序函数（Yang 等，2025c；Zhang 等，2025e；Wang 等，2025g）；以及通过微调技术将成组轨迹内化到模型的参数之中（Ding 等，2025；Chen 等，2025c）。抽象粒度。记忆机制的抽象层级体系决定了泛化的边界以及经验的可解释程度。基于抽象结果偏离原始轨迹的程度，这些结果可被划分为三个递进层级：浅层抽象保留一部分语义逻辑，以自然语言所描述的“规则”作为经验（Cao 等，2025；Chen 等，2025d；Wei 等，2025a；Hayashi 等，2025）；中层抽象完全去除自然语言的冗余，仅提取模块化的执行骨架作为经验（Wang 等，2024d；Liu 等，2025g；Yu 等，2025a）；深层抽象则将轨迹的分布压缩到模型的权重之中，从而使经验能够被完全转化为决策直觉（Cheng 等，2025b；Luo 等，2025b；Wang 等，2025b）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0061",
+    "kind": "paragraph",
+    "section_id": "abstraction",
+    "pdf_page": 8,
+    "source": {
+      "language": "en",
+      "text": "Summary & Ideas - Transformative Experience [ Within the novel stage of memory mechanisms characterized by Experience, active exploration and abstraction across trajectories represent the two primary features of this phase. • The feedback loop between exploration and abstraction serves as the central engine that drives the autonomous and continuous evolution of LLM agents during the phase of experience. • Memories characterized by a high degree of abstraction during the phase of experience also enable agents to circumvent challenges frequently associated with conventional memory mechanisms (Xiong et al., 2025; Gharat et al., 2025; Srivastava and He, 2025)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "摘要与观点 - 变革性经验 [ 在以经验为特征的记忆机制这一新颖阶段之内，主动探索与跨轨迹抽象代表着这一阶段的两项首要特征。 • 探索与抽象之间的反馈回路充当核心引擎，驱动 LLM 智能体在经验阶段进行自主且持续的演化。 • 经验阶段期间以很高的抽象程度为特征的记忆，还使智能体能够规避那些常常与传统记忆机制相关联的挑战（Xiong 等，2025；Gharat 等，2025；Srivastava 和 He，2025）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  }
+]

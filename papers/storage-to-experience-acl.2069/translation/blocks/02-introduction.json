@@ -1,0 +1,147 @@
+[
+  {
+    "id": "c0007",
+    "kind": "heading",
+    "section_id": "introduction",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "1 Introduction"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "1 引言"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0008",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "In recent years, the rapid advancement of Large Language Models (LLMs) has fundamentally reshaped the landscape of artificial intelligence (Touvron et al., 2023; Hurst et al., 2024; Yang et al., 2025a). To augment the capabilities of LLMs, researchers have developed LLM-based agents that integrate LLMs with external tools and modular components, thereby enabling planning, tool use, and environmental interaction (Yao et al., 2022; Qin et al., 2024; Luo et al., 2025c). However, the inherent statelessness of LLMs poses a critical challenge: it hinders agents from maintaining logical consistency across complex, multi-step tasks and precludes learning from prior interactions, often resulting in recurring reasoning errors (Huang et al., 2023a; Xiong et al., 2025; Cao et al., 2026b). Consequently, the development of effective memory mechanisms has emerged as an architectural cornerstone. By mitigating this deficiency, memory mechanisms underpin the robust operation of LLM-based agents and pave the way for self-evolution (Wang et al., 2023; Packer et al., 2023; Wu et al., 2025a)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "近年来，大语言模型（Large Language Models，LLMs）的快速发展从根本上重塑了人工智能的格局（Touvron 等，2023；Hurst 等，2024；Yang 等，2025a）。为增强 LLM 的能力，研究者开发了基于 LLM 的智能体，将 LLM 与外部工具及模块化组件整合起来，从而使规划、工具使用与环境交互成为可能（Yao 等，2022；Qin 等，2024；Luo 等，2025c）。然而，LLM 固有的无状态性构成了一项关键挑战：它阻碍智能体在复杂的多步骤任务中维持逻辑一致性，并排除从先前交互中学习的可能，常常导致反复出现的推理错误（Huang 等，2023a；Xiong 等，2025；Cao 等，2026b）。因此，有效记忆机制的发展已成为一项架构基石。通过缓解这一缺陷，记忆机制支撑基于 LLM 的智能体的稳健运行，并为自我演化开辟道路（Wang 等，2023；Packer 等，2023；Wu 等，2025a）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0009",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "We identify two primary obstacles to advancing memory mechanisms for LLM agents: (i) Paradigmatic Fragmentation: Existing methodologies oscillate between two weakly integrated paradigms. One focuses on engineering, adopting design principles from operating systems for the management of memory data (Packer et al., 2023; Hu et al., 2024; Kang et al., 2025), while the other draws inspiration from cognitive science and psychology to simulate mechanisms for the formation, consolidation, and retrieval of human memory (Zhong et al., 2023; Hou et al., 2024; Xu et al., 2025b). This lack of synergistic progress results in a fragmented body of research, preventing the formation of a coherent and continuous trajectory of evolution. (ii) The Absence of Technological Synthesis: Although numerous methods address isolated stages of memory processing, the field lacks a cohesive summary of the critical technologies that have historically propelled memory mechanism advancement (Xu et al., 2025b; Yang et al., 2025b; Zhang et al., 2025j). Existing surveys have not sufficiently isolated these key technical drivers from general methodologies (Wu et al., 2025b; Du et al., 2025b; Wu and Shu, 2025; Cao et al., 2025). Consequently, the core technologies remain obscure, leaving future researchers without a clear roadmap of which innovations are robust enough to build upon."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "我们识别出推进 LLM 智能体记忆机制的两个主要障碍：（i）范式碎片化：现有方法论在两种仅有弱整合的范式之间摇摆。一种侧重于工程，采纳来自操作系统的设计原则来管理记忆数据（Packer 等，2023；Hu 等，2024；Kang 等，2025）；另一种则从认知科学与心理学中汲取灵感，以模拟人类记忆的形成、巩固与检索机制（Zhong 等，2023；Hou 等，2024；Xu 等，2025b）。这种协同进展的缺乏，导致研究总体支离破碎，阻碍了一条连贯且连续的演化轨迹的形成。（ii）技术综合的缺失：尽管众多方法分别针对记忆加工中彼此孤立的阶段，该领域仍缺乏对那些在历史上推动了记忆机制进步的关键技术所作的连贯总结（Xu 等，2025b；Yang 等，2025b；Zhang 等，2025j）。现有综述尚未充分将这些关键技术驱动力从一般性方法论中分离出来（Wu 等，2025b；Du 等，2025b；Wu 与 Shu，2025；Cao 等，2025）。因此，核心技术仍然模糊不清，使未来的研究者缺乏一份清晰的路线图，无从判断哪些创新已经稳健到足以在其基础上继续构建。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0010",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "While recent surveys have examined memory mechanisms for LLM agent systems, they lack a unified evolutionary perspective. This limitation obscures the internal drivers of memory development and impedes the in-depth exploration of architectures for next-generation agents. Specifically, Zhang et al. (2024) focuses on the classification of engineering modules, but fails to systematically expound on the logic behind critical technological transformations throughout their development. Furthermore, while Hu et al. (2025b) addresses the dynamic processes of memory, its perspective remains confined to static functional categorizations, failing to reveal the underlying principles of dynamic evolution inherent to memory mechanisms."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "尽管近期的综述已经考察了 LLM 智能体系统的记忆机制，它们却缺乏统一的演化视角。这一局限遮蔽了记忆发展的内部驱动力，并阻碍了对下一代智能体架构的深入探索。具体而言，Zhang 等（2024）聚焦于工程模块的分类，但未能系统地阐发其发展全过程中关键技术转变背后的逻辑。此外，尽管 Hu 等（2025b）论述了记忆的动态过程，其视角仍然局限于静态的功能分类，未能揭示记忆机制所固有的动态演化底层原理。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0011",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "To address these limitations, we propose a framework for memory mechanisms in LLM-based agents centered on dynamic evolution. We formalize this evolutionary process into three distinct stages: (i) Storage, which constructs diverse storage modes focused on the faithful recording of historical interaction trajectories; (ii) Reflection, which introduces a loop for dynamic evaluation to actively manage and refine these records; and (iii) Experience, which implements prospective guidance by abstracting high-level behavior patterns and strategies from clustered interactions (§2)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "为应对这些局限，我们提出一种以动态演化为中心的、面向基于 LLM 的智能体记忆机制的框架。我们将这一演化过程形式化为三个相互区别的阶段：（i）Storage（存储），构建多样化的存储模式，这些模式侧重于忠实记录历史交互轨迹；（ii）Reflection（反思），引入一个用于动态评估的循环，以主动管理并精炼这些记录；（iii）Experience（经验），通过从聚类后的交互中抽象出高层次的行为模式与策略，来实现前瞻性引导（§2）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0012",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "Building upon the proposed three stages of memory mechanisms, this survey follows a \"Why-How-What\" logic to address three interconnected research questions: RQ1: Why do memory mechanisms evolve? reveals how the requirements for long-range consistency, dynamic environment interaction, and continual learning serve as core catalysts driving mechanistic evolution (§3); RQ2: How do memory mechanisms evolve? delineates the evolutionary path from Storage to Reflection and then to Experience, analyzing the fundamental structural shifts involved (§4); and RQ3: What changes does Experience bring? provides an in-depth analysis of how frontier paradigms in the Experience stage, such as proactive exploration and cross-trajectory abstraction, address the bottlenecks in agent adaptability and autonomy (§5)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "在所提出的记忆机制三个阶段的基础之上，本综述遵循“Why-How-What”（为何—如何—什么）逻辑，以回应三个相互关联的研究问题：RQ1：记忆机制为何演化？揭示了对长程一致性、动态环境交互与持续学习的需求如何作为核心催化剂推动机制演化（§3）；RQ2：记忆机制如何演化？刻画从 Storage（存储）到 Reflection（反思）、再至 Experience（经验）的演化路径，并分析其中所涉及的根本性结构转变（§4）；RQ3：Experience 带来哪些变化？就 Experience 阶段中诸如主动式探索与跨轨迹抽象之类的前沿范式如何应对智能体适应性与自主性方面的瓶颈，提供深入分析（§5）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0014",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "Finally, we outline future directions for LLM agent memory mechanisms. First, we emphasize that memory mechanisms should adopt more dynamic triggering modes based on task types (§6). Second, we highlight that the construction of working memory is a vital core of memory mechanisms. Next, we advocate for the development of more comprehensive datasets for memory mechanisms, especially for the Experience stage. Finally, we establish the coordination of distributed shared memory and the fusion of multimodal memory as critical breakthroughs for future research."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "最后，我们概述 LLM 智能体记忆机制的未来方向。首先，我们强调，记忆机制应当采用基于任务类型的、更为动态的触发模式（§6）。其次，我们着重指出，工作记忆的构建是记忆机制的一个至关重要的核心。接下来，我们倡导为记忆机制开发更为全面的数据集，尤其是面向 Experience（经验）阶段。最后，我们将分布式共享记忆的协调与多模态记忆的融合确立为未来研究的关键突破。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0015",
+    "kind": "paragraph",
+    "section_id": "introduction",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "The overview of this survey and related datasets is documented in Appendix §A and §D, respectively."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "本综述的概览与相关数据集分别记录于附录 §A 与 §D。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0016",
+    "kind": "figure",
+    "section_id": "introduction",
+    "pdf_page": 2,
+    "source": {
+      "language": "en",
+      "text": "Figure 1: Overview of the LLM agent memory mechanisms."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "图 1：LLM 智能体记忆机制概览。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded.",
+    "asset_url": "../assets/figures/figure-01-p2.png"
+  }
+]

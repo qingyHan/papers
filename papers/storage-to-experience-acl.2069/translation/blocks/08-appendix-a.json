@@ -1,0 +1,178 @@
+[
+  {
+    "id": "c0074",
+    "kind": "heading",
+    "section_id": "appendix-a",
+    "pdf_page": 20,
+    "source": {
+      "language": "en",
+      "text": "A Overview"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "A 概述"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0075",
+    "kind": "paragraph",
+    "section_id": "appendix-a",
+    "pdf_page": 20,
+    "source": {
+      "language": "en",
+      "text": "We first provide a formal definition for the operational framework of LLM agents and the evolutionary paradigms of memory mechanisms. Furthermore, we categorize the primary drivers for this evolution into three dimensions, emphasizing that these driving forces constitute the fundamental factors supporting transformations in memory mechanisms and the inherent capabilities of LLM agents. Based on the depth to which historical trajectories are utilized, this survey proposes an evolutionary framework consisting of three distinct stages:"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "我们首先为 LLM 智能体的运作框架以及记忆机制的演化范式提供形式化定义。此外，我们将这一演化的首要驱动力划分为三个维度，并强调这些驱动力构成了支撑记忆机制中的转变以及 LLM 智能体固有能力的基本因素。基于历史轨迹被利用的深度，本综述提出一个由三个彼此不同的阶段构成的演化框架："
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0076",
+    "kind": "paragraph",
+    "section_id": "appendix-a",
+    "pdf_page": 21,
+    "source": {
+      "language": "en",
+      "text": "• Storage: As the foundational layer of evolution, this stage focuses on the faithful preservation of trajectories from interactions over a long duration to address constraints regarding the memory capacity of LLM agents."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "• 存储：作为演化的基础层，这一阶段聚焦于忠实保存长时段的交互轨迹，以应对有关 LLM 智能体记忆容量的约束。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0077",
+    "kind": "paragraph",
+    "section_id": "appendix-a",
+    "pdf_page": 21,
+    "source": {
+      "language": "en",
+      "text": "• Reflection: Through the introduction of loops for dynamic evaluation, the memory mechanism transitions from a recorder of information to an evaluator, thereby mitigating issues related to hallucinations and logical errors within the memory of LLM agents."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "• 反思：通过引入动态评估循环，记忆机制从信息记录者转变为评估者，从而缓解 LLM 智能体记忆之内与幻觉和逻辑错误相关的问题。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0078",
+    "kind": "paragraph",
+    "section_id": "appendix-a",
+    "pdf_page": 21,
+    "source": {
+      "language": "en",
+      "text": "• Experience: Representing the highest level of cognition, this stage employs abstraction across multiple trajectories to extract behavioral patterns of a higher order. This process compresses redundant memory into heuristic strategies that are transferable and reusable."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "• 经验：代表着最高的认知层级，这一阶段采用跨多条轨迹的抽象来提取更高阶的行为模式。这一过程将冗余记忆压缩为可迁移且可复用的启发式策略。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0079",
+    "kind": "paragraph",
+    "section_id": "appendix-a",
+    "pdf_page": 21,
+    "source": {
+      "language": "en",
+      "text": "Furthermore, we provide an in-depth discussion on two pivotal technological shifts required for memory mechanisms to advance toward the stage of experience: active exploration and abstraction across trajectories. These advancements enable LLM agents to transition from passive recipients of information to collectors of experience driven by specific goals, thereby enhancing the capacity for proactive generalization in tasks that are unknown. Finally, this survey discusses several valuable directions for the future of memory mechanisms. Summary of Contribution. As a survey, our primary objective is the synthesis and analysis of existing research, while providing novel insights and perspectives for researchers who aim to understand and design memory mechanisms. We believe that our work offers significant novelty in the following aspects:"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "此外，我们就记忆机制向经验阶段推进所必需的两项关键技术转变提供深入讨论：主动探索与跨轨迹抽象。这些进展使 LLM 智能体能够从被动的信息接收者转变为由特定目标驱动的经验收集者，从而增强在未知任务中进行主动泛化的能力。最后，本综述讨论记忆机制之未来的若干有价值方向。贡献摘要。作为一篇综述，我们的首要目标是对现有研究加以综合与分析，同时为那些旨在理解并设计记忆机制的研究者提供新颖的见解与视角。我们认为，我们的工作在以下方面提供了显著的新颖性："
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0080",
+    "kind": "paragraph",
+    "section_id": "appendix-a",
+    "pdf_page": 21,
+    "source": {
+      "language": "en",
+      "text": "• Scope & Coverage: To address the absence of a perspective on evolution and the significant fragmentation in contemporary research on memory mechanisms, this survey provides a comprehensive overview that is forward-looking. This work encompasses research that has been overlooked, the most recent advancements, and theoretical perspectives of a broader nature."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "• 范围与覆盖：为应对演化视角的缺失以及当代记忆机制研究中的显著碎片化，本综述提供了一份前瞻性的全面概览。本工作涵盖已被忽视的研究、最新的进展，以及性质更为宽泛的理论视角。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0081",
+    "kind": "paragraph",
+    "section_id": "appendix-a",
+    "pdf_page": 21,
+    "source": {
+      "language": "en",
+      "text": "• Organization & Structure: This survey constructs an evolutionary framework in three stages to organize the manuscript. On this basis, we systematically delineate the drivers and pathways for the development of memory mechanisms, as well as characteristics at the frontier. This perspective provides novel insights for research within this domain."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "• 组织与结构：本综述构建了一个三阶段的演化框架来组织文稿。在此基础上，我们系统阐明记忆机制发展的驱动力与路径，以及处于前沿的特征。这一视角为该领域之内的研究提供了新颖的见解。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0082",
+    "kind": "paragraph",
+    "section_id": "appendix-a",
+    "pdf_page": 21,
+    "source": {
+      "language": "en",
+      "text": "• Insights & Critical Analysis: This survey provides original interpretations and an in-depth analysis of the existing literature. For instance, we propose a taxonomy from an evolutionary perspective, using the degree of utilization for trajectories of past interaction as a benchmark. Furthermore, we summarize two pivotal characteristics of memory mechanisms in the stage of experience and identify several issues that remain underexplored or unresolved."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "• 见解与批判性分析：本综述对现有文献提供了原创性诠释与深入分析。例如，我们从演化视角提出一种分类体系，并以对过往交互轨迹的利用程度作为基准。此外，我们概括了经验阶段中记忆机制的两项关键特征，并识别出若干仍然探索不足或尚未解决的问题。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0083",
+    "kind": "paragraph",
+    "section_id": "appendix-a",
+    "pdf_page": 21,
+    "source": {
+      "language": "en",
+      "text": "• Timeliness & Relevance: In the inaugural year of LLM agents, this work represents the first survey to systematically examine memory mechanisms from a perspective of evolution, capturing research at the frontier through 2025. It addresses the urgent necessity for adaptation and learning as agents encounter the real world for the first time. Through the synthesis of existing literature, we provide a new foundation for further exploration and innovation in this critical field."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "• 时效性与相关性：在 LLM 智能体的元年，本工作是第一篇从演化视角系统考察记忆机制的综述，并捕捉截至 2025 年的前沿研究。它所应对的，是智能体第一次遭遇真实世界时对于适应与学习的迫切必要性。通过对现有文献的综合，我们为这一关键领域中进一步的探索与创新提供了新的基础。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0084",
+    "kind": "paragraph",
+    "section_id": "appendix-a",
+    "pdf_page": 21,
+    "source": {
+      "language": "en",
+      "text": "Overall, this survey offers a novel perspective by providing comprehensive coverage and an innovative classification of memory evolution. We anticipate that these contributions will bridge the knowledge gap regarding LLM agent memory mechanisms and offer a foundational resource for future research."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "总体而言，本综述通过提供对记忆演化的全面覆盖以及一种创新的分类，给出了一种新颖的视角。我们预期，这些贡献将弥合有关 LLM 智能体记忆机制的知识缺口，并为未来研究提供一份基础性资源。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  }
+]

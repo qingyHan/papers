@@ -1,0 +1,98 @@
+[
+  {
+    "id": "c0118",
+    "kind": "heading",
+    "section_id": "appendix-c",
+    "pdf_page": 26,
+    "source": {
+      "language": "en",
+      "text": "C Extended Discussion on Multimodal Memory Mechanisms"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "C 多模态记忆机制的扩展讨论"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0119",
+    "kind": "paragraph",
+    "section_id": "appendix-c",
+    "pdf_page": 26,
+    "source": {
+      "language": "en",
+      "text": "Multimodal memory extends the conventional paradigm of memory centered on text to encompass heterogeneous modalities of perception, principally involving signals of a visual and auditory nature (Long et al., 2025a). The inputs for multi-modal memory comprise text, audio, and images, with video constituting a composite input that integrates both auditory and visual components (Yin et al., 2025). As LLM agents begin to operate within hybrid environments that necessitate the joint execution of linguistic reasoning and perception across multiple dimensions, such as embodied navigation and interactive web browsing, mechanisms for memory are required to facilitate the capture of the rich dependencies across modalities that arise within interactions situated in the real world (Wang et al., 2026; Chen et al., 2026; Yan et al., 2026). In what follows, we summarize the principal body of work on multimodal memory and delineate the distinctive challenges that differentiate it from memory of a purely textual nature."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "多模态记忆把以文本为中心的常规记忆范式扩展到异质的感知模态，主要涉及视觉和听觉信号（Long 等，2025a）。多模态记忆的输入包括文本、音频和图像，视频则是同时整合听觉与视觉成分的复合输入（Yin 等，2025）。当 LLM 智能体开始在混合环境中运行，而该环境要求联合执行语言推理和跨多个维度的感知，例如具身导航和交互式网页浏览时，记忆机制必须能够捕捉真实世界情境交互中出现的丰富跨模态依赖（Wang 等，2026；Chen 等，2026；Yan 等，2026）。下文我们总结多模态记忆的主要工作，并刻画使其区别于纯文本记忆的独特挑战。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0120",
+    "kind": "heading",
+    "section_id": "appendix-c1",
+    "pdf_page": 26,
+    "source": {
+      "language": "en",
+      "text": "C.1 Current Approaches."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "C.1 当前方法。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0121",
+    "kind": "paragraph",
+    "section_id": "appendix-c1",
+    "pdf_page": "26–27",
+    "source": {
+      "language": "en",
+      "text": "Research on mechanisms for multimodal memory within LLM agents remains predominantly confined to the stage of Storage, with comparatively limited work addressing the stages of Reflection and Experience. We discuss existing methodologies along two salient dimensions: Multimodal Representation and Multimodal Retrieval. Multimodal Representation. Unified semantic representation centered on text currently constitutes the predominant paradigm within mechanisms of multimodal memory for LLM agents (Liu et al., 2025d; Chen et al., 2025a). The central premise of this approach resides in the utilization of pretrained Multimodal Large Language Models (MLLMs) for the textualization of all modalities; nevertheless, such a process incurs the loss of information inherent to the original modalities that resists adequate articulation within text. To mitigate the loss of visual information introduced through textualization, recent work has begun to construct dense representations of the original modalities, which are subsequently stored in juxtaposition with their corresponding summaries in text (Wen et al., 2026; Bo et al., 2025). Through indexing across multiple pathways and retrieval of an adaptive nature, these approaches seek to compensate for the attendant loss of information. Furthermore, embedding within a shared space is frequently invoked as one of the instruments leveraged by mechanisms of multimodal memory (He et al., 2024a). Taken as a whole, existing research negotiates a trade-off between operations at the semantic level and fidelity to the original modalities, progressively transitioning from paradigms of pure textualization toward hybrid representations characterized by the juxtaposition of multiple modalities. Multimodal Retrieval. Hybrid representations juxtapose multiple modalities, so queries and targets frequently cross modality boundaries, and different queries vary substantially in how much they demand semantic abstraction versus perceptual fidelity. To address this, three retrieval strategies have emerged. Parallel fusion retrieves along semantic, lexical, and visual channels simultaneously, then integrates the complementary signals through rank fusion to improve recall robustness (Feng et al., 2026; Liu et al., 2026a). Hierarchical retrieval cascades recall across levels of abstraction, first filtering coarsely over semantic summaries and then escalating to the original modalities for precise reconstruction (Lin et al., 2025b). Agent-driven retrieval, by contrast, delegates the process to the agent itself, which selects modality-specific queries across multiple turns according to its current intent, until the acquired information is deemed sufficient (Yeo et al., 2025)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "LLM 智能体内部多模态记忆机制的研究仍然主要局限于存储阶段，处理反思和经验阶段的工作相对有限。我们沿两个显著维度讨论现有方法：多模态表示与多模态检索。多模态表示。以文本为中心的统一语义表示目前构成 LLM 智能体多模态记忆机制中的主导范式（Liu 等，2025d；Chen 等，2025a）。这一方法的中心前提是利用预训练的多模态大语言模型（Multimodal Large Language Models, MLLM）把所有模态文本化；然而，这一过程会损失原始模态中难以在文本里充分表达的信息。为缓解文本化引入的视觉信息损失，近期工作开始构建原始模态的稠密表示，并随后与相应的文本摘要并置存储（Wen 等，2026；Bo 等，2025）。通过多路径索引和自适应检索，这些方法试图补偿随之而来的信息损失。此外，共享空间中的嵌入经常被用作多模态记忆机制所借助的工具之一（He 等，2024a）。总体而言，现有研究在语义层操作与对原始模态的保真之间进行权衡，逐步从纯文本化范式转向以多模态并置为特征的混合表示。多模态检索。混合表示把多种模态并置，因此查询与目标经常跨越模态边界，不同查询对语义抽象与感知保真的需求也差异很大。为此出现了三种检索策略。并行融合同时沿语义、词汇和视觉通道检索，再通过排序融合整合互补信号，以提高召回的稳健性（Feng 等，2026；Liu 等，2026a）。层次检索在抽象层级上逐级召回，先在语义摘要上做粗过滤，再升级到原始模态以做精确重建（Lin 等，2025b）。相比之下，智能体驱动的检索把过程委托给智能体本身，智能体根据当前意图在多轮中选择特定模态的查询，直到所获得的信息被视为充分（Yeo 等，2025）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0122",
+    "kind": "heading",
+    "section_id": "appendix-c2",
+    "pdf_page": 27,
+    "source": {
+      "language": "en",
+      "text": "C.2 Unique Challenges."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "C.2 独特挑战。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0123",
+    "kind": "paragraph",
+    "section_id": "appendix-c2",
+    "pdf_page": "27–28",
+    "source": {
+      "language": "en",
+      "text": "In contrast to mechanisms of memory centered on text, multimodal memory confronts a series of distinctive challenges that arise from the heterogeneity across modalities. We elaborate this discussion principally along three dimensions, addressing Multimodal Alignment, Temporal Consistency, and subsequently Consolidation and Forgetting. Multimodal Alignment. Multimodal memory necessitates the binding of signals of a visual, auditory, and textual nature onto a unified semantic unit, a process considerably more arduous than alignment confined to a single modality. The granularity of signals across distinct modalities exhibits a pronounced asymmetry, the density of semantic content differs by a substantial margin, and the representations of a unified entity across disparate modalities may diverge entirely (Cai et al., 2025a; Wang et al., 2025a; Yu et al., 2026). Erroneous alignment not only precludes the recall of memory in its complete form, but may further introduce signals of an irrelevant character that impede the process of reasoning (Lu et al., 2026). Temporal Consistency. Multimodal memory unfolds along a continuous axis of time rather than in terms of discrete tokens as with text, which renders the organization of length and granularity for units of memory a consideration of significant importance (Yang and Ren, 2025; Lian et al., 2026). Furthermore, the boundaries of events frequently fail to align with physical time: a single action may traverse visual variations spanning multiple frames as well as segments of speech of extended duration (Wang et al., 2024c). This state of affairs imposes upon mechanisms of memory the requirement for designs that incorporate adaptive segmentation, indexing across multiple scales, and consolidation of a hierarchical nature. Consolidation and Forgetting. In contrast to memory of a purely textual nature, wherein the processes of forgetting and consolidation may be executed within a unified semantic space, multi-modal memory confronts a series of difficulties that are considerably more distinctive. First, the similarity across disparate modalities cannot be assessed through a unified metric (Wen et al., 2025; Wei et al., 2025b). Second, the temporal validity associated with distinct modalities diverges by a pronounced margin: textual preferences may retain efficacy over extended durations, whereas the state of a scene may forfeit validity immediately following a transformation of the environment, rendering the adaptation of functions for decay a matter of considerable difficulty (Alqithami, 2025). Finally, the process of consolidation may incur the loss of perceptual details inherent to signals of a non-textual nature (Lian et al., 2026). Taken as a whole, existing research on multimodal memory is concentrated predominantly within the stage of Storage, whereas work pertaining to the stages of Reflection and Experience remains exceedingly scarce. This distribution indicates that multimodal memory resides at an early phase of its development. Future research will likely address, at the level of Reflection, issues such as errors and hallucinations that manifest across modalities, and will further explore, within the stage of Experience, the extraction of policy priors that are invariant to modality from clusters of trajectories of a multimodal nature (Wang et al., 2025e; Allard et al., 2026; Lei et al., 2025)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "与以文本为中心的记忆机制相比，多模态记忆面临一系列源于模态异质性的独特挑战。我们主要沿三个维度展开这一讨论：多模态对齐、时间一致性，以及随后的巩固与遗忘。多模态对齐。多模态记忆要求把视觉、听觉和文本信号绑定到一个统一的语义单元上，这一过程比局限于单一模态的对齐艰巨得多。不同模态信号的粒度表现出明显的不对称，语义内容的密度相差很大，同一实体在不同模态中的表示可能完全发散（Cai 等，2025a；Wang 等，2025a；Yu 等，2026）。错误的对齐不仅妨碍以完整形式回忆记忆，还可能进一步引入无关信号，妨碍推理过程（Lu 等，2026）。时间一致性。多模态记忆沿连续的时间轴展开，而不是像文本那样以离散 token 计，这使记忆单元的长度与粒度组织成为一个重要问题（Yang 与 Ren，2025；Lian 等，2026）。此外，事件边界经常无法与物理时间对齐：单个动作可能跨越多帧的视觉变化以及较长的语音片段（Wang 等，2024c）。这种情况要求记忆机制的设计纳入自适应分段、多尺度索引和层次化巩固。巩固与遗忘。与可以在统一语义空间中执行遗忘和巩固的纯文本记忆不同，多模态记忆面临一系列更为独特的困难。首先，不同模态之间的相似度不能用统一的度量来评估（Wen 等，2025；Wei 等，2025b）。其次，不同模态所关联的时间有效性差异很大：文本偏好可能在较长时间内保持效力，而场景状态可能在环境变换后立即失去有效性，使衰减函数的适配变得相当困难（Alqithami，2025）。最后，巩固过程可能损失非文本信号所固有的感知细节（Lian 等，2026）。总体而言，现有多模态记忆研究主要集中在存储阶段，而与反思和经验阶段相关的工作仍然极为稀少。这一分布表明，多模态记忆处于其发展的早期阶段。未来研究很可能在反思层面处理跨模态出现的错误和幻觉，并进一步在经验阶段探索从多模态轨迹簇中抽取对模态不变的策略先验（Wang 等，2025e；Allard 等，2026；Lei 等，2025）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  }
+]
