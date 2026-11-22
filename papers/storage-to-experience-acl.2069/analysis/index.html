@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从存储到经验 · 深度解读</title>
+<meta name="description" content="From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms — 基于 ACL 2026 Findings 锁定 PDF 的证据型解读">
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<link rel="stylesheet" href="../../../_shared/css/analysis-page.css?v=20261119-4">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style id="paper-library-standard">
+@media(max-width:640px){.paper-delivery-status{gap:6px;margin:10px 0 16px}.paper-status-pill{font-size:11px;padding:5px 9px}}
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css?v=20261119-2">
+</head>
+<body>
+<div class="wrap" id="reader-layout">
+<aside class="sidebar" id="sidebar-toc" aria-label="章节目录">
+  <div class="sidebar-head">
+    <p class="side-title">CONTENTS / 目录</p>
+    <button class="sidebar-toggle" aria-label="折叠或展开目录" id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="toc">
+      <span class="toggle-label">收起目录</span><span aria-hidden="true">‹</span>
+    </button>
+  </div>
+  <nav class="sidebar-nav" aria-label="章节目录"><ul id="toc"></ul></nav>
+</aside>
+<main id="report">
+<header class="cover" id="top">
+  <div class="kicker">Agent Memory · Survey Deep Reading</div>
+  <h1>From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms</h1>
+  <p class="cn-title">从存储到经验：大语言模型智能体记忆机制的演化综述</p>
+  <p class="authors">Jinghao Luo、Yuchen Tian、Chuxue Cao、Ziyang Luo、Hongzhan Lin、Kaixin Li、Chuyi Kong、Ruichao Yang、Jing Ma<br>华南师范大学、香港浸会大学、香港科技大学、新加坡国立大学、北京科技大学</p>
+  <div class="cover-grid">
+    <div class="cover-meta"><b>ANTHOLOGY</b><span>2026.findings-acl.2069</span></div>
+    <div class="cover-meta"><b>PROCEEDINGS</b><span>ACL 2026 Findings</span></div>
+    <div class="cover-meta"><b>PDF LENGTH</b><span>31 pages</span></div>
+    <div class="cover-meta"><b>PAPER TYPE</b><span>Survey</span></div>
+  </div>
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+    <a href="../source/original.pdf">原始 PDF</a>
+    <a href="../translation/index.html">完整双语翻译</a>
+    <a href="../analysis/index.html">深度解读报告</a>
+    <a href="../translation/QA_REPORT.md">质量审查报告</a>
+    <a href="../../../index.html">返回论文库</a>
+  </nav>
+  <div class="paper-external-links" aria-label="外部资源">
+    <a href="https://aclanthology.org/2026.findings-acl.2069/" target="_blank" rel="noopener">ACL Anthology</a>
+    <a href="https://github.com/FeishuLuo/Evolving-LLM-Agent-Memory-Survey" target="_blank" rel="noopener">作者资源列表</a>
+  </div>
+</header>
+<div class="paper-delivery-status" data-paper-id="storage-to-experience-acl.2069" data-block-count="381" role="group" aria-label="统一交付状态">
+  <span class="paper-status-pill"><strong>原文身份与版本</strong>：已核验</span>
+  <span class="paper-status-pill"><strong>深度解读</strong>：全文报告完成（cross_checked）</span>
+  <span class="paper-status-pill"><strong>双语翻译</strong>：381/381 内容块原文核验完成（cross_checked）</span>
+  <span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span>
+  <span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：已通过（2026-11-20）</span>
+</div>
+
+<section class="section" id="identity">
+  <h2>1. 论文档案与资源入口</h2>
+  <p>本解读只使用仓库锁定的 31 页 ACL 2026 Findings PDF。arXiv:2605.06716（2026-05-07 预印本）标题相同，但是更早版本，不作为事实来源。</p>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><th>原始标题</th><td>From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms</td></tr>
+        <tr><th>中文标题</th><td>从存储到经验：大语言模型智能体记忆机制的演化综述</td></tr>
+        <tr><th>作者</th><td>Jinghao Luo（华南师范大学，共同一作）、Yuchen Tian（香港浸会大学，共同一作、项目负责人）、Chuxue Cao（香港科技大学）、Ziyang Luo、Hongzhan Lin、Chuyi Kong、Jing Ma（香港浸会大学；Jing Ma 为通讯作者）、Kaixin Li（新加坡国立大学）、Ruichao Yang（北京科技大学）</td></tr>
+        <tr><th>发表信息</th><td>Findings of ACL 2026，页码 41622–41652，会议日期 July 2–7, 2026。Anthology 编号 2026.findings-acl.2069。PDF 文本层生成时间为 2026-06-09。</td></tr>
+        <tr><th>页数与结构</th><td>31 页。正文第 1–7 节，Limitations，致谢，参考文献（第 9–20 页），附录 A–D（第 20–31 页）。</td></tr>
+        <tr><th>锁定原件</th><td><a href="../source/original.pdf">source/original.pdf</a>（812,743 bytes，SHA-256 <code>2f4c0b4f7acc5a06a7bf54c051139596251bea6484b7986653590995ea1d2a1e</code>）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>官方资源与复现入口</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>资源</th><th>名称与 URL</th><th>证据</th><th>核验</th><th>与本 PDF 的关系</th><th>本档案复现</th></tr></thead>
+      <tbody>
+        <tr><td>会议论文</td><td><a href="https://aclanthology.org/2026.findings-acl.2069/">ACL Anthology 2026.findings-acl.2069</a></td><td>PDF 页眉写明 Findings of ACL 2026 与页码；文件名含 acl.2069</td><td>2026-11-20 核对页眉与公开条目标题一致。未逐字节比对 Anthology 下载件。</td><td>本档案的目标版本</td><td>不适用（综述，无新实验脚本）</td></tr>
+        <tr><td>作者维护的文献列表</td><td><a href="https://github.com/FeishuLuo/Evolving-LLM-Agent-Memory-Survey">FeishuLuo/Evolving-LLM-Agent-Memory-Survey</a></td><td>PDF 第 1 页脚注</td><td>2026-11-20 打开仓库首页，仓库声明持续更新论文与基准列表</td><td>脚注中的资源入口，不是论文实验代码</td><td>未克隆、未核对列表是否与本 PDF 的 248 条参考文献一一对应</td></tr>
+        <tr><td>预印本</td><td><a href="https://arxiv.org/abs/2605.06716">arXiv:2605.06716</a></td><td>公开预印本，PDF 正文未写该编号</td><td>2026-11-20 检索到同题预印本，日期为 2026-05-07</td><td>更早版本，禁止混入本档案译文</td><td>未使用</td></tr>
+        <tr><td>方法实现</td><td>论文未报告单一官方实验代码库</td><td>全文是综述，不训练新模型</td><td>PDF 全文检索范围内没有 “code is available” 类实验仓库，只有文献列表脚注</td><td>无对应实现</td><td>not_run</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="executive">
+  <h2>2. 执行摘要</h2>
+  <p class="lead"><strong>一句话定位：</strong>这篇综述把 LLM 智能体记忆的发展写成三条前后相接的阶段——存储（保存轨迹）、反思（精炼轨迹）、经验（跨轨迹抽象）——并用“为什么演化、如何演化、经验阶段改变了什么”组织全文。</p>
+  <div class="kpi">
+    <div><b>三个阶段</b><span>Storage、Reflection、Experience，对应公式 (2)–(6) 与 Figure 1</span></div>
+    <div><b>三个问题</b><span>RQ1 驱动因素，RQ2 演化路径，RQ3 经验阶段的主动探索与跨轨迹抽象</span></div>
+    <div><b>不是新系统</b><span>没有作者自己的基准分数、消融或训练配置</span></div>
+  </div>
+  <div class="fact"><strong>论文事实（PDF pp.1–2，摘要与第 1 节）：</strong>作者认为现有工作在操作系统式工程和认知科学模拟之间摇摆，缺少统一的演化视角。他们把记忆定义为连接冻结参数 θ 与环境动态的外化库，并把演化写成存储、反思、经验三阶段。</div>
+  <div class="interpret"><strong>研究者解读：</strong>本文的贡献是分类坐标，不是一个可运行的记忆系统。它把本库已收录的 MemGPT、Mem0、A-Mem、LightMem 等系统放进同一张演化图，方便对照，但不能代替这些系统自己的实验结论。</div>
+  <div class="warn"><strong>重要边界：</strong>作者在第 4.3 节的摘要框写明，有些文献使用了 “experience” 一词，但不一定落在本文定义的经验阶段。引用本文阶段名时必须回到原文定义，不能只看论文标题。</div>
+</section>
+
+<section class="section" id="background">
+  <h2>3. 研究背景与问题缺口</h2>
+  <h3>作者陈述的缺口</h3>
+  <p>第 1 节列出两个障碍。其一是范式分裂：一类工作借用操作系统管理记忆数据（Packer et al., 2023; Hu et al., 2024; Kang et al., 2025），另一类模拟人类记忆的形成、巩固和提取（Zhong et al., 2023; Hou et al., 2024; Xu et al., 2025b）。其二是缺少技术综合：已有综述没有把推动记忆机制前进的关键技术从一般方法里分离出来。作者点名 Zhang et al. (2024) 停留在工程模块分类，Hu et al. (2025b) 仍是静态功能划分。</p>
+  <h3>报告者判断的缺口</h3>
+  <div class="interpret"><strong>研究者解读：</strong>这两个批评成立的前提，是读者接受“演化”比“功能模块”更适合组织文献。本文没有量化已有综述漏掉了多少论文，也没有给出互斥的编码手册。因此“缺口已被填上”是作者的组织主张，不是一项覆盖率测量。</div>
+  <div class="fact"><strong>论文事实（PDF p.2）：</strong>全文按 Why–How–What 对应 RQ1（第 3 节）、RQ2（第 4 节）、RQ3（第 5 节），未来方向在第 6 节，附录 A 重述范围，附录 B 补代表工作，附录 C 讨论多模态，附录 D 列数据集。</div>
+</section>
+
+<section class="section" id="formalization">
+  <h2>4. 问题形式化与任务定义</h2>
+  <p>第 2.1 节把 LLM 智能体写成由 θ 参数化、与动态环境 E 交互的决策体。策略 π<sub>θ</sub> 把当前上下文映射到动作空间 A 上的分布。时刻 t 的动作依赖静态指令 I、观察 o<sub>t</sub> 和检索到的记忆 m<sub>t</sub>。</p>
+  <p class="formula-caption">公式 (1)：时刻 t 的动作采样</p>
+  <div class="formula">\[a_t \sim \pi_{\theta}(a_t \mid I, o_t, m_t)\]</div>
+  <p class="formula-source">PDF p.3，Equation (1)。m<sub>t</sub> = Retrieve(M, o<sub>t</sub>)，M 是全局记忆库。</p>
+  <div class="fact"><strong>论文事实：</strong>作者明确区分全局库 M 和时刻 t 取回的实例 m<sub>t</sub>。他们把 “LLM agent memory” 定义为外化库，用来连接冻结的参数知识与变化中的环境。这一定义排除了只改模型权重、没有外化库的情形，除非后文的隐式经验把轨迹写进参数。</div>
+  <p>轨迹是一次任务会话中的观察–动作序列。原始存储是这些轨迹的集合。</p>
+  <p class="formula-caption">公式 (2)–(3)：轨迹与原始存储</p>
+  <div class="formula">\[\tau = \langle (o_1, a_1), \ldots, (o_T, a_T) \rangle\]</div>
+  <p class="formula-source">PDF p.3，Equation (2)。</p>
+  <div class="formula">\[M_{\mathrm{raw}} = \{\tau_i\}_{i=1}^{N},\quad \tau_i \in \mathcal{T}\]</div>
+  <p class="formula-source">PDF p.3，Equation (3)。</p>
+  <div class="interpret"><strong>研究者解读：</strong>公式 (2) 只含观察和动作，不包含奖励、工具返回或语言思维链。后文 Figure 1 的历史轨迹框又画出了状态摘要、思维链、动作执行和环境反馈。图比公式更宽。读实验论文时不能假定所有被引用系统都把记忆写成 (o, a) 对。</div>
+</section>
+
+<section class="section" id="contribution">
+  <h2>5. 核心贡献与创新性核验</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>作者主张</th><th>原文位置</th><th>证据类型</th><th>能否由本文实验支持</th></tr></thead>
+      <tbody>
+        <tr><td>三阶段形式化：存储、反思、经验</td><td>第 2.2 节，公式 (2)–(6)，Figure 1</td><td>定义与示意图</td><td>本文没有实验。定义是否有用，要看后续论文是否能稳定归类。</td></tr>
+        <tr><td>演化由长期一致性、动态环境和持续学习驱动</td><td>第 3 节</td><td>文献归纳</td><td>未报告因果检验。这是叙述框架。</td></tr>
+        <tr><td>经验阶段的两个变化是主动探索和跨轨迹抽象</td><td>第 5 节，Figure 3，Table 1</td><td>概念对照表</td><td>Table 1 比较的是定义，不是同一基准上的分数。</td></tr>
+        <tr><td>代表工作可放入 Figure 4 的分类树</td><td>附录 B 与 Figure 4</td><td>作者编码的例子</td><td>没有第二编码者或一致性统计。边界案例可能有争议。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warn"><strong>与最接近工作的区别：</strong>作者自己说，区别不在于又列了一批模块，而在于用演化顺序解释模块为什么出现。这个区别成立与否，取决于读者是否认为 Storage → Reflection → Experience 有时间上的先后，而不是三种可以同时存在的设计选择。作者在第 2.2 节摘要框里已经承认：后一阶段不必取消前一阶段的特征。</div>
+</section>
+
+<section class="section" id="method">
+  <h2>6. 方法原理与系统架构</h2>
+  <p>本文没有自己的系统。所谓架构是文献地图。Figure 1 把智能体工作流放在左侧，把演化路径放在中间，把三类存储、三类反思和三类经验放在两侧。</p>
+  <figure>
+    <img src="../assets/figures/figure-01-p2.png" alt="Figure 1 记忆机制总览，含智能体工作流、存储、反思与经验">
+    <figcaption>Figure 1（PDF p.2）：LLM 智能体记忆机制总览。图面文字属于原图；正式图注不重复印在图内。</figcaption>
+  </figure>
+  <h3>反思与经验的形式差别</h3>
+  <p>反思是单条轨迹上的变换，把轨迹写成带评价标准 φ 的精炼记忆单元。经验是在相似轨迹集合上的归纳，产出规则集 K，并要求 K 的体量远小于原轨迹集合。</p>
+  <p class="formula-caption">公式 (4)：反思</p>
+  <div class="formula">\[m'_i = \mathcal{F}_{\mathrm{ref}}(\tau_i \mid \phi)\]</div>
+  <p class="formula-source">PDF p.3，Equation (4)。更新写作 M ← M ∪ {m′<sub>i</sub>}。</p>
+  <p class="formula-caption">公式 (5)–(6)：经验</p>
+  <div class="formula">\[T_{\mathrm{batch}} = \{\tau_i \mid \mathrm{Sim}(\tau_i, \tau_j) &gt; \epsilon\}\]</div>
+  <p class="formula-source">PDF p.3，Equation (5)。相似度函数与阈值 ε 没有操作定义。</p>
+  <div class="formula">\[K = \mathcal{F}_{\mathrm{exp}}(T_{\mathrm{batch}}) \quad \mathrm{s.t.} \quad |K| \ll \sum_{\tau \in T_{\mathrm{batch}}} |\tau|\]</div>
+  <p class="formula-source">PDF p.3，Equation (6)。|·| 的单位（token、条目或符号）论文未规定。</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Table 1（PDF p.7）结构对照，按原文重建</caption>
+      <thead><tr><th>维度</th><th>Reflection</th><th>Experience</th></tr></thead>
+      <tbody>
+        <tr><td>功能签名</td><td>轨迹内变换：F<sub>ref</sub>(τ<sub>i</sub> | φ) = m′<sub>i</sub></td><td>轨迹间归纳：F<sub>exp</sub>(T<sub>batch</sub>) = K</td></tr>
+        <tr><td>输出形式</td><td>仍绑在原任务上下文上的精炼记忆单元</td><td>脱离具体场景的规则或技能 K</td></tr>
+        <tr><td>检索依赖</td><td>推理时取回，辅助语义相近的过往任务</td><td>作为策略先验用于未见场景，不需要轨迹级匹配</td></tr>
+        <tr><td>代表工作</td><td>Reflexion、CLIN、AgentFold</td><td>FLEX、MemSkill、SkillRL</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>第 4 节的九个格子</h3>
+  <p>存储分线性、向量、结构化。反思分内省、环境、协作。经验分显式、隐式、混合。显式经验包括自然语言策略、可执行实体和可演化技能库；隐式经验包括微调和隐藏层潜变量；混合经验把显式经验当缓存，再周期性地压进参数。</p>
+  <figure>
+    <img src="../assets/figures/figure-04-p22.png" alt="Figure 4 从存储到经验的分类树">
+    <figcaption>Figure 4（PDF p.22）：分类树。叶子上的论文是作者给出的例子，不是完整清单。</figcaption>
+  </figure>
+  <h3>第 5 节的两个机制</h3>
+  <p>主动探索被写成记忆中心的过程：已有经验决定探索方向，探索结果再抽象回记忆。驱动力分成奖励、课程和复用。维度分成广度、深度和策略。跨轨迹抽象的算子包括对比归纳、动作蒸馏、代码封装和梯度内化；粒度分成浅层自然语言规则、中层执行骨架和深层参数直觉。</p>
+  <figure>
+    <img src="../assets/figures/figure-03-p7.png" alt="Figure 3 跨轨迹抽象示意">
+    <figcaption>Figure 3（PDF p.7）：跨轨迹抽象。左侧是轨迹组，中间是四种抽象操作，右侧是浅、中、深三层结果。</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/figures/figure-02-p4.png" alt="Figure 2 动态环境中的时间有效性与因果结构">
+    <figcaption>Figure 2（PDF p.4）：动态环境的两类驱动。左图是知识随时间变陈旧后，语义检索仍可能返回旧记忆；右图是带时滞的因果依赖。</figcaption>
+  </figure>
+</section>
+
+<section class="section" id="implementation">
+  <h2>7. 实现与工程细节</h2>
+  <div class="fact"><strong>论文未报告：</strong>本文没有模型结构、训练损失、提示词模板、检索器、向量库、超参数或硬件。附录 B 对代表工作的描述也是定性复述，不提供可执行配置。</div>
+  <div class="interpret"><strong>研究者解读：</strong>若要复现 Figure 4 中的某一个叶子，必须离开本文，去读该叶子引用的原始论文及其代码。例如本库中的 MemGPT 被放在分层架构，Mem0 被放在动态维护，A-Mem 被放在智能体记忆，LightMem 被放在启发式指南。这些位置是本综述作者的归类，不是那些论文摘要里的自我命名。</div>
+  <p>PDF 第 1 页脚注给出的 GitHub 仓库是“持续更新的论文与资源列表”，不是记忆系统实现。本档案没有把该仓库的后续增补写进论文结论。</p>
+</section>
+
+<section class="section" id="experiment-design">
+  <h2>8. 实验设计与可复现性</h2>
+  <p>这篇论文不设计新实验。第 8 节按综述的实际材料填写，不补造实验协议。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>项目</th><th>本文是否报告</th></tr></thead>
+      <tbody>
+        <tr><td>假设与对照</td><td>RQ1–RQ3 是组织问题，不是可拒绝的统计假设</td></tr>
+        <tr><td>数据集与划分</td><td>附录 D / Table 2 罗列他人数据集的规模和用途，本文未在这些数据上跑模型</td></tr>
+        <tr><td>基线</td><td>无统一基线</td></tr>
+        <tr><td>模型、提示词、随机种子</td><td>论文未报告</td></tr>
+        <tr><td>指标与显著性</td><td>论文未报告本文自己的指标</td></tr>
+        <tr><td>人工评估</td><td>论文未报告</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Table 2 把数据集按阶段分成 Storage、Reflection、Experience 三组。阶段标签在表的左栏垂直居中。第 31 页 “Reflection Stage” 标签紧挨 LoCoMo 一行，因此其上方的 Minerva、HaluMem、MABench、PRM、PersonMemv2 在本档案中随第 30 页的 Storage 组处理。这是版面位置判断；作者没有另给分组脚注。</p>
+</section>
+
+<section class="section" id="results">
+  <h2>9. 实验结果与证据解释</h2>
+  <div class="fact"><strong>论文事实：</strong>正文没有结果表，没有准确率、F1、token 开销或显著性。Limitations 写明这是定性综述，而且当时没有覆盖全部阶段的统一基准；不同原始研究的底座模型、环境和提示词不一致，所以跨论文的数值不能直接横向比较。</div>
+  <div class="interpret"><strong>研究者解读：</strong>不能从本文写出“经验阶段优于反思阶段”这类性能结论。Table 1 的“代表工作”只说明作者把哪些论文当作概念例子。Figure 2 是机制示意图，不是测量结果。</div>
+  <div class="warn"><strong>替代解释：</strong>一个系统可以同时保存原始日志、做反思和沉淀技能。作者也说阶段不是完全替代。因此把一篇新论文只放进一个格子，可能会抹掉它仍在使用的前一阶段机制。</div>
+</section>
+
+<section class="section" id="ablation">
+  <h2>10. 消融、敏感性与案例分析</h2>
+  <p>论文未报告消融、敏感性分析或案例研究。附录 B 的小节（错误修正、动态维护、知识压缩、环境建模等）是文献分组，不是控制变量实验。</p>
+  <div class="fact"><strong>论文事实（第 4.3 节摘要框）：</strong>由于篇幅，演化路径一节不展开每篇论文，代表工作放在附录 B。摘要框还提醒：使用了 experience 这一术语的文献，不一定属于本文的经验概念。</div>
+</section>
+
+<section class="section" id="critique">
+  <h2>11. 批判性评价与局限</h2>
+  <p>作者在 Limitations 中承认四点方向：缺少直接的定量比较；经验阶段与微调、强化学习和元学习的边界不易切分；分类依赖底座模型，因而会受随机性和幻觉影响；没有覆盖全部阶段的统一基准。下面是报告者的补充评价，不是作者的原话。</p>
+  <div class="warn"><strong>批判性评价：</strong>
+    <ul>
+      <li>内部效度：相似度 Sim、阈值 ε 和描述长度 |·| 都没有操作化。两个读者可以把同一篇论文放进不同阶段。</li>
+      <li>外部效度：例子集中在 2023–2026 的智能体记忆论文。操作系统式记忆和认知式记忆的“分裂”是否覆盖工业系统，论文未报告。</li>
+      <li>归类公平性：Figure 4 每个叶子只列数篇例子。未入选不表示不符合定义。</li>
+      <li>评估器偏差：本文不评估系统，因此不存在本文自己的评估器偏差；但它鼓励后来的工作用这三阶段解释分数，而阶段本身尚未被测量。</li>
+      <li>成本与隐私：第 3.2 节讨论陈旧知识和因果延迟，附录 C 讨论多模态记忆的时效与隐私，但没有给出延迟、存储或泄露的测量。</li>
+      <li>统计可靠性：不适用。没有样本量和置信区间。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="reproduce">
+  <h2>12. 复现指南与验证计划</h2>
+  <div class="fact"><strong>作者说明：</strong>可以沿 Figure 4 和附录 B 的引用回溯代表工作；数据集见 Table 2。没有命令、环境或预期产物。</div>
+  <div class="fact"><strong>本档案实际执行：</strong>已核对锁定 PDF 的标题、作者、页数和四张图的裁切。未运行任何被引系统，未核对 GitHub 列表与参考文献是否一致。实验复现状态为 not_run。</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>若要检验本文</th><th>可做的事</th><th>失败判据</th></tr></thead>
+      <tbody>
+        <tr><td>归类是否可重复</td><td>让第二位读者只凭第 2.2 节定义，给附录 B 的论文重新贴阶段标签</td><td>一致率很低，或大量论文必须同时占用两个阶段而定义无法处理</td></tr>
+        <tr><td>阶段是否有时间顺序</td><td>按论文发表日期统计三类工作的出现顺序</td><td>三类工作从早期就同时存在，演化叙述只是事后分组</td></tr>
+        <tr><td>经验是否减少描述长度</td><td>在同一轨迹集合上比较原始日志、反思条目和技能库的 token 数</td><td>技能库加上调用说明之后并不更短，公式 (6) 的不等式不成立</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="questions">
+  <h2>13. 研究启发与可验证问题</h2>
+  <ol>
+    <li>阶段标签能否预测误差类型：存储失败更像检索遗漏，反思失败更像单轨迹纠错未泛化，经验失败更像规则过宽。需要一份带错误标注的轨迹集，而不是再写一篇分类综述。</li>
+    <li>公式 (5) 的相似度若改成任务标识、工具序列或最终奖励，T<sub>batch</sub> 会怎样变化。本文把 Sim 留成符号，这一步仍是空的。</li>
+    <li>本库中的 MemGPT、Mem0、A-Mem、LightMem、MemoryOS、SimpleMem 都可以在 Figure 4 里找到邻近位置，但它们的论文目标并不相同。把它们的指标放在同一张表里不能证明阶段高低。</li>
+    <li>附录 C 认为多模态记忆会让衰减函数和跨模态对齐变成新问题。可检验的版本是：同一事实的文本记忆与图像记忆，谁先过期，以及过期后检索是否仍返回它。本文没有这种测量。</li>
+  </ol>
+</section>
+
+<section class="section" id="glossary">
+  <h2>14. 术语表、知识关联与参考资料</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>术语</th><th>中文</th><th>本文中的含义</th></tr></thead>
+      <tbody>
+        <tr><td>Storage</td><td>存储</td><td>尽量少变换地保存轨迹，记忆条目与执行痕迹一一对应</td></tr>
+        <tr><td>Reflection</td><td>反思</td><td>用反馈信号修正单条轨迹，把精炼单元写回 M</td></tr>
+        <tr><td>Experience</td><td>经验</td><td>从相似轨迹中抽出可迁移的规则或技能 K</td></tr>
+        <tr><td>m<sub>t</sub></td><td>时刻 t 的记忆实例</td><td>Retrieve(M, o<sub>t</sub>) 的结果，不是整个库</td></tr>
+        <tr><td>explicit / implicit / hybrid</td><td>显式 / 隐式 / 混合</td><td>经验的三种载体：可读符号、参数或潜变量、二者循环</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>与本库其他论文的位置关系</h3>
+  <p>下列位置来自已核对的 Figure 4 图面或附录正文，是本综述作者的例子，不是那些论文的自我定位。</p>
+  <ul>
+    <li>MemGPT：附录 B.1 写它用双层设计分开主上下文与外部上下文；Figure 4 把它放在结构化存储的分层架构。</li>
+    <li>Mem0：附录 B.2 的动态维护引用 Chhikara et al. (2025)；Figure 4 的同一叶子写着 Mem0。</li>
+    <li>LightMem 与 MemOS：出现在 Figure 4 图面，分别位于显式经验的启发式指南和结构化存储的分层架构。正文段落没有再用这两个名字展开。</li>
+    <li>A-Mem：正文以 Xu et al. (2025b) 引用，出现在第 1 节和第 6 节，不在 Figure 4 的叶子名称里。</li>
+  </ul>
+  <p>参考文献另有 Omni-SimpleMem 条目。不要把名字相近的论文自动等同于本库的 SimpleMem 或 MemoryOS 档案。</p>
+  <h3>外部资料</h3>
+  <ul>
+    <li><a href="https://aclanthology.org/2026.findings-acl.2069/">Anthology 条目</a>，访问日期 2026-11-20。</li>
+    <li><a href="https://github.com/FeishuLuo/Evolving-LLM-Agent-Memory-Survey">作者资源仓库</a>，访问日期 2026-11-20。</li>
+    <li><a href="https://arxiv.org/abs/2605.06716">arXiv:2605.06716</a>，仅作版本边界，访问日期 2026-11-20。</li>
+  </ul>
+</section>
+
+<footer>
+  <p>证据范围：锁定 PDF 31 页。解读中的论文事实带有章节、页码或图表编号，并与研究者解读分开。尚未获得独立人工学术签字，实验复现未执行。浏览器验收于 2026-11-20 在 1440×1000 与 375×812 通过。</p>
+</footer>
+</main>
+</div>
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel"><span aria-hidden="true">☷</span><span>目录</span></button>
+<aside id="floating-toc-panel" class="floating-toc-panel" aria-label="浮动章节目录" hidden>
+  <div class="floating-toc-head"><strong>页面目录</strong><button id="toc-close" type="button" aria-label="关闭目录">×</button></div>
+  <nav aria-label="浮动章节目录"><ul id="floating-toc"></ul></nav>
+</aside>
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部">
+  <svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true">
+    <circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle>
+    <circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle>
+  </svg>
+  <span id="progress-label" class="progress-label">↑</span>
+</button>
+<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/report-navigation.js"></script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+</body>
+</html>

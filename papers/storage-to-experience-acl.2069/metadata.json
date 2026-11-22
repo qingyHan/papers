@@ -1,0 +1,100 @@
+{
+  "paper_id": "storage-to-experience-acl.2069",
+  "short_title": "Storage to Experience",
+  "title": "From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms",
+  "title_zh": "从存储到经验：大语言模型智能体记忆机制的演化综述",
+  "authors": [
+    {"name": "Jinghao Luo", "affiliation": "South China Normal University", "markers": ["2", "equal_contribution"]},
+    {"name": "Yuchen Tian", "affiliation": "Hong Kong Baptist University", "markers": ["1", "equal_contribution", "project_leader"]},
+    {"name": "Chuxue Cao", "affiliation": "Hong Kong University of Science and Technology", "markers": ["3"]},
+    {"name": "Ziyang Luo", "affiliation": "Hong Kong Baptist University", "markers": ["1"]},
+    {"name": "Hongzhan Lin", "affiliation": "Hong Kong Baptist University", "markers": ["1"]},
+    {"name": "Kaixin Li", "affiliation": "National University of Singapore", "markers": ["4"]},
+    {"name": "Chuyi Kong", "affiliation": "Hong Kong Baptist University", "markers": ["1"]},
+    {"name": "Ruichao Yang", "affiliation": "University of Science and Technology Beijing", "markers": ["5"]},
+    {"name": "Jing Ma", "affiliation": "Hong Kong Baptist University", "markers": ["1", "corresponding"]}
+  ],
+  "equal_contribution_note": "The PDF marks † on Jinghao Luo and Yuchen Tian. ‡ marks Yuchen Tian as project leader. § marks Jing Ma as corresponding author.",
+  "corresponding_emails": ["FeishuEcho@outlook.com", "yctian@comp.hkbu.edu.hk", "majing@comp.hkbu.edu.hk"],
+  "source": {
+    "type": "conference",
+    "venue": "Findings of the Association for Computational Linguistics: ACL 2026",
+    "id": "2026.findings-acl.2069",
+    "pages": "41622-41652",
+    "event_dates": "July 2-7, 2026",
+    "anthology_url": "https://aclanthology.org/2026.findings-acl.2069/",
+    "doi": "10.18653/v1/2026.findings-acl.2069",
+    "doi_evidence": "The DOI is not printed in the locked PDF. It is recorded from the Hong Kong Baptist University publication page and the ACL Anthology identifier, and is not used as textual evidence."
+  },
+  "related_preprint": {
+    "type": "arXiv",
+    "id": "2605.06716",
+    "date": "2026-05-07",
+    "url": "https://arxiv.org/abs/2605.06716",
+    "policy": "Earlier preprint. Not the evidence source. Do not mix its text into this archive."
+  },
+  "resource_list": "https://github.com/FeishuLuo/Evolving-LLM-Agent-Memory-Survey",
+  "source_pdf": {
+    "path": "source/original.pdf",
+    "original_filename": "From Storage to Experience-acl.2069.pdf",
+    "original_path": "papers_pdf_original/From Storage to Experience-acl.2069.pdf",
+    "pages": 31,
+    "size_bytes": 812743,
+    "sha256": "2f4c0b4f7acc5a06a7bf54c051139596251bea6484b7986653590995ea1d2a1e",
+    "github_blob_sha": "1df191db030a8ff2ecc36a450831fcdebd7ef892",
+    "producer": "pdfTeX-1.40.29",
+    "creation_date": "D:20260609165204+02'00'",
+    "preservation": "Copied byte-for-byte from papers_pdf_original. The user original was not modified."
+  },
+  "status": {
+    "metadata": "verified",
+    "translation": "cross_checked",
+    "analysis": "cross_checked",
+    "publication": "pending_independent_human_review"
+  },
+  "deliverables": {
+    "translation": "translation/index.html",
+    "translation_blocks": "translation/blocks/",
+    "translation_qa": "translation/QA_REPORT.md",
+    "analysis": "analysis/index.html",
+    "figures": "assets/figures/"
+  },
+  "quality_boundary": {
+    "independent_human_review": false,
+    "browser_acceptance": "passed",
+    "benchmark_reproduction": false
+  },
+  "version_note": "This archive follows the 31-page ACL 2026 Findings PDF stored by the user. The May 2026 arXiv preprint is a different version and is not quoted as evidence.",
+  "workflow_status": {
+    "schema_version": 2,
+    "source_identity": {"state": "verified"},
+    "analysis": {
+      "completion": "complete",
+      "evidence_review": "cross_checked"
+    },
+    "translation": {
+      "completion": "complete",
+      "total_blocks": 381,
+      "reviewed_blocks": 381,
+      "review_level": "cross_checked"
+    },
+    "human_academic_review": {
+      "state": "pending_independent_signoff",
+      "scope": "No independent human academic sign-off recorded. Stage reviews are in drafts/stage-0*.md and translation/QA_REPORT.md."
+    },
+    "browser_acceptance": {
+      "state": "passed",
+      "workflow": "local-playwright-2026-11-20",
+      "viewports": {"desktop": "1440x1000", "narrow": "375x812"},
+      "also_ran": ["tests/reader_regression.py", "tests/analysis_layout_regression.py", "tests/translation_boundaries.py"]
+    },
+    "benchmark_reproduction": "not_run",
+    "display": {
+      "source": "已核验",
+      "analysis": "全文报告完成（cross_checked）",
+      "translation": "381/381 内容块原文核验完成（cross_checked）",
+      "human_review": "待独立学术签字",
+      "browser": "Chromium 桌面／窄屏通过（2026-11-20）"
+    }
+  }
+}

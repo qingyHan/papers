@@ -1,0 +1,38 @@
+{
+  "source_pdf": "papers/storage-to-experience-acl.2069/source/original.pdf",
+  "note": "Crops are taken from the locked ACL 2026 Findings PDF. Artwork only; formal captions are stored in translation blocks, not inside the image.",
+  "figures": [
+    {
+      "id": "figure-1",
+      "file": "figure-01-p2.png",
+      "pdf_page": 2,
+      "clip": [58, 68, 538, 312],
+      "zoom": 2.4,
+      "sha256": "2088a79e78043ad386f65b7da74fc0fa3b410bf96cc04a02d32e01d8b06e3f82"
+    },
+    {
+      "id": "figure-2",
+      "file": "figure-02-p4.png",
+      "pdf_page": 4,
+      "clip": [300, 66, 536, 150],
+      "zoom": 2.4,
+      "sha256": "b6942eddb55e83dd494d91c5a6ccac1c0cfadc14fc724d11ac421e56ef42cc1c"
+    },
+    {
+      "id": "figure-3",
+      "file": "figure-03-p7.png",
+      "pdf_page": 7,
+      "clip": [300, 232, 540, 322],
+      "zoom": 2.4,
+      "sha256": "6c9290ea95faa5e0f63d95cd6c7958b37aad33f27d6e0688dc4548445689e165"
+    },
+    {
+      "id": "figure-4",
+      "file": "figure-04-p22.png",
+      "pdf_page": 22,
+      "clip": [58, 62, 540, 282],
+      "zoom": 2.4,
+      "sha256": "87269b13d9a05f2a45c4878c7539406eba545957091c92701c990eeac3aa22b3"
+    }
+  ]
+}

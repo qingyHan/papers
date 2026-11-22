@@ -1,0 +1,114 @@
+[
+  {
+    "id": "c0001",
+    "kind": "title",
+    "section_id": "frontmatter",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "从 Storage（存储）到 Experience（经验）：LLM 智能体记忆机制演化综述"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0002",
+    "kind": "paragraph",
+    "section_id": "frontmatter",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "Jinghao Luo2†, Yuchen Tian1†‡, Chuxue Cao3, Ziyang Luo1, Hongzhan Lin1, Kaixin Li4, Chuyi Kong1, Ruichao Yang5, Jing Ma1§"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "Jinghao Luo2†、Yuchen Tian1†‡、Chuxue Cao3、Ziyang Luo1、Hongzhan Lin1、Kaixin Li4、Chuyi Kong1、Ruichao Yang5、Jing Ma1§"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0003",
+    "kind": "paragraph",
+    "section_id": "frontmatter",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "1Hong Kong Baptist University 2South China Normal University 3Hong Kong University of Science and Technology 4National University of Singapore 5University of Science and Technology Beijing"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "1香港浸会大学 2华南师范大学 3香港科技大学 4新加坡国立大学 5北京科技大学"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0004",
+    "kind": "paragraph",
+    "section_id": "frontmatter",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "FeishuEcho@outlook.com, {yctian, majing}@comp.hkbu.edu.hk"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "FeishuEcho@outlook.com, {yctian, majing}@comp.hkbu.edu.hk"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0013",
+    "kind": "paragraph",
+    "section_id": "frontmatter",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "*Our continuously updated list of papers and resources is available at https://github.com/FeishuLuo/Evolving-LLM-Agent-Memory-Survey. †Equal contribution. ‡Project leader. §Corresponding author."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "*我们持续更新的论文与资源列表可于 https://github.com/FeishuLuo/Evolving-LLM-Agent-Memory-Survey 获取。†同等贡献。‡项目负责人。§通讯作者。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded. Footnote moved next to the author line because the asterisk belongs to the title, not to the later research questions."
+  },
+  {
+    "id": "c0005",
+    "kind": "heading",
+    "section_id": "abstract",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "Abstract"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "摘要"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0006",
+    "kind": "paragraph",
+    "section_id": "abstract",
+    "pdf_page": 1,
+    "source": {
+      "language": "en",
+      "text": "Large Language Model (LLM)-based agents have fundamentally reshaped artificial intelligence by integrating external tools and planning capabilities. While memory mechanisms have emerged as the architectural cornerstone of these systems, current research remains fragmented, oscillating between operating system engineering and cognitive science. This theoretical divide prevents a unified view of technological synthesis and a coherent evolutionary perspective. To bridge this gap, this survey proposes a novel evolutionary framework for LLM agent memory mechanisms, formalizing the development process into three stages: Storage (trajectory preservation), Reflection (trajectory refinement), and Experience (trajectory abstraction). We first formally define these three stages before analyzing the three core drivers of this evolution: the necessity for long-range consistency, the challenges in dynamic environments, and the ultimate goal of continual learning. Furthermore, we specifically explore two transformative mechanisms in the frontier Experience stage: active exploration and cross-trajectory abstraction. By synthesizing these disparate views, this work offers robust design principles and a clear roadmap for the development of next-generation LLM agents."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "基于大语言模型（Large Language Model，LLM）的智能体通过整合外部工具与规划能力，从根本上重塑了人工智能。尽管记忆机制已成为这些系统的架构基石，当前研究仍然支离破碎，在操作系统工程与认知科学之间摇摆。这种理论上的分野阻碍了对技术综合的统一视角，也阻碍了连贯的演化视角。为弥合这一差距，本综述提出一种面向 LLM 智能体记忆机制的新颖演化框架，将发展过程形式化为三个阶段：Storage（存储，即轨迹保存）、Reflection（反思，即轨迹精炼）与 Experience（经验，即轨迹抽象）。我们首先形式化地定义这三个阶段，然后再分析这一演化的三个核心驱动力：长程一致性的必要性、动态环境中的挑战，以及持续学习这一最终目标。此外，我们专门探讨前沿 Experience 阶段中的两种变革性机制：主动探索与跨轨迹抽象。通过综合这些彼此迥异的观点，本项工作为下一代 LLM 智能体的发展提供稳健的设计原则与一条清晰的路线图。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  }
+]

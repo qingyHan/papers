@@ -10,6 +10,7 @@
 | `validate_mem0_delivery.py` | Mem0 专用结构断言 | `pymupdf` |
 | `validate_memoryos_delivery.py` | MemoryOS 专用结构断言 | 无 |
 | `validate_simplemem_delivery.py` | SimpleMem 专用结构断言 | 无 |
+| `validate_storage_to_experience_delivery.py` | Storage to Experience 专用结构断言 | 无 |
 | `extract_a_mem_figures.py` | 从锁定 PDF 重新裁切 A-Mem 图表并写 manifest | `pymupdf` |
 | `extract_mem0_figures.py` | 从锁定 PDF 重新裁切 Mem0 图表并写 manifest | `pymupdf` |
 

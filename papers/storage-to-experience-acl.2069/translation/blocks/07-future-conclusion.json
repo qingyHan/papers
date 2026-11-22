@@ -1,0 +1,146 @@
+[
+  {
+    "id": "c0062",
+    "kind": "heading",
+    "section_id": "future",
+    "pdf_page": 8,
+    "source": {
+      "language": "en",
+      "text": "6 Future Directions"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "6 未来方向"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0063",
+    "kind": "paragraph",
+    "section_id": "future",
+    "pdf_page": "8–9",
+    "source": {
+      "language": "en",
+      "text": "In this section, we discuss emerging prospects and promising directions for memory mechanisms for LLM agents. Active Memory Perception. Currently, certain memory mechanisms still utilize modes of passive triggering, which necessitates that LLM agents perform indiscriminate retrieval of a significant portion of the memory repository (Wang et al., 2025c; Rasmussen et al., 2025). More importantly, the persistent retrieval of irrelevant or obsolete memories can disrupt the coherence in reasoning of the LLM agent (Xu et al., 2025b; Tan et al., 2025). Recent work has begun to address this challenge through autonomous retrieval controllers (Du et al., 2025a). Future research demands that memory mechanisms autonomously evaluate whether a task requires the introduction of additional memory and determine the specific type of memory to be integrated, ensuring that memory mechanisms function as resources that are invoked on demand. Organization of Working Memory. As the complexity of tasks and the horizons encountered by LLM agents continue to expand, the construction of working memory within tasks has emerged as a primary bottleneck. LLM agents must reconstruct trajectories from the past into memory intervals that are dynamic and plastic to facilitate the effective allocation of attention (Hu et al., 2024; Luo et al., 2025a). Future research may focus on the isolation of interval memory, the retrospective integration of critical nodes for decision making, and the adaptive pruning of working memory (Sun et al., 2025c; Zhang et al., 2025i; Nan et al., 2025). Benchmark for Experience. Existing datasets primarily evaluate the capacity for retrieval and denoising of memory within the stages of storage and reflection, whereas the evaluation of the capacity for abstraction and generalization during the stage of experience remains significantly insufficient (Appendix §D). The assessment of the lifecycle of experience is closely linked to the capacity for meta-learning in LLM agents, which is essential for the realization of systems for self evolution based on active generalization (Behrouz et al., 2024; Wei et al., 2025a). Consequently, the path of evolution we propose provides a valuable foundation for guiding the development of these benchmarks. Distributed Shared Memory. Collaboration among multiple agents represents the essential pathway toward the realization of “Organizations.” This establishes distributed shared memory as central to current research (Wu and Shu, 2025). At present, mechanisms for shared memory rely primarily on communication through explicit dialogue, which is not only constrained by bottlenecks in bandwidth but is also prone to the introduction of noise during the process of exchange (Tran et al., 2025; Liao et al., 2025; Zou et al., 2025). To overcome current communication constraints, future efforts should prioritize the development of consensus memory systems. These systems aim to achieve efficient synchronization between individual perspectives and collective knowledge, thereby fostering a more agile process of socialized experience evolution (Yuen et al., 2025; Rezazadeh et al., 2025). Multimodal Memory. Multimodal memory represents a significant direction for the future development of memory mechanisms for LLM agents. This direction requires the integration of states of visual perception, processes of linguistic reasoning, and other perceptual modalities into memory units characterized by unified temporality and semantics (Liu et al., 2025d; Zhou et al., 2025a; He et al., 2025). For embodied intelligence in particular, the integrity of internal models of the world directly influences the planning and execution of tasks (Feng et al., 2025b; Long et al., 2025b). To achieve this objective, existing research explores novel memory mechanisms by investigating multimodal abstraction, temporal alignment across modalities, and the efficient consolidation of memory. A detailed exposition of current approaches and open challenges is provided in Appendix §C."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "在本节中，我们讨论 LLM 智能体记忆机制的新兴前景与有希望的方向。主动记忆感知。目前，某些记忆机制仍然采用被动触发的模式，这使得 LLM 智能体必须对记忆库中相当大的一部分执行不加区分的检索（Wang 等，2025c；Rasmussen 等，2025）。更为重要的是，对无关或过时记忆的持续检索可能会扰乱 LLM 智能体推理中的连贯性（Xu 等，2025b；Tan 等，2025）。近期工作已经开始通过自主检索控制器来应对这一挑战（Du 等，2025a）。未来的研究要求记忆机制自主评估一项任务是否需要引入额外的记忆，并确定所要整合的记忆的具体类型，从而确保记忆机制作为按需调用的资源来发挥作用。工作记忆的组织。随着任务复杂度以及 LLM 智能体所遭遇的时域持续扩展，任务之内工作记忆的构建已成为一个首要瓶颈。LLM 智能体必须把来自过去的轨迹重构为动态且可塑的记忆区间，以促进注意力的有效分配（Hu 等，2024；Luo 等，2025a）。未来的研究或可聚焦于区间记忆的隔离、决策关键节点的回溯式整合，以及工作记忆的自适应剪枝（Sun 等，2025c；Zhang 等，2025i；Nan 等，2025）。面向经验的基准。现有数据集主要评估存储阶段与反思阶段之内记忆的检索能力与去噪能力，而对经验阶段抽象能力与泛化能力的评估仍然显著不足（附录 §D）。对经验生命周期的评估与 LLM 智能体的元学习能力密切相关，而这一能力对于实现基于主动泛化的自我演化系统至关重要（Behrouz 等，2024；Wei 等，2025a）。因此，我们所提出的演化路径为引导这些基准的开发提供了有价值的基础。分布式共享记忆。多个智能体之间的协作代表着通向“组织”之实现的必不可少的路径。这使分布式共享记忆成为当前研究的中心（Wu 和 Shu，2025）。目前，共享记忆机制主要依赖通过显式对话进行的通信，这不仅受到带宽瓶颈的约束，而且在交换过程中易于引入噪声（Tran 等，2025；Liao 等，2025；Zou 等，2025）。为克服当前的通信约束，未来的努力应当优先发展共识记忆系统。这些系统旨在实现个体视角与集体知识之间的高效同步，从而培育一个更为敏捷的社会化经验演化过程（Yuen 等，2025；Rezazadeh 等，2025）。多模态记忆。多模态记忆代表着 LLM 智能体记忆机制未来发展的一个重要方向。这一方向要求将视觉感知状态、语言推理过程以及其他感知模态整合到以统一的时间性与语义为特征的记忆单元之中（Liu 等，2025d；Zhou 等，2025a；He 等，2025）。尤其对于具身智能而言，内部世界模型的完整性直接影响任务的规划与执行（Feng 等，2025b；Long 等，2025b）。为实现这一目标，现有研究通过探究多模态抽象、跨模态的时间对齐以及记忆的高效巩固，来探索新型的记忆机制。对当前方法与开放挑战的详细阐述提供于附录 §C。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0064",
+    "kind": "heading",
+    "section_id": "conclusion",
+    "pdf_page": 9,
+    "source": {
+      "language": "en",
+      "text": "7 Conclusion"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "7 结论"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0065",
+    "kind": "paragraph",
+    "section_id": "conclusion",
+    "pdf_page": 9,
+    "source": {
+      "language": "en",
+      "text": "This survey provides a systematic review of memory mechanisms for LLM agents, establishing an evolutionary framework that encompasses three progressive stages: storage, reflection, and experience. Our analysis demonstrates that memory evolution is not merely the expansion of storage capacity but fundamentally involves the enhancement of information density and a transformation across cognitive abstraction dimensions. By introducing mechanisms such as active exploration and cross-trajectory abstraction, memory mechanisms within the experience stage enable agents to transcend situational constraints and acquire transferable behavioral experience. We hope this survey assists the community in designing more advanced memory mechanisms, guiding LLM agents toward the realization of true general artificial intelligence."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "本综述对 LLM 智能体的记忆机制提供了系统性回顾，并建立了一个涵盖三个递进阶段的演化框架：存储、反思与经验。我们的分析表明，记忆演化并不仅仅是存储容量的扩展，而从根本上涉及信息密度的提升，以及跨越认知抽象维度的转变。通过引入诸如主动探索与跨轨迹抽象之类的机制，经验阶段之内的记忆机制使智能体能够超越情境约束，并获得可迁移的行为经验。我们希望本综述能够协助社区设计更为先进的记忆机制，引导 LLM 智能体走向真正的通用人工智能的实现。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0066",
+    "kind": "heading",
+    "section_id": "limitations",
+    "pdf_page": 9,
+    "source": {
+      "language": "en",
+      "text": "Limitations"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "局限性"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0067",
+    "kind": "paragraph",
+    "section_id": "limitations",
+    "pdf_page": 9,
+    "source": {
+      "language": "en",
+      "text": "This survey provides a comprehensive qualitative analysis of memory mechanisms for LLM agents; however, we acknowledge several limitations that warrant discussion. Lack of Direct Quantitative Comparison. This survey adopts a qualitative analytical framework and lacks a comprehensive performance comparison of memory mechanisms. This is because the design objectives differ across the three stages of storage, reflection, and experience, and no unified benchmark currently exists for comprehensive evaluation across all stages. Moreover, variations in foundation models, environments, and prompts across original studies render direct numerical comparison potentially misleading. Relation to Established Learning Paradigms. The experience stage, particularly implicit experience, intersects with fine-tuning, reinforcement learning, and meta-learning at a technical level. This taxonomy does not position experience as an entirely novel learning paradigm; rather, it emphasizes how these established techniques are deployed within memory-centric LLM agent architectures, serving as a critical intermediary between interaction trajectories and parameter updates. Temporal Coverage and Recency Bias. Research on memory mechanisms for LLM agents has experienced rapid growth from 2024 to 2025, with the experience stage emerging as a coherent research direction only in the latter half of 2025. This temporal distribution is reflected in the coverage of this survey and brings two methodological implications: (i) early influential works may not have received attention commensurate with their historical contributions, and (ii) some recent preprints included in this survey have not yet undergone formal peer review. To balance academic rigor with timeliness, this survey prioritizes works that propose novel architectures or demonstrate reproducible results."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "本综述对 LLM 智能体的记忆机制提供了全面的定性分析；然而，我们承认若干值得讨论的局限性。缺乏直接的定量比较。本综述采用定性分析框架，并且缺乏对记忆机制的全面性能比较。这是因为存储、反思与经验三个阶段的设计目标各不相同，而且目前并不存在可用于跨全部阶段进行全面评估的统一基准。此外，原始研究之间在基础模型、环境与提示词上的差异，使得直接的数值比较有可能产生误导。与既有学习范式的关系。经验阶段，尤其是隐式经验，在技术层面上与微调、强化学习以及元学习相交叉。这一分类体系并不将经验定位为一种全然新颖的学习范式；相反，它所强调的是这些既有技术如何被部署在以记忆为中心的 LLM 智能体架构之中，并在交互轨迹与参数更新之间充当关键中介。时间覆盖与近因偏差。关于 LLM 智能体记忆机制的研究在 2024 年至 2025 年间经历了快速增长，而经验阶段仅仅在 2025 年下半年才作为一个连贯的研究方向出现。这一时间分布反映在本综述的覆盖范围之中，并带来两点方法论上的意涵：（i）早期具有影响力的工作可能并未获得与其历史贡献相称的关注；（ii）纳入本综述的一些近期预印本尚未经过正式的同行评审。为在学术严谨性与时效性之间取得平衡，本综述优先考虑那些提出新颖架构或展示可复现结果的工作。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0068",
+    "kind": "heading",
+    "section_id": "acknowledgment",
+    "pdf_page": 9,
+    "source": {
+      "language": "en",
+      "text": "Acknowledgment"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "致谢"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0069",
+    "kind": "paragraph",
+    "section_id": "acknowledgment",
+    "pdf_page": 9,
+    "source": {
+      "language": "en",
+      "text": "This work is partially supported by National Natural Science Foundation of China Young Scientists Fund (No. 62206233) and RMGS (2025 First Processing Cycle)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "本工作部分得到国家自然科学基金青年科学基金项目（No. 62206233）以及 RMGS（2025 First Processing Cycle）的资助。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0070",
+    "kind": "heading",
+    "section_id": "references",
+    "pdf_page": 9,
+    "source": {
+      "language": "en",
+      "text": "References"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "参考文献"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  }
+]

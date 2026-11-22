@@ -1,0 +1,280 @@
+[
+  {
+    "id": "c0017",
+    "kind": "heading",
+    "section_id": "background",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "2 Background"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "2 背景"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0018",
+    "kind": "heading",
+    "section_id": "agent-framework",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "2.1 The LLM Agent Framework"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "2.1 LLM 智能体框架"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0019",
+    "kind": "paragraph",
+    "section_id": "agent-framework",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "We formalize an LLM-based agent as a decision-making entity parameterized by θ, interacting with a dynamic environment E. The agent’s operation is governed by a policy πθ, which maps the current context to a probability distribution over the action space A. At time step t, the agent receives an observation ot ∈ O and retrieves relevant information mt from its memory module M. The generated action at is sampled as follows:"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "我们将基于 LLM 的智能体形式化为一个由 θ 参数化的决策实体，该实体与动态环境 E 交互。智能体的运行由策略 πθ 支配，该策略将当前上下文映射为动作空间 A 上的一个概率分布。在时间步 t，智能体接收观测 ot ∈ O，并从其记忆模块 M 中检索相关信息 mt。所生成的动作 at 按如下方式采样："
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0020",
+    "kind": "equation",
+    "section_id": "agent-framework",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "a_t \\sim \\pi_{\\theta}(a_t \\mid I, o_t, m_t)"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "a_t \\sim \\pi_{\\theta}(a_t \\mid I, o_t, m_t)"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded.",
+    "math_latex": "a_t \\sim \\pi_{\\theta}(a_t \\mid I, o_t, m_t)"
+  },
+  {
+    "id": "c0021",
+    "kind": "paragraph",
+    "section_id": "agent-framework",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "where I denotes the static system instruction, and mt = Retrieve(M, ot) represents the context-specific memory. Crucially, we distinguish between the global memory repository M and its retrieved instantiation mt at time t. In this survey, we define “LLM agent memory” M as an externalized repository that bridges the frozen parametric knowledge in θ and the evolving environmental dynamics."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "其中，I 表示静态的系统指令，mt = Retrieve(M, ot) 表示特定于上下文的记忆。至关重要的是，我们区分全局记忆存储库 M 与其在时刻 t 被检索出的实例化 mt。在本综述中，我们将“LLM agent memory” M 定义为一个外化的存储库，它桥接 θ 中冻结的参数化知识与不断演化的环境动态。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0022",
+    "kind": "heading",
+    "section_id": "taxonomy",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "2.2 Taxonomy"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "2.2 分类体系"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0023",
+    "kind": "paragraph",
+    "section_id": "taxonomy",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "We classify the evolution of memory mechanisms into three tiers based on the level of information abstraction and cognitive processing. Storage. Storage serves as the foundational layer. Unlike higher-level mechanisms, storage preserves trajectories with minimal transformation, maintaining a one-to-one correspondence between memory entries and execution traces. We define a trajectory τ as a chronological sequence of observation-action pairs within a task session:"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "我们依据信息抽象与认知加工的水平，将记忆机制的演化划分为三个层级。Storage（存储）。Storage 充当基础层。与更高层的机制不同，存储以最小限度的变换保存轨迹，并在记忆条目与执行痕迹之间维持一一对应关系。我们将轨迹 τ 定义为一次任务会话之内、按时间顺序排列的观测–动作对序列："
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0024",
+    "kind": "equation",
+    "section_id": "taxonomy",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "\\tau = \\langle (o_1, a_1), \\ldots, (o_T, a_T) \\rangle"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "\\tau = \\langle (o_1, a_1), \\ldots, (o_T, a_T) \\rangle"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded.",
+    "math_latex": "\\tau = \\langle (o_1, a_1), \\ldots, (o_T, a_T) \\rangle"
+  },
+  {
+    "id": "c0025",
+    "kind": "paragraph",
+    "section_id": "taxonomy",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "The raw storage M_raw is formally defined as a cumulative set of historical trajectories:"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "原始存储 M_raw 被形式化地定义为历史轨迹的一个累积集合："
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0026",
+    "kind": "equation",
+    "section_id": "taxonomy",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "M_{\\mathrm{raw}} = \\{\\tau_i\\}_{i=1}^{N},\\quad \\tau_i \\in \\mathcal{T}"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "M_{\\mathrm{raw}} = \\{\\tau_i\\}_{i=1}^{N},\\quad \\tau_i \\in \\mathcal{T}"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded.",
+    "math_latex": "M_{\\mathrm{raw}} = \\{\\tau_i\\}_{i=1}^{N},\\quad \\tau_i \\in \\mathcal{T}"
+  },
+  {
+    "id": "c0027",
+    "kind": "paragraph",
+    "section_id": "taxonomy",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "where T represents the space of all possible interaction trajectories. Reflection. Reflection is modeled as a semantic transformation mapping F_ref : T → S, where S denotes the space of evaluated or corrected reasoning paths. Similar to the storage phase, Reflection functions as a mechanism to populate the global repository M, but with a focus on quality density rather than raw fidelity. It operates by analyzing a completed trajectory τ_i to generate a refined memory unit m′_i, which encapsulates critiques or corrective insights:"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "其中，T 表示所有可能的交互轨迹所构成的空间。Reflection（反思）。Reflection 被建模为一个语义变换映射 F_ref : T → S，其中 S 表示经评估或经修正的推理路径所构成的空间。与存储阶段类似，Reflection 作为一种机制来填充全局存储库 M，但其关注点在于质量密度而非原始保真度。它通过对一条已完成的轨迹 τ_i 进行分析来运作，以生成精炼后的记忆单元 m′_i，该单元封装批评意见或纠正性洞见："
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0028",
+    "kind": "equation",
+    "section_id": "taxonomy",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "m'_i = \\mathcal{F}_{\\mathrm{ref}}(\\tau_i \\mid \\phi)"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "m'_i = \\mathcal{F}_{\\mathrm{ref}}(\\tau_i \\mid \\phi)"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded.",
+    "math_latex": "m'_i = \\mathcal{F}_{\\mathrm{ref}}(\\tau_i \\mid \\phi)"
+  },
+  {
+    "id": "c0029",
+    "kind": "paragraph",
+    "section_id": "taxonomy",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "where φ represents the evaluation criteria. The key distinction lies in the storage protocol: while standard Storage preserves raw interaction logs, Reflection acts as a semantic filter, injecting processed insights back into the repository (M ← M ∪ {m′_i}). Once stored, m′_i becomes an independent memory entry, decoupling the valuable logic from the specific noise of the original trajectory τ_i and serving as a refined reference for future retrieval. Experience. Experience represents the highest cognitive layer, characterized by cross-trajectory abstraction. This stage aims to satisfy the Minimum Description Length (MDL) principle by compressing redundant trajectories into generalized schemas. Let T_batch ⊂ M_raw be a subset of topologically similar trajectories. We define the Experience function F_exp as an inductive operator that extracts a set of universally applicable rules K:"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "其中，φ 表示评估准则。关键区别在于存储协议：标准的 Storage（存储）保存原始交互日志，而 Reflection（反思）则充当语义过滤器，将处理后的洞见注入回存储库（M ← M ∪ {m′_i}）。一旦存入，m′_i 便成为一条独立的记忆条目，将有价值的逻辑与原始轨迹 τ_i 的特定噪声解耦，并作为未来检索的精炼参照。Experience（经验）。Experience 代表最高的认知层，其特征是跨轨迹抽象。该阶段旨在通过将冗余轨迹压缩为泛化图式，来满足最小描述长度（Minimum Description Length，MDL）原则。设 T_batch ⊂ M_raw 为拓扑上相似的轨迹的一个子集。我们将 Experience 函数 F_exp 定义为一个归纳算子，它提取一组普遍适用的规则 K："
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0030",
+    "kind": "equation",
+    "section_id": "taxonomy",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "T_{\\mathrm{batch}} = \\{\\tau_i \\mid \\mathrm{Sim}(\\tau_i, \\tau_j) > \\epsilon\\}"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "T_{\\mathrm{batch}} = \\{\\tau_i \\mid \\mathrm{Sim}(\\tau_i, \\tau_j) > \\epsilon\\}"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded.",
+    "math_latex": "T_{\\mathrm{batch}} = \\{\\tau_i \\mid \\mathrm{Sim}(\\tau_i, \\tau_j) > \\epsilon\\}"
+  },
+  {
+    "id": "c0031",
+    "kind": "equation",
+    "section_id": "taxonomy",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "K = \\mathcal{F}_{\\mathrm{exp}}(T_{\\mathrm{batch}}) \\quad \\mathrm{s.t.} \\quad |K| \\ll \\sum_{\\tau \\in T_{\\mathrm{batch}}} |\\tau|"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "K = \\mathcal{F}_{\\mathrm{exp}}(T_{\\mathrm{batch}}) \\quad \\mathrm{s.t.} \\quad |K| \\ll \\sum_{\\tau \\in T_{\\mathrm{batch}}} |\\tau|"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded.",
+    "math_latex": "K = \\mathcal{F}_{\\mathrm{exp}}(T_{\\mathrm{batch}}) \\quad \\mathrm{s.t.} \\quad |K| \\ll \\sum_{\\tau \\in T_{\\mathrm{batch}}} |\\tau|"
+  },
+  {
+    "id": "c0032",
+    "kind": "paragraph",
+    "section_id": "taxonomy",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "Formally, K serves as a policy prior that elevates π_θ beyond rule consistent actions, enabling decision-making at a higher level of abstraction."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "形式上，K 充当一种策略先验，将 π_θ 提升到与规则相一致的动作之外，从而使决策能够在更高的抽象层次上进行。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0033",
+    "kind": "paragraph",
+    "section_id": "taxonomy",
+    "pdf_page": 3,
+    "source": {
+      "language": "en",
+      "text": "Summary & Ideas — Defining the Stages of memory mechanisms We provide a formal definition for the workflow of actions in LLM agents and characterize the memory mechanisms within this process as three stages of evolution: Storage, Reflection, and Experience. (cf. Figure 1) • We define these mechanisms based on the degree of utilization of memory, without introducing other related technical definitions. • The three stages of evolution do not represent complete substitution but are framed within an evolutionary perspective; a mechanism for memory may still retain certain characteristics of the preceding stage, even as its essence has transitioned into the subsequent stage."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "总结与观点——界定记忆机制的阶段 我们为 LLM 智能体中的动作工作流提供形式化定义，并将这一过程中的记忆机制刻画为三个演化阶段：Storage（存储）、Reflection（反思）与 Experience（经验）。（参见图 1） • 我们基于对记忆的利用程度来定义这些机制，而不引入其他相关的技术定义。 • 三个演化阶段并不代表完全的替代，而是被框定在演化视角之中；一种记忆机制仍可能保留前一阶段的某些特征，即便其本质已经过渡到后一阶段。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  }
+]

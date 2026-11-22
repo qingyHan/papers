@@ -1,0 +1,213 @@
+[
+  {
+    "id": "c0044",
+    "kind": "heading",
+    "section_id": "path",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "4 Evolutionary Path"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "4 演化路径"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0045",
+    "kind": "paragraph",
+    "section_id": "path",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "Building upon these evolutionary drivers, we conduct an investigation in-depth into RQ2: How do memory mechanisms evolve? We categorize the trajectory of evolution into three primary stages: storage, reflection, and experience."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "在这些演化驱动力的基础之上，我们对 RQ2 进行深入探究：记忆机制如何演化？我们将演化轨迹划分为三个主要阶段：存储、反思与经验。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0046",
+    "kind": "heading",
+    "section_id": "storage",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "4.1 Storage"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "4.1 存储"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0047",
+    "kind": "paragraph",
+    "section_id": "storage",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "The stage of storage serves as the starting point for memory mechanisms, where the primary objective is to resolve the contradiction between the limited window of context within Large Language Models and the continuously expanding history of interaction. Memory mechanisms during this phase are dedicated to the faithful preservation of interaction trajectories τi to the greatest extent possible to maintain consistency in the actions of the agent. Linear. Linear storage represents the most direct method of recording, in which interaction trajectories are treated as a stream of tokens ordered by time and managed typically through a strategy of First-In, First-Out (FIFO). Research focuses on the extension of the window of context via modifications to the mechanism of attention or the encoding of position (Ratner et al., 2022; Xiao et al., 2023; Jin et al., 2024), as well as the achievement of information sparsification through the mechanical reduction of noise (Zhang et al., 2023b; Jiang et al., 2023; Xiao et al., 2024). Vector. Vector storage encodes interaction trajectories into a high-dimensional space, which greatly expands the capacity for the storage of memory. Such methods shift the focus of research from the design of storage toward the optimization of retrieval, including retrieval based on semantic proximity (Melz, 2023; Liu et al., 2024; Das et al., 2024) as well as weighted retrieval that incorporates temporal decay and scores for importance (Zhong et al., 2023; Park et al., 2023). Structured. Structured storage employs explicit data architectures to transcend the limitations on capacity inherent in linear storage and the ambiguity associated with vector retrieval. For instance, these methods utilize the tabular formats of relational databases for the storage of memory (Hu et al., 2023; Xue et al., 2023; Lee and Ko, 2025), partition memory into distinct hierarchies to address the trade-off between storage capacity and speed of retrieval (Packer et al., 2023; Lu et al., 2023), and directly model the history of interaction as a topological network of entities and relations (Modarressi et al., 2024; Li et al., 2024)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "存储阶段充当记忆机制的起点，其首要目标是解决大语言模型有限的上下文窗口与持续扩展的交互历史之间的矛盾。这一阶段的记忆机制致力于尽最大可能地忠实保存交互轨迹 τi，以维持智能体动作的一致性。线性。线性存储代表着最直接的记录方法，其中交互轨迹被当作按时间排序的 token 流，并通常通过先进先出（First-In, First-Out，FIFO）策略加以管理。研究聚焦于通过对注意力机制或位置编码的修改来扩展上下文窗口（Ratner 等，2022；Xiao 等，2023；Jin 等，2024），以及通过机械地降低噪声来实现信息稀疏化（Zhang 等，2023b；Jiang 等，2023；Xiao 等，2024）。向量。向量存储将交互轨迹编码到高维空间之中，从而大幅扩展记忆的存储容量。此类方法将研究重点从存储的设计转向检索的优化，包括基于语义邻近度的检索（Melz，2023；Liu 等，2024；Das 等，2024），以及纳入时间衰减与重要性分数的加权检索（Zhong 等，2023；Park 等，2023）。结构化。结构化存储采用显式的数据架构，以超越线性存储所固有的容量限制以及与向量检索相关联的歧义。例如，这些方法利用关系数据库的表格形式来存储记忆（Hu 等，2023；Xue 等，2023；Lee 和 Ko，2025），将记忆划分为不同的层级，以应对存储容量与检索速度之间的权衡（Packer 等，2023；Lu 等，2023），并直接将交互历史建模为实体与关系的拓扑网络（Modarressi 等，2024；Li 等，2024）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0048",
+    "kind": "heading",
+    "section_id": "reflection",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "4.2 Reflection"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "4.2 反思"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0049",
+    "kind": "paragraph",
+    "section_id": "reflection",
+    "pdf_page": 5,
+    "source": {
+      "language": "en",
+      "text": "Mechanisms for storage fail to address the quality of memory, as raw trajectories are inevitably contaminated by hallucinations, errors in logic, and ineffective attempts. This limitation necessitates a transition of memory mechanisms toward reflection. In this phase, memory is transformed from a passive recorder into an active critic, utilizing various signals of feedback to perform correction and denoising of past trajectories to enhance the quality of the repository of memory. Introspection. Introspective reflection conceptualizes the LLM agent as an autonomous critic that leverages the internal knowledge of the model to refine memory without the requirement for external feedback. Research in this area focuses on the correction of errors within trajectories (Liu et al., 2023;"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "存储机制未能应对记忆的质量问题，因为原始轨迹不可避免地受到幻觉、逻辑错误以及无效尝试的污染。这一局限使得记忆机制必须向反思转变。在这一阶段，记忆从被动的记录者转变为一个主动的批评者，利用各种反馈信号对过往轨迹执行校正与去噪，以提高记忆库的质量。内省。内省式反思将 LLM 智能体概念化为一个自主的批评者，其借助模型的内部知识来精炼记忆，且不要求外部反馈。该方向的研究聚焦于轨迹之内的错误校正（Liu 等，2023；"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0050",
+    "kind": "paragraph",
+    "section_id": "reflection",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "Zhang et al., 2025h; Bohnet et al., 2025; Cao et al., 2026a), the maintenance of the lifecycle of memory (Li et al., 2025a; Kang et al., 2025; Chhikara et al., 2025), and the compression and distillation of long trajectories (Huang et al., 2025b; Han et al., 2025; Yang et al., 2025b; Ye et al., 2025). Environment. Environmental reflection treats signals from the external environment as the primary anchors for the reflection of memory to mitigate the issue of hallucinations. This approach focuses on the utilization of outcomes from the real world to proactively optimize policies for behavior (Sun et al., 2024; Yan et al., 2025b,a) and calibrate internal models of the world (Sun et al., 2024; Xiao et al., 2025; Sun et al., 2025b). Coordination. Collaborative reflection extends this process to the collective, leveraging the division of roles and consensus to overcome bottlenecks in the cognition of individuals. This mechanism facilitates the reflection of memory through the construction of societies of heterogeneous agents (Bo et al., 2024; Balestri and Pescatore, 2025; Wang et al., 2025d; Ozer et al., 2025)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "Zhang 等，2025h；Bohnet 等，2025；Cao 等，2026a）、记忆生命周期的维护（Li 等，2025a；Kang 等，2025；Chhikara 等，2025），以及长轨迹的压缩与蒸馏（Huang 等，2025b；Han 等，2025；Yang 等，2025b；Ye 等，2025）。环境。环境反思将来自外部环境的信号视为记忆反思的首要锚点，以缓解幻觉问题。该方法聚焦于利用现实世界的结果来主动优化行为策略（Sun 等，2024；Yan 等，2025b,a），并校准内部世界模型（Sun 等，2024；Xiao 等，2025；Sun 等，2025b）。协同。协同反思将这一过程扩展到集体，借助角色分工与共识来克服个体认知中的瓶颈。该机制通过构建异构智能体社会来促进记忆的反思（Bo 等，2024；Balestri 和 Pescatore，2025；Wang 等，2025d；Ozer 等，2025）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0051",
+    "kind": "heading",
+    "section_id": "experience",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "4.3 Experience"
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "4.3 经验"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0052",
+    "kind": "paragraph",
+    "section_id": "experience",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "Although reflection effectively mitigates noise and hallucinations, reflected memories are frequently fragmented and exhibit a high degree of dependence on context. This results in significant costs for retrieval and a heavy burden of inference for memory mechanisms when addressing new tasks. Moreover, recent research indicates that LLM agents often demonstrate a pronounced tendency to follow successful trajectories; corrected trajectories devoid of abstraction may still induce errors resulting from minor shifts in context. Consequently, memory in the stage of experience extracts universal heuristic wisdom by isolating similar trajectories from their specific contexts. This approach compresses the originally vast repository of memory and enables generalization to unknown environments through a form of intuition similar to that of humans. A detailed comparison between reflection and experience is summarized in Table 1. Explicit. Explicit experience represents the integration of symbols, extracting human-readable and editable experiences with a high level of generalizability from clusters of interaction trajectories. This allows the LLM agent to achieve a highly interpretable process of self-evolution by either concretizing experiences into natural language policies (Cai et al., 2025b; Zhang et al., 2025b; Hassell et al., 2025; Wan et al., 2025) or directly abstracting them into executable entities (Wang et al., 2025g; Zhang et al., 2025a; Shi et al., 2025a).A further line distills accumulated trajectories into an evolvable skill library, coupling procedural abstractions with a lifecycle of induction, reuse, and refinement (Zhang et al., 2026; Ni et al., 2026). Implicit. Implicit experience internalizes interaction histories into model parameters, aiming to resolve the inference overhead and context limitations inherent in explicit memory. Implicit experience can be realized by directly converting experiences into the model’s intrinsic capabilities through fine-tuning (Alakuijala et al., 2025; Zhai et al., 2025; Zhang et al., 2025f; Tandon et al., 2025; Yu et al., 2025b). Furthermore, the research community is exploring the transformation of experience into latent variables within the model’s hidden layers, which are then dynamically invoked during the inference process (Zhang et al., 2025d,c). Hybrid. Hybrid experience establishes a dynamic cycle of accumulation and internalization. Through a mechanism for experience transfer, explicit experience is treated as a high-capacity cache, which is subsequently compressed and internalized into the implicit weights of the model through periodic updates of parameters (Wu et al., 2025a; Liu et al., 2026b; Ouyang et al., 2025; Xia et al., 2026)."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "尽管反思能够有效地缓解噪声与幻觉，经过反思的记忆常常是碎片化的，并表现出对上下文的高度依赖。这导致记忆机制在应对新任务时产生显著的检索成本与沉重的推理负担。此外，近期研究表明，LLM 智能体常常表现出跟随成功轨迹的显著倾向；缺乏抽象的已校正轨迹仍可能因上下文的微小偏移而诱发错误。因此，经验阶段的记忆通过将相似轨迹从其特定上下文中分离出来，提取普遍的启发式智慧。这一做法压缩了原本庞大的记忆库，并借由一种与人类相似的直觉形式，使泛化到未知环境成为可能。反思与经验之间的详细比较概括于表 1。显式。显式经验代表着符号的整合，从交互轨迹簇中提取人类可读、可编辑且具有高度可泛化性的经验。这使得 LLM 智能体能够实现高度可解释的自我演化过程，其方式或者是将经验具体化为自然语言策略（Cai 等，2025b；Zhang 等，2025b；Hassell 等，2025；Wan 等，2025），或者是直接将其抽象为可执行实体（Wang 等，2025g；Zhang 等，2025a；Shi 等，2025a）。另一条路线将累积的轨迹蒸馏为可演化的技能库，把程序性抽象与归纳、复用和精炼的生命周期耦合起来（Zhang 等，2026；Ni 等，2026）。隐式。隐式经验将交互历史内化到模型参数之中，旨在解决显式记忆所固有的推理开销与上下文限制。隐式经验可以通过微调，直接将经验转化为模型的内在能力来实现（Alakuijala 等，2025；Zhai 等，2025；Zhang 等，2025f；Tandon 等，2025；Yu 等，2025b）。此外，研究界正在探索把经验转化为模型隐藏层中的潜变量，这些潜变量随后在推理过程中被动态调用（Zhang 等，2025d,c）。混合。混合经验建立起积累与内化的动态循环。通过一种经验迁移机制，显式经验被当作高容量缓存，随后经由周期性的参数更新被压缩并内化到模型的隐式权重之中（Wu 等，2025a；Liu 等，2026b；Ouyang 等，2025；Xia 等，2026）。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "c0053",
+    "kind": "paragraph",
+    "section_id": "experience",
+    "pdf_page": 6,
+    "source": {
+      "language": "en",
+      "text": "Summary & Ideas - Evolutionary Path [ This chapter traces how LLM agent memory mechanisms evolve from faithful recording in Storage, to error correction in Reflection, and finally to high-order abstraction in Experience. • Although a portion of the literature adopts the terminology of experience, these works may not fall within the conceptual scope of experience established for this survey. • Due to space constraints, we do not provide detailed descriptions of these works within the evolutionary path; instead, some representative studies are presented in the Appendix §B."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "摘要与观点 - 演化路径 [ 本章追溯 LLM 智能体的记忆机制如何从存储中的忠实记录，到反思中的纠错，并最终到经验中的高阶抽象。 • 尽管一部分文献采用了经验这一术语，这些工作可能并不落入本综述为经验所确立的概念范围。 • 由于篇幅限制，我们并未在演化路径之内对这些工作提供详细描述；相反，一些代表性研究被呈现在附录 §B 中。"
+    },
+    "review_status": "cross_checked",
+    "review_note": "English taken from the locked PDF text layer; Chinese aligned to that text. Independent human sign-off is not recorded."
+  },
+  {
+    "id": "table-001",
+    "kind": "table",
+    "section_id": "experience",
+    "pdf_page": 7,
+    "source": {
+      "language": "en",
+      "text": "Table 1: Structural comparison between Reflection and Experience. While Reflection injects refined units m′_i back into M to assist similar future tasks, Experience extracts a separate rule set K that serves as a policy prior for unseen scenarios, marking a fundamental shift from trajectory-local refinement to cross-trajectory abstraction."
+    },
+    "translation": {
+      "language": "zh-CN",
+      "text": "表 1：反思与经验的结构对照。反思把精炼单元 m′_i 写回 M，以辅助未来相似任务；经验抽出独立的规则集 K，作为未见场景的策略先验。这标志着从轨迹局部精炼转向跨轨迹抽象。"
+    },
+    "table": {
+      "headers_source": [
+        "Dimension",
+        "Reflection",
+        "Experience"
+      ],
+      "headers_translation": [
+        "维度",
+        "反思",
+        "经验"
+      ],
+      "rows": [
+        [
+          "Functional signature",
+          "Intra-trajectory transformation: F_ref(τ_i | φ) = m′_i",
+          "Inter-trajectory induction: F_exp(T_batch) = K"
+        ],
+        [
+          "Output form",
+          "Refined memory unit m′_i tied to the original task context",
+          "Universal rules or skills K detached from any specific scenario"
+        ],
+        [
+          "Retrieval dependency",
+          "Retrieved to assist semantically similar past tasks at inference time",
+          "Applicable to unseen scenarios as a policy prior, without trajectory-level matching"
+        ],
+        [
+          "Representative works",
+          "Reflexion (Shinn et al., 2023), CLIN (Majumder et al., 2023), AgentFold (Ye et al., 2025)",
+          "FLEX (Cai et al., 2025b), MemSkill (Zhang et al., 2026), SkillRL (Xia et al., 2026)"
+        ]
+      ],
+      "note": "PDF p.7. Symbols follow Equations (4)–(6)."
+    },
+    "review_status": "cross_checked",
+    "review_note": "Cell text checked against the Table 1 region on PDF page 7."
+  }
+]
