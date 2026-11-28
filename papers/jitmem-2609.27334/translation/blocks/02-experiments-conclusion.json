@@ -1,0 +1,892 @@
+[
+ {
+  "id": "sec4-h",
+  "kind": "heading",
+  "section_id": "experiments",
+  "pdf_page": 5,
+  "source": {
+   "language": "en",
+   "text": "4 Experiments"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "4 实验"
+  }
+ },
+ {
+  "id": "sec4-p1",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 5,
+  "source": {
+   "language": "en",
+   "text": "We evaluate on three agentic benchmarks: ALFWorld (Shridhar et al., 2021) (text-based embodied control, 140 test tasks), WebShop (Yao et al., 2022) (web-based product purchase, 500 test instances), and \\(\\tau^{2}\\)-bench (Barres et al., 2025) (conversational tool-use across airline, retail, and telecom domains). We report success rate (SR) on all three and additionally averaged score on WebShop."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "我们在三个智能体基准上评估：ALFWorld（Shridhar et al., 2021，基于文本的具身控制，140 个测试任务）、WebShop（Yao et al., 2022，网页商品购买，500 个测试实例）与 τ²-bench（Barres et al., 2025，跨航空、零售、电信领域的对话式工具使用）。三者均报告成功率（SR），WebShop 另报告平均分数。"
+  }
+ },
+ {
+  "id": "sec4-p2",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 5,
+  "source": {
+   "language": "en",
+   "text": "We compare against a no-memory agent (the frozen executor \\(\\pi_{L}\\) alone) and three write-time memory baselines: ReasoningBank (Ouyang et al., 2026b), which distills strategies and insights from past experiences; MemP (Fang et al., 2026), which generates memory items at multiple granularities; and SkillOS (Ouyang et al., 2026a), which trains a skill curator via RL with composite rewards on grouped task streams. For both SkillOS and JitMem, we include “-base” variants (same base model, without curator training) and “-gpt/-gemini” variants (prompted GPT-5.4 or Gemini-2.5-Pro as curator) to test whether a strong prompted model can serve as a zero-shot curator."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "我们与无记忆智能体（仅冻结执行器 πL）以及三个写入时记忆基线比较：ReasoningBank（Ouyang et al., 2026b，从过往经验蒸馏策略与洞见）、MemP（Fang et al., 2026，生成多粒度记忆条目）、SkillOS（Ouyang et al., 2026a，在分组任务流上用复合奖励经 RL 训练技能整理器）。对 SkillOS 与 JitMem，我们都包含“-base”变体（同基础模型但不训练整理器）与“-gpt/-gemini”变体（用 GPT-5.4 或 Gemini-2.5-Pro 作为提示式整理器），以检验强提示模型能否充当零样本整理器。"
+  }
+ },
+ {
+  "id": "sec4-p3",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 5,
+  "source": {
+   "language": "en",
+   "text": "We evaluate with three frozen executors: Qwen3-8B, Gemini-2.5-Pro, and GPT-5.4. The trained curator is initialized from Qwen3-8B with thinking mode disabled and optimized with GRPO for 100 steps (learning rate \\(1\\times 10^{-6}\\), batch size 32, group size 8), using Qwen3-8B as the executor during training for efficiency. The trained curator generalizes to stronger executors at test time (Table 3). The retriever is fixed across all methods and variants. At test time, tasks are processed in batches that share the same memory bank state, with the bank updated after each batch. We report mean \\(\\pm\\) standard deviation over multiple runs with different task orderings. See Appendix A for complete setups."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "我们用三个冻结执行器评估：Qwen3-8B、Gemini-2.5-Pro、GPT-5.4。训练整理器从 Qwen3-8B 初始化，关闭 thinking 模式，用 GRPO 优化 100 步（学习率 1×10⁻⁶，批大小 32，组大小 8），训练时用 Qwen3-8B 作为执行器以提高效率。训练后的整理器在测试时泛化到更强执行器（表 3）。所有方法与变体的检索器固定。测试时任务按批处理，同批共享记忆库状态，每批后更新。我们报告不同任务顺序多次运行的均值 ± 标准差。完整设置见附录 A。"
+  }
+ },
+ {
+  "id": "sec4-1-h",
+  "kind": "subheading",
+  "section_id": "experiments",
+  "pdf_page": 5,
+  "source": {
+   "language": "en",
+   "text": "4.1 Main Results"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "4.1 主要结果"
+  }
+ },
+ {
+  "id": "sec4-1-p1",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 5,
+  "source": {
+   "language": "en",
+   "text": "Read-time curation outperforms write-time curation under the same zero-shot curator. To isolate curation strategy from curator capacity, we compare training-free variants of our method (JitMem-base, JitMem-gpt/gemini) against training-free write-time baselines using the same curator model. Across all three benchmarks (Tables 1 and 2), the read-time variants generally outperform their write-time counterparts: for example, with Qwen3-8B as both executor and curator on ALFWorld, JitMem-base reaches 60.5 SR versus 55.7 for ReasoningBank and 53.1 for SkillOS-base. The pattern holds with Gemini-2.5-Pro on WebShop (61.0 vs. 40.2/41.0) and GPT-5.4 on \\(\\tau^{2}\\)-bench (75.6 vs. 71.7/66.4). Unlike ALFWorld and WebShop, \\(\\tau^{2}\\)-bench requires multi-turn tool-use dialogues where the agent must converse with a user, call tools, and enforce domain policies. Per-domain gains are largest on Telecom (+11.0), where tasks involve complex multi-step policy verification. On Airline and Retail, none of the memory methods improves over the no-memory agent beyond variance, and JitMem variants remain on par with the baselines. This suggests that read-time curation is most valuable when tasks require synthesizing procedural guidance rather than simple fact retrieval. Our method with a weaker curator can even surpass baselines using a stronger one: with GPT-5.4 as executor on ALFWorld, JitMem-base with Qwen3-8B as curator (79.3) outperforms ReasoningBank (77.9) and SkillOS-gpt (70.0), both using GPT-5.4. This confirms that gains stem from read-time task-adaptive curation rather than curator model strength."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "在相同零样本整理器下，读取时整理优于写入时整理。为把整理策略与整理器容量分离，我们把本方法的免训练变体（JitMem-base、JitMem-gpt/gemini）与使用同一整理器模型的免训练写入时基线比较。三个基准上（表 1、2），读取时变体总体优于对应写入时方法：例如 Qwen3-8B 同时作为执行器与整理器时，ALFWorld 上 JitMem-base 达 60.5 SR，而 ReasoningBank 为 55.7、SkillOS-base 为 53.1。Gemini-2.5-Pro 在 WebShop 上同样成立（61.0 对 40.2/41.0），GPT-5.4 在 τ²-bench 上亦然（75.6 对 71.7/66.4）。与 ALFWorld、WebShop 不同，τ²-bench 需要多轮工具使用对话，智能体要与用户交谈、调用工具并执行领域策略。分领域增益在 Telecom 最大（+11.0），该领域任务涉及复杂多步策略核验。在 Airline 与 Retail 上，所有记忆方法相对无记忆智能体的提升均未超过方差，JitMem 变体与基线持平。这表明读取时整理在任务需要合成程序性指导而非简单事实检索时最有价值。较弱整理器的方法甚至能超过使用更强整理器的基线：GPT-5.4 作为 ALFWorld 执行器时，Qwen3-8B 整理器的 JitMem-base（79.3）优于 ReasoningBank（77.9）与 SkillOS-gpt（70.0），后两者都用 GPT-5.4。这确认增益来自读取时的任务自适应整理，而非整理器模型强度。"
+  }
+ },
+ {
+  "id": "tab-1",
+  "kind": "table",
+  "section_id": "experiments",
+  "pdf_page": 6,
+  "source": {
+   "language": "en",
+   "text": "Table 1: Results on ALFWorld and WebShop across three frozen executors. Gains in red are relative to the strongest baseline in each block. ❄ denotes a prompted (untrained) curator; 🔥 denotes an RL-trained curator. Mean and standard deviation over 3 runs with different task orderings."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "表 1：三个冻结执行器在 ALFWorld 与 WebShop 上的结果。红色增益相对每块内最强基线；❄ 表示提示式（未训练）整理器；🔥 表示经 RL 训练的整理器。均值与标准差基于 3 次不同任务顺序的运行。"
+  },
+  "table": {
+   "headers_source": [
+    "Executor",
+    "Methods",
+    "Curator",
+    "ALFWorld SR",
+    "ALFWorld Score",
+    "WebShop SR"
+   ],
+   "rows": [
+    [
+     "Qwen3-8B",
+     "No Memory",
+     "—",
+     "47.9±1.2",
+     "33.3±0.7",
+     "9.8±0.5"
+    ],
+    [
+     "Qwen3-8B",
+     "ReasoningBank",
+     "Qwen3-8B",
+     "55.7±3.1",
+     "35.4±1.1",
+     "11.4±0.9"
+    ],
+    [
+     "Qwen3-8B",
+     "MemP",
+     "Qwen3-8B",
+     "49.7±0.7",
+     "35.7±0.9",
+     "12.0±0.5"
+    ],
+    [
+     "Qwen3-8B",
+     "SkillOS-base",
+     "Qwen3-8B",
+     "53.1±2.5",
+     "38.6±0.9",
+     "13.6±0.8"
+    ],
+    [
+     "Qwen3-8B",
+     "SkillOS-gemini",
+     "Gemini-2.5-Pro",
+     "50.7±3.6",
+     "38.1±1.0",
+     "13.2±0.9"
+    ],
+    [
+     "Qwen3-8B",
+     "SkillOS",
+     "Qwen3-8B",
+     "61.2±4.6",
+     "40.6±0.7",
+     "16.5±0.7"
+    ],
+    [
+     "Qwen3-8B",
+     "JitMem-base",
+     "Qwen3-8B",
+     "60.5±2.6",
+     "32.5±3.2",
+     "11.7±0.5"
+    ],
+    [
+     "Qwen3-8B",
+     "JitMem",
+     "Qwen3-8B",
+     "77.4±2.9",
+     "61.1±0.9",
+     "32.8±1.7"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "No Memory",
+     "—",
+     "66.4±2.0",
+     "48.6±0.3",
+     "38.4±0.5"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "ReasoningBank",
+     "Qwen3-8B",
+     "71.4±2.9",
+     "47.1±1.0",
+     "38.0±0.6"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "ReasoningBank",
+     "Gemini-2.5-Pro",
+     "78.6±2.9",
+     "50.8±1.5",
+     "40.2±1.3"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "MemP",
+     "Qwen3-8B",
+     "74.3±3.4",
+     "51.9±1.9",
+     "40.3±1.3"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "MemP",
+     "Gemini-2.5-Pro",
+     "77.1±2.1",
+     "51.3±1.2",
+     "39.8±1.0"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "SkillOS-base",
+     "Qwen3-8B",
+     "70.7±3.0",
+     "52.8±1.0",
+     "39.6±0.8"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "SkillOS-gemini",
+     "Gemini-2.5-Pro",
+     "79.3±2.6",
+     "54.7±1.0",
+     "41.0±1.2"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "SkillOS",
+     "Qwen3-8B",
+     "80.2±3.1",
+     "56.0±0.7",
+     "41.3±0.8"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "JitMem-base",
+     "Qwen3-8B",
+     "80.0±1.5",
+     "54.7±1.4",
+     "44.4±0.6"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "JitMem",
+     "Qwen3-8B",
+     "86.2±1.9",
+     "61.0±0.8",
+     "50.5±0.8"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "JitMem-gemini",
+     "Gemini-2.5-Pro",
+     "81.9±2.7",
+     "72.1±1.0",
+     "61.0±0.7"
+    ],
+    [
+     "GPT-5.4",
+     "No Memory",
+     "—",
+     "62.6±0.3",
+     "40.9±0.5",
+     "32.6±0.6"
+    ],
+    [
+     "GPT-5.4",
+     "ReasoningBank",
+     "Qwen3-8B",
+     "69.8±4.0",
+     "37.4±1.8",
+     "29.5±1.0"
+    ],
+    [
+     "GPT-5.4",
+     "ReasoningBank",
+     "GPT-5.4",
+     "77.9±4.2",
+     "43.1±1.7",
+     "33.6±1.5"
+    ],
+    [
+     "GPT-5.4",
+     "MemP",
+     "GPT-5.4",
+     "72.6±1.7",
+     "40.8±1.0",
+     "34.5±1.7"
+    ],
+    [
+     "GPT-5.4",
+     "SkillOS-base",
+     "Qwen3-8B",
+     "66.9±1.8",
+     "39.7±2.2",
+     "31.0±2.0"
+    ],
+    [
+     "GPT-5.4",
+     "SkillOS-gpt",
+     "GPT-5.4",
+     "70.0±3.3",
+     "33.3±1.1",
+     "26.9±1.4"
+    ],
+    [
+     "GPT-5.4",
+     "JitMem-base",
+     "Qwen3-8B",
+     "79.3±3.6",
+     "49.9±1.0",
+     "39.3±0.7"
+    ],
+    [
+     "GPT-5.4",
+     "JitMem",
+     "Qwen3-8B",
+     "86.7±0.7",
+     "53.8±0.3",
+     "45.4±0.0"
+    ],
+    [
+     "GPT-5.4",
+     "JitMem-gpt",
+     "GPT-5.4",
+     "83.3±2.1",
+     "57.0±1.5",
+     "47.5±1.4"
+    ]
+   ],
+   "note": "数据按原文 Table 1 记录；± 后为标准差。"
+  }
+ },
+ {
+  "id": "sec4-1-p2",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 6,
+  "source": {
+   "language": "en",
+   "text": "Learned read-time curation surpasses learned write-time curation. When curators are RL-trained with the same Qwen3-8B base model (Table 1, first block), JitMem outperforms SkillOS by a large margin: 77.4 vs. 61.2 (+16.2) on ALFWorld and 32.8 vs. 16.5 (+16.3) SR on WebShop. The gap persists with stronger executors: with Gemini-2.5-Pro, JitMem reaches 86.2 vs. 80.2 (+6.0) on ALFWorld and 50.5 vs. 41.3 (+9.2) on WebShop. Notably, this improvement comes with a simpler training setup: we use only the task reward, while SkillOS requires an additional judge model to assign content-quality rewards and groups related tasks to create temporal dependencies. We provide RL training curves (Figures 5 and 6) in Appendix B. We evaluate only training-free variants of JitMem and baselines on \\(\\tau^{2}\\)-bench, since the benchmark does not provide a standard training split and designing effective synthetic training data for it remains an open problem."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "可学习的读取时整理超过可学习的写入时整理。当整理器都用同一 Qwen3-8B 基座经 RL 训练时（表 1 第一块），JitMem 大幅优于 SkillOS：ALFWorld 77.4 对 61.2（+16.2），WebShop 32.8 对 16.5（+16.3）。更强执行器下差距仍在：Gemini-2.5-Pro 时，JitMem 在 ALFWorld 为 86.2 对 80.2（+6.0），WebShop 为 50.5 对 41.3（+9.2）。值得注意的是，这一提升来自更简单的训练设置：我们只用任务奖励，而 SkillOS 需要额外 judge 模型给出内容质量奖励，并分组相关任务制造时间依赖。RL 训练曲线见图 5、6（附录 B）。τ²-bench 上只评估免训练变体，因为该基准没有标准训练集，设计有效的合成训练数据仍是开放问题。"
+  }
+ },
+ {
+  "id": "tab-2",
+  "kind": "table",
+  "section_id": "experiments",
+  "pdf_page": 7,
+  "source": {
+   "language": "en",
+   "text": "Table 2: Results on τ²-bench with GPT-5.4 as executor, reporting SR per domain and macro/micro averages. Mean and standard deviation over 4 runs with different task orderings."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "表 2：GPT-5.4 作为执行器时在 τ²-bench 上的结果，报告各领域 SR 与宏/微平均。均值与标准差基于 4 次不同任务顺序的运行。"
+  },
+  "table": {
+   "headers_source": [
+    "Methods",
+    "Curator",
+    "Airline",
+    "Retail",
+    "Telecom",
+    "Macro Avg.",
+    "Micro Avg."
+   ],
+   "rows": [
+    [
+     "No Memory",
+     "—",
+     "65.0±5.7",
+     "79.8±4.2",
+     "50.2±2.0",
+     "65.0±3.2",
+     "65.0±2.8"
+    ],
+    [
+     "ReasoningBank",
+     "Qwen3-8B",
+     "67.0±5.7",
+     "79.8±3.1",
+     "46.5±5.4",
+     "64.4±2.3",
+     "63.8±3.0"
+    ],
+    [
+     "ReasoningBank",
+     "GPT-5.4",
+     "65.0±5.0",
+     "84.6±2.2",
+     "61.6±8.4",
+     "70.4±4.1",
+     "71.7±3.9"
+    ],
+    [
+     "SkillOS-base",
+     "Qwen3-8B",
+     "68.5±4.6",
+     "79.6±2.7",
+     "52.0±2.1",
+     "66.7±1.8",
+     "66.3±1.3"
+    ],
+    [
+     "SkillOS-gpt",
+     "GPT-5.4",
+     "68.0±1.4",
+     "78.5±3.5",
+     "53.3±2.7",
+     "66.6±1.3",
+     "66.4±1.9"
+    ],
+    [
+     "JitMem-base",
+     "Qwen3-8B",
+     "66.0±4.9",
+     "81.1±1.5",
+     "57.9±8.5",
+     "68.3±2.2",
+     "68.9±2.6"
+    ],
+    [
+     "JitMem-gpt",
+     "GPT-5.4",
+     "63.5±3.0",
+     "84.0±3.6",
+     "72.6±4.5",
+     "73.4±2.0",
+     "75.6±2.3"
+    ]
+   ],
+   "note": "τ²-bench 只评估免训练变体；数据按原文 Table 2 记录。"
+  }
+ },
+ {
+  "id": "sec4-1-p3",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 7,
+  "source": {
+   "language": "en",
+   "text": "The learned curator transfers across executors. The JitMem curator is trained once with Qwen3-8B as executor, yet transfers to stronger executors without retraining. As shown in Table 3, the transferred curator closes to within 1.4 SR points of one trained directly with GPT-5.4, suggesting it learns generalizable curation strategies rather than executor-specific patterns. Across both Gemini-2.5-Pro and GPT-5.4 executors (Table 1), the transferred curator consistently improves over JitMem-base (+6.2/+7.4 on ALFWorld, +6.1 on WebShop) and outperforms RL-trained SkillOS on Gemini-2.5-Pro. A single trained curator can thus serve multiple executors, reducing deployment costs."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "学习到的整理器可跨执行器迁移。JitMem 整理器仅用 Qwen3-8B 作为执行器训练一次，却能无需重训迁移到更强执行器。如表 3，迁移后的整理器与直接用 GPT-5.4 训练的版本相差在 1.4 SR 点内，说明它学到的是可泛化的整理策略，而非执行器特定模式。在 Gemini-2.5-Pro 与 GPT-5.4 两类执行器上（表 1），迁移整理器稳定优于 JitMem-base（ALFWorld +6.2/+7.4，WebShop +6.1），并在 Gemini-2.5-Pro 上超过 RL 训练的 SkillOS。一个训练好的整理器因此可服务多个执行器，降低部署成本。"
+  }
+ },
+ {
+  "id": "tab-3",
+  "kind": "table",
+  "section_id": "experiments",
+  "pdf_page": 7,
+  "source": {
+   "language": "en",
+   "text": "Table 3: Executor transfer on ALFWorld (SR). Columns are test-time executors."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "表 3：ALFWorld 上的执行器迁移（SR）。列为测试时执行器。"
+  },
+  "table": {
+   "headers_source": [
+    "Curator training",
+    "Qwen3-8B",
+    "GPT-5.4"
+   ],
+   "rows": [
+    [
+     "No training",
+     "60.5±2.6",
+     "79.3±3.6"
+    ],
+    [
+     "Trained w/ Qwen3-8B exec.",
+     "77.4±2.9",
+     "86.7±0.7"
+    ],
+    [
+     "Trained w/ GPT-5.4 exec.",
+     "—",
+     "88.1±0.9"
+    ],
+    [
+     "Transfer gap",
+     "—",
+     "1.4"
+    ]
+   ],
+   "note": "“—”表示原文未报告该配置。"
+  }
+ },
+ {
+  "id": "sec4-1-p4",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 7,
+  "source": {
+   "language": "en",
+   "text": "Read-time curation produces more compact and effective context than write-time alternatives. Table 4 reports executor-side token counts and steps. All memory methods inject additional context into the executor prompt, increasing input tokens over the no-memory baseline, but in return the executor solves tasks in fewer steps and generates fewer output tokens. JitMem-base achieves this trade-off more favorably: it adds only 1.9K input tokens over no memory, compared to 10.7K for ReasoningBank and 13.4K for SkillOS-base, while also reducing executor steps by 18.5%–21.9%. RL training further improves all three metrics: JitMem reduces input tokens by 10.1%, output tokens by 13.0%, and steps by 12.1% over JitMem-base. This is consistent with Shen et al. (2026), who find that higher information density in context correlates with more efficient task completion."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "读取时整理产生的上下文比写入时方法更紧凑有效。表 4 报告执行器侧 token 数与步数。所有记忆方法都向执行器提示注入额外上下文，使输入 token 高于无记忆基线，但换来更少步数与更少输出 token。JitMem-base 的权衡更优：相对无记忆只增加 1.9K 输入 token，而 ReasoningBank 增加 10.7K、SkillOS-base 增加 13.4K，同时把执行步数减少 18.5%–21.9%。RL 训练进一步改善三项指标：相对 JitMem-base，JitMem 减少 10.1% 输入 token、13.0% 输出 token、12.1% 步数。这与 Shen et al. (2026) 的发现一致：上下文中更高信息密度与更高效的任务完成相关。"
+  }
+ },
+ {
+  "id": "tab-4",
+  "kind": "table",
+  "section_id": "experiments",
+  "pdf_page": 7,
+  "source": {
+   "language": "en",
+   "text": "Table 4: Average tokens (K) and steps per task on ALFWorld with GPT-5.4 executor."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "表 4：GPT-5.4 执行器在 ALFWorld 上每任务的平均 token 数（K）与步数。"
+  },
+  "table": {
+   "headers_source": [
+    "Method",
+    "In. Tok. (K) ↓",
+    "Out. Tok. (K) ↓",
+    "Steps ↓"
+   ],
+   "rows": [
+    [
+     "No Memory",
+     "9.0",
+     "1.40",
+     "17.8"
+    ],
+    [
+     "ReasoningBank",
+     "19.7",
+     "1.26",
+     "16.2"
+    ],
+    [
+     "SkillOS-base",
+     "22.4",
+     "1.36",
+     "16.9"
+    ],
+    [
+     "JitMem-base",
+     "10.9",
+     "1.00",
+     "13.2"
+    ],
+    [
+     "JitMem",
+     "9.8",
+     "0.87",
+     "11.6"
+    ]
+   ],
+   "note": "原文 Table 4 中“09.0”为排版粘连，按 9.0 记录。"
+  }
+ },
+ {
+  "id": "sec4-2-h",
+  "kind": "subheading",
+  "section_id": "experiments",
+  "pdf_page": 7,
+  "source": {
+   "language": "en",
+   "text": "4.2 Ablation Study"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "4.2 消融研究"
+  }
+ },
+ {
+  "id": "sec4-2-p1",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 7,
+  "source": {
+   "language": "en",
+   "text": "Within the read-time curation framework, JitMem makes several design choices: conditioning on the current task, filtering the memory bank to successful trajectories, and storing raw traces rather than write-time distillations. We ablate each by removing or replacing one at a time, first in the training-free JitMem-base (Figure 2(a)) and then in the RL-trained JitMem (Figure 2(b))."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "在读取时整理框架内，JitMem 有几个设计选择：以当前任务为条件、把记忆库过滤为成功轨迹、存储原始轨迹而非写入时蒸馏。我们逐一移除或替换，先在免训练 JitMem-base（图 2a），再在 RL 训练 JitMem（图 2b）上消融。"
+  }
+ },
+ {
+  "id": "sec4-2-p2",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 8,
+  "source": {
+   "language": "en",
+   "text": "Task-adaptive conditioning provides gains beyond generic summarization. We remove the current task description \\(x_{t}\\) from the curator’s input, reducing it to a query-independent summarizer over retrieved trajectories (“w/o task adaptivity” in Figures 2(a) and 2(b)). Without RL training, this lowers JitMem-base by up to 3.1 on ALFWorld and 4.6 on WebShop across executors. The gap widens after RL training: JitMem without task conditioning drops by up to 11.4 on ALFWorld and 10.4 on WebShop, indicating that RL specifically learns to exploit the task signal rather than to compress trajectories more effectively."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "任务自适应条件化带来超越通用摘要的增益。我们从整理器输入中移除当前任务描述 xt，使其退化为对检索轨迹的查询无关摘要器（图 2a/2b 的“w/o task adaptivity”）。未 RL 训练时，这使 JitMem-base 在 ALFWorld 最多下降 3.1、WebShop 最多下降 4.6（跨执行器）。RL 训练后差距扩大：无任务条件的 JitMem 在 ALFWorld 最多下降 11.4、WebShop 下降 10.4，说明 RL 特别学到利用任务信号，而不是更有效地压缩轨迹。"
+  }
+ },
+ {
+  "id": "sec4-2-p3",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 8,
+  "source": {
+   "language": "en",
+   "text": "Quality-filtered storage outperforms label-annotated full storage. JitMem variants store only trajectories judged as successful. We ablate this by storing all trajectories regardless of outcome and annotating each with its judged correctness label, the practice used in ReasoningBank and SkillOS. This drops JitMem-base by 1.5–2.9 on ALFWorld and 2.3–3.4 on WebShop across executors. Even with access to correctness annotations, the curator cannot fully suppress the noise introduced by failed trajectories. This result shows that filtering at storage time provides a cleaner retrieval signal."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "质量过滤存储优于带标签的全量存储。JitMem 变体只存被判成功的轨迹。我们消融为存储所有轨迹并标注其正确性标签，即 ReasoningBank 与 SkillOS 的做法。这使 JitMem-base 在 ALFWorld 下降 1.5–2.9、WebShop 下降 2.3–3.4（跨执行器）。即使能访问正确性标注，整理器也无法完全抑制失败轨迹引入的噪声。结果表明存储时过滤提供更干净的检索信号。"
+  }
+ },
+ {
+  "id": "sec4-2-p4",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 8,
+  "source": {
+   "language": "en",
+   "text": "Write-time distillation discards information the curator needs. We ablate raw trajectory storage by applying ReasoningBank-style distillation to each trajectory before storage, saving only the distilled items in place of the raw traces. This drops JitMem-base by 1.7–2.9 on ALFWorld and 6.8–8.2 on WebShop across executors. Because write-time distillation commits to a query-independent summary, information irreversibly lost at storage time cannot be recovered by the curator at read time (distillation prompt in Appendix A)."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "写入时蒸馏丢弃整理器需要的信息。我们消融原始轨迹存储：存储前对每条轨迹做 ReasoningBank 式蒸馏，只保存蒸馏条目。这使 JitMem-base 在 ALFWorld 下降 1.7–2.9、WebShop 下降 6.8–8.2（跨执行器）。因为写入时蒸馏承诺了查询无关摘要，存储时不可逆丢失的信息无法在读取时由整理器恢复（蒸馏提示见附录 A）。"
+  }
+ },
+ {
+  "id": "fig-2",
+  "kind": "figure",
+  "section_id": "experiments",
+  "pdf_page": 8,
+  "source": {
+   "language": "en",
+   "text": "Figure 2: Ablation of (a) training-free JitMem-base and (b) RL-trained JitMem on ALFWorld (top) and WebShop (bottom) across three executors. Each ablation bar removes one design choice, and the rightmost bar is the full method."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "图 2：（a）免训练 JitMem-base 与（b）RL 训练 JitMem 的消融，覆盖三个执行器；上排 ALFWorld，下排 WebShop。每根柱子移除一个设计选择，最右侧为完整方法。"
+  },
+  "asset_urls": [
+   "../assets/figures/fig2-ablation-base.png",
+   "../assets/figures/fig2-ablation-rl.png"
+  ]
+ },
+ {
+  "id": "sec4-2-p5",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 8,
+  "source": {
+   "language": "en",
+   "text": "RL learns to distill retrieved experience. Does the RL-trained curator genuinely learn to distill retrieved experience, or does it simply learn to generate useful hints from parametric knowledge? We test this by forcing the retriever to return an empty set (“w/o retrieved traj.” in Figure 2(b)). Without retrieved context, JitMem degrades to or even below the untrained JitMem-base across all executors, with SR dropping by up to 14.8 on ALFWorld and 15.2 on WebShop. This confirms that the gains from RL training are grounded in learning how to distill retrieved experience."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "RL 学会蒸馏检索经验。RL 训练后的整理器究竟学会蒸馏检索经验，还是仅从参数知识生成有用提示？我们强制检索器返回空集（图 2b“w/o retrieved traj.”）测试。无检索上下文时，JitMem 退化到未训练 JitMem-base 或更低，SR 在 ALFWorld 最多下降 14.8、WebShop 下降 15.2。这确认 RL 训练的增益根植于学习如何蒸馏检索经验。"
+  }
+ },
+ {
+  "id": "sec4-2-p6",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 8,
+  "source": {
+   "language": "en",
+   "text": "Staged bank refresh yields modest gains at additional training cost. As noted in Section 3, the static training bank creates a mild train/test distribution shift. To close this gap, after 100 GRPO steps we discard the original training bank and rebuild it by re-running the executor with the trained curator, then hold the refreshed bank fixed and continue training for 50 additional steps. As shown in Table 5, this improves SR by 2.8 for Qwen3-8B and 0.9 for GPT-5.4, while Gemini-2.5-Pro sees no change. The gains are modest relative to the additional training cost, suggesting that the static bank already provides a sufficient training signal."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "分阶段刷新记忆库带来小幅增益但增加训练成本。如第 3 节所述，静态训练库造成轻微训练/测试分布偏移。为缩小差距，GRPO 100 步后丢弃原训练库，用训练后整理器重跑执行器重建，再固定新库继续训练 50 步。如表 5，这使 SR 最多提升 2.8（Qwen3-8B），GPT-5.4 提升 0.9，Gemini-2.5-Pro 无变化。相对额外训练成本，增益有限，说明静态库已提供足够训练信号。"
+  }
+ },
+ {
+  "id": "tab-5",
+  "kind": "table",
+  "section_id": "experiments",
+  "pdf_page": 8,
+  "source": {
+   "language": "en",
+   "text": "Table 5: Staged bank refresh and test bank warm-starting on WebShop."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "表 5：WebShop 上的分阶段记忆库刷新与测试库预热。"
+  },
+  "table": {
+   "headers_source": [
+    "Executor",
+    "Method",
+    "Score",
+    "SR"
+   ],
+   "rows": [
+    [
+     "Qwen3-8B",
+     "JitMem",
+     "61.1±0.9",
+     "32.8±1.7"
+    ],
+    [
+     "Qwen3-8B",
+     "w/ staged bank refresh",
+     "61.7±0.9",
+     "35.6±0.3"
+    ],
+    [
+     "Qwen3-8B",
+     "w/ test bank warm-starting",
+     "60.9±1.0",
+     "32.5±1.5"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "JitMem",
+     "61.0±0.8",
+     "50.5±0.8"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "w/ staged bank refresh",
+     "61.0±0.3",
+     "50.5±1.1"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "w/ test bank warm-starting",
+     "61.7±0.4",
+     "50.9±0.3"
+    ],
+    [
+     "GPT-5.4",
+     "JitMem",
+     "53.8±0.3",
+     "45.4±0.0"
+    ],
+    [
+     "GPT-5.4",
+     "w/ staged bank refresh",
+     "53.6±0.4",
+     "46.3±0.1"
+    ],
+    [
+     "GPT-5.4",
+     "w/ test bank warm-starting",
+     "51.9±0.3",
+     "44.1±0.4"
+    ]
+   ],
+   "note": "数据按原文 Table 5 记录。"
+  }
+ },
+ {
+  "id": "sec4-2-p7",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 9,
+  "source": {
+   "language": "en",
+   "text": "Warm-starting the test bank with training samples provides negligible benefit. By default, JitMem starts with an empty test bank that grows organically as tasks are solved. We test whether pre-populating the bank with 100 trajectories from the training set improves performance (“w/ test bank warm-starting” in Table 5). The differences are negligible across all three executors, with SR changing by at most 1.3 and remaining within standard deviation. The curator handles sparse retrieval at the beginning of the test sequence gracefully without warm-starting."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "用训练样本预热测试库收益可忽略。默认 JitMem 从空测试库开始，随任务求解增长。我们测试用训练集 100 条轨迹预填充（表 5“w/ test bank warm-starting”）。三个执行器差异均可忽略，SR 变化至多 1.3，且在标准差内。整理器无需预热也能优雅处理测试序列早期的稀疏检索。"
+  }
+ },
+ {
+  "id": "sec4-3-h",
+  "kind": "subheading",
+  "section_id": "experiments",
+  "pdf_page": 9,
+  "source": {
+   "language": "en",
+   "text": "4.3 Qualitative Analysis"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "4.3 定性分析"
+  }
+ },
+ {
+  "id": "sec4-3-p1",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 9,
+  "source": {
+   "language": "en",
+   "text": "The curator adapts the same experience differently for different tasks. Figure 3 shows two tasks that retrieve the same past experience. For “put a hot potato in fridge”, the curator foregrounds the state-transition aspect, extracts a heat/cool strategy, and specializes it into guidance for heating the potato before placement. For “put a newspaper in sofa”, it instead emphasizes placement-specific considerations such as verifying the target location. A write-time artifact would commit to one framing, but the read-time curation produces both from the same stored trace."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "整理器对同一经验按任务做不同适配。图 3 展示两个任务检索到同一段过往经验。对“把热土豆放进冰箱”，整理器突出状态转移方面，抽取加热/冷却策略，并特化为先加热土豆再放置的指导。对“把报纸放在沙发上”，它转而强调放置相关考虑，如确认目标位置。写入时产物只能承诺一种框架，而读取时整理能由同一轨迹产生两者。"
+  }
+ },
+ {
+  "id": "fig-3",
+  "kind": "figure",
+  "section_id": "experiments",
+  "pdf_page": 9,
+  "source": {
+   "language": "en",
+   "text": "Figure 3: Two tasks retrieve the same past experience but receive different curated payloads. The curator foregrounds state-change guidance for one task and placement-specific guidance for the other."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "图 3：两个任务检索到同一段过往经验，却得到不同的整理载荷。整理器为一个任务突出状态变化指导，为另一个任务突出放置相关指导。"
+  },
+  "asset_url": "../assets/figures/fig3-task-adaptivity.svg"
+ },
+ {
+  "id": "sec4-3-p2",
+  "kind": "paragraph",
+  "section_id": "experiments",
+  "pdf_page": 9,
+  "source": {
+   "language": "en",
+   "text": "RL training induces environment-specific procedural semantics. We compare payloads produced by JitMem-base and JitMem on identical inputs (Figure 4). RL adds environment-specific procedural guidance absent from the untrained curator, rather than merely changing the wording. Since such environment-specific workflows are not specified in the curation prompt, their emergence under optimization of \\(r^{\\text{task}}\\) suggests that immediate task reward encourages task-relevant curation."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "RL 训练诱导环境特定的程序语义。我们比较 JitMem-base 与 JitMem 在同一输入上的载荷（图 4）。RL 增加了未训练整理器没有的环境特定程序性指导，而不只是改变措辞。由于这类环境特定工作流未在整理提示中规定，它们在任务奖励优化下涌现，说明即时任务奖励鼓励任务相关整理。"
+  }
+ },
+ {
+  "id": "fig-4",
+  "kind": "figure",
+  "section_id": "experiments",
+  "pdf_page": 10,
+  "source": {
+   "language": "en",
+   "text": "Figure 4: Comparison of untrained vs. RL-trained curator payloads on the same input. The untrained curator produces a generic action sequence; the trained curator recovers the environment-specific workflow (move to the desklamp, then examine the bowl with it)."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "图 4：同一输入下未训练与 RL 训练整理器载荷的对比。未训练整理器给出通用动作序列；训练后整理器恢复出环境特定工作流（先移动到台灯，再用台灯检查碗）。"
+  },
+  "asset_url": "../assets/figures/fig4-rl-behavior.svg"
+ },
+ {
+  "id": "sec5-h",
+  "kind": "heading",
+  "section_id": "conclusion",
+  "pdf_page": 10,
+  "source": {
+   "language": "en",
+   "text": "5 Conclusion"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "5 结论"
+  }
+ },
+ {
+  "id": "sec5-p1",
+  "kind": "paragraph",
+  "section_id": "conclusion",
+  "pdf_page": 10,
+  "source": {
+   "language": "en",
+   "text": "We introduced JitMem, a memory framework that separates storage from curation by preserving raw trajectories at write time and synthesizing task-adaptive payloads only at read time, once the current task is known. This shift avoids committing prematurely to a single abstraction of past experience and turns curator learning from a delayed future-utility problem into an immediate single-step objective. Across ALFWorld, WebShop, and \\(\\tau^{2}\\)-bench, even the untrained read-time curator is competitive with or outperforms strong write-time memory baselines, while RL training further improves effectiveness, efficiency, and transfer across executor models. Ablations further show that RL training learns to distill retrieved experience rather than acquiring standalone task-solving knowledge. Together, these results suggest that effective agent memory depends not only on what experience is stored, but on when and for which task that experience is curated."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "我们提出 JitMem，一个把存储与整理分离的记忆框架：写入时保留原始轨迹，只在读取时、当前任务已知后合成任务自适应载荷。这一转变避免过早承诺单一抽象，并把整理器学习从延迟未来效用问题转为即时单步目标。在 ALFWorld、WebShop 与 τ²-bench 上，即使未训练的读取时整理器也具备竞争力或优于强写入时基线，RL 训练进一步提升效果、效率与跨执行器迁移。消融表明 RL 学到的是蒸馏检索经验，而非获得独立解题知识。这些结果共同表明，有效的智能体记忆不仅取决于存储什么经验，还取决于何时、为哪个任务整理经验。"
+  }
+ },
+ {
+  "id": "sec5-p2",
+  "kind": "paragraph",
+  "section_id": "conclusion",
+  "pdf_page": 10,
+  "source": {
+   "language": "en",
+   "text": "JitMem has several limitations. The retriever (BM25) is simple and may become a bottleneck as the memory bank grows large and diverse. The curator adds an extra LLM call per task. The payload format is fixed and hand-designed per benchmark. Future work could jointly optimize the payload format, explore stronger retrievers, and extend curation from once per task to turn- or step-level adaptation as new observations arrive."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "JitMem 有几项局限。检索器（BM25）简单，随着记忆库增大且多样化可能成为瓶颈。整理器为每个任务增加一次额外 LLM 调用。载荷格式按基准手工设计且固定。未来工作可联合优化载荷格式、探索更强检索器，并把整理从每任务一次扩展到随新观察到来的轮级或步级适配。"
+  }
+ }
+]

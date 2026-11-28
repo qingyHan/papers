@@ -23,7 +23,7 @@ window.MathJax = {
 <!-- 公共统一阅读器与翻译规范样式 -->
 <link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
 <script src="../../../_shared/js/toc-tree.js"></script>
-<link rel="stylesheet" href="../../../_shared/css/translation-page.css?v=20261119-5">
+<link rel="stylesheet" href="../../../_shared/css/translation-page.css?v=20261119-6">
 <style>
 @media (max-width: 1050px) { main { min-width: 0; } }
 .source-image summary {
@@ -41,7 +41,7 @@ window.MathJax = {
 }
 </style>
 <link rel="stylesheet" href="../../../_shared/css/formula-copy.css">
-<script src="../../../_shared/js/inline-notation.js"></script>
+<script src="../../../_shared/js/inline-notation.js?v=20261119-4"></script>
 </head>
 <body>
 
@@ -261,9 +261,6 @@ window.MathJax = {
     (b.headers_en || []).forEach((h, i) => {
       const th = el("th");
       th.append(el("span", "", h));
-      if (b.headers_zh && b.headers_zh[i]) {
-        th.append(el("small", "th-zh", " (" + b.headers_zh[i] + ")"));
-      }
       hr.append(th);
     });
     thead.append(hr);

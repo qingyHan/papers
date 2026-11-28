@@ -23,14 +23,14 @@ window.MathJax = {
 <!-- 公共统一阅读器与翻译规范样式 -->
 <link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
 <script src="../../../_shared/js/toc-tree.js"></script>
-<link rel="stylesheet" href="../../../_shared/css/translation-page.css?v=20261119-5">
+<link rel="stylesheet" href="../../../_shared/css/translation-page.css?v=20261119-6">
 <style>
 @media (max-width: 1050px) { main { min-width: 0; } }
 .list-pair ul { margin: 0; padding-left: 18px; }
 .list-pair li { margin: 4px 0; }
 </style>
 <link rel="stylesheet" href="../../../_shared/css/formula-copy.css">
-<script src="../../../_shared/js/inline-notation.js"></script>
+<script src="../../../_shared/js/inline-notation.js?v=20261119-4"></script>
 </head>
 <body>
 
@@ -250,11 +250,7 @@ window.MathJax = {
 
     var hr = el("tr");
     (b.headers_en || []).forEach(function(h, i) {
-      var label = h;
-      if (b.headers_zh && b.headers_zh[i]) {
-        label += " / " + b.headers_zh[i];
-      }
-      hr.appendChild(el("th", "", label));
+      hr.appendChild(el("th", "", h));
     });
     th.appendChild(hr);
     t.appendChild(th);

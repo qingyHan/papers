@@ -27,7 +27,7 @@ window.MathJax = {
 <!-- 公共统一阅读器与翻译规范样式 -->
 <link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
 <script src="../../../_shared/js/toc-tree.js"></script>
-<link rel="stylesheet" href="../../../_shared/css/translation-page.css?v=20261119-5">
+<link rel="stylesheet" href="../../../_shared/css/translation-page.css?v=20261119-6">
 <style>
 @media (max-width: 1050px) { main { min-width: 0; } }
 .figure-fallback {
@@ -43,7 +43,7 @@ window.MathJax = {
 }
 </style>
 <link rel="stylesheet" href="../../../_shared/css/formula-copy.css">
-<script src="../../../_shared/js/inline-notation.js"></script>
+<script src="../../../_shared/js/inline-notation.js?v=20261119-4"></script>
 </head>
 <body>
 
@@ -268,12 +268,8 @@ window.MathJax = {
     const headersEn = (b.table && b.table.headers_source) || [];
     const headersZh = (b.table && b.table.headers_translation) || [];
 
-    headersEn.forEach((h, i) => {
-      let label = h;
-      if (headersZh[i] && headersZh[i] !== h) {
-        label += " / " + headersZh[i];
-      }
-      tr.appendChild(el("th", "", label));
+    headersEn.forEach((h) => {
+      tr.appendChild(el("th", "", h));
     });
     thead.appendChild(tr);
     t.appendChild(thead);

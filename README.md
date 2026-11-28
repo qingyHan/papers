@@ -1,6 +1,6 @@
 # Agent Memory Paper Lab
 
-面向中文研究者的学术论文**双语翻译、深度解读与可追溯档案**工作流。输入用户提供的论文 PDF，产出可逐段核对的双语翻译、基于证据的深度解读、质量记录与统一状态。当前收录 Agent Memory 方向七篇论文，流程本身不绑定主题或篇数。
+面向中文研究者的学术论文**双语翻译、深度解读与可追溯档案**工作流。输入用户提供的论文 PDF，产出可逐段核对的双语翻译、基于证据的深度解读、质量记录与统一状态。当前收录 Agent Memory 方向八篇论文，流程本身不绑定主题或篇数。
 
 ## 快速开始
 
@@ -23,7 +23,7 @@ python tools/validate_docs.py
 |---|---|---|---|
 | [`README.md`](README.md) | 项目入口、文档地图、目录结构 | 所有读者 | 结构或入口变化 |
 | [`AGENTS.md`](AGENTS.md) | 接手顺序、红线、验证命令 | 协作者与 AI | 规范或校验变化 |
-| [`PROJECT_STATUS.md`](PROJECT_STATUS.md) | 七篇论文的五项状态与已知问题快照 | 维护者 | 状态或证据变化 |
+| [`PROJECT_STATUS.md`](PROJECT_STATUS.md) | 八篇论文的五项状态与已知问题快照 | 维护者 | 状态或证据变化 |
 | [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | 七阶段流程、任务裁剪、模板与工具用法 | 执行者 | 流程变化 |
 | [`docs/TRANSLATION.md`](docs/TRANSLATION.md) | 翻译内容规范与翻译页出版规范 | 译者 | 翻译规则变化 |
 | [`docs/ANALYSIS.md`](docs/ANALYSIS.md) | 解读内容规范与解读页出版规范 | 解读者 | 解读规则变化 |
@@ -59,7 +59,7 @@ python tools/validate_docs.py
 
 ## 当前状态
 
-七篇论文的双语翻译与深度解读均已完成交叉核验。前六篇的统一 Chromium 验收记录于 2026-11-19；第七篇 `storage-to-experience-acl.2069` 于 2026-11-20 在 1440×1000 与 375×812 通过本地 Playwright 检查。独立人工学术审校与实验复现尚未完成。逐篇状态见 [`PROJECT_STATUS.md`](PROJECT_STATUS.md)。
+八篇论文的双语翻译与深度解读均已完成交叉核验。前六篇的统一 Chromium 验收记录于 2026-11-19；`storage-to-experience-acl.2069` 于 2026-11-20、`jitmem-2609.27334` 于 2026-11-27 在 1440×1000 与 375×812 通过本地 Playwright 检查。独立人工学术审校与实验复现尚未完成。逐篇状态见 [`PROJECT_STATUS.md`](PROJECT_STATUS.md)。
 
 ---
 

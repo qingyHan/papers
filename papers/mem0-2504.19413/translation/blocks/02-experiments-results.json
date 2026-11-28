@@ -159,27 +159,27 @@
           "title_zh": "表 1. LOCOMO 数据集中不同记忆增强系统在各类问题上的性能比较。评估指标包括 F1 分数（F1）、BLEU-1（B1）和 LLM 评审分数（J），数值越高表示性能越好。A-Mem* 表示作者将 temperature 设为 0 后重新运行 A-Mem，以获得 LLM-as-a-Judge 分数的结果。Mem0g 表示加入图记忆增强的本文架构。粗体表示所有方法中各项指标的最佳表现。箭头（↑）表示分数越高越好。",
           "group_headers": [
             {
-              "en": "Method / 方法",
+              "en": "Method",
               "zh": "",
               "colspan": 1
             },
             {
-              "en": "Single Hop / 单跳",
+              "en": "Single Hop",
               "zh": "",
               "colspan": 3
             },
             {
-              "en": "Multi-Hop / 多跳",
+              "en": "Multi-Hop",
               "zh": "",
               "colspan": 3
             },
             {
-              "en": "Open Domain / 开放领域",
+              "en": "Open Domain",
               "zh": "",
               "colspan": 3
             },
             {
-              "en": "Temporal / 时间推理",
+              "en": "Temporal",
               "zh": "",
               "colspan": 3
             }
@@ -441,7 +441,7 @@
           "title_zh": "表 2. 各类基线方法与本文方法的性能比较。延迟测量分别给出搜索时间（获取记忆／文本块所需时间）和总时间（生成完整回答所需时间）的 p50（中位数）与 p95（第 95 百分位）值，单位为秒。总体 LLM-as-a-Judge 分数（J）用于衡量整个 LOCOMO 数据集上生成回答的质量。",
           "group_headers": [
             {
-              "en": "Method / 方法",
+              "en": "Method",
               "zh": "",
               "colspan": 1
             },
@@ -451,17 +451,17 @@
               "colspan": 1
             },
             {
-              "en": "Chunk size / memory tokens / 文本块大小／记忆 token 数",
+              "en": "Chunk size / memory tokens",
               "zh": "",
               "colspan": 1
             },
             {
-              "en": "Latency (seconds) / 延迟（秒）",
+              "en": "Latency (seconds)",
               "zh": "",
               "colspan": 4
             },
             {
-              "en": "Overall J / 总体 J",
+              "en": "Overall J",
               "zh": "",
               "colspan": 1
             }

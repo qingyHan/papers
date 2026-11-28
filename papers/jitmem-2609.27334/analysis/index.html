@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JitMem 深度阅读报告</title>
+<meta name="description" content="Just-in-Time Memory: Learning to Curate Task-Adaptive Memory for LLM Agents — 方法、实验与批判性分析">
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<link rel="stylesheet" href="../../../_shared/css/analysis-page.css?v=20261119-4">
+<script>window.MathJax={tex:{packages:{'[+]':['ams']},inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css?v=20261119-2">
+<style id="paper-library-standard">
+.figure-fallback{display:inline-block;margin:10px 0;padding:8px 12px;border:1px dashed #cbd5e1;border-radius:8px;font-size:13px}
+@media(max-width:640px){.paper-delivery-status{gap:6px;margin:10px 0 16px}.paper-status-pill{font-size:11px;padding:5px 9px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="reader-layout">
+<aside class="sidebar" id="sidebar-toc" aria-label="章节目录">
+  <div class="sidebar-head">
+    <p class="side-title">CONTENTS / 目录</p>
+    <button class="sidebar-toggle" aria-label="折叠或展开目录" id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="toc">
+      <span class="toggle-label">收起目录</span><span aria-hidden="true">‹</span>
+    </button>
+  </div>
+  <nav class="sidebar-nav" aria-label="章节目录"><ul id="toc"></ul></nav>
+</aside>
+<main>
+<header class="cover" id="top">
+  <div class="kicker">Agent Memory · Paper Deep Reading</div>
+  <h1>JitMem 深度阅读报告</h1>
+  <p class="cn-title">Just-in-Time Memory: Learning to Curate Task-Adaptive Memory for LLM Agents</p>
+  <p class="authors">Yefan Zhou* · Yang Li* · Zeyu Leo Liu · Semih Yavuz · Shafiq Joty（Salesforce AI Research；* 共同一作）</p>
+  <div class="cover-grid">
+    <div class="cover-meta"><b>ARXIV ID</b><span>2609.27334v1</span></div>
+    <div class="cover-meta"><b>VERSION DATE</b><span>2026-09-23</span></div>
+    <div class="cover-meta"><b>PDF LENGTH</b><span>25 pages</span></div>
+    <div class="cover-meta"><b>RESEARCH FIELD</b><span>cs.AI / LLM Agents</span></div>
+  </div>
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+    <a href="../source/original.pdf">原始 PDF</a>
+    <a href="../translation/index.html">完整双语翻译</a>
+    <a href="../analysis/index.html">深度解读报告</a>
+    <a href="../translation/QA_REPORT.md">质量审查报告</a>
+    <a href="../../../index.html">返回论文库</a>
+  </nav>
+  <div class="paper-external-links" aria-label="外部资源">
+    <a href="https://arxiv.org/abs/2609.27334" target="_blank" rel="noopener">arXiv 摘要页</a>
+    <a href="https://arxiv.org/html/2609.27334v1" target="_blank" rel="noopener">arXiv HTML 原文</a>
+  </div>
+</header>
+<div class="paper-delivery-status" data-paper-id="jitmem-2609.27334" data-block-count="114" role="group" aria-label="统一交付状态"><span class="paper-status-pill"><strong>原文身份与版本</strong>：已核验</span><span class="paper-status-pill"><strong>深度解读</strong>：全文报告完成（cross_checked）</span><span class="paper-status-pill"><strong>双语翻译</strong>：114/114 内容块原文核验完成（cross_checked）</span><span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span><span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：已通过（2026-11-27）</span></div>
+
+<section id="summary">
+<h2>1. 核心结论</h2>
+<div class="kpi">
+<article><strong>77.4</strong><span>ALFWorld SR<br>Qwen3-8B 执行器，JitMem</span></article>
+<article><strong>32.8</strong><span>WebShop SR<br>同配置，相对 SkillOS +16.3</span></article>
+<article><strong>75.6</strong><span>τ²-bench Micro SR<br>GPT-5.4 执行器</span></article>
+<article><strong>9.8K</strong><span>ALFWorld 平均输入 token<br>低于两种写入时基线</span></article>
+</div>
+<div class="callout"><strong>一句话理解：</strong>JitMem 不在任务结束时把轨迹压成固定反思或技能，而是原样保存轨迹；等新任务到来时，再让一个经 GRPO 训练的整理器同时读“当前任务 + 检索到的原始轨迹”，现场合成一份只服务这次任务的简报。</div>
+<p>这篇论文的核心不是“又一种记忆结构”，而是把记忆整理的时点（when）变成可学习对象。写入时整理必须在下游查询未知时决定什么值得记，因而同时承担信息过早丢失与单一摘要服务多种查询两项成本；读取时整理把这两个问题转化为“给定任务再抽取”，并把整理器的奖励变成同任务即时成功。作者用 ALFWorld、WebShop 与 τ²-bench 三套智能体基准验证：即使不训练，读取时整理也已接近或超过写入时基线；RL 训练进一步把 ALFWorld 从 60.5 提到 77.4 SR，并迁移到未参与训练的执行器。</p>
+<p class="evidence">原文定位：Abstract；§1；Table 1；PDF pp.1–7。</p>
+</section>
+
+<section id="problem">
+<h2>2. 问题定义：写入时整理的两项结构性成本</h2>
+<h3>2.1 智能体记忆的“未来效用”视角</h3>
+<p>论文把记忆系统的目标写成累计任务成功，而不是检索命中率或摘要质量：智能体按顺序接收任务 \(x_1,\ldots,x_T\)，每步产生轨迹 \(\xi_t\) 与奖励 \(r_t\in[0,1]\)，记忆只有在提升未来任务表现时才有价值。这个定义把“记忆结构”问题转成“何时、以何种粒度把经验转为可用上下文”的问题。</p>
+<div class="formula">\[
+\max_{\phi}\ \mathbb{E}\left[\sum_{t=1}^{T} r_t\right]
+\]</div>
+<h3>2.2 写入时整理为什么天然吃亏</h3>
+<p>主流方法在任务结束时蒸馏一条反思、工作流、技能或推理策略，检索时按相似度取回。作者指出两项成本：</p>
+<ul>
+<li><strong>不可逆的信息丢失：</strong>写入时丢弃的细节，后续任务无法恢复。论文的例子是同一次家务交互既可教“加热/冷却”的状态转移，也可教“把物体放到目标位置”的放置策略；写入时只能选一个框架。</li>
+<li><strong>查询无关的单一产物：</strong>同一轨迹在不同任务中有不同用处，但固定产物必须在未来查询未知时一次性决定抽象层级。</li>
+</ul>
+<p>两项成本同源：整理发生在任务未知之前。JitMem 的解法不是改摘要器，而是把整理后移，使记忆库保持为未抽象的原始轨迹。</p>
+<h3>2.3 读取时整理还改变信用分配</h3>
+<p>写入时整理的奖励要等未来某次检索才出现，形成跨任务的长程信用分配，于是 SkillOS 一类工作必须把相关任务分组来制造学习信号。读取时整理的载荷在同一任务被消费，奖励即时，整理器可直接用任务成功训练。这是方法成立的关键，而不只是工程便利。</p>
+<p class="evidence">原文定位：§1，PDF pp.1–3；§2 Related Work，PDF p.3。</p>
+</section>
+
+<section id="method">
+<h2>3. 方法：四组件与即时奖励训练</h2>
+<figure>
+<img src="../assets/figures/fig1-overview.png" alt="JitMem 系统总览：推理与训练流水线" loading="lazy">
+<figcaption><strong>Figure 1（作者原图）：</strong>（a）推理时检索原始轨迹、整理为任务自适应载荷、执行并由 judge 回写；（b）训练时对同一任务采样多个载荷，用冻结执行器的即时奖励做 GRPO。图像来自 arXiv 官方 HTML。</figcaption>
+</figure>
+<div class="flow">
+<article><div class="num">COMPONENT 1</div><h4>Memory Bank</h4><p>只存完整原始轨迹，不摘要、不反思、不做技能抽象；用 LLM judge 过滤失败轨迹。</p></article>
+<article><div class="num">COMPONENT 2</div><h4>Retriever</h4><p>仅对任务描述做 BM25，取 top-k；轻量、与轨迹长度解耦、不训练。</p></article>
+<article><div class="num">COMPONENT 3</div><h4>Curator</h4><p>输入当前任务与 k 条原始轨迹，输出紧凑自然语言载荷；唯一可训练组件。</p></article>
+<article><div class="num">COMPONENT 4</div><h4>Executor</h4><p>冻结 LLM，带着载荷行动；同一模型兼作记忆写入的 LLM-as-judge。</p></article>
+</div>
+<h3>3.1 单任务四步</h3>
+<div class="formula">\[
+\begin{aligned}
+\hat{\xi}_t &= \mathcal{R}(x_t,\mathcal{M}_t),\\
+p_t &= \pi_\phi(x_t,\hat{\xi}_t),\\
+(\xi_t,r_t) &= \pi_L(x_t,p_t),\\
+\mathcal{M}_{t+1} &= \mathrm{UPDATE}(\mathcal{M}_t,\xi_t,r_t).
+\end{aligned}
+\]</div>
+<p>载荷 \(p_t\) 是临时产物，不写回记忆库；只有执行轨迹 \(\xi_t\) 在 judge 认为成功时才进入库。这个“载荷不入库”的约束很重要：它防止系统把一次任务条件下的摘要固化成未来所有任务的先验，保持库的原始性。</p>
+<h3>3.2 训练：GRPO 与零时间间隔奖励</h3>
+<p>对每个训练任务，整理器采样 \(G\) 个候选载荷，冻结执行器逐个尝试并返回真实任务奖励。GRPO 用组内相对优势更新整理器，不使用价值网络：</p>
+<div class="formula">\[
+\mathcal{L}_{\mathrm{GRPO}}=-\frac{1}{G}\sum_{i=1}^{G}\hat{A}_i\log \pi_\phi\!\left(p_t^{(i)}\mid x_t,\hat{\xi}_t\right),\quad
+\hat{A}_i=r_t^{(i)}-\frac{1}{G}\sum_j r_t^{(j)}.
+\]</div>
+<p>关键性质是 \(r_t\) 直接由同一任务的 \(p_t\) 决定，中间没有延迟步骤；相比之下，写入时记忆在步骤 \(s\) 的存储决策要等未来任务 \(t>s\) 检索时才被评分。论文只使用任务原生奖励（ALFWorld/τ²-bench 二值成功，WebShop 连续分数），不需要额外内容质量 judge，也不需要任务分组。</p>
+<p class="evidence">原文定位：§3 Method，PDF pp.4–5；Eq. 训练目标。</p>
+</section>
+
+<section id="design">
+<h2>4. 四个设计选择及其含义</h2>
+<table>
+<thead><tr><th>设计</th><th>做法</th><th>为什么重要</th><th>消融证据</th></tr></thead>
+<tbody>
+<tr><td>任务条件化</td><td>整理器输入当前任务 \(x_t\) 与检索轨迹</td><td>同一轨迹可按任务抽取不同侧面；去掉后退化为查询无关摘要器</td><td>JitMem 去掉任务条件最多掉 11.4（ALFWorld）/10.4（WebShop）</td></tr>
+<tr><td>原始轨迹存储</td><td>不蒸馏，保留完整观察—动作序列</td><td>避免写入时不可逆丢失；整理器可在读取时重新解释</td><td>改为写入时蒸馏最多掉 2.9（ALFWorld）/8.2（WebShop）</td></tr>
+<tr><td>成功轨迹过滤</td><td>judge 通过才入库</td><td>提供更干净的检索信号；带标签的全量存储仍受失败轨迹噪声影响</td><td>改为全量+标签掉 1.5–2.9 / 2.3–3.4</td></tr>
+<tr><td>整理器与执行器解耦</td><td>执行器冻结，整理器单独训练</td><td>一个整理器可服务多个执行器，且能单独评估记忆组件</td><td>迁移到 GPT-5.4 与直接训练仅差 1.4 SR</td></tr>
+</tbody>
+</table>
+<p>其中“原始轨迹存储”与“任务条件化”是同一命题的两面：只有保留原始细节，读取时的任务条件化才有东西可抽；只有任务条件化，原始细节才不会变成无差别上下文膨胀。二者缺一，系统就退化为普通的“检索—拼接”或“固定摘要”方案。</p>
+<p class="evidence">原文定位：§4.2 与 Table 9、Figure 2，PDF pp.7–9、pp.19–21。</p>
+</section>
+
+<section id="experiments">
+<h2>5. 实验设计与证据强度</h2>
+<h3>5.1 三套基准覆盖三类能力</h3>
+<table>
+<thead><tr><th>基准</th><th>任务形态</th><th>规模</th><th>主要指标</th></tr></thead>
+<tbody>
+<tr><td>ALFWorld</td><td>文本具身家务控制</td><td>140 个测试任务</td><td>成功率 SR</td></tr>
+<tr><td>WebShop</td><td>网页商品购买</td><td>500 个测试实例</td><td>SR + 平均分数</td></tr>
+<tr><td>τ²-bench</td><td>航空/零售/电信对话式工具使用</td><td>三领域</td><td>分领域 SR、宏/微平均</td></tr>
+</tbody>
+</table>
+<p>ALFWorld 与 WebShop 是单轮或多轮动作序列，τ²-bench 则要求智能体与用户对话、调用工具并执行领域策略。三者的组合使结论不停留在“家务任务上的记忆增益”，而覆盖了程序性指导、商品属性选择与策略约束三类读取时需求。</p>
+<h3>5.2 基线与执行器</h3>
+<p>对照包括无记忆执行器、ReasoningBank（写入时蒸馏推理策略）、MemP（多粒度记忆条目）与 SkillOS（RL 训练的技能整理器）。三者覆盖启发式与可学习写入时整理。执行器为 Qwen3-8B、Gemini-2.5-Pro、GPT-5.4；整理器主实验用 Qwen3-8B 训练，以检验跨执行器迁移。检索器在所有方法间固定，避免“检索更强”混淆结论。</p>
+<h3>5.3 关键结果</h3>
+<table>
+<thead><tr><th>执行器</th><th>方法</th><th>ALFWorld SR</th><th>WebShop SR</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>Qwen3-8B</td><td>No Memory</td><td>47.9±1.2</td><td>9.8±0.5</td><td>无记忆下界</td></tr>
+<tr><td>Qwen3-8B</td><td>SkillOS</td><td>61.2±4.6</td><td>16.5±0.7</td><td>RL 写入时整理</td></tr>
+<tr><td>Qwen3-8B</td><td>JitMem-base</td><td>60.5±2.6</td><td>11.7±0.5</td><td>未训练读取时整理</td></tr>
+<tr><td>Qwen3-8B</td><td>JitMem</td><td>77.4±2.9</td><td>32.8±1.7</td><td>RL 读取时整理</td></tr>
+<tr><td>GPT-5.4</td><td>JitMem-base</td><td>79.3±3.6</td><td>39.3±0.7</td><td>Qwen3-8B 整理器，未训练</td></tr>
+<tr><td>GPT-5.4</td><td>JitMem</td><td>86.7±0.7</td><td>45.4±0.0</td><td>迁移整理器</td></tr>
+</tbody>
+</table>
+<p>三个观察值得分开看：</p>
+<ol>
+<li><strong>读取时 vs 写入时：</strong>同一 Qwen3-8B 整理器下，JitMem-base 在 ALFWorld 为 60.5，已高于 ReasoningBank 55.7 与 SkillOS-base 53.1；在 WebShop，Gemini 执行器下 61.0 对 40.2/41.0。说明收益不完全来自模型容量。</li>
+<li><strong>训练增益：</strong>从 JitMem-base 到 JitMem，ALFWorld +16.9、WebShop +21.1（Qwen 执行器），远超“prompt 改写”的幅度；去掉检索轨迹后掉到 62.6/17.6，说明训练学到的是蒸馏检索经验，而非独立解题知识。</li>
+<li><strong>跨执行器迁移：</strong>只用 Qwen3-8B 训练一次的整理器，在 GPT-5.4 上达到 86.7，与直接用 GPT-5.4 训练（88.1）仅差 1.4。</li>
+</ol>
+<p class="evidence">原文定位：Tables 1–3，PDF pp.6–7；§4.1。</p>
+</section>
+
+<section id="ablation">
+<h2>6. 消融：哪个设计真正起作用</h2>
+<figure>
+<img src="../assets/figures/fig2-ablation-base.png" alt="JitMem-base 消融" loading="lazy">
+<figcaption><strong>Figure 2a（作者原图）：</strong>免训练 JitMem-base 的消融；每个柱子移除一个设计选择，最右为完整方法。图像来自 arXiv 官方 HTML。</figcaption>
+</figure>
+<table>
+<thead><tr><th>消融</th><th>ALFWorld 最大降幅</th><th>WebShop 最大降幅</th><th>解释</th></tr></thead>
+<tbody>
+<tr><td>去掉任务条件（base）</td><td>−3.1</td><td>−4.6</td><td>退化为查询无关摘要器</td></tr>
+<tr><td>全量存储 + 正确性标签</td><td>−1.5–2.9</td><td>−2.3–3.4</td><td>失败轨迹噪声无法被标签完全抵消</td></tr>
+<tr><td>写入时蒸馏</td><td>−1.7–2.9</td><td>−6.8–8.2</td><td>不可逆丢失读取时需要的细节</td></tr>
+<tr><td>去掉检索轨迹（RL）</td><td>−14.8</td><td>−15.2</td><td>RL 学到的是蒸馏检索经验</td></tr>
+<tr><td>去掉任务条件（RL）</td><td>−11.4</td><td>−10.4</td><td>RL 更依赖任务信号</td></tr>
+</tbody>
+</table>
+<p>最值得注意的不是“每个消融都掉点”，而是 <strong>RL 训练后去掉任务条件掉得更多</strong>。这说明 RL 并非单纯学会更会写摘要，而是学会把当前任务当作抽取目标；这也解释了为什么 JitMem 的载荷更像“针对任务的行动简报”而不是“轨迹摘要”。</p>
+<p>另一方面，写入时蒸馏在 WebShop 上的降幅（6.8–8.2）远大于 ALFWorld（1.7–2.9）。一个合理但论文未展开的解释是：商品购买任务依赖具体属性、选项与价格约束，这些细节在写入时最容易被摘要丢掉；家务任务的动作序列更结构化，蒸馏后仍保留部分可迁移模式。该解释属于本报告推断，不是作者结论。</p>
+<p class="evidence">原文定位：§4.2；Figure 2；Table 9，PDF pp.7–9、p.21。</p>
+</section>
+
+<section id="efficiency">
+<h2>7. 效率、成本与迁移</h2>
+<p>读取时整理不是“免费”的：每个任务多一次整理器 LLM 调用，载荷本身也占用执行器输入 token。论文用 Table 4 衡量这笔账。</p>
+<table>
+<thead><tr><th>方法</th><th>输入 token（K）↓</th><th>输出 token（K）↓</th><th>执行步数 ↓</th></tr></thead>
+<tbody>
+<tr><td>No Memory</td><td>9.0</td><td>1.40</td><td>17.8</td></tr>
+<tr><td>ReasoningBank</td><td>19.7</td><td>1.26</td><td>16.2</td></tr>
+<tr><td>SkillOS-base</td><td>22.4</td><td>1.36</td><td>16.9</td></tr>
+<tr><td>JitMem-base</td><td>10.9</td><td>1.00</td><td>13.2</td></tr>
+<tr><td>JitMem</td><td>9.8</td><td>0.87</td><td>11.6</td></tr>
+</tbody>
+</table>
+<p>JitMem 相对无记忆只多 0.8K 输入 token（RL 后 9.8 对 9.0），却把步数从 17.8 降到 11.6；相对写入时基线，输入 token 少 50.3%–56.3%，步数少 28.4%–31.4%。这说明“即时整理”不是把成本从写入转移到读取后变得更贵，而是用更短的载荷换更少的试错步数。需要注意：论文没有报告整理器自身的 token/延迟成本、端到端美元成本，也没有给出成本—成功率曲线；Table 4 只统计执行器侧。</p>
+<p>跨执行器迁移是另一项工程价值：训练一次（ALFWorld 约 21 小时、WebShop 约 27 小时，8×H200）即可服务多个执行器。但这也意味着整理器仍绑定在 Qwen3-8B 的载荷风格与 benchmark 的固定格式上，论文未验证跨领域或跨任务族的迁移。</p>
+<p class="evidence">原文定位：Table 4，PDF p.7；§4.1 迁移段；Appendix A 训练成本，PDF p.18。</p>
+</section>
+
+<section id="repro">
+<h2>8. 复现指南与可验证性</h2>
+<h3>8.1 复现边界</h3>
+<p>论文是系统与训练方法论文，复现重点不是训练新基座，而是：搭建 BM25 检索、原始轨迹库、整理器提示与 GRPO 训练循环；准备三个 benchmark 的执行器与 judge；复现数据划分与批式流式评估。官方未在 PDF 中给出代码仓库链接，附录只给提示与超参；因此“可复现”目前依赖作者后续释放或第三方重建。</p>
+<h3>8.2 关键超参</h3>
+<table>
+<thead><tr><th>项目</th><th>设置</th></tr></thead>
+<tbody>
+<tr><td>整理器初始化</td><td>Qwen3-8B（non-thinking）</td></tr>
+<tr><td>GRPO</td><td>100 步，学习率 1×10⁻⁶，批 32，组大小 8，clip 0.2，KL 系数 1×10⁻³</td></tr>
+<tr><td>检索</td><td>BM25，仅任务描述，k=3（k=5 的敏感性见 Table 8）</td></tr>
+<tr><td>执行器</td><td>temperature 1.0，最大输出 4096；ALFWorld 30 步 / τ²-bench 200 轮</td></tr>
+<tr><td>评估</td><td>批式流式，批大小 10/5；多次随机顺序取均值±标准差</td></tr>
+</tbody>
+</table>
+<h3>8.3 复现风险</h3>
+<ul>
+<li>BM25 分词、任务描述预处理与 top-k 截断未给完整实现细节，可能影响检索召回。</li>
+<li>“成功轨迹才入库”依赖执行器 judge；judge 的判定尺度会改变库的噪声水平。</li>
+<li>τ²-bench 没有标准训练集，论文只评估免训练变体；跨领域训练数据构造仍是开放问题。</li>
+<li>Table 9 是 47 行的汇总表，与 Table 1、Table 5 数值重复；本报告以 Table 1/2/4/5 为主，Table 9 用于交叉校验。</li>
+</ul>
+<p class="evidence">原文定位：Appendix A–B，PDF pp.14–21。</p>
+</section>
+
+<section id="critique">
+<h2>9. 批判性评价</h2>
+<h3>9.1 证据支持的部分</h3>
+<p>论文对“读取时整理优于写入时整理”的证据比较扎实：同一整理器、同一检索器、三套基准、三种执行器；JitMem-base 在多数格子超过写入时基线，训练后差距扩大；消融把任务条件化、原始存储、成功过滤、检索轨迹逐项拆开，且 RL 后的降幅模式与“学习蒸馏检索经验”一致。跨执行器迁移与 token/步数效率也提供了一般性支持。</p>
+<h3>9.2 仍需保留的部分</h3>
+<ul>
+<li><strong>基准覆盖：</strong>三套基准都是可程序化验证的智能体任务；真实开放环境中的长程记忆、跨会话用户偏好、冲突信息处理未被覆盖。</li>
+<li><strong>τ²-bench 只评估免训练变体：</strong>因此“RL 训练在对话式工具使用上同样有效”没有直接证据；作者也承认缺少标准训练集。</li>
+<li><strong>BM25 是弱检索器：</strong>论文把检索器固定以隔离变量，但当记忆库增大、任务描述与轨迹语义不匹配时，BM25 可能成为瓶颈；读取时整理的上限受检索召回约束。</li>
+<li><strong>载荷格式手工设计：</strong>每个 benchmark 的载荷模板不同，跨领域部署需要重新设计；论文把“联合优化载荷格式”列为未来工作。</li>
+<li><strong>成本口径不完整：</strong>只报告执行器侧 token/步数，没有整理器调用成本、延迟、美元成本或碳成本；实际部署的性价比仍需测量。</li>
+<li><strong>“成功”依赖 judge：</strong>DMR/文档 QA 类任务可用 gold answer，但真实部署没有 gold；judge 误差会同时影响库质量与评估。</li>
+</ul>
+<h3>9.3 与相邻工作的定位</h3>
+<p>与 SkillOS 的关键差别不是“RL vs prompt”，而是奖励时点：SkillOS 需要分组任务来制造延迟信号，JitMem 用同任务即时奖励消除了分组。与 MemHarness 的差别是解耦：MemHarness 把整理与执行放在一个策略里，因而不能跨执行器迁移；JitMem 的整理器独立，迁移成本低。与 Synapse/Decocted experience 的差别是“是否条件化当前任务并重新蒸馏”：前者取回完整轨迹或固定教训，JitMem 在读取时重新合成。</p>
+<p class="evidence">原文定位：§2 Related Work；§4.1；§5 Conclusion，PDF pp.3、6–7、10。</p>
+</section>
+
+<section id="ideas">
+<h2>10. 研究启发与可验证问题</h2>
+<ol>
+<li><strong>整理时点能否自适应？</strong>论文把“写入 vs 读取”二分；一个自然扩展是按任务不确定性决定何时整理：高不确定性任务读取时整理，低不确定性任务可缓存整理结果。</li>
+<li><strong>检索器与整理器联合训练。</strong>当前 BM25 固定，若把检索也纳入 GRPO（动作=查询/翻页），可能突破召回瓶颈，但会增加信用分配难度。</li>
+<li><strong>载荷格式学习。</strong>现有载荷是手写模板；可将格式视为可学习结构（如 schema、工具调用序列），并用任务奖励优化。</li>
+<li><strong>跨领域迁移的边界。</strong>论文只验证跨执行器，不跨任务族；需要测试家务→网页→客服的迁移，以及领域策略冲突时的表现。</li>
+<li><strong>与长程用户记忆结合。</strong>JitMem 目前以任务轨迹为单位；真实助手还需要跨会话的用户偏好、事实更新与冲突消解。</li>
+</ol>
+</section>
+
+<section id="quality">
+<h2>11. 质量、证据与来源边界</h2>
+<table>
+<thead><tr><th>检查项</th><th>结果</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>PDF 完整性</td><td><span class="badge green">通过</span></td><td>读取 25 页；正文、参考文献、附录 A/B、图表齐全。</td></tr>
+<tr><td>章节覆盖</td><td><span class="badge green">通过</span></td><td>Abstract、1–5 节、References、Appendix A/B。</td></tr>
+<tr><td>原始图表</td><td><span class="badge green">通过</span></td><td>Figure 1–6 使用 arXiv 官方原图；Figure 2 为两面板。</td></tr>
+<tr><td>表格数值</td><td><span class="badge green">已核对</span></td><td>Table 1–9 逐项录入；Table 9 为 47 行汇总表，与 Table 1/5 交叉一致。</td></tr>
+<tr><td>公式</td><td><span class="badge green">已标注</span></td><td>目标函数与 GRPO 损失按原文；未虚构未给出的公式。</td></tr>
+<tr><td>未报告项</td><td><span class="badge green">已标注</span></td><td>整理器调用成本、美元成本、BM25 细节、τ²-bench 训练数据均标为未报告。</td></tr><tr><td>证据核验</td><td><span class="badge green">通过（2026-11-27）</span></td><td>关键数字与原文表格逐项对照；详见 <a href="QA_REPORT.md">证据核验报告</a>。</td></tr>
+</tbody>
+</table>
+<h3>来源与解读约定</h3>
+<ul>
+<li><b>论文事实：</b>来自锁定 PDF（arXiv:2609.27334v1，25 页）；图表标注原编号与 PDF 页码。</li>
+<li><b>研究者解读：</b>对设计动机、消融机理与工程含义的分析，已用“本报告推断”标注。</li>
+<li><b>批判性评价：</b>基于论文披露与未披露信息；未报告不等于不存在。</li>
+<li><b>不冒充：</b>本报告未复现实验、未运行作者代码、未做独立人工学术签字。</li>
+</ul>
+</section>
+
+<section id="glossary">
+<h2>12. 术语表</h2>
+<table>
+<thead><tr><th>英文</th><th>本报告译法</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>write-time curation</td><td>写入时整理</td><td>任务结束时把轨迹蒸馏为固定产物</td></tr>
+<tr><td>read-time curation</td><td>读取时整理</td><td>新任务到来时按任务合成载荷</td></tr>
+<tr><td>curator</td><td>整理器</td><td>生成任务自适应载荷的模型</td></tr>
+<tr><td>payload</td><td>载荷</td><td>整理器输出的紧凑任务简报</td></tr>
+<tr><td>memory bank</td><td>记忆库</td><td>存储原始轨迹的外部库</td></tr>
+<tr><td>executor</td><td>执行器</td><td>冻结的、实际执行任务的 LLM</td></tr>
+<tr><td>credit assignment</td><td>信用分配</td><td>把最终奖励归因到中间决策</td></tr>
+<tr><td>staged bank refresh</td><td>分阶段记忆库刷新</td><td>训练中途用新策略重建训练库</td></tr>
+<tr><td>warm-starting</td><td>预热</td><td>用训练轨迹预填充测试库</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+</div>
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel"><span aria-hidden="true">☷</span><span>目录</span></button>
+<aside id="floating-toc-panel" class="floating-toc-panel" hidden aria-label="浮动章节目录"><div class="floating-toc-head"><strong>页面目录</strong><button id="toc-close" type="button" aria-label="关闭目录">×</button></div><nav><ul id="floating-toc"></ul></nav></aside>
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部"><svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle><circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle></svg><span id="progress-label" class="progress-label">↑</span></button>
+<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/report-navigation.js"></script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+</body>
+</html>

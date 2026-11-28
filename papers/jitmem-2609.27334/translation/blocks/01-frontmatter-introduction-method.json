@@ -1,0 +1,508 @@
+[
+ {
+  "id": "abstract-h",
+  "kind": "heading",
+  "section_id": "frontmatter",
+  "pdf_page": 1,
+  "source": {
+   "language": "en",
+   "text": "Abstract"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "摘要"
+  }
+ },
+ {
+  "id": "abstract",
+  "kind": "paragraph",
+  "section_id": "frontmatter",
+  "pdf_page": 1,
+  "source": {
+   "language": "en",
+   "text": "Agentic memory systems reuse past experience to improve future performance, yet most existing designs curate memory at write time: once a task is completed, its trajectory is distilled into a fixed artifact, such as a reflection, workflow, skill, or reasoning strategy, that is later retrieved by similarity. This forces the system to decide what is worth remembering before the future query is known, irreversibly discarding information and producing a query-independent summary that must serve many possible downstream tasks. Learning such a write-time curator is also difficult because the value of a storage decision may only become apparent when a relevant query arrives, potentially many tasks later, creating a long-horizon credit-assignment problem. We instead retain raw trajectories and defer curation until read time, when the current task is known. Given the retrieved traces and the new task, a memory curator synthesizes a compact, task-adaptive payload tailored to the immediate need. Because this payload is consumed on the same task, the curator can be trained directly from immediate task success, avoiding delayed utility signals and the need to artificially group related tasks. Across ALFWorld, WebShop, and \\(\\tau^{2}\\)-bench, our Just-in-Time Memory (JitMem) consistently outperforms no-memory agents as well as heuristic and learned write-time memory methods, improving over the strongest baseline by 16.2, 16.3, and 3.9 absolute success-rate points, respectively. Notably, even an untrained curator is already competitive with or surpasses these baselines, showing that task-adaptive read-time curation itself is a major source of the gain; training the curator further compounds the improvement."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "智能体记忆系统复用过往经验来提升未来表现，但多数现有设计在写入时整理记忆：任务完成后，轨迹被蒸馏为固定产物，例如反思、工作流、技能或推理策略，之后按相似度检索。这迫使系统在未来查询未知之前决定什么值得记住，不可逆地丢弃信息，并产生一个必须服务多种下游任务的查询无关摘要。学习这种写入时整理器也很困难，因为存储决策的价值可能要到相关查询出现时才显现，可能相隔许多任务，形成长程信用分配问题。我们改为保留原始轨迹，把整理推迟到读取时——当前任务已知之时。给定检索到的轨迹与新任务，记忆整理器合成紧凑、任务自适应的载荷，贴合当下需求。由于载荷在同一任务上被消费，整理器可以直接由即时任务成功训练，避免延迟效用信号，也无需人为分组相关任务。在 ALFWorld、WebShop 与 τ²-bench 上，我们的即时记忆（JitMem）稳定优于无记忆智能体，以及启发式和可学习的写入时记忆方法，相对最强基线分别提升 16.2、16.3、3.9 个绝对成功率点。值得注意的是，即使未训练的整理器也已具备竞争力或超过这些基线，说明任务自适应的读取时整理本身就是主要增益来源；训练整理器进一步放大改进。"
+  }
+ },
+ {
+  "id": "sec1-h",
+  "kind": "heading",
+  "section_id": "introduction",
+  "pdf_page": 1,
+  "source": {
+   "language": "en",
+   "text": "1 Introduction"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "1 引言"
+  }
+ },
+ {
+  "id": "sec1-p1",
+  "kind": "paragraph",
+  "section_id": "introduction",
+  "pdf_page": 1,
+  "source": {
+   "language": "en",
+   "text": "Large language model (LLM) agents are increasingly expected to solve sequences of tasks that unfold over time, rather than isolated problems (Wang et al., 2024a; Luo et al., 2026). Starting from scratch on each task wastes one of the agent’s most valuable resources: its own prior experience. This has motivated a broad literature on agentic memory, which persists information from past trajectories and reuses it to improve future behavior (Shinn et al., 2023; Zhao et al., 2024; Wang et al., 2023; Wang et al., 2024b; Ouyang et al., 2026b). Despite substantial variation in design, these methods share a common objective: memory is useful only insofar as it improves future task performance. Taking this future-utility perspective, we ask a more fundamental question: when in the agent lifecycle should memory be shaped to best serve that objective?"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "大语言模型（LLM）智能体越来越多地需要解决随时间展开的任务序列，而不是孤立问题（Wang et al., 2024a; Luo et al., 2026）。每个任务都从零开始，浪费了智能体最宝贵的资源之一：自身过往经验。这催生了智能体记忆的大量研究，把过往轨迹中的信息持久化，并在未来行为中复用（Shinn et al., 2023; Zhao et al., 2024; Wang et al., 2023; Wang et al., 2024b; Ouyang et al., 2026b）。尽管设计差异很大，这些方法有共同目标：记忆只有在改善未来任务表现时才有用。从未来效用视角出发，我们提出更根本的问题：在智能体生命周期中，记忆应在何时被塑形，才能最好地服务这一目标？"
+  }
+ },
+ {
+  "id": "sec1-p2",
+  "kind": "paragraph",
+  "section_id": "introduction",
+  "pdf_page": 1,
+  "source": {
+   "language": "en",
+   "text": "The dominant approach is to curate memory at write time. Once a task is completed, the system inspects the resulting trajectory and distills it into a persistent artifact such as verbal reflections (Shinn et al., 2023), natural-language insights (Zhao et al., 2024), reusable workflows (Wang et al., 2024b), executable skills (Wang et al., 2023; Ouyang et al., 2026a), or transferable reasoning strategies (Ouyang et al., 2026b; Fang et al., 2026). At inference time, the agent retrieves one or more such artifacts, typically via similarity search, and incorporates them into its context. Crucially, however, the memory artifact is already fixed before the future query is known."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "主流做法是在写入时整理记忆。任务完成后，系统检查轨迹，将其蒸馏为持久产物，例如语言反思（Shinn et al., 2023）、自然语言洞见（Zhao et al., 2024）、可复用工作流（Wang et al., 2024b）、可执行技能（Wang et al., 2023; Ouyang et al., 2026a）或可迁移推理策略（Ouyang et al., 2026b; Fang et al., 2026）。推理时，智能体通常通过相似度搜索检索一个或多个产物并放入上下文。但关键在于，记忆产物在未来查询已知之前就已固定。"
+  }
+ },
+ {
+  "id": "sec1-p3",
+  "kind": "paragraph",
+  "section_id": "introduction",
+  "pdf_page": 1,
+  "source": {
+   "language": "en",
+   "text": "Curating memory at write time forces the system to decide what matters before the future task is known. This creates two fundamental costs. First, information loss is premature and irreversible: once details are discarded, a later task that depends on them has no way to recover them. Second, a single fixed artifact must serve many different future queries, even though the same trajectory may be useful in different ways depending on the task. A household interaction, for example, might teach one task a state-transition pattern (e.g., heating or cooling an object), while providing another with an object-placement strategy. A trajectory thus may not contain a single lesson but many possible lessons, and which lesson matters depends on the downstream task, which is unknown at write time."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "写入时整理迫使系统在未来任务未知之前决定什么重要，带来两项根本成本。第一，信息丢失过早且不可逆：细节一旦丢弃，依赖这些细节的后续任务无法恢复。第二，单一固定产物必须服务许多不同未来查询，而同一轨迹可能因任务不同而有不同用途。例如一次家务交互可能教一个任务状态转移模式（加热或冷却物体），又给另一个任务提供物体放置策略。因此一条轨迹可能包含许多可能的教训，哪个教训重要取决于写入时未知的下游任务。"
+  }
+ },
+ {
+  "id": "sec1-p4",
+  "kind": "paragraph",
+  "section_id": "introduction",
+  "pdf_page": 2,
+  "source": {
+   "language": "en",
+   "text": "Both costs stem from the same root cause: curation happens before the downstream task is known. We instead defer curation until read time, just in time, when the task to be solved is known. The memory bank remains a passive episodic store of raw trajectories, with no information discarded at write time. When a new task arrives, a retriever selects relevant traces, and a memory curator jointly reads those traces and the current task to synthesize a compact, task-conditioned payload. Because the curator sees the task, it can extract exactly the information that is useful for that task; the same stored trajectory can therefore yield different payloads for different downstream queries. This design parallels the cognitive-science view that episodic memory is reconstructive rather than replayed, with retrieval shaped by current goals and cues (Schacter and Addis, 2007)."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "两项成本同源：整理发生在下游任务已知之前。我们改为把整理推迟到读取时——即任务已知的恰当时机。记忆库保持为原始轨迹的被动情景存储，写入时不丢弃信息。新任务到来时，检索器选出相关轨迹，记忆整理器联合阅读这些轨迹与当前任务，合成紧凑、任务条件化的载荷。由于整理器看到了任务，它能准确抽取对该任务有用的信息；同一轨迹因此可为不同下游查询产出不同载荷。这一设计呼应认知科学观点：情景记忆是重构性的而非回放，检索受当前目标与线索塑造（Schacter and Addis, 2007）。"
+  }
+ },
+ {
+  "id": "sec1-p5",
+  "kind": "paragraph",
+  "section_id": "introduction",
+  "pdf_page": 2,
+  "source": {
+   "language": "en",
+   "text": "Read-time curation also simplifies learning. Since the curated payload is consumed immediately by the current task, the curator can be optimized directly against same-task success, reducing the credit-assignment problem to a single interaction rather than waiting for uncertain future utility. This avoids the need to group related tasks to manufacture a learning signal, as required by learned write-time curators such as Ouyang et al. (2026a), whose ablations identify grouping as a major contributor to performance. JitMem instantiates this principle as an RL-trained read-time curator operating over a persistent streaming memory bank. Figure 1 provides an overview of the system."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "读取时整理也简化学习。整理出的载荷立即被当前任务消费，因此整理器可以直接针对同任务成功优化，把信用分配缩减为单次交互，而不必等待不确定的未来效用。这避免了为制造学习信号而分组相关任务——可学习的写入时整理器（如 Ouyang et al., 2026a）需要这样做，其消融也把分组视为性能的主要贡献因素。JitMem 将这一原则实例化为在持久流式记忆库上运行的、经 RL 训练的读取时整理器。图 1 给出系统概览。"
+  }
+ },
+ {
+  "id": "fig-1",
+  "kind": "figure",
+  "section_id": "introduction",
+  "pdf_page": 2,
+  "source": {
+   "language": "en",
+   "text": "Figure 1: Overview of JitMem. (a) Inference pipeline. Given the current task x_t, the retriever fetches raw trajectories from the memory bank. The curator distills them conditioned on x_t into a task-adaptive payload, which is injected into the executor's context. After execution, an executor-as-judge assesses correctness, and successful trajectories are stored back to the bank. (b) Training pipeline. At each training step, a task is sampled and relevant trajectories are retrieved from a fixed training bank, then the curator generates multiple candidate payloads. The frozen executor attempts the task with each payload and returns the immediate task reward, which is used to update the curator via GRPO."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "图 1：JitMem 总览。（a）推理流水线。给定当前任务 x_t，检索器从记忆库取出原始轨迹；整理器在 x_t 条件下将其蒸馏为任务自适应载荷，注入执行器上下文。执行后由执行器作为 judge 评估正确性，成功轨迹写回记忆库。（b）训练流水线。每个训练步采样一个任务，从固定训练库检索相关轨迹，整理器生成多个候选载荷；冻结执行器用各载荷尝试任务并返回即时任务奖励，用于通过 GRPO 更新整理器。"
+  },
+  "asset_url": "../assets/figures/fig1-overview.png"
+ },
+ {
+  "id": "sec1-p6",
+  "kind": "paragraph",
+  "section_id": "introduction",
+  "pdf_page": 2,
+  "source": {
+   "language": "en",
+   "text": "We evaluate JitMem on ALFWorld, WebShop, and \\(\\tau^{2}\\)-bench, where it outperforms all baselines by 16.2, 16.3, and 3.9 absolute success-rate (SR) points, respectively. Even without training, read-time curation is already competitive with or substantially better than write-time curation built on the same underlying model: on WebShop, for example, untrained JitMem-gemini reaches \\(61.0\\) SR versus \\(41.0\\) for SkillOS when both use Gemini-2.5-Pro as curator and executor. This indicates that task-adaptive read-time curation is itself a major source of the gains. RL training then compounds the gains. The trained curator also transfers to stronger executors without retraining. Beyond accuracy, its compact payload reduces input tokens by \\(50.3\\%\\)–\\(56.3\\%\\) and executor steps by \\(28.4\\%\\)–\\(31.4\\%\\) relative to write-time methods. Ablations further show that task-conditioned curation, quality-filtered storage, and retention of raw trajectories each contribute independently to the overall performance."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "我们在 ALFWorld、WebShop 与 τ²-bench 上评估 JitMem，分别比所有基线高出 16.2、16.3、3.9 个绝对成功率（SR）点。即使不训练，读取时整理也已具备竞争力，或在同一底层模型上显著优于写入时整理：例如 WebShop 上，当整理器与执行器都用 Gemini-2.5-Pro 时，未训练的 JitMem-gemini 达到 61.0 SR，而 SkillOS 为 41.0。这说明任务自适应的读取时整理本身就是主要增益来源。RL 训练进一步叠加增益。训练后的整理器还能无需重训迁移到更强执行器。除准确率外，其紧凑载荷相对写入时方法减少 50.3%–56.3% 输入 token，减少 28.4%–31.4% 执行步数。消融进一步表明，任务条件化整理、质量过滤存储与保留原始轨迹各自独立贡献。"
+  }
+ },
+ {
+  "id": "sec1-p7",
+  "kind": "paragraph",
+  "section_id": "introduction",
+  "pdf_page": 2,
+  "source": {
+   "language": "en",
+   "text": "Our contributions are as follows:"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "我们的贡献如下："
+  }
+ },
+ {
+  "id": "sec1-p8",
+  "kind": "paragraph",
+  "section_id": "introduction",
+  "pdf_page": 2,
+  "source": {
+   "language": "en",
+   "text": "Read-time curation enables task-adaptive memory. By deferring curation to read time, the curator sees the current task and can tailor its distillation accordingly. The same stored trajectory yields different payloads for different tasks, a property that write-time curators cannot provide."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "读取时整理实现任务自适应记忆。把整理推迟到读取时，整理器能看到当前任务并相应裁剪蒸馏内容。同一存储轨迹对不同任务产生不同载荷，这是写入时整理器无法提供的性质。"
+  }
+ },
+ {
+  "id": "sec1-p9",
+  "kind": "paragraph",
+  "section_id": "introduction",
+  "pdf_page": 3,
+  "source": {
+   "language": "en",
+   "text": "Read-time curation simplifies credit assignment. Since the curated payload is consumed on the same task it was produced for, the curator’s reward is immediate. This collapses credit assignment to a single step, eliminating the task-grouping scaffolds required by learned write-time curators."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "读取时整理简化信用分配。整理出的载荷就在为其生成的任务上被消费，整理器的奖励是即时的，把信用分配压缩为单步，消除了可学习写入时整理器所需的任分组脚手架。"
+  }
+ },
+ {
+  "id": "sec1-p10",
+  "kind": "paragraph",
+  "section_id": "introduction",
+  "pdf_page": 3,
+  "source": {
+   "language": "en",
+   "text": "JitMem: a read-time memory curator. We introduce JitMem, which stores raw trajectories losslessly and synthesizes task-conditioned payloads at read time via a curator trained with GRPO over a persistent streaming memory bank."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "JitMem：读取时记忆整理器。我们提出 JitMem，无损存储原始轨迹，并通过在持久流式记忆库上用 GRPO 训练的整理器，在读取时合成任务条件化载荷。"
+  }
+ },
+ {
+  "id": "sec1-p11",
+  "kind": "paragraph",
+  "section_id": "introduction",
+  "pdf_page": 3,
+  "source": {
+   "language": "en",
+   "text": "Empirical validation and analysis. Across ALFWorld, WebShop, and \\(\\tau^{2}\\)-bench, JitMem outperforms all baselines, including RL-trained write-time curators. Our analysis suggests that task-adaptive curation at read time is the key driver of improvement."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "实证验证与分析。在 ALFWorld、WebShop 与 τ²-bench 上，JitMem 优于所有基线，包括经 RL 训练的写入时整理器。我们的分析表明，读取时的任务自适应整理是改进的关键驱动因素。"
+  }
+ },
+ {
+  "id": "sec2-h",
+  "kind": "heading",
+  "section_id": "related-work",
+  "pdf_page": 3,
+  "source": {
+   "language": "en",
+   "text": "2 Related Work"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "2 相关工作"
+  }
+ },
+ {
+  "id": "sec2-p1",
+  "kind": "paragraph",
+  "section_id": "related-work",
+  "pdf_page": 3,
+  "source": {
+   "language": "en",
+   "text": "Heuristic write-time memory. The dominant approach in agentic memory stores a distilled artifact at the end of each task and retrieves it by similarity at inference. Systems differ in what they distill: verbal reflections (Shinn et al., 2023), extracted insights (Zhao et al., 2024), memory streams with periodic summarization (Park et al., 2023), executable skills (Wang et al., 2023), induced workflows (Wang et al., 2024b), memory items at multiple granularities (Fang et al., 2026), self-organizing linked notes (Xu et al., 2026), and reasoning strategies from both successes and failures (Ouyang et al., 2026b). Ma et al. (2026) use prediction-error signals to decide which experiences deserve distillation, adding adaptivity to what is stored. Despite these differences, all share two properties: curation is triggered at write time, and the stored artifact is query-independent, fixed before any future task is seen. ReasoningBank (Ouyang et al., 2026b), the most competitive recent instance, distills transferable reasoning strategies via a prompted LLM and retrieves them by cosine similarity."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "启发式写入时记忆。智能体记忆的主流做法是在每个任务结束时存储蒸馏产物，推理时按相似度检索。不同系统蒸馏的内容不同：语言反思（Shinn et al., 2023）、抽取洞见（Zhao et al., 2024）、带周期摘要的记忆流（Park et al., 2023）、可执行技能（Wang et al., 2023）、归纳工作流（Wang et al., 2024b）、多粒度记忆条目（Fang et al., 2026）、自组织链接笔记（Xu et al., 2026），以及来自成功与失败的推理策略（Ouyang et al., 2026b）。Ma et al. (2026) 用预测误差信号决定哪些经验值得蒸馏，为“存什么”增加自适应性。尽管有差异，它们都具备两点：整理在写入时触发；存储产物与查询无关，在任何未来任务出现前已固定。ReasoningBank（Ouyang et al., 2026b）是近期最有竞争力的实例，用提示 LLM 蒸馏可迁移推理策略，并按余弦相似度检索。"
+  }
+ },
+ {
+  "id": "sec2-p2",
+  "kind": "paragraph",
+  "section_id": "related-work",
+  "pdf_page": 3,
+  "source": {
+   "language": "en",
+   "text": "Learned write-time memory. A growing line trains the memory-writing policy directly. Retroformer (Yao et al., 2024) fine-tunes a retrospective model to rewrite the agent’s prompt, though it operates within a single task instance. Several recent methods train memory operations as RL-optimized actions: Memory-R1 (Yan et al., 2026), Agentic Memory (Yu et al., 2026a) with a progressive GRPO curriculum, Memento (Zhou et al., 2025) with a case-selection policy, and Memory as a Controlled Process (Jiang et al., 2026) with a lightweight control policy. MemRefine (Kim et al., 2026) compresses the stored bank offline via LLM-guided merging. All of these operate at write or maintenance time. SkillOS (Ouyang et al., 2026a), the closest prior work, trains a skill curator with GRPO, but must group related tasks to manufacture a delayed learning signal because the reward for a write decision arrives only when a future query matches. By moving curation to read time, JitMem makes the reward immediate and eliminates the need for task grouping."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "可学习的写入时记忆。越来越多工作直接训练记忆写入策略。Retroformer（Yao et al., 2024）微调一个回顾模型来重写智能体提示，但只在单个任务实例内运作。近期方法把记忆操作作为 RL 优化动作：Memory-R1（Yan et al., 2026）、带渐进 GRPO 课程的 Agentic Memory（Yu et al., 2026a）、带案例选择策略的 Memento（Zhou et al., 2025），以及带轻量控制策略的 Memory as a Controlled Process（Jiang et al., 2026）。MemRefine（Kim et al., 2026）通过 LLM 引导合并离线压缩记忆库。这些都在写入或维护时运作。最接近的先前工作 SkillOS（Ouyang et al., 2026a）用 GRPO 训练技能整理器，但必须分组相关任务来制造延迟学习信号，因为写入决策的奖励只有在未来查询匹配时才到达。JitMem 把整理移到读取时，使奖励即时，并消除任务分组。"
+  }
+ },
+ {
+  "id": "sec2-p3",
+  "kind": "paragraph",
+  "section_id": "related-work",
+  "pdf_page": 3,
+  "source": {
+   "language": "en",
+   "text": "Learned in-session working memory. A related thread uses RL to manage the context window within a single task execution: Sculptor (Li et al., 2026a) and ContextCurator (Li et al., 2026b) train policies to compress or restructure the accumulating observation history, MemSearcher (Yuan et al., 2025) iteratively rewrites a fixed-length working memory, and Proactive Memory Agent (Wu et al., 2026b) learns when to inject reminders during long-horizon tasks. Recuris (Yu et al., 2026b) combines step-level working-memory selection with cross-task skill evolution. All optimize in-session or turn-level context; JitMem instead curates persistent episodic memory across tasks."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "可学习的会话内工作记忆。相关研究用 RL 管理单次任务执行中的上下文窗口：Sculptor（Li et al., 2026a）与 ContextCurator（Li et al., 2026b）训练策略压缩或重构累积观察历史，MemSearcher（Yuan et al., 2025）迭代重写定长工作记忆，Proactive Memory Agent（Wu et al., 2026b）学习在长程任务中何时注入提醒。Recuris（Yu et al., 2026b）结合步级工作记忆选择与跨任务技能演化。它们都优化会话内或轮级上下文；JitMem 则整理跨任务的持久情景记忆。"
+  }
+ },
+ {
+  "id": "sec2-p4",
+  "kind": "paragraph",
+  "section_id": "related-work",
+  "pdf_page": 3,
+  "source": {
+   "language": "en",
+   "text": "Read-time and test-time context processing. A separate line constructs better context from accumulated experience at test time. Synapse (Zheng et al., 2024) retrieves full trajectories as exemplars but does not distill or condition on the incoming task. MemToolAgent (Er et al., 2026) adapts how many entries to retrieve based on the similarity distribution, but the entries themselves are distilled at write time and returned unchanged. Decocted experience (Shen et al., 2026) distills past trajectories into lessons, but each lesson is distilled query-independently and the policy is prompted rather than learned. Agentic Plan Caching (Zhang et al., 2026) extracts reusable plan templates, though the plan structure is fixed at extraction. SkillTTA (Wang et al., 2026) synthesizes a task-conditioned skill at test time via meta prompt optimization, but from a preconstructed pool that does not grow during deployment. MemHarness (Wu et al., 2026a), concurrent with our work, also curates at read time: it trains a single policy with GRPO that both adapts retrieved experience and executes the task; because curation and execution are entangled in one model, the trained policy does not transfer across executors. JitMem decouples the curator from the executor, enabling cross-executor transfer, and operates over a persistent streaming bank. See Luo et al. (2026) for a broader survey."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "读取时与测试时上下文处理。另一条线在测试时从累积经验构造更好的上下文。Synapse（Zheng et al., 2024）检索完整轨迹作为示例，但不蒸馏、不针对新任务条件化。MemToolAgent（Er et al., 2026）根据相似度分布调整检索条目数，但条目本身在写入时蒸馏且原样返回。Decocted experience（Shen et al., 2026）把过往轨迹蒸馏为经验教训，但每条教训与查询无关，且策略是提示式而非学习式。Agentic Plan Caching（Zhang et al., 2026）抽取可复用计划模板，但计划结构在抽取时固定。SkillTTA（Wang et al., 2026）在测试时通过元提示优化合成任务条件化技能，但来自部署期间不增长的预构造池。与本文同时的 MemHarness（Wu et al., 2026a）也在读取时整理：用 GRPO 训练单一策略，同时适配检索经验并执行任务；由于整理与执行纠缠在同一模型，训练策略无法跨执行器迁移。JitMem 将整理器与执行器解耦，实现跨执行器迁移，并在持久流式记忆库上运行。更广泛的综述见 Luo et al. (2026)。"
+  }
+ },
+ {
+  "id": "sec3-h",
+  "kind": "heading",
+  "section_id": "method",
+  "pdf_page": 4,
+  "source": {
+   "language": "en",
+   "text": "3 Method"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "3 方法"
+  }
+ },
+ {
+  "id": "sec3-p1",
+  "kind": "paragraph",
+  "section_id": "method",
+  "pdf_page": 4,
+  "source": {
+   "language": "en",
+   "text": "In a streaming task setting, an agent receives a sequence of tasks \\(\\{x_{1},x_{2},\\ldots,x_{T}\\}\\) one at a time. At each step \\(t\\), the agent interacts with an environment to solve \\(x_{t}\\), producing a trajectory \\(\\xi_{t}=(o_{1},a_{1},\\ldots,o_{n},a_{n})\\) of interleaved observations \\(o_{i}\\) and actions \\(a_{i}\\), and receives a task-success reward \\(r_{t}\\in[0,1]\\). JitMem builds on four components (Figure 1): a memory bank \\(\\mathcal{M}_{t}\\) that stores raw trajectories from past tasks, a retriever \\(\\mathcal{R}\\), a memory curator \\(\\pi_{\\phi}\\), and a frozen agent executor \\(\\pi_{L}\\). Only the curator is trainable. The objective is to maximize expected cumulative task success \\(\\max_{\\phi}\\;\\mathbb{E}\\!\\left[\\sum_{t=1}^{T}r_{t}\\right]\\). At each task, the pipeline operates in four steps:"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "在流式任务设定中，智能体一次接收一个任务序列 {x1, x2, …, xT}。每一步 t，智能体与环境交互求解 xt，产生交错观察 oi 与动作 ai 的轨迹 ξt = (o1, a1, …, on, an)，并收到任务成功奖励 rt ∈ [0,1]。JitMem 由四个组件构成（图 1）：存储过往任务原始轨迹的记忆库 Mt、检索器 R、记忆整理器 πφ、冻结的智能体执行器 πL。只有整理器可训练。目标是最大化期望累计任务成功 maxφ E[Σt=1T rt]。每个任务按四步运行："
+  }
+ },
+ {
+  "id": "sec3-p2",
+  "kind": "paragraph",
+  "section_id": "method",
+  "pdf_page": 4,
+  "source": {
+   "language": "en",
+   "text": "Retrieve: \\(\\hat{\\boldsymbol{\\xi}}_{t}=\\mathcal{R}(x_{t},\\mathcal{M}_{t})\\), fetch the top-\\(k\\) raw trajectories from the memory bank."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "检索：ξ̂t = R(xt, Mt)，从记忆库取 top-k 条原始轨迹。"
+  }
+ },
+ {
+  "id": "sec3-p3",
+  "kind": "paragraph",
+  "section_id": "method",
+  "pdf_page": 4,
+  "source": {
+   "language": "en",
+   "text": "Curate: \\(p_{t}=\\pi_{\\phi}(x_{t},\\hat{\\boldsymbol{\\xi}}_{t})\\), synthesize a task-adaptive payload."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "整理：pt = πφ(xt, ξ̂t)，合成任务自适应载荷。"
+  }
+ },
+ {
+  "id": "sec3-p4",
+  "kind": "paragraph",
+  "section_id": "method",
+  "pdf_page": 4,
+  "source": {
+   "language": "en",
+   "text": "Execute: \\((\\xi_{t},r_{t})=\\pi_{L}(x_{t},p_{t})\\), run the frozen executor with \\(p_{t}\\) in context."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "执行：(ξt, rt) = πL(xt, pt)，让冻结执行器在上下文中带着 pt 运行。"
+  }
+ },
+ {
+  "id": "sec3-p5",
+  "kind": "paragraph",
+  "section_id": "method",
+  "pdf_page": 4,
+  "source": {
+   "language": "en",
+   "text": "Update: \\(\\mathcal{M}_{t+1}=\\text{UPDATE}(\\mathcal{M}_{t},\\xi_{t},r_{t})\\), append \\(\\xi_{t}\\) to the bank if the quality gate accepts it."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "更新：Mt+1 = UPDATE(Mt, ξt, rt)，若质量门接受则把 ξt 追加到记忆库。"
+  }
+ },
+ {
+  "id": "sec3-p6",
+  "kind": "paragraph",
+  "section_id": "method",
+  "pdf_page": 4,
+  "source": {
+   "language": "en",
+   "text": "The curated payload \\(p_{t}\\) is ephemeral and is not stored. Instead, only the resulting trajectory \\(\\xi_{t}\\) is considered for insertion into the memory bank. We describe each component below and then the training procedure."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "整理出的载荷 pt 是临时的，不会被存储；只有执行产生的轨迹 ξt 会被考虑写入记忆库。下面分别说明各组件与训练流程。"
+  }
+ },
+ {
+  "id": "sec3-p7",
+  "kind": "paragraph",
+  "section_id": "method",
+  "pdf_page": 4,
+  "source": {
+   "language": "en",
+   "text": "Memory Bank The memory bank \\(\\mathcal{M}\\) stores complete, unabstracted trajectories. Each entry is a raw trajectory \\(\\xi=(x,o_{1},a_{1},\\ldots,o_{n},a_{n})\\) comprising the task description and the full interleaved observation–action sequence. No summarization, reflection, or skill abstraction is applied at storage time. Preserving raw traces is essential: it allows the curator to extract different information from the same trajectory for different tasks, an affordance lost when trajectories are distilled to fixed summaries at storage. Since task success labels are unavailable at deployment, we use the executor model as LLM-as-judge (Ouyang et al., 2026b) to gate which trajectories enter the bank: Update appends \\(\\xi_{t}\\) only if the judge deems the task successfully solved. The intent is to keep retrieved demonstrations as positive exemplars. Section 4.2 ablates this choice against storing all trajectories and labeling each as success or failure when presented to the curator."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "记忆库。记忆库 M 存储完整、未抽象的轨迹。每条是原始轨迹 ξ = (x, o1, a1, …, on, an)，包含任务描述与完整的观察—动作序列。存储时不摘要、不反思、不做技能抽象。保留原始轨迹至关重要：整理器才能对同一轨迹按不同任务抽取不同信息，而写入时蒸馏为固定摘要会失去这种能力。部署时没有任务成功标签，因此用执行器模型作为 LLM-as-judge 来把关哪些轨迹进入库：仅当 judge 判定任务成功时，UPDATE 才追加 ξt，意图是让检索到的示范都是正例。4.2 节将该选择与“存储全部轨迹并标注成功/失败”进行消融比较。"
+  }
+ },
+ {
+  "id": "sec3-p8",
+  "kind": "paragraph",
+  "section_id": "method",
+  "pdf_page": 4,
+  "source": {
+   "language": "en",
+   "text": "Retrieval The retriever \\(\\mathcal{R}\\) selects the top-\\(k\\) trajectories from \\(\\mathcal{M}\\) most relevant to the current task \\(x_{t}\\). We use BM25 (Robertson and Zaragoza, 2009) over task descriptions only (not trajectory content), keeping retrieval lightweight and decoupled from trajectory length. We choose BM25 for consistency with baselines, and the framework places no constraint on the retriever. The retrieved trajectories are concatenated in ranked order and passed to the curator. The retriever is not trained and operates identically at training and test time. The choice of \\(k\\) is reported in Appendix A."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "检索。检索器 R 从 M 中选出与当前任务 xt 最相关的 top-k 轨迹。我们只对任务描述（而非轨迹内容）使用 BM25，使检索轻量且与轨迹长度解耦。选择 BM25 是为与基线一致；框架对检索器没有约束。检索到的轨迹按排名拼接后交给整理器。检索器不训练，训练与测试时行为一致。k 的取值见附录 A。"
+  }
+ },
+ {
+  "id": "sec3-p9",
+  "kind": "paragraph",
+  "section_id": "method",
+  "pdf_page": 4,
+  "source": {
+   "language": "en",
+   "text": "Memory Curator The curator’s input is a structured prompt containing the current task description \\(x_{t}\\) followed by the \\(k\\) retrieved raw trajectories \\(\\hat{\\boldsymbol{\\xi}}_{t}\\), delimited by lightweight separators. Its output is a compact natural-language memory payload \\(p_{t}=\\pi_{\\phi}(x_{t},\\hat{\\boldsymbol{\\xi}}_{t})\\): a concise briefing that identifies the most relevant past experiences, extracts strategies that worked on similar tasks, and provides specific guidance for the current task (prompt in Appendix A). Since \\(p_{t}\\) depends on \\(x_{t}\\), the same retrieved trajectory yields a different distillation for each task that retrieves it — the task-adaptive property central to our approach."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "记忆整理器。整理器输入是结构化提示：当前任务描述 xt，后接 k 条检索到的原始轨迹 ξ̂t，用轻量分隔符隔开。输出是紧凑的自然语言记忆载荷 pt = πφ(xt, ξ̂t)：一份简明简报，指出最相关的过往经验、抽取在相似任务上奏效的策略，并给出针对当前任务的具体指导（提示见附录 A）。由于 pt 依赖 xt，同一检索轨迹会为每个检索它的任务产生不同蒸馏——这正是本文核心的任务自适应性质。"
+  }
+ },
+ {
+  "id": "sec3-p10",
+  "kind": "paragraph",
+  "section_id": "method",
+  "pdf_page": 4,
+  "source": {
+   "language": "en",
+   "text": "Agent Executor The executor \\(\\pi_{L}\\) is a frozen pretrained LLM that is never updated during curator training. Freezing the executor keeps the system modular: one trained curator can serve multiple executors without retraining, and the memory component can be evaluated in isolation. Given the current task \\(x_{t}\\) and the curated payload \\(p_{t}\\), the executor generates actions to solve the task. The payload is prepended to the executor’s prompt, providing task-relevant guidance extracted from past experience (prompt in Appendix A); the executor therefore acts from the compact curated payload rather than directly consuming the raw retrieved trajectories. The same executor model also serves as the LLM-as-judge for the memory update policy."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "智能体执行器。执行器 πL 是冻结的预训练 LLM，在整理器训练期间从不更新。冻结执行器使系统模块化：一个训练好的整理器可服务多个执行器而无需重训，记忆组件也可被单独评估。给定当前任务 xt 与整理载荷 pt，执行器生成动作求解任务。载荷被前置到执行器提示中，提供从过往经验抽取的任务相关指导（提示见附录 A）；因此执行器依据紧凑的整理载荷行动，而不是直接消费原始检索轨迹。同一执行器模型也充当记忆更新策略的 LLM-as-judge。"
+  }
+ },
+ {
+  "id": "sec3-p11",
+  "kind": "paragraph",
+  "section_id": "method",
+  "pdf_page": 4,
+  "source": {
+   "language": "en",
+   "text": "Curator Training To train the curator, we use GRPO (Shao et al., 2024): for each sampled training task \\(x_{t}\\), the retriever fetches trajectories \\(\\hat{\\boldsymbol{\\xi}}_{t}\\) from the memory bank and the curator generates a group of \\(G\\) candidate payloads \\(\\{p_{t}^{(i)}\\}_{i=1}^{G}\\). The frozen executor attempts \\(x_{t}\\) with each payload and returns the ground-truth task reward \\(r_{t}^{(i)}\\in[0,1]\\), the benchmark’s native evaluation metric (binary success on ALFWorld and \\(\\tau^{2}\\)-bench, continuous score on WebShop). GRPO computes per-group advantages \\(\\hat{A}_{i}=r_{t}^{(i)}-\\text{mean}_{j}\\,r_{t}^{(j)}\\) (we omit the standard-deviation normalization following Liu et al. (2025)) and updates \\(\\pi_{\\phi}\\) via:"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "整理器训练。我们用 GRPO（Shao et al., 2024）训练整理器：对每个采样训练任务 xt，检索器从记忆库取轨迹 ξ̂t，整理器生成 G 个候选载荷 {pt(i)}。冻结执行器用每个载荷尝试 xt，返回真实任务奖励 rt(i) ∈ [0,1]，即基准原生评估指标（ALFWorld 与 τ²-bench 为二值成功，WebShop 为连续分数）。GRPO 计算组内优势 Âi = rt(i) − meanj rt(j)（按 Liu et al., 2025 省略标准差归一化），并更新 πφ："
+  }
+ },
+ {
+  "id": "eq-grpo",
+  "kind": "equation",
+  "section_id": "method",
+  "pdf_page": 5,
+  "math_latex": "\\mathcal{L}_{\\mathrm{GRPO}}=-\\frac{1}{G}\\sum_{i=1}^{G}\\hat{A}_i\\log\\pi_\\phi\\!\\left(p_t^{(i)}\\mid x_t,\\hat{\\xi}_t\\right),\\qquad \\hat{A}_i=r_t^{(i)}-\\frac{1}{G}\\sum_{j=1}^{G}r_t^{(j)}",
+  "source": {
+   "language": "en",
+   "text": "L_GRPO = -(1/G) sum_i A_i log pi_phi(p_t^(i) | x_t, xi_hat_t), A_i = r_t^(i) - (1/G) sum_j r_t^(j)"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "GRPO 损失：组内相对优势加权的整理器对数概率；不使用价值网络。"
+  }
+ },
+ {
+  "id": "sec3-p12",
+  "kind": "paragraph",
+  "section_id": "method",
+  "pdf_page": 5,
+  "source": {
+   "language": "en",
+   "text": "without a value network. The executor \\(\\pi_{L}\\) remains frozen throughout. The key property of this design is that \\(r_{t}\\) is a direct function of the payload \\(p_{t}\\) produced for that same task \\(t\\), with no intervening steps: the temporal gap between the curator’s action and its reward is zero. This makes credit assignment immediate and eliminates the need for task-grouping or delayed-return machinery. In write-time memory, by contrast, a storage decision at step \\(s\\) is graded only when a future task \\(t>s\\) retrieves the artifact, possibly many tasks later."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "不使用价值网络。执行器 πL 全程冻结。该设计的关键性质是：rt 直接是同一任务 t 所产生载荷 pt 的函数，中间没有其他步骤，整理器动作与奖励之间的时间间隔为零。这使信用分配即时，无需任务分组或延迟回报机制。相比之下，写入时记忆在步骤 s 的存储决策，只有在未来任务 t>s 检索该产物时才被评分，可能相隔许多任务。"
+  }
+ },
+ {
+  "id": "sec3-p13",
+  "kind": "paragraph",
+  "section_id": "method",
+  "pdf_page": 5,
+  "source": {
+   "language": "en",
+   "text": "At deployment, the memory bank grows online as tasks are solved. For training, we want the curator’s reward to reflect payload quality alone, not the stochasticity of which trajectories happen to be available. We therefore construct a fixed training bank by running the base executor (without the curator) on the training set once and retaining successful trajectories using ground-truth success labels rather than the LLM judge. This bank is held fixed throughout training, ensuring stable and reproducible learning. A mild train/test distribution shift results: the training bank contains base-executor trajectories, while at test time the bank grows with curator-augmented ones. Section 4.2 studies a staged bank refresh to quantify and close this gap."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "部署时，记忆库随任务求解在线增长。训练时，我们希望整理器的奖励只反映载荷质量，而不受“恰好有哪些轨迹可用”的随机性影响。因此我们构造固定训练库：先在训练集上运行基础执行器（无整理器）一次，用真实成功标签（而非 LLM judge）保留成功轨迹。该库在训练全程固定，保证学习稳定可复现。这带来轻微的训练/测试分布偏移：训练库是基础执行器轨迹，测试时库则由整理器增强的轨迹增长。4.2 节研究分阶段刷新记忆库以量化和缩小该差距。"
+  }
+ },
+ {
+  "id": "sec3-p14",
+  "kind": "paragraph",
+  "section_id": "method",
+  "pdf_page": 5,
+  "source": {
+   "language": "en",
+   "text": "Evaluation Procedure By default, the memory bank is initialized empty at the start of each test sequence; the training bank does not carry over. The bank grows organically as tasks are solved, so early tasks benefit less from memory than later ones, resulting in a natural cold-start effect. Section 4.2 studies warm-starting the test bank with training-time trajectories to mitigate this. For evaluation efficiency, we use a batched streaming protocol: tasks within a batch share the same memory bank state, and the bank is updated after each batch. Task success is measured by the benchmark’s ground-truth verifier, while the memory update policy uses the LLM judge to avoid leaking ground-truth labels into the bank. Since both task ordering and batch composition affect performance, we report results averaged over multiple runs with different random orderings (Section 4)."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "评估流程。默认每个测试序列开始时记忆库为空，训练库不迁移；库随任务求解自然增长，因此早期任务从记忆获益较少，形成自然的冷启动效应。4.2 节研究用训练轨迹预热测试库以缓解。为评估效率，我们采用批式流式协议：一批内任务共享同一记忆库状态，每批后更新库。任务成功由基准真实验证器测量，而记忆更新策略用 LLM judge，避免把真实标签泄漏进库。由于任务顺序与批次组成都会影响性能，我们报告不同随机顺序多次运行的平均结果（第 4 节）。"
+  }
+ }
+]

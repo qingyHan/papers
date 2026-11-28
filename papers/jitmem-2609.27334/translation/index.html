@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JitMem 完整双语翻译</title>
+<meta name="description" content="Just-in-Time Memory: Learning to Curate Task-Adaptive Memory for LLM Agents — 英文原文与中文译文逐块对照">
+
+<!-- MathJax 配置与异步加载 -->
+<script>
+window.MathJax = {
+  tex: {
+    packages: {'[+]': ['ams']},
+    tags: 'ams',
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  chtml: { scale: 1.02 },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<!-- 公共统一阅读器与翻译规范样式 -->
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<script src="../../../_shared/js/toc-tree.js"></script>
+<link rel="stylesheet" href="../../../_shared/css/translation-page.css?v=20261119-6">
+<style>
+@media (max-width: 1050px) { main { min-width: 0; } }
+.figure-fallback {
+  display: block;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--blue);
+  text-align: center;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.refs-block { background:#fff; border:1px solid #e6edf4; border-radius:12px; padding:18px 22px; margin:14px 0 22px; }
+.refs-note { margin:0 0 12px; font-size:12.5px; line-height:1.7; color:#5b7085; }
+.refs-list { margin:0; padding-left:22px; font-size:12.5px; line-height:1.75; color:#25384d; }
+.refs-list li { margin:0 0 8px; word-break:break-word; }
+.refs-list li:last-child { margin-bottom:0; }
+@media (max-width:640px){ .refs-block{padding:14px 16px} .refs-list{font-size:12px;padding-left:18px} }
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css">
+<script src="../../../_shared/js/inline-notation.js?v=20261119-4"></script>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="eyebrow">Agent Memory Paper Library · Bilingual Translation</div>
+  <h1>Just-in-Time Memory: Learning to Curate Task-Adaptive Memory for LLM Agents</h1>
+  <p class="subtitle">即时记忆：为 LLM 智能体学习整理任务自适应记忆 · 完整双语逐段对照</p>
+  
+  <div class="meta">
+    arXiv:2609.27334v1 · 23 September 2026 · 双语全译
+  </div>
+  
+  <div class="paper-delivery-status" data-paper-id="jitmem-2609.27334" data-block-count="114" role="group" aria-label="统一交付状态">
+    <span class="paper-status-pill"><strong>原文身份与版本</strong>：已核验</span>
+    <span class="paper-status-pill"><strong>深度解读</strong>：全文报告完成（cross_checked）</span>
+    <span class="paper-status-pill"><strong>双语翻译</strong>：114/114 内容块原文核验完成（cross_checked）</span>
+    <span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span>
+    <span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：已通过（2026-11-27）</span>
+  </div>
+
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+    <a href="../source/original.pdf">原始 PDF</a>
+    <a href="../translation/index.html">完整双语翻译</a>
+    <a href="../analysis/index.html">深度解读报告</a>
+    <a href="../translation/QA_REPORT.md">质量审查报告</a>
+    <a href="../../../index.html">返回论文库</a>
+  </nav>
+
+  <div class="paper-external-links" aria-label="外部资源链接">
+    <a href="https://arxiv.org/abs/2609.27334" target="_blank" rel="noopener noreferrer">arXiv 摘要 (2609.27334)</a>
+    <a href="https://arxiv.org/html/2609.27334v1" target="_blank" rel="noopener noreferrer">arXiv HTML 原文</a>
+  </div>
+</header>
+
+<div class="wrap" id="reader-layout">
+  <aside class="sidebar" aria-label="章节目录">
+    <div class="sidebar-head">
+      <span class="side-title">CONTENTS / 目录</span>
+      <button id="sidebar-toggle" class="sidebar-toggle" aria-label="折叠或展开目录" type="button" aria-expanded="true">
+        <span class="toggle-label">收起目录</span> <span aria-hidden="true">‹</span>
+      </button>
+    </div>
+    <nav class="sidebar-nav"><ul id="toc"></ul></nav>
+  </aside>
+
+  <main id="paper-main">
+    <p id="loading" role="status">正在加载双语内容……</p>
+    <div id="content"></div>
+  </main>
+</div>
+
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel"><span aria-hidden="true">☷</span><span>目录</span></button>
+<aside id="floating-toc-panel" class="floating-toc-panel" hidden aria-label="浮动章节目录">
+  <div class="floating-toc-head">
+    <strong>页面目录</strong>
+    <button id="toc-close" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <nav><ul id="floating-toc"></ul></nav>
+</aside>
+
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部"><svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle><circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle></svg><span id="progress-label" class="progress-label">↑</span></button>
+
+<script>
+(function() {
+  "use strict";
+
+  const files = [
+    "blocks/01-frontmatter-introduction-method.json",
+    "blocks/02-experiments-conclusion.json",
+    "blocks/05-references.json",
+    "blocks/03-appendix.json"
+  ];
+  const content = document.getElementById("content");
+  const loading = document.getElementById("loading");
+
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = String(text);
+    return n;
+  }
+
+  function createCell(content, extraClass) {
+    const d = el("div", "cell" + (extraClass ? " " + extraClass : ""));
+    if (content instanceof Node) {
+      d.appendChild(content);
+    } else {
+      d.appendChild(el("p", "", window.formatInlineNotation(String(content))));
+    }
+    return d;
+  }
+
+  function pairBlock(b, extraClass) {
+    const isRef = (b.kind === "references" || b.kind === "reference" || (b.id && b.id.indexOf("ref-") === 0));
+    const isCode = (b.kind === "prompt" || b.kind === "code" || b.kind === "references");
+    const d = el("div", "pair" + (isRef ? " reference" : "") + (isCode ? " code-pair" : "") + (extraClass ? " " + extraClass : ""));
+    d.dataset.blockId = b.id;
+    d.id = b.id;
+
+    const sourceText = b.source ? b.source.text : (b.en || "");
+    const transText = b.translation ? b.translation.text : (b.zh || "");
+
+    if (isCode) {
+      d.appendChild(createCell(el("pre", "", sourceText), "source"));
+      d.appendChild(createCell(el("pre", "", transText), "translation"));
+    } else {
+      d.appendChild(createCell(sourceText, "source"));
+      d.appendChild(createCell(transText, "translation"));
+    }
+    return d;
+  }
+
+  function referencesBlock(b) {
+    const d = el("div", "refs-block");
+    d.dataset.blockId = b.id;
+    d.id = b.id;
+
+    const note = b.translation ? b.translation.text : "";
+    if (note) {
+      d.appendChild(el("p", "refs-note", note));
+    }
+
+    const list = el("ol", "refs-list");
+    const entries = String(b.source ? b.source.text : "").split(/\n\s*\n/).filter((x) => x.trim());
+    entries.forEach((entry) => {
+      list.appendChild(el("li", "", entry.trim()));
+    });
+    d.appendChild(list);
+    return d;
+  }
+
+  function headingBlock(b) {
+    const d = el("h3", "heading-pair");
+    d.id = b.id;
+    d.dataset.blockId = b.id;
+
+    const sourceText = b.source ? b.source.text : (b.en || "");
+    const transText = b.translation ? b.translation.text : (b.zh || "");
+    d.setAttribute("aria-label", sourceText + " / " + transText);
+
+    const left = el("div", "heading-en");
+    left.appendChild(document.createTextNode(sourceText));
+    if (b.pdf_page) {
+      left.appendChild(el("span", "heading-page-ref", "PDF p. " + b.pdf_page));
+    }
+
+    const right = el("div", "heading-zh", transText);
+
+    d.appendChild(left);
+    d.appendChild(right);
+    return d;
+  }
+
+  function equationBlock(b) {
+    const d = el("div", "equation-block");
+    d.dataset.blockId = b.id;
+    d.id = b.id;
+
+    const latex = b.math_latex || b.latex || (b.source ? b.source.text : "");
+    const m = el("div", "math-display");
+    m.textContent = "\\[" + latex + "\\]";
+    m.dataset.latex = m.textContent.slice(2, -2);
+    d.appendChild(m);
+
+    return d;
+  }
+
+  function figureBlock(b) {
+    const d = el("figure", "figure-block");
+    d.dataset.blockId = b.id;
+    d.id = b.id;
+
+    const figureUrls = b.asset_urls || (b.asset_url ? [b.asset_url] : []);
+    figureUrls.forEach((url) => {
+      const img = el("img");
+      img.src = url;
+      img.alt = b.source ? b.source.text : "Figure";
+      img.loading = "lazy";
+      img.onerror = () => {
+        img.style.display = "none";
+        const link = el("a", "figure-fallback", "原图暂不可加载；点击打开原始地址");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        d.insertBefore(link, d.children[1] || null);
+      };
+      d.appendChild(img);
+    });
+
+    const caps = el("div", "figure-captions");
+    const left = el("div");
+    let labelEn = "FIGURE · ORIGINAL CAPTION";
+    if (b.pdf_page) labelEn += " (PDF p. " + b.pdf_page + ")";
+    left.appendChild(el("div", "figure-label", labelEn));
+    left.appendChild(el("p", "", b.source ? b.source.text : ""));
+
+    const right = el("div");
+    right.appendChild(el("div", "figure-label", "中文图注"));
+    right.appendChild(el("p", "", b.translation ? b.translation.text : ""));
+
+    caps.appendChild(left);
+    caps.appendChild(right);
+    d.appendChild(caps);
+
+    return d;
+  }
+
+  function renderTable(b) {
+    const d = el("div", "table-block");
+    d.dataset.blockId = b.id;
+    d.id = b.id;
+
+    const caps = el("div", "table-captions");
+    const capEn = el("div");
+    let labelEn = "TABLE · ORIGINAL";
+    if (b.pdf_page) labelEn += " (PDF p. " + b.pdf_page + ")";
+    capEn.appendChild(el("div", "figure-label", labelEn));
+    capEn.appendChild(el("p", "", b.source ? b.source.text : ""));
+
+    const capZh = el("div");
+    capZh.appendChild(el("div", "figure-label", "中文标题"));
+    capZh.appendChild(el("p", "", b.translation ? b.translation.text : ""));
+
+    caps.appendChild(capEn);
+    caps.appendChild(capZh);
+    d.appendChild(caps);
+
+    const wrap = el("div", "table-single-display");
+    const sc = el("div", "table-scroll");
+    const t = el("table");
+    const thead = el("thead");
+    const tr = el("tr");
+
+    const headersEn = (b.table && b.table.headers_source) || [];
+    const headersZh = (b.table && b.table.headers_translation) || [];
+
+    headersEn.forEach((h) => {
+      tr.appendChild(el("th", "", h));
+    });
+    thead.appendChild(tr);
+    t.appendChild(thead);
+
+    const tbody = el("tbody");
+    const rows = (b.table && b.table.rows) || [];
+    rows.forEach(row => {
+      const r = el("tr");
+      if (Array.isArray(row)) {
+        row.forEach(v => {
+          r.appendChild(el("td", "", String(v)));
+        });
+      }
+      tbody.appendChild(r);
+    });
+    t.appendChild(tbody);
+    sc.appendChild(t);
+    wrap.appendChild(sc);
+    d.appendChild(wrap);
+
+    if (b.table && b.table.note) {
+      d.appendChild(el("p", "table-note", "表格说明：" + b.table.note));
+    }
+    return d;
+  }
+
+  function initNav() {
+    const side = document.getElementById("toc");
+    const floating = document.getElementById("floating-toc");
+    const panel = document.getElementById("floating-toc-panel");
+    const fab = document.getElementById("toc-fab");
+    const close = document.getElementById("toc-close");
+    const toggle = document.getElementById("sidebar-toggle");
+    const layout = document.getElementById("reader-layout");
+    const top = document.getElementById("backtop");
+
+    var heads = [].slice.call(document.querySelectorAll("#paper-main h2, #paper-main .heading-pair"));
+    if (window.buildReaderToc) window.buildReaderToc(side, floating, heads);
+
+    function setActive(id) {
+      [side, floating].forEach(l => {
+        l.querySelectorAll("a").forEach(a => {
+          if (a.getAttribute("href") === "#" + id) {
+            a.setAttribute("aria-current", "location");
+          } else {
+            a.removeAttribute("aria-current");
+          }
+        });
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => {
+        es.forEach(e => {
+          if (e.isIntersecting) {
+            setActive(e.target.tagName === "H2" ? e.target.closest("section").id : e.target.id);
+          }
+        });
+      }, { rootMargin: "-12% 0px -78% 0px" });
+      heads.forEach(h => { io.observe(h); });
+    }
+
+    fab.addEventListener("click", e => {
+      if (e) e.stopPropagation();
+      panel.hidden = !panel.hidden;
+      fab.setAttribute("aria-expanded", String(!panel.hidden));
+      if (!panel.hidden && close) close.focus();
+    });
+
+    close.addEventListener("click", () => {
+      panel.hidden = true;
+      fab.setAttribute("aria-expanded", "false");
+      fab.focus();
+    });
+
+    panel.addEventListener("click", e => {
+      if (e.target.closest("a")) {
+        panel.hidden = true;
+        fab.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("click", e => {
+      if (!panel.hidden && !panel.contains(e.target) && !fab.contains(e.target)) {
+        panel.hidden = true;
+        fab.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !panel.hidden) {
+        panel.hidden = true;
+        fab.setAttribute("aria-expanded", "false");
+        fab.focus();
+      }
+    });
+
+    toggle.addEventListener("click", () => {
+      const c = layout.classList.toggle("toc-collapsed");
+      toggle.setAttribute("aria-expanded", String(!c));
+      const label = toggle.querySelector(".toggle-label") || toggle;
+      label.textContent = c ? "展开目录" : "收起目录";
+      const icon = toggle.querySelector("span:last-child");
+      if (icon) icon.textContent = c ? "›" : "‹";
+    });
+
+    if (top) {
+      const label = document.getElementById("progress-label");
+      const ring = top.querySelector(".progress-ring-fill");
+      if (label && ring) {
+        const radius = 28, circumference = 2 * Math.PI * radius;
+        let hovering = false, idleTimer = null;
+        ring.style.strokeDasharray = circumference + " " + circumference;
+
+        function progress() {
+          const rootEl = document.documentElement;
+          const max = Math.max(1, rootEl.scrollHeight - window.innerHeight);
+          return Math.max(0, Math.min(100, Math.round((window.scrollY || rootEl.scrollTop) / max * 100)));
+        }
+
+        function renderProgress() {
+          const pct = progress();
+          ring.style.strokeDashoffset = String(circumference - (pct / 100) * circumference);
+          if (top.classList.contains("show-percent")) label.textContent = pct + "%";
+          else label.textContent = "↑";
+        }
+
+        function showPercentTemporarily() {
+          top.classList.add("show-percent");
+          renderProgress();
+          clearTimeout(idleTimer);
+          idleTimer = setTimeout(() => {
+            if (!hovering) {
+              top.classList.remove("show-percent");
+              renderProgress();
+            }
+          }, 900);
+        }
+
+        window.addEventListener("scroll", () => {
+          top.style.display = window.scrollY > 300 ? "grid" : "none";
+          renderProgress();
+          showPercentTemporarily();
+        }, { passive: true });
+
+        top.addEventListener("mouseenter", () => {
+          hovering = true;
+          top.classList.add("show-percent");
+          renderProgress();
+        });
+
+        top.addEventListener("mouseleave", () => {
+          hovering = false;
+          top.classList.remove("show-percent");
+          renderProgress();
+        });
+
+        top.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        renderProgress();
+      }
+    }
+  }
+
+  function render(blocks) {
+    content.innerHTML = "";
+    let currentSec = null;
+
+    blocks.forEach(b => {
+      const secId = b.section_id || "main";
+      if (!currentSec || currentSec.dataset.section !== secId) {
+        currentSec = el("section", "paper-section");
+        currentSec.dataset.section = secId;
+        currentSec.id = "sec-" + secId;
+        content.appendChild(currentSec);
+      }
+
+      if (b.kind === "heading") {
+        const h = el("h2", "");
+        h.appendChild(el("span", "sec-en", b.source ? b.source.text : ""));
+        if (b.translation) {
+          h.appendChild(el("span", "sec-zh", " / " + b.translation.text));
+        }
+        if (b.pdf_page) {
+          h.appendChild(el("span", "sec-page-badge", "PDF p. " + b.pdf_page));
+        }
+        currentSec.appendChild(h);
+      } else if (b.kind === "subheading") {
+        currentSec.appendChild(headingBlock(b));
+      } else if (b.kind === "figure") {
+        currentSec.appendChild(figureBlock(b));
+      } else if (b.kind === "table") {
+        currentSec.appendChild(renderTable(b));
+      } else if (b.kind === "equation") {
+        currentSec.appendChild(equationBlock(b));
+      } else if (b.kind === "references") {
+        currentSec.appendChild(referencesBlock(b));
+      } else {
+        currentSec.appendChild(pairBlock(b));
+      }
+    });
+
+    initNav();
+
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      window.MathJax.typesetPromise([content]).catch(err => {
+        console.warn("MathJax typeset error:", err);
+      });
+    }
+  }
+
+  Promise.all(files.map(f => fetch(f).then(r => {
+    if (!r.ok) throw new Error("Cannot load " + f + " (" + r.status + ")");
+    return r.json();
+  })))
+  .then(groups => {
+    const blocks = [].concat.apply([], groups);
+    render(blocks);
+    loading.textContent = "已加载 " + blocks.length + " 个双语内容块。";
+    loading.hidden = true;
+  })
+  .catch(err => {
+    loading.textContent = "加载失败：" + err.message + "。请确认当前页面与 blocks/ 目录一同部署。";
+  });
+})();
+</script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+<script defer src="../../../_shared/js/citation-links.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{
+  "paper_id": "jitmem-2609.27334",
+  "short_title": "JitMem",
+  "title": "Just-in-Time Memory: Learning to Curate Task-Adaptive Memory for LLM Agents",
+  "title_zh": "即时记忆：为 LLM 智能体学习整理任务自适应记忆",
+  "authors": [
+    {
+      "name": "Yefan Zhou",
+      "affiliation": "Salesforce AI Research",
+      "markers": [
+        "equal_contribution"
+      ]
+    },
+    {
+      "name": "Yang Li",
+      "affiliation": "Salesforce AI Research",
+      "markers": [
+        "equal_contribution"
+      ]
+    },
+    {
+      "name": "Zeyu Leo Liu",
+      "affiliation": "Salesforce AI Research"
+    },
+    {
+      "name": "Semih Yavuz",
+      "affiliation": "Salesforce AI Research"
+    },
+    {
+      "name": "Shafiq Joty",
+      "affiliation": "Salesforce AI Research"
+    }
+  ],
+  "equal_contribution_note": "The PDF marks an asterisk on Yefan Zhou and Yang Li as equal contribution.",
+  "source": {
+    "type": "arXiv",
+    "id": "2609.27334",
+    "version": "v1",
+    "date": "2026-09-23",
+    "url": "https://arxiv.org/abs/2609.27334",
+    "html": "https://arxiv.org/html/2609.27334v1",
+    "pdf": "https://arxiv.org/pdf/2609.27334v1",
+    "venue_note": "Preprint, Salesforce AI Research; the PDF does not state a peer-reviewed venue."
+  },
+  "source_pdf": {
+    "path": "source/original.pdf",
+    "original_filename": "Just-in-Time Memory-2609.27334v1.pdf",
+    "original_path": "papers_pdf_original/Just-in-Time Memory-2609.27334v1.pdf",
+    "pages": 25,
+    "size_bytes": 3592716,
+    "sha256": "bc8e15cff34f3188b9cc0a27b3233883a0d5aabf921d26db7ec29052c062d32f",
+    "preservation": "Copied byte-for-byte from papers_pdf_original. The user original was not modified."
+  },
+  "status": {
+    "metadata": "verified",
+    "translation": "cross_checked",
+    "analysis": "cross_checked",
+    "publication": "pending_independent_human_review"
+  },
+  "deliverables": {
+    "translation": "translation/index.html",
+    "translation_blocks": "translation/blocks/",
+    "translation_qa": "translation/QA_REPORT.md",
+    "analysis": "analysis/index.html",
+    "figures": "assets/figures/"
+  },
+  "workflow_status": {
+    "schema_version": 2,
+    "source_identity": {
+      "state": "verified"
+    },
+    "analysis": {
+      "completion": "complete",
+      "evidence_review": "cross_checked"
+    },
+    "translation": {
+      "completion": "complete",
+      "total_blocks": 114,
+      "reviewed_blocks": 114,
+      "review_level": "cross_checked"
+    },
+    "human_academic_review": {
+      "state": "pending_independent_signoff",
+      "scope": "No independent human academic sign-off recorded."
+    },
+    "browser_acceptance": {
+      "state": "passed",
+      "workflow": "paper-library-acceptance"
+    },
+    "benchmark_reproduction": "not_run",
+    "display": {
+      "source": "已核验",
+      "analysis": "全文报告完成（cross_checked）",
+      "translation": "114/114 内容块原文核验完成（cross_checked）",
+      "human_review": "待独立学术签字",
+      "browser": "已通过（2026-11-27）"
+    }
+  }
+}

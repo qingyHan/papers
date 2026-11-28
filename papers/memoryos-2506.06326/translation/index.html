@@ -29,13 +29,13 @@ window.__memoryosMathJaxReady = new Promise(function(resolve, reject) {
 <!-- 公共统一阅读器与翻译规范样式 -->
 <link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
 <script src="../../../_shared/js/toc-tree.js"></script>
-<link rel="stylesheet" href="../../../_shared/css/translation-page.css?v=20261119-5">
+<link rel="stylesheet" href="../../../_shared/css/translation-page.css?v=20261119-6">
 <style>
 /* 页面专属响应式断言兜底 */
 @media (max-width: 1050px) { main { min-width: 0; } }
 </style>
 <link rel="stylesheet" href="../../../_shared/css/formula-copy.css">
-<script src="../../../_shared/js/inline-notation.js"></script>
+<script src="../../../_shared/js/inline-notation.js?v=20261119-4"></script>
 </head>
 <body>
 
@@ -258,7 +258,6 @@ window.__memoryosMathJaxReady = new Promise(function(resolve, reject) {
 
     var container = el("div", "table-single-display");
     container.appendChild(makeTable(b.headers_en, b.rows_en, false));
-    container.appendChild(makeTable(b.headers_zh, b.rows_zh, true));
     d.appendChild(container);
 
     return d;

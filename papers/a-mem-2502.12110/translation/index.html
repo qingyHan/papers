@@ -26,7 +26,7 @@ window.MathJax = {
 <!-- 公共统一阅读器与翻译规范样式 -->
 <link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
 <script src="../../../_shared/js/toc-tree.js"></script>
-<link rel="stylesheet" href="../../../_shared/css/translation-page.css?v=20261119-5">
+<link rel="stylesheet" href="../../../_shared/css/translation-page.css?v=20261119-6">
 <style>
 @media (max-width: 1050px) { main { min-width: 0; } }
 /* A-Mem 复杂学术表格多级表头定制样式 */
@@ -127,8 +127,7 @@ window.MathJax = {
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   function groupLabel(g) {
-    const zh = g.title_zh ? ' <small>(' + esc(g.title_zh) + ')</small>' : '';
-    return esc(g.title_en || g.name || "") + zh;
+    return esc(g.title_en || g.group || g.name || "");
   }
 
   function tableCells(row, t) {
@@ -199,7 +198,7 @@ window.MathJax = {
     if (groups.some(g => Array.isArray(g.subgroups))) {
       const leafCount = groups.reduce((n, g) => n + (g.subgroups || []).reduce((m, s) => m + Math.max(1, (s.subcols || []).length), 0), 0);
       const fixed = Math.max(0, cols.length - leafCount);
-      const top = '<tr class="group-head">' + cols.slice(0, fixed).map((c, i) => '<th rowspan="3">' + esc(c) + (t.columns?.[i] && t.columns[i] !== c ? '<br><small>' + esc(t.columns[i]) + '</small>' : '') + '</th>').join("") +
+      const top = '<tr class="group-head">' + cols.slice(0, fixed).map((c, i) => '<th rowspan="3">' + esc(c) + '</th>').join("") +
         groups.map(g => '<th colspan="' + (g.subgroups || []).reduce((n, s) => n + Math.max(1, (s.subcols || []).length), 0) + '">' + groupLabel(g) + '</th>').join("") + '</tr>';
       const middle = '<tr class="group-subhead">' + groups.flatMap(g => g.subgroups || []).map(s => {
         const n = (s.subcols || []).length, label = groupLabel(s);
@@ -210,15 +209,15 @@ window.MathJax = {
     }
     if (groups.length) {
       const grouped = groups.reduce((n, g) => n + (g.subcols || []).length, 0), fixed = Math.max(0, cols.length - grouped);
-      return '<tr class="group-head">' + cols.slice(0, fixed).map((c, i) => '<th rowspan="2">' + esc(c) + (t.columns?.[i] && t.columns[i] !== c ? '<br><small>' + esc(t.columns[i]) + '</small>' : '') + '</th>').join("") +
+      return '<tr class="group-head">' + cols.slice(0, fixed).map((c, i) => '<th rowspan="2">' + esc(c) + '</th>').join("") +
         groups.map(g => '<th colspan="' + g.subcols.length + '">' + groupLabel(g) + '</th>').join("") + '</tr><tr class="metric-head">' + groups.flatMap(g => g.subcols || []).map(v => '<th>' + esc(v) + '</th>').join("") + '</tr>';
     }
-    return '<tr>' + cols.map((c, i) => '<th>' + esc(c) + (t.columns?.[i] && t.columns[i] !== c ? '<br><small>' + esc(t.columns[i]) + '</small>' : '') + '</th>').join("") + '</tr>';
+    return '<tr>' + cols.map((c, i) => '<th>' + esc(c) + '</th>').join("") + '</tr>';
   }
 
   function renderTable(b) {
     const t = b.table;
-    const cols = t.columns_zh || t.columns || [];
+    const cols = t.columns || t.columns_zh || [];
     const headHtml = renderTableHead(t, cols);
     const rows = t.rows || [];
     const bodyParts = [];

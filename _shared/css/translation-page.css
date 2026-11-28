@@ -788,16 +788,25 @@ td {
 .pair.reference { background: #f8fafc; padding: 12px; border-left: 3px solid #c8d9e7; }
 .pair.reference:target { background: #edf5fc; border-left-color: #356d94; }
 
-/* An unusually long inline formula may scroll inside its own column. */
+/* 行内公式默认不滚动：仅当公式真的宽于所在列时才加 .math-overflow。
+   浏览器会把亚像素宽度向上取整（如 28.4px 报成 29px），全量 overflow:auto
+   会让单个符号也出现滚动条，因此由脚本按 2px 容差决定是否启用。 */
 .pair .cell p mjx-container:not([display="true"]) {
   display: inline-block;
   max-width: 100%;
+  overflow: visible;
+  vertical-align: middle;
+}
+.pair .cell p mjx-container:not([display="true"]).math-overflow {
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
-  vertical-align: middle;
 }
-.pair .cell p mjx-container:not([display="true"])::-webkit-scrollbar {
+.pair .cell p mjx-container:not([display="true"]).math-overflow::-webkit-scrollbar {
   display: block;
   height: 4px;
+}
+.pair .cell p mjx-container:not([display="true"]).math-overflow::-webkit-scrollbar-thumb {
+  background: #c3d2de;
+  border-radius: 3px;
 }

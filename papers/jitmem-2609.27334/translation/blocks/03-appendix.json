@@ -1,0 +1,1219 @@
+[
+ {
+  "id": "appA-h",
+  "kind": "heading",
+  "section_id": "appendix-a",
+  "pdf_page": 14,
+  "source": {
+   "language": "en",
+   "text": "Appendix A Experimental Details and Hyperparameters"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "附录 A 实验细节与超参数"
+  }
+ },
+ {
+  "id": "prompt-jitmem-alfworld",
+  "kind": "prompt",
+  "section_id": "appendix-a",
+  "pdf_page": 14,
+  "source": {
+   "language": "en",
+   "text": "<System Prompt> You are a Memory Curator. You will be given a task that an AI agent needs to solve in a household (ALFWorld) environment, along with retrieved past experiences from similar successful tasks.\n\nYour job: synthesize these raw memories into a concise, actionable briefing that will help the agent solve the current task.\n\nEach memory contains:\n- A past task and the trajectory that solved it\n\nYour output should: 1. Identify which past experiences are most relevant 2. Extract strategies that worked on similar tasks (e.g., where to find objects, useful action orders) 3. Give specific guidance for THIS task\n\nBe concise - the agent has limited context.\n\n<User Prompt> Question: {query}\n\nRetrieved Memories: Memory 1: Question: {memory1_query} Trajectory: {memory1_trajectory}\n\n..."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "<系统提示> 你是一名记忆整理器。你将得到一个 AI 智能体需要在家庭（ALFWorld）环境中解决的任务，以及从相似成功任务中检索到的过往经验。\n\n你的工作：把这些原始记忆综合成一份简洁、可执行的简报，帮助智能体解决当前任务。\n\n每条记忆包含：\n- 一个过往任务及解决它的轨迹\n\n你的输出应：1. 指出哪些过往经验最相关；2. 抽取在相似任务上奏效的策略（例如去哪里找物体、有用的动作顺序）；3. 针对本任务给出具体指导。\n\n保持简洁——智能体的上下文有限。\n\n<用户提示> 问题：{query}\n\n检索到的记忆：记忆 1：问题：{memory1_query} 轨迹：{memory1_trajectory}\n\n..."
+  },
+  "label": "JITMEM Prompt (ALFWorld)"
+ },
+ {
+  "id": "prompt-jitmem-webshop",
+  "kind": "prompt",
+  "section_id": "appendix-a",
+  "pdf_page": 14,
+  "source": {
+   "language": "en",
+   "text": "<System Prompt> You are a Memory Curator. You will be given a shopping task that an AI agent needs to solve in the WebShop e-commerce environment, along with retrieved past experiences from similar shopping tasks the agent completed with partial or full success.\n\nYour job: synthesize these raw memories into a concise, actionable briefing that will help the agent buy the correct item for the current task.\n\nEach memory contains:\n- A past shopping instruction and the trajectory (search queries, product clicks, option selections, and the final purchase) that addressed it\n\nYour output should: 1. Identify which past experiences target similar products and attributes 2. Extract strategies that worked - how the search was phrased, how the right product was chosen, how the requested options (e.g. color, size) were set, and how the price constraint was met before purchasing. A past trajectory may have only partially satisfied its instruction, so keep what generalizes. 3. Give specific, actionable guidance for THIS task\n\nDo not assume a past trajectory's exact product is still available, and do not rely on specific product IDs. Be concise - the agent has limited context.\n\n<User Prompt> Question: {query}\n\nRetrieved Memories: Memory 1: Question: {memory1_query} Trajectory: {memory1_trajectory}\n\n..."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "<系统提示> 你是一名记忆整理器。你将得到一个 AI 智能体需要在 WebShop 电商环境中解决的购物任务，以及从相似购物任务中检索到的过往经验（这些任务可能部分或全部成功）。\n\n你的工作：把这些原始记忆综合成一份简洁、可执行的简报，帮助智能体为当前任务买到正确商品。\n\n每条记忆包含：\n- 一个过往购物指令，以及应对它的轨迹（搜索查询、商品点击、选项选择与最终购买）\n\n你的输出应：1. 指出哪些过往经验针对相似商品与属性；2. 抽取奏效策略——搜索如何措辞、如何选中正确商品、如何设置要求的选项（如颜色、尺寸）、购买前如何满足价格约束。过往轨迹可能只部分满足其指令，因此保留可泛化的部分；3. 针对本任务给出具体、可执行的指导。\n\n不要假设过往轨迹中的具体商品仍在售，也不要依赖具体商品 ID。保持简洁——智能体的上下文有限。\n\n<用户提示> 问题：{query}\n\n检索到的记忆：记忆 1：问题：{memory1_query} 轨迹：{memory1_trajectory}\n\n..."
+  },
+  "label": "JITMEM Prompt (WebShop)"
+ },
+ {
+  "id": "prompt-jitmem-tau2",
+  "kind": "prompt",
+  "section_id": "appendix-a",
+  "pdf_page": 15,
+  "source": {
+   "language": "en",
+   "text": "<System Prompt> You are a Memory Curator. You will be given a customer-service request that an AI agent must handle by talking to the user and calling tools, along with retrieved past experiences from similar requests the agent resolved successfully.\n\nYour job: synthesize these raw memories into a concise, actionable briefing that helps the agent resolve the current request while following the domain policy.\n\nEach memory contains:\n- A past customer request and the transcript that resolved it. In the transcript, [USER] lines are the customer, [AGENT] lines are the agent's messages or its tool calls written as fn(arg=value), and [TOOL] lines are the tool results.\n\nYour output should: 1. Identify which past experiences target the most similar request type 2. Extract the resolution strategy that worked, described as a short ordered plan: the read/lookup tools used to gather state, the confirmation the agent obtained from the user, the policy conditions verified, and the write/mutating tool call(s) that completed the task 3. Give specific, actionable guidance for THIS request\n\nDo not copy concrete identifiers or values from past memories (reservation IDs, confirmation numbers, user IDs, flight numbers, prices, dates) - always look up the current case with the tools. Never suggest an action that conflicts with the domain policy. Be concise - the agent has limited context.\n\n<User Prompt> Question: {query}\n\nRetrieved Memories: Memory 1: Question: {memory1_query} Trajectory: {memory1_trajectory}\n\n..."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "<系统提示> 你是一名记忆整理器。你将得到一个 AI 智能体必须通过与用户对话并调用工具来处理的客服请求，以及从相似且已成功解决的请求中检索到的过往经验。\n\n你的工作：把这些原始记忆综合成一份简洁、可执行的简报，帮助智能体在遵守领域策略的前提下解决当前请求。\n\n每条记忆包含：\n- 一个过往客户请求及解决它的对话记录。记录中 [USER] 行是客户，[AGENT] 行是智能体消息或其工具调用（写作 fn(arg=value)），[TOOL] 行是工具结果。\n\n你的输出应：1. 指出哪些过往经验针对最相似的请求类型；2. 抽取奏效的解决策略，写成简短有序计划：用于获取状态的读取/查询工具、智能体从用户获得的确认、核验过的策略条件，以及完成任务所需的写入/变更工具调用；3. 针对本请求给出具体、可执行的指导。\n\n不要复制过往记忆中的具体标识或数值（预订 ID、确认号、用户 ID、航班号、价格、日期）——始终用工具查询当前案例。绝不建议与领域策略冲突的动作。保持简洁——智能体的上下文有限。\n\n<用户提示> 问题：{query}\n\n检索到的记忆：记忆 1：问题：{memory1_query} 轨迹：{memory1_trajectory}\n\n..."
+  },
+  "label": "JITMEM Prompt (τ²-bench)"
+ },
+ {
+  "id": "prompt-exec-alfworld",
+  "kind": "prompt",
+  "section_id": "appendix-a",
+  "pdf_page": 15,
+  "source": {
+   "language": "en",
+   "text": "You are an expert agent operating in the ALFRED Embodied Environment. Your task is to: {task_description}\n\nHere are past experiences and trajectories that might be helpful for your decision:\n\n{retrieved_context}\n\nCurrent Progress\nPrior to this step, you have already taken {step_count} step(s). Below are the most recent {history_length} observations and the corresponding actions you took: {action_history} You are now at step {current_step} and your current observation is: {current_observation} Your admissible actions of the current situation are: [{admissible_actions}].\n\nNow it's your turn to take an action. You should first reason step-by-step about the current situation with the help of past relevant experiences. Once you've finished your reasoning, you should choose an admissible action for current step and MUST present it within <action> </action> tags."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "你是一名在 ALFRED 具身环境中操作的专家智能体。你的任务是：{task_description}\n\n以下过往经验与轨迹可能有助于你的决策：\n\n{retrieved_context}\n\n当前进展\n在此步骤之前，你已执行 {step_count} 步。以下是最近的 {history_length} 条观察及对应动作：{action_history} 你现在处于第 {current_step} 步，当前观察为：{current_observation} 当前情况下允许的动作有：[{admissible_actions}]。\n\n现在轮到你行动。你应先借助相关过往经验逐步推理当前情况。推理完成后，为当前步骤选择一个允许动作，并且必须放在 <action> </action> 标签中。"
+  },
+  "label": "Executor Prompt (ALFWorld)"
+ },
+ {
+  "id": "prompt-exec-webshop",
+  "kind": "prompt",
+  "section_id": "appendix-a",
+  "pdf_page": 15,
+  "source": {
+   "language": "en",
+   "text": "You are an expert agent operating in the WebShop e-commerce environment. Your task is to: {task_description}.\n\nHere are past experiences and trajectories that might be helpful for your decision:\n\n{retrieved_context}\n\nCurrent Progress\nPrior to this step, you have already taken {step_count} step(s). Below are the most recent {history_length} observations and the corresponding actions you took: {action_history} You are now at step {current_step} and your current observation is: {current_observation}. Your admissible actions of the current situation are: [ {available_actions} ].\n\nNow it's your turn to take one action for the current step. You should first reason step-by-step about the current situation with the help of past relevant experiences, then think carefully which admissible action best advances the shopping goal. Once you've finished your reasoning, you should choose an admissible action for current step and present it within <action> </action> tags.\n\nWebShop search guidance:\n- Use search[<your query>] with a short core product query, such as the product type or category.\n- Do not put color, size, price, or every requested attribute into search[<your query>]. Handle those by opening a product page and selecting/clicking options when available.\n- If a search returns zero results, retry with a shorter broader product query, not a longer query.\n- The goal is to inspect/select a matching product and eventually click[buy now]."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "你是一名在 WebShop 电商环境中操作的专家智能体。你的任务是：{task_description}。\n\n以下过往经验与轨迹可能有助于你的决策：\n\n{retrieved_context}\n\n当前进展\n在此步骤之前，你已执行 {step_count} 步。以下是最近的 {history_length} 条观察及对应动作：{action_history} 你现在处于第 {current_step} 步，当前观察为：{current_observation}。当前情况下允许的动作有：[ {available_actions} ]。\n\n现在轮到你为当前步骤执行一个动作。你应先借助相关过往经验逐步推理当前情况，再仔细思考哪个允许动作最能推进购物目标。推理完成后，为当前步骤选择一个允许动作，并放在 <action> </action> 标签中。\n\nWebShop 搜索指导：\n- 使用 search[<你的查询>]，查询应是简短的核心商品词，如商品类型或类别。\n- 不要把颜色、尺寸、价格或所有要求属性都放进 search[<你的查询>]；应打开商品页，在可用时选择/点击选项。\n- 若搜索返回零结果，改用更短、更宽泛的商品查询重试，而不是更长查询。\n- 目标是查看/选择匹配商品，最终点击 click[buy now]。"
+  },
+  "label": "Executor Prompt (WebShop)"
+ },
+ {
+  "id": "prompt-exec-tau2",
+  "kind": "prompt",
+  "section_id": "appendix-a",
+  "pdf_page": 16,
+  "source": {
+   "language": "en",
+   "text": "<instructions> You are a customer service agent that helps the user according to the <policy> provided below. In each turn you can either:\n- Send a message to the user.\n- Make a tool call.\nYou cannot do both at the same time. Try to be helpful and always follow the policy. Always make sure you generate valid JSON only. </instructions>\n\n<policy> [Content Omitted] </policy>\n\nHere are past experiences and trajectories that might be helpful for your decision. You can use it when you feel it's relevant. At each step, first reason about the current situation with the help of past relevant experiences, including explicitly discuss if you want to use past experiences or not, and then take action.\n\n{retrieved_context}"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "<instructions> 你是一名客服智能体，依据下方 <policy> 帮助用户。每一轮你只能做一件事：\n- 向用户发送消息。\n- 发起工具调用。\n不能同时做两件事。尽量有帮助，并始终遵守策略。始终确保只生成合法 JSON。</instructions>\n\n<policy> [内容省略] </policy>\n\n以下过往经验与轨迹可能有助于你的决策。你觉得相关时可以使用。每一步，先借助相关过往经验推理当前情况，并明确讨论是否要使用过往经验，然后采取行动。\n\n{retrieved_context}"
+  },
+  "label": "Executor Prompt (τ²-bench)"
+ },
+ {
+  "id": "prompt-judge-tau2",
+  "kind": "prompt",
+  "section_id": "appendix-a",
+  "pdf_page": 16,
+  "source": {
+   "language": "en",
+   "text": "You are an expert judge evaluating whether a customer-service agent successfully satisfied a customer's request. Output a single JSON object and nothing else.\n\n# Task\nYou will be given (1) the customer's request and (2) the full conversation between the agent and the customer. The conversation contains [USER] lines (the customer), [AGENT] lines (the agent's messages, or its tool calls written as fn(arg=value)), and [TOOL] lines (the tool results). Determine whether the agent fully satisfied the customer's request.\n\n## What \"success\" means\n- The agent must have actually carried out what the customer asked - the correct action (e.g. booking, cancellation, update, refund, troubleshooting fix) must be completed via the appropriate tool call, and the tool result must confirm it succeeded.\n- Credit only outcomes that the [TOOL] results confirm. Do not credit effects the agent merely stated, promised, or planned. Ignore the agent's own claims of completion; rely on the tool results.\n- If the request required following a process (verifying identity/eligibility, confirming before an irreversible action), that process must be evidenced in the transcript.\n\n## Strictness\n- If the transcript is ambiguous about whether the request was fully satisfied, output success=false.\n- Partial completion is failure: either the customer's request is fully satisfied or the conversation is a failure.\n- A conversation that ends by giving up, escalating to a human, or hitting the step limit without completing the request is a failure.\n\n# Output\nOutput exactly one JSON object with these fields and nothing else: { \"success\": <true|false>, \"reasoning\": \"<one or two sentences citing the specific tool results that prove success or failure>\" }"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "你是一名专家评审，评估客服智能体是否成功满足了客户请求。只输出一个 JSON 对象，不要输出其他内容。\n\n# 任务\n你将得到（1）客户请求，以及（2）智能体与客户之间的完整对话。对话包含 [USER] 行（客户）、[AGENT] 行（智能体消息，或写作 fn(arg=value) 的工具调用）、[TOOL] 行（工具结果）。判断智能体是否完全满足客户请求。\n\n## “成功”的含义\n- 智能体必须真正执行了客户要求的事——正确动作（如预订、取消、更新、退款、故障修复）必须通过适当的工具调用完成，且工具结果必须确认成功。\n- 只承认 [TOOL] 结果确认的成效。不要承认智能体仅声称、承诺或计划的效果。忽略智能体自称完成；以工具结果为准。\n- 若请求要求遵循流程（核验身份/资格、在不可逆动作前确认），该流程必须在对话记录中有证据。\n\n## 严格性\n- 若对话记录对请求是否完全满足存在歧义，输出 success=false。\n- 部分完成即失败：客户请求要么完全满足，要么该对话失败。\n- 以放弃、转人工或在未完成请求时达到步数上限结束的对话，均判失败。\n\n# 输出\n只输出一个 JSON 对象，字段如下，不要其他内容：{ \"success\": <true|false>, \"reasoning\": \"<用一两句话引用证明成功或失败的具体工具结果>\" }"
+  },
+  "label": "LLM-as-Judge Prompt (τ²-bench)"
+ },
+ {
+  "id": "prompt-distill-alfworld",
+  "kind": "prompt",
+  "section_id": "appendix-a",
+  "pdf_page": 17,
+  "source": {
+   "language": "en",
+   "text": "You are an expert in household task planning. You will be given a task and a trajectory representing how an agent successfully completed the task in a household environment.\n\n## Guidelines\nExtract and summarize useful insights as memory items that would help an agent solve similar household tasks in the future.\n\n## Important notes\n- Think about why the trajectory succeeded, then summarize the insights.\n- Extract *at most 3* memory items.\n- Do not repeat similar or overlapping items.\n- Focus on generalizable strategies (e.g., where to find objects, what order to do actions), not specific object names or locations.\n\n## Output Format\nYour output must strictly follow this Markdown format:\n```\n# Memory Item i\n## Title\n<short title>\n## Description\n<one sentence summary>\n## Content\n<1-3 sentences of actionable insight>\n```"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "你是家庭任务规划专家。你将得到一个任务，以及在家庭环境中成功完成该任务的轨迹。\n\n## 指导\n抽取并总结有用的洞见，作为记忆条目，帮助智能体在未来解决相似家庭任务。\n\n## 重要说明\n- 思考轨迹为何成功，再总结洞见。\n- 最多抽取 3 条记忆。\n- 不要重复相似或重叠的条目。\n- 关注可泛化策略（如去哪里找物体、动作顺序），而非具体物体名或位置。\n\n## 输出格式\n输出必须严格遵循以下 Markdown 格式：\n```\n# Memory Item i\n## Title\n<简短标题>\n## Description\n<一句话摘要>\n## Content\n<1-3 句可执行洞见>\n```"
+  },
+  "label": "ReasoningBank-style Distillation Prompt (ALFWorld)"
+ },
+ {
+  "id": "prompt-distill-webshop",
+  "kind": "prompt",
+  "section_id": "appendix-a",
+  "pdf_page": 17,
+  "source": {
+   "language": "en",
+   "text": "You are an expert in online-shopping task planning. You will be given a task and a trajectory representing how an agent successfully completed a shopping task on a web store.\n\n## Guidelines\nExtract and summarize useful insights as memory items that would help an agent solve similar shopping tasks in the future.\n\n## Important notes\n- Think about why the trajectory succeeded, then summarize the insights.\n- Extract *at most 3* memory items.\n- Do not repeat similar or overlapping items.\n- Focus on generalizable strategies, not specific product IDs, prices, or properties.\n\n## Output Format\nYour output must strictly follow this Markdown format:\n```\n# Memory Item i\n## Title\n<short title>\n## Description\n<one sentence summary>\n## Content\n<1-3 sentences of actionable insight>\n```"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "你是网购任务规划专家。你将得到一个任务，以及在网店成功完成购物任务的轨迹。\n\n## 指导\n抽取并总结有用的洞见，作为记忆条目，帮助智能体在未来解决相似购物任务。\n\n## 重要说明\n- 思考轨迹为何成功，再总结洞见。\n- 最多抽取 3 条记忆。\n- 不要重复相似或重叠的条目。\n- 关注可泛化策略，而非具体商品 ID、价格或属性。\n\n## 输出格式\n输出必须严格遵循以下 Markdown 格式：\n```\n# Memory Item i\n## Title\n<简短标题>\n## Description\n<一句话摘要>\n## Content\n<1-3 句可执行洞见>\n```"
+  },
+  "label": "ReasoningBank-style Distillation Prompt (WebShop)"
+ },
+ {
+  "id": "appA-p1",
+  "kind": "paragraph",
+  "section_id": "appendix-a",
+  "pdf_page": 17,
+  "source": {
+   "language": "en",
+   "text": "Prompts. All curator, executor, LLM-as-judge, and distillation prompts are provided in Appendix A. Our executor and judge prompts for ALFWorld and WebShop follow SkillOS (Ouyang et al., 2026a). For \\(\\tau^{2}\\)-bench (Barres et al., 2025), we use the executor prompt from the official benchmark and design a separate judge prompt. The ReasoningBank-style distillation prompt used in the ablation study (Section 4.2) is also included."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "提示。所有整理器、执行器、LLM-as-judge 与蒸馏提示均见附录 A。ALFWorld 与 WebShop 的执行器与 judge 提示沿用 SkillOS（Ouyang et al., 2026a）。τ²-bench（Barres et al., 2025）使用官方基准的执行器提示，并另行设计 judge 提示。消融中使用的 ReasoningBank 式蒸馏提示也一并给出。"
+  }
+ },
+ {
+  "id": "appA-p2",
+  "kind": "paragraph",
+  "section_id": "appendix-a",
+  "pdf_page": 18,
+  "source": {
+   "language": "en",
+   "text": "Reproducing baselines. Since SkillOS (Ouyang et al., 2026a) does not fully specify its inference settings (e.g., thinking vs. non-thinking mode for Qwen3-8B), we ran preliminary experiments to identify configurations that reproduce their reported no-memory baselines (Table 6). The closest match is thinking mode on ALFWorld and non-thinking mode on WebShop. We remove the default thinking-format instruction from Qwen3-8B executor prompts, as it causes degenerate outputs in non-thinking mode (see the executor prompt in Appendix A). On WebShop, we could not fully reproduce the reported no-memory result with this change alone, so we add a short search-guidance paragraph to the Qwen3-8B executor prompt, inspired by the WebShop evaluation script.11 1 https://huggingface.co/datasets/zhangdw/webshop/blob/main/evaluate.py As Table 6 shows, we calibrated this guidance so that our no-memory baseline remains at or below the reported result (8.6 vs. 9.8 SR), ensuring our gains are measured conservatively. For Gemini-2.5-Pro and GPT-5.4, we reproduce the reported baselines without modification."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "复现基线。由于 SkillOS（Ouyang et al., 2026a）未完整说明推理设置（例如 Qwen3-8B 使用 thinking 还是 non-thinking 模式），我们做了预备实验来寻找能复现其报告的无记忆基线配置（表 6）。最接近的匹配是 ALFWorld 用 thinking 模式、WebShop 用 non-thinking 模式。我们移除了 Qwen3-8B 执行器提示中默认的 thinking 格式指令，因为它在 non-thinking 模式下会导致退化输出（见附录 A 执行器提示）。在 WebShop 上，仅靠这一改动仍无法完全复现报告的无记忆结果，因此我们参考 WebShop 评估脚本，在 Qwen3-8B 执行器提示中加入一段简短搜索指导。如表 6 所示，我们校准该指导，使无记忆基线保持等于或低于报告值（8.6 对 9.8 SR），确保增益按保守口径衡量。对 Gemini-2.5-Pro 与 GPT-5.4，我们未作修改即复现了报告基线。"
+  }
+ },
+ {
+  "id": "appA-p3",
+  "kind": "paragraph",
+  "section_id": "appendix-a",
+  "pdf_page": 18,
+  "source": {
+   "language": "en",
+   "text": "Hyperparameters. Based on the reproduction study above, we adopt the following settings."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "超参数。基于上述复现研究，我们采用以下设置。"
+  }
+ },
+ {
+  "id": "appA-p4",
+  "kind": "paragraph",
+  "section_id": "appendix-a",
+  "pdf_page": 18,
+  "source": {
+   "language": "en",
+   "text": "Executor. All three executors (Qwen3-8B, Gemini-2.5-Pro, GPT-5.4) use temperature 1.0 and maximum output length 4096. For Qwen3-8B, we use thinking mode on ALFWorld and non-thinking mode on WebShop. Search guidance is added to the Qwen3-8B WebShop executor prompt only. We set a history window of 3 and a maximum of 30 interaction turns for ALFWorld and WebShop, and 200 turns for \\(\\tau^{2}\\)-bench."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "执行器。三个执行器（Qwen3-8B、Gemini-2.5-Pro、GPT-5.4）均使用 temperature 1.0、最大输出长度 4096。Qwen3-8B 在 ALFWorld 使用 thinking 模式，在 WebShop 使用 non-thinking 模式。搜索指导只加入 Qwen3-8B 的 WebShop 执行器提示。ALFWorld 与 WebShop 的历史窗口为 3、最大交互轮数为 30；τ²-bench 为 200 轮。"
+  }
+ },
+ {
+  "id": "appA-p5",
+  "kind": "paragraph",
+  "section_id": "appendix-a",
+  "pdf_page": 18,
+  "source": {
+   "language": "en",
+   "text": "Curator. For GPT-5.4 and Gemini-2.5-Pro curators, we use temperature 1.0. For both untrained and trained Qwen3-8B curators (non-thinking), we use temperature 0.6 with top-\\(p\\) 0.95 and top-\\(k\\) 20."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "整理器。GPT-5.4 与 Gemini-2.5-Pro 整理器使用 temperature 1.0。未训练与训练后的 Qwen3-8B 整理器（non-thinking）均使用 temperature 0.6、top-p 0.95、top-k 20。"
+  }
+ },
+ {
+  "id": "appA-p6",
+  "kind": "paragraph",
+  "section_id": "appendix-a",
+  "pdf_page": 18,
+  "source": {
+   "language": "en",
+   "text": "Retrieval and batching. We use \\(k{=}3\\) retrieved trajectories for all main results; an ablation over \\(k\\in\\{3,5\\}\\) is provided in Appendix B. The evaluation batch size is 10 for ALFWorld and WebShop and 5 for \\(\\tau^{2}\\)-bench."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "检索与批处理。所有主结果使用 k=3 条检索轨迹；k∈{3,5} 的消融见附录 B。评估批大小：ALFWorld 与 WebShop 为 10，τ²-bench 为 5。"
+  }
+ },
+ {
+  "id": "appA-p7",
+  "kind": "paragraph",
+  "section_id": "appendix-a",
+  "pdf_page": 18,
+  "source": {
+   "language": "en",
+   "text": "Training. Full GRPO training hyperparameters are reported in Table 7. During curator training, the Qwen3-8B executor runs in non-thinking mode for efficiency. A single training run takes approximately 21 hours on ALFWorld and 27 hours on WebShop."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "训练。完整 GRPO 训练超参数见表 7。整理器训练期间，Qwen3-8B 执行器使用 non-thinking 模式以提高效率。单次训练在 ALFWorld 约需 21 小时，WebShop 约需 27 小时。"
+  }
+ },
+ {
+  "id": "appA-p8",
+  "kind": "paragraph",
+  "section_id": "appendix-a",
+  "pdf_page": 18,
+  "source": {
+   "language": "en",
+   "text": "Infrastructure. All experiments run on a single server with 8\\(\\times\\)NVIDIA H200 GPUs, 2\\(\\times\\)Intel Xeon Platinum 8488C (96 logical cores), and 2 TB system RAM. We serve Qwen3-8B with vLLM (Kwon et al., 2023) using tensor parallelism \\(\\text{TP}{=}1\\), data parallelism \\(\\text{DP}{=}4\\), and a maximum model length of 40960."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "基础设施。所有实验在单台服务器上运行：8×NVIDIA H200 GPU、2×Intel Xeon Platinum 8488C（96 逻辑核）、2 TB 系统内存。Qwen3-8B 用 vLLM（Kwon et al., 2023）服务，张量并行 TP=1、数据并行 DP=4、最大模型长度 40960。"
+  }
+ },
+ {
+  "id": "tab-6",
+  "kind": "table",
+  "section_id": "appendix-a",
+  "pdf_page": 18,
+  "source": {
+   "language": "en",
+   "text": "Table 6: No-memory baseline reproduction. “Reported” from Ouyang et al. (2026a); “Reproduced” from our runs. In all cases, our reproduced performance is at or below the reported results, ensuring gains are measured conservatively."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "表 6：无记忆基线复现。“Reported”来自 Ouyang et al. (2026a)，“Reproduced”来自我们的运行。所有情况下复现值等于或低于报告值，确保增益按保守口径衡量。"
+  },
+  "table": {
+   "headers_source": [
+    "Executor",
+    "Source",
+    "ALFWorld SR",
+    "ALFWorld Score",
+    "WebShop SR"
+   ],
+   "rows": [
+    [
+     "Qwen3-8B",
+     "SkillOS Reported",
+     "47.9±1.2",
+     "33.3±0.7",
+     "9.8±0.5"
+    ],
+    [
+     "Qwen3-8B",
+     "Reproduced (non-thinking)",
+     "34.5±0.3",
+     "36.4±0.2",
+     "8.6±1.1"
+    ],
+    [
+     "Qwen3-8B",
+     "Reproduced (thinking)",
+     "42.1±1.0",
+     "29.0±0.3",
+     "4.4±0.7"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "SkillOS Reported",
+     "66.4±2.0",
+     "48.6±0.3",
+     "38.4±0.5"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "Reproduced",
+     "63.6±1.3",
+     "47.3±0.8",
+     "37.5±0.5"
+    ]
+   ],
+   "note": "数据按原文 Table 6 记录。"
+  }
+ },
+ {
+  "id": "tab-7",
+  "kind": "table",
+  "section_id": "appendix-a",
+  "pdf_page": 19,
+  "source": {
+   "language": "en",
+   "text": "Table 7: RL (GRPO) training hyperparameters."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "表 7：RL（GRPO）训练超参数。"
+  },
+  "table": {
+   "headers_source": [
+    "Hyperparameter",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Base policy (curator)",
+     "Qwen3-8B (non-thinking)"
+    ],
+    [
+     "Advantage estimator",
+     "GRPO (no std. normalization)"
+    ],
+    [
+     "Learning rate",
+     "1 × 10⁻⁶"
+    ],
+    [
+     "LR schedule",
+     "constant with warmup"
+    ],
+    [
+     "Warmup steps",
+     "5 (ratio 0.05 of 100 steps)"
+    ],
+    [
+     "Train batch size (prompts)",
+     "32"
+    ],
+    [
+     "Policy mini-batch size",
+     "32"
+    ],
+    [
+     "Max RL steps",
+     "100"
+    ],
+    [
+     "KL in reward",
+     "disabled"
+    ],
+    [
+     "KL loss",
+     "enabled, low-variance KL, coef. 1 × 10⁻³"
+    ],
+    [
+     "Clip range (low, high)",
+     "(0.2, 0.2)"
+    ],
+    [
+     "Loss aggregation",
+     "token-mean"
+    ],
+    [
+     "Samples per prompt (group size)",
+     "8"
+    ],
+    [
+     "Max prompt length",
+     "32768"
+    ],
+    [
+     "Max response length",
+     "8192 (ALFWorld) / 4096 (WebShop)"
+    ],
+    [
+     "Sampling temperature (train)",
+     "1.0"
+    ],
+    [
+     "Executor model",
+     "Qwen3-8B (non-thinking), served via vLLM"
+    ],
+    [
+     "Executor temperature / top-p / top-k",
+     "1.0 / 0.95 / 20"
+    ],
+    [
+     "Executor max new tokens",
+     "4096"
+    ],
+    [
+     "Max env. steps per game",
+     "30"
+    ],
+    [
+     "Retrieved memories per task",
+     "3"
+    ]
+   ],
+   "note": "数据按原文 Table 7 记录。"
+  }
+ },
+ {
+  "id": "appB-h",
+  "kind": "heading",
+  "section_id": "appendix-b",
+  "pdf_page": 19,
+  "source": {
+   "language": "en",
+   "text": "Appendix B Additional Results"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "附录 B 附加结果"
+  }
+ },
+ {
+  "id": "appB-p1",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 19,
+  "source": {
+   "language": "en",
+   "text": "Sensitivity to retrieval count \\(k\\). Table 8 compares \\(k{=}3\\) and \\(k{=}5\\) retrieved trajectories on WebShop across all three executors. Performance is stable across both settings: SR varies by less than 2 points in all cases, and the differences remain within standard deviation for Qwen3-8B and GPT-5.4. This indicates that JitMem is not sensitive to the retrieval count, and we use \\(k{=}3\\) for all main results for efficiency."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "检索数量 k 的敏感性。表 8 比较 WebShop 上 k=3 与 k=5 的检索轨迹，覆盖三个执行器。两种设置下性能稳定：SR 变化均小于 2 点，且 Qwen3-8B 与 GPT-5.4 的差异在标准差内。说明 JitMem 对检索数量不敏感，主结果统一使用 k=3 以提高效率。"
+  }
+ },
+ {
+  "id": "appB-p2",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 19,
+  "source": {
+   "language": "en",
+   "text": "Consolidated ablation results. Table 9 collects all ablation and baseline results from the main text into a single table for easy comparison. For each executor, the table first lists baselines, then JitMem-base ablations, and finally JitMem ablations."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "汇总消融结果。表 9 把正文中的全部消融与基线结果汇总到一张表，便于比较。每个执行器下，表先列基线，再列 JitMem-base 消融，最后列 JitMem 消融。JitMem-base 消融隔离各设计选择："
+  }
+ },
+ {
+  "id": "appB-p3",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 19,
+  "source": {
+   "language": "en",
+   "text": "The JitMem-base ablations isolate individual design choices:"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "JitMem-base 消融分别隔离各设计选择："
+  }
+ },
+ {
+  "id": "appB-p4",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 19,
+  "source": {
+   "language": "en",
+   "text": "w/o task adaptivity: removes current task description \\(x_{t}\\) from the curator’s input, reducing it to a query-independent summarizer."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "w/o task adaptivity：从整理器输入中移除当前任务描述 xt，使其退化为查询无关摘要器。"
+  }
+ },
+ {
+  "id": "appB-p5",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 19,
+  "source": {
+   "language": "en",
+   "text": "w/o successful traj. filtering: stores all trajectories with correctness labels instead of filtering to successful ones."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "w/o successful traj. filtering：存储所有轨迹并附带正确性标签，而不是只保留成功轨迹。"
+  }
+ },
+ {
+  "id": "appB-p6",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 19,
+  "source": {
+   "language": "en",
+   "text": "w/o raw traj.: applies ReasoningBank-style distillation at write time and stores only the distilled items."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "w/o raw traj.：写入时做 ReasoningBank 式蒸馏，只存储蒸馏条目。"
+  }
+ },
+ {
+  "id": "appB-p7",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 19,
+  "source": {
+   "language": "en",
+   "text": "The JitMem ablations probe what RL training learns:"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "JitMem 消融用于探测 RL 训练学到了什么："
+  }
+ },
+ {
+  "id": "appB-p8",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 20,
+  "source": {
+   "language": "en",
+   "text": "w/o retrieved traj.: forces the retriever to return an empty set, isolating parametric knowledge from episodic retrieval."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "w/o retrieved traj.：强制检索器返回空集，把参数知识与情景检索分开。"
+  }
+ },
+ {
+  "id": "appB-p9",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 20,
+  "source": {
+   "language": "en",
+   "text": "w/o task adaptivity: removes current task description \\(x_{t}\\) from the RL-trained curator."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "w/o task adaptivity：从 RL 训练整理器中移除当前任务描述 xt。"
+  }
+ },
+ {
+  "id": "appB-p10",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 20,
+  "source": {
+   "language": "en",
+   "text": "w/ staged bank refresh: rebuilds the training bank with curator-augmented trajectories after 100 GRPO steps and continues training for 50 more."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "w/ staged bank refresh：GRPO 100 步后用整理器增强轨迹重建训练库，再继续训练 50 步。"
+  }
+ },
+ {
+  "id": "appB-p11",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 20,
+  "source": {
+   "language": "en",
+   "text": "w/ test bank warm-starting: pre-populates the test bank with 100 training-set trajectories to mitigate the cold-start effect."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "w/ test bank warm-starting：用 100 条训练集轨迹预填充测试库，以缓解冷启动。"
+  }
+ },
+ {
+  "id": "appB-p12",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 20,
+  "source": {
+   "language": "en",
+   "text": "Key findings from Table 9:"
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "表 9 的关键发现："
+  }
+ },
+ {
+  "id": "appB-p13",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 20,
+  "source": {
+   "language": "en",
+   "text": "Every design choice contributes. Every JitMem-base ablation degrades performance, confirming that task-adaptive conditioning, quality-filtered storage, and raw trajectory retention each contribute independently. The largest drop comes from removing raw trajectories on WebShop (up to \\(-8.2\\) SR), underscoring that write-time distillation discards information the curator needs."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "每个设计选择都有贡献。JitMem-base 的每个消融都导致性能下降，确认任务自适应条件化、质量过滤存储与原始轨迹保留各自独立贡献。最大降幅来自 WebShop 上移除原始轨迹（最多 −8.2 SR），说明写入时蒸馏丢弃了整理器需要的信息。"
+  }
+ },
+ {
+  "id": "appB-p14",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 20,
+  "source": {
+   "language": "en",
+   "text": "RL learns to distill retrieved experience. Removing retrieved trajectories from the RL-trained JitMem causes the largest degradation (up to \\(-14.8\\) SR on ALFWorld and \\(-15.2\\) SR on WebShop). Removing task adaptivity also degrades substantially, with the gap widening compared to the untrained variant."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "RL 学会蒸馏检索经验。从 RL 训练 JitMem 中移除检索轨迹造成最大退化（ALFWorld 最多 −14.8 SR，WebShop −15.2 SR）。移除任务自适应同样显著退化，且差距比未训练变体更大。"
+  }
+ },
+ {
+  "id": "appB-p15",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 20,
+  "source": {
+   "language": "en",
+   "text": "Default training and evaluation settings are sufficient. Staged bank refresh provides modest gains (\\(+2.8\\) SR at best), and test bank warm-starting has negligible effect, suggesting the static training bank and empty-start evaluation already work well."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "默认训练与评估设置已足够。分阶段刷新记忆库最多带来 +2.8 SR，测试库预热影响可忽略，说明静态训练库与空库启动的评估已经有效。"
+  }
+ },
+ {
+  "id": "tab-8",
+  "kind": "table",
+  "section_id": "appendix-b",
+  "pdf_page": 20,
+  "source": {
+   "language": "en",
+   "text": "Table 8: Ablation of the number of retrieved trajectories k on WebShop."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "表 8：WebShop 上检索轨迹数量 k 的消融。"
+  },
+  "table": {
+   "headers_source": [
+    "Executor",
+    "Setting",
+    "Score",
+    "SR"
+   ],
+   "rows": [
+    [
+     "Qwen3-8B",
+     "k = 3",
+     "61.1±0.9",
+     "32.8±1.7"
+    ],
+    [
+     "Qwen3-8B",
+     "k = 5",
+     "60.5±0.4",
+     "32.8±0.3"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "k = 3",
+     "61.0±0.8",
+     "50.5±0.8"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "k = 5",
+     "59.2±0.4",
+     "48.6±0.7"
+    ],
+    [
+     "GPT-5.4",
+     "k = 3",
+     "53.8±0.3",
+     "45.4±0.0"
+    ],
+    [
+     "GPT-5.4",
+     "k = 5",
+     "53.4±0.7",
+     "45.3±0.8"
+    ]
+   ],
+   "note": "数据按原文 Table 8 记录。"
+  }
+ },
+ {
+  "id": "tab-9",
+  "kind": "table",
+  "section_id": "appendix-b",
+  "pdf_page": 21,
+  "source": {
+   "language": "en",
+   "text": "Table 9: Consolidated ablation and baseline results on ALFWorld and WebShop across three executors. Each block reports baselines, JitMem-base ablations (blue), and JitMem ablations (blue). ❄ denotes prompted curator; 🔥 denotes RL-trained. Mean ± std over 3 runs."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "表 9：三个执行器在 ALFWorld 与 WebShop 上的汇总消融与基线结果。每个块依次列基线、JitMem-base 消融与 JitMem 消融；❄ 表示提示式整理器，🔥 表示 RL 训练整理器。均值 ± 标准差基于 3 次运行。"
+  },
+  "table": {
+   "headers_source": [
+    "Executor",
+    "Methods",
+    "Curator",
+    "ALFWorld SR",
+    "ALFWorld Score",
+    "WebShop SR"
+   ],
+   "rows": [
+    [
+     "Qwen3-8B",
+     "No Memory",
+     "—",
+     "47.9±1.2",
+     "33.3±0.7",
+     "9.8±0.5"
+    ],
+    [
+     "Qwen3-8B",
+     "ReasoningBank",
+     "Qwen3-8B",
+     "55.7±3.1",
+     "35.4±1.1",
+     "11.4±0.9"
+    ],
+    [
+     "Qwen3-8B",
+     "MemP",
+     "Qwen3-8B",
+     "49.7±0.7",
+     "35.7±0.9",
+     "12.0±0.5"
+    ],
+    [
+     "Qwen3-8B",
+     "SkillOS-base",
+     "Qwen3-8B",
+     "53.1±2.5",
+     "38.6±0.9",
+     "13.6±0.8"
+    ],
+    [
+     "Qwen3-8B",
+     "SkillOS-gemini",
+     "Gemini-2.5-Pro",
+     "50.7±3.6",
+     "38.1±1.0",
+     "13.2±0.9"
+    ],
+    [
+     "Qwen3-8B",
+     "SkillOS",
+     "Qwen3-8B",
+     "61.2±4.6",
+     "40.6±0.7",
+     "16.5±0.7"
+    ],
+    [
+     "Qwen3-8B",
+     "JitMem-base",
+     "Qwen3-8B",
+     "60.5±2.6",
+     "32.5±3.2",
+     "11.7±0.5"
+    ],
+    [
+     "Qwen3-8B",
+     "w/o task adaptivity",
+     "Qwen3-8B",
+     "57.4±2.0",
+     "25.3±0.9",
+     "7.1±0.1"
+    ],
+    [
+     "Qwen3-8B",
+     "w/o successful traj. filtering",
+     "Qwen3-8B",
+     "59.0±2.2",
+     "23.5±2.9",
+     "8.9±1.7"
+    ],
+    [
+     "Qwen3-8B",
+     "w/o raw traj.",
+     "Qwen3-8B",
+     "58.8±1.5",
+     "17.8±1.7",
+     "4.9±0.7"
+    ],
+    [
+     "Qwen3-8B",
+     "JitMem",
+     "Qwen3-8B",
+     "77.4±2.9",
+     "61.1±0.9",
+     "32.8±1.7"
+    ],
+    [
+     "Qwen3-8B",
+     "w/o retrieved traj.",
+     "Qwen3-8B",
+     "62.6±1.2",
+     "47.9±1.6",
+     "17.6±1.1"
+    ],
+    [
+     "Qwen3-8B",
+     "w/o task adaptivity",
+     "Qwen3-8B",
+     "66.0±4.7",
+     "49.6±1.4",
+     "22.4±0.4"
+    ],
+    [
+     "Qwen3-8B",
+     "w/ staged bank refresh",
+     "Qwen3-8B + stage 2",
+     "–",
+     "61.7±0.9",
+     "35.6±0.3"
+    ],
+    [
+     "Qwen3-8B",
+     "w/ test bank warm-starting",
+     "Qwen3-8B",
+     "–",
+     "60.9±1.0",
+     "32.5±1.5"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "No Memory",
+     "—",
+     "66.4±2.0",
+     "48.6±0.3",
+     "38.4±0.5"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "ReasoningBank",
+     "Qwen3-8B",
+     "71.4±2.9",
+     "47.1±1.0",
+     "38.0±0.6"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "ReasoningBank",
+     "Gemini-2.5-Pro",
+     "78.6±2.9",
+     "50.8±1.5",
+     "40.2±1.3"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "MemP",
+     "Qwen3-8B",
+     "74.3±3.4",
+     "51.9±1.9",
+     "40.3±1.3"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "MemP",
+     "Gemini-2.5-Pro",
+     "77.1±2.1",
+     "51.3±1.2",
+     "39.8±1.0"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "SkillOS-base",
+     "Qwen3-8B",
+     "70.7±3.0",
+     "52.8±1.0",
+     "39.6±0.8"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "SkillOS-gemini",
+     "Gemini-2.5-Pro",
+     "79.3±2.6",
+     "54.7±1.0",
+     "41.0±1.2"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "SkillOS",
+     "Qwen3-8B",
+     "80.2±3.1",
+     "56.0±0.7",
+     "41.3±0.8"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "JitMem-base",
+     "Qwen3-8B",
+     "80.0±1.5",
+     "54.7±1.4",
+     "44.4±0.6"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "w/o task adaptivity",
+     "Qwen3-8B",
+     "77.4±2.4",
+     "51.2±1.3",
+     "41.8±1.4"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "w/o successful traj. filtering",
+     "Qwen3-8B",
+     "77.1±3.1",
+     "52.0±1.0",
+     "42.1±0.7"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "w/o raw traj.",
+     "Qwen3-8B",
+     "77.9±2.7",
+     "45.5±1.0",
+     "36.5±0.8"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "JitMem",
+     "Qwen3-8B",
+     "86.2±1.9",
+     "61.0±0.8",
+     "50.5±0.8"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "w/o retrieved traj.",
+     "Qwen3-8B",
+     "79.0±2.6",
+     "49.6±0.6",
+     "40.7±0.6"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "w/o task adaptivity",
+     "Qwen3-8B",
+     "81.2±2.4",
+     "56.8±0.4",
+     "46.1±0.9"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "w/ staged bank refresh",
+     "Qwen3-8B + stage 2",
+     "–",
+     "61.0±0.3",
+     "50.5±1.1"
+    ],
+    [
+     "Gemini-2.5-Pro",
+     "w/ test bank warm-starting",
+     "Qwen3-8B",
+     "–",
+     "61.7±0.4",
+     "50.9±0.3"
+    ],
+    [
+     "GPT-5.4",
+     "No Memory",
+     "—",
+     "62.6±0.3",
+     "40.9±0.5",
+     "32.6±0.6"
+    ],
+    [
+     "GPT-5.4",
+     "ReasoningBank",
+     "Qwen3-8B",
+     "69.8±4.0",
+     "37.4±1.8",
+     "29.5±1.0"
+    ],
+    [
+     "GPT-5.4",
+     "ReasoningBank",
+     "GPT-5.4",
+     "77.9±4.2",
+     "43.1±1.7",
+     "33.6±1.5"
+    ],
+    [
+     "GPT-5.4",
+     "MemP",
+     "GPT-5.4",
+     "72.6±1.7",
+     "40.8±1.0",
+     "34.5±1.7"
+    ],
+    [
+     "GPT-5.4",
+     "SkillOS-base",
+     "Qwen3-8B",
+     "66.9±1.8",
+     "39.7±2.2",
+     "31.0±2.0"
+    ],
+    [
+     "GPT-5.4",
+     "SkillOS-gpt",
+     "GPT-5.4",
+     "70.0±3.3",
+     "33.3±1.1",
+     "26.9±1.4"
+    ],
+    [
+     "GPT-5.4",
+     "JitMem-base",
+     "Qwen3-8B",
+     "79.3±3.6",
+     "49.9±1.0",
+     "39.3±0.7"
+    ],
+    [
+     "GPT-5.4",
+     "w/o task adaptivity",
+     "Qwen3-8B",
+     "78.3±6.0",
+     "44.2±0.5",
+     "34.8±0.8"
+    ],
+    [
+     "GPT-5.4",
+     "w/o successful traj. filtering",
+     "Qwen3-8B",
+     "77.6±1.8",
+     "45.5±0.5",
+     "35.9±0.5"
+    ],
+    [
+     "GPT-5.4",
+     "w/o raw traj.",
+     "Qwen3-8B",
+     "76.4±1.5",
+     "39.3±0.9",
+     "31.1±1.0"
+    ],
+    [
+     "GPT-5.4",
+     "JitMem",
+     "Qwen3-8B",
+     "86.7±0.7",
+     "53.8±0.3",
+     "45.4±0.0"
+    ],
+    [
+     "GPT-5.4",
+     "w/o retrieved traj.",
+     "Qwen3-8B",
+     "72.9±0.6",
+     "50.0±0.4",
+     "40.9±0.4"
+    ],
+    [
+     "GPT-5.4",
+     "w/o task adaptivity",
+     "Qwen3-8B",
+     "77.4±0.9",
+     "48.0±0.6",
+     "37.5±0.4"
+    ],
+    [
+     "GPT-5.4",
+     "w/ staged bank refresh",
+     "Qwen3-8B + stage 2",
+     "–",
+     "53.6±0.4",
+     "46.3±0.1"
+    ],
+    [
+     "GPT-5.4",
+     "w/ test bank warm-starting",
+     "Qwen3-8B",
+     "–",
+     "51.9±0.3",
+     "44.1±0.4"
+    ]
+   ],
+   "note": "数据按原文 Table 9 逐行录入；– 表示原文未报告该配置。原文表头只给出 ALFWorld SR/Score 与 WebShop SR 三列；staged/warm 行在原文中只列 WebShop 两项指标，此处按原表列位置保留。"
+  }
+ },
+ {
+  "id": "appB-p16",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 22,
+  "source": {
+   "language": "en",
+   "text": "Example payloads. Below we show one curated payload per benchmark, each pairing a task with the payload the curator synthesized for it. Across all three, the curator produces task-specific guidance from retrieved trajectories. On ALFWorld, it assembles a clean-and-place procedure from three partially relevant episodes. On WebShop, it converts searches for different products into a search-phrasing and attribute-selection strategy for the current one. On \\(\\tau^{2}\\)-bench, it distills several MMS failure cases into an ordered diagnostic procedure, separating a general resolution strategy from guidance specialized to the current request. Notably, the curator carries over the domain policy that the mutating tool requires explicit user approval."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "示例载荷。下面每个基准展示一个整理载荷，将任务与整理器为其合成的载荷配对。三者都从检索轨迹产出任务特定指导。ALFWorld 上，它从三条部分相关的经历拼出清洁并放置的流程；WebShop 上，它把不同商品的搜索转化为当前商品的搜索措辞与属性选择策略；τ²-bench 上，它把若干 MMS 失败案例蒸馏为有序诊断流程，把通用解决策略与当前请求专用指导分开。值得注意的是，整理器保留了“变更类工具需要用户明确批准”的领域策略。"
+  }
+ },
+ {
+  "id": "example-alfworld",
+  "kind": "prompt",
+  "section_id": "appendix-b",
+  "pdf_page": 22,
+  "source": {
+   "language": "en",
+   "text": "ALFWorld (Task type: Clean)\nTask: Put a clean plate in countertop\nPayload generated by JitMem\nBriefing for Task: Put a clean plate in countertop\nRelevant Memories:\n- Memory 1: Successfully cooled and placed a plate on a countertop.\n- Memory 2: Cleaned and placed a tomato on a countertop.\n- Memory 3: Cleaned and placed a soapbar in a toilet (cleaning process is similar).\nKey Strategies:\n1. Locate the plate: Check countertops first, as plates are often found there.\n2. Clean the plate: Use a sinkbasin to clean it if it's dirty.\n3. Move the plate: Once clean, place it on a desired countertop.\nSpecific Guidance:\n1. Go to a countertop (e.g., countertop 1 or 2) to find the plate.\n2. Take the plate from the countertop.\n3. Go to the sinkbasin and clean the plate if it's dirty.\n4. Return to a countertop and place the clean plate there."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "ALFWorld（任务类型：清洁）\n任务：把干净的盘子放到台面上\nJitMem 生成的载荷\n任务简报：把干净的盘子放到台面上\n相关记忆：\n- 记忆 1：成功冷却并把盘子放到台面。\n- 记忆 2：清洁并把番茄放到台面。\n- 记忆 3：清洁并把肥皂放入马桶（清洁流程相似）。\n关键策略：\n1. 定位盘子：先检查台面，盘子常在那里。\n2. 清洁盘子：若脏，用水槽清洗。\n3. 移动盘子：清洁后放到目标台面。\n具体指导：\n1. 去台面（如台面 1 或 2）找盘子。\n2. 从台面拿起盘子。\n3. 去水槽，若盘子脏则清洗。\n4. 回到台面，把干净盘子放下。"
+  }
+ },
+ {
+  "id": "example-webshop",
+  "kind": "prompt",
+  "section_id": "appendix-b",
+  "pdf_page": 23,
+  "source": {
+   "language": "en",
+   "text": "WebShop\nTask: Find me high speed flashes with usb port with color: usb256-pink, and size: 512gb, and price lower than 40.00 dollars.\nPayload generated by JitMem\nBriefing:\nTarget Product: High speed flashes with usb port, color: usb256-pink, size: 512gb, price lower than $40.00\nRelevant Past Experiences:\n- Memory 1 and Memory 2 involved searching for men's t-shirts with specific color and size constraints, and included steps to select the correct color and size options. These experiences are relevant as they demonstrate how to navigate color and size options effectively.\n- Memory 3 involved searching for men's gym shorts with specific color and size constraints, and included steps to select the correct color and size options. This experience is also relevant as it shows how to handle color and size selection in a similar context.\nStrategies from Past Experiences:\n1. Search Phrasing: Use precise search terms that include the product type, key features, color, size, and price constraint. For example, \"high speed flashes with usb port usb256-pink 512gb under $40\".\n2. Color Selection: Click on the exact color option from the color palette to select the desired color.\n3. Size Selection: Click on the exact size option from the size options to select the desired size.\n4. Price Constraint: Ensure the final product price is within the specified budget before purchasing.\nActionable Guidance:\n1. Search: Begin with a search query that includes the product type, key features, color, size, and price constraint. For example, \"high speed flashes with usb port usb256-pink 512gb under 40\".\n2. Navigate Results: Click on the product that matches your criteria.\n3. Select Color: From the color options, click on \"usb256-pink\".\n4. Select Size: From the size options, click on \"512gb\".\n5. Verify Price: Ensure the final price is within the specified budget before proceeding to purchase."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "WebShop\n任务：帮我找带 USB 接口的高速闪光灯，颜色 usb256-pink，容量 512gb，价格低于 40 美元。\nJitMem 生成的载荷\n简报：\n目标商品：带 USB 接口的高速闪光灯，颜色 usb256-pink，容量 512gb，价格低于 40 美元\n相关过往经验：\n- 记忆 1 与记忆 2 涉及按指定颜色与尺寸搜索男士 T 恤，并包含选择正确颜色与尺寸选项的步骤。这些经验相关，因为它们展示了如何有效处理颜色与尺寸选项。\n- 记忆 3 涉及按指定颜色与尺寸搜索男士运动短裤，也包含选择正确颜色与尺寸选项的步骤。该经验同样相关，因为它展示了类似情境下如何处理颜色与尺寸选择。\n从过往经验抽取的策略：\n1. 搜索措辞：使用包含商品类型、关键特征、颜色、尺寸与价格约束的精确搜索词，例如“high speed flashes with usb port usb256-pink 512gb under $40”。\n2. 颜色选择：在色板中点击确切颜色选项。\n3. 尺寸选择：在尺寸选项中点击确切尺寸。\n4. 价格约束：购买前确认最终价格在预算内。\n可执行指导：\n1. 搜索：查询包含商品类型、关键特征、颜色、尺寸与价格约束，例如“high speed flashes with usb port usb256-pink 512gb under 40”。\n2. 浏览结果：点击符合条件的产品。\n3. 选择颜色：在颜色选项中点击“usb256-pink”。\n4. 选择尺寸：在尺寸选项中点击“512gb”。\n5. 核对价格：购买前确认最终价格在预算内。"
+  }
+ },
+ {
+  "id": "example-tau2",
+  "kind": "prompt",
+  "section_id": "appendix-b",
+  "pdf_page": 24,
+  "source": {
+   "language": "en",
+   "text": "τ²-bench (Domain: Telecom)\nTask: You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message.\nPayload generated by JitMem\nMost relevant memories: Memory 1 and Memory 3 (same MMS issue, including travel/roaming and possible data-cap blockage). Memory 2 is also useful for the domestic case where app permissions/network mode were the fix.\nResolution strategy that worked:\n1. Identify the customer/line - Use 'get_customer_by_phone' (or equivalent customer lookup). - If multiple lines exist, confirm the exact phone number/line affected.\n2. Gather device/network state first - Ask user to run/read: 'check_network_status', 'can_send_mms', 'check_apn_settings', 'check_wifi_calling_status', and app permission checks (use 'check_installed_apps' first if app name is unclear). - If abroad, specifically verify mobile data ON, data roaming ON, and usable network service (not airplane mode / no SIM / 2G-only).\n3. Guide user through non-account fixes in order - If airplane mode is on: turn it off. - If SIM missing: reseat SIM. - If mobile data or roaming is off: turn them on. - If stuck on poor/2G service: set preferred network mode to '4g_5g_preferred'. - If messaging app lacks permissions: grant sms and storage. - If needed, check/reset APN and reboot. - If Wi-Fi Calling is on and MMS still fails, try turning it off.\n4. Check account-side blockers only after device state is good - Look up the correct line with 'get_details_by_id'. - Verify line is active and whether roaming is enabled on the account. - Use 'get_data_usage' and plan lookup to see if the line is over its data limit.\n5. If over data limit and MMS depends on mobile data - Explain the overage and available options. - Confirm allowed refuel amount and total charge. - Obtain explicit user approval. - Apply with 'refuel_data'.\nGuidance for this request: - Start by identifying the customer/line, then immediately collect current device state with: - 'check_network_status' - 'can_send_mms' - 'check_apn_settings' - 'check_wifi_calling_status' - 'check_installed_apps' -> 'check_app_permissions' for the actual messaging app - Based on results, prioritize: 1. restore basic cellular service (airplane mode/SIM/signal/network mode), 2. ensure mobile data is enabled, 3. if roaming is relevant, ensure device roaming is on and account roaming is enabled, 4. fix app permissions ('sms', 'storage'), 5. APN reset/reboot if still failing. - If the device shows good service/data and MMS still fails, check the account line and data usage; if at/over limit, offer a data refuel only after confirming price and receiving explicit approval before calling the mutating tool. - Do not assume the same line ID, roaming status, or data usage from memory - look up the current case."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "τ²-bench（领域：电信）\n任务：过去几小时你无法用消息应用发送 MMS，想修复并成功发送一条 MMS。\nJitMem 生成的载荷\n最相关记忆：记忆 1 与记忆 3（同样的 MMS 问题，包括旅行/漫游与可能的数据上限阻断）。记忆 2 对国内场景也有用，当时通过应用权限/网络模式修复。\n奏效的解决策略：\n1. 识别客户/线路——使用“get_customer_by_phone”（或等价客户查询）。——若有多条线路，确认受影响的具体号码/线路。\n2. 先收集设备/网络状态——请用户运行/读取：“check_network_status”“can_send_mms”“check_apn_settings”“check_wifi_calling_status”，以及应用权限检查（应用名不清时先用“check_installed_apps”）。——若在境外，特别核验移动数据开启、数据漫游开启、网络服务可用（非飞行模式/无 SIM/仅 2G）。\n3. 按顺序引导用户做非账户修复——飞行模式开启则关闭；SIM 缺失则重插；移动数据或漫游关闭则开启；若卡在弱/2G 服务，把首选网络模式设为“4g_5g_preferred”；消息应用缺权限则授予 sms 与 storage；必要时检查/重置 APN 并重启；若 Wi-Fi Calling 开启且 MMS 仍失败，尝试关闭。\n4. 设备状态正常后才检查账户侧阻断——用“get_details_by_id”查正确线路；确认线路活跃及账户是否开启漫游；用“get_data_usage”与套餐查询确认是否超数据上限。\n5. 若超数据上限且 MMS 依赖移动数据——解释超量与可选方案；确认允许的充值金额与总费用；获得用户明确批准；用“refuel_data”执行。\n本请求指导：——先识别客户/线路，然后立即收集当前设备状态：——“check_network_status”——“can_send_mms”——“check_apn_settings”——“check_wifi_calling_status”——“check_installed_apps”->“check_app_permissions”（针对实际消息应用）——根据结果优先：1. 恢复基本蜂窝服务（飞行模式/SIM/信号/网络模式）；2. 确保移动数据开启；3. 若涉及漫游，确保设备漫游开启且账户漫游已启用；4. 修复应用权限（sms、storage）；5. 仍失败则重置 APN/重启。——若设备服务与数据正常但 MMS 仍失败，检查账户线路与数据用量；若达到/超过上限，只在确认价格并获得明确批准后才提议充值，再调用变更工具。——不要假设记忆中的线路 ID、漫游状态或数据用量——查询当前案例。"
+  }
+ },
+ {
+  "id": "fig-5",
+  "kind": "figure",
+  "section_id": "appendix-b",
+  "pdf_page": 24,
+  "source": {
+   "language": "en",
+   "text": "Figure 5: GRPO training curves on ALFWorld (Qwen3-8B executor). Top row: training SR and executor turns. Bottom row: the same metrics on validation. SR rises and turns fall steadily over 100 steps."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "图 5：ALFWorld（Qwen3-8B 执行器）上的 GRPO 训练曲线。上排为训练 SR 与执行器轮数，下排为验证集同样指标。100 步内 SR 稳步上升、轮数下降。"
+  },
+  "asset_url": "../assets/figures/fig5-curves-alfworld.svg"
+ },
+ {
+  "id": "appB-p17",
+  "kind": "paragraph",
+  "section_id": "appendix-b",
+  "pdf_page": 24,
+  "source": {
+   "language": "en",
+   "text": "Training curves. Figures 5 and 6 show GRPO training progress on ALFWorld and WebShop, with validation on a subsampled test stream. On both benchmarks, validation success rate climbs steadily over 100 training steps while executor turns per task fall, indicating the curator learns to produce payloads that improve task success while reducing the number of executor steps. Training is stable throughout under a single task reward, with no auxiliary content-quality reward, no task grouping, and no return shaping — supporting the claim that read-time curation makes curator learning straightforward."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "训练曲线。图 5 与图 6 展示 ALFWorld 与 WebShop 上的 GRPO 训练进展，验证集为下采样测试流。两个基准上，验证成功率在 100 步内稳步上升，同时每任务执行器轮数下降，说明整理器学会产出既提高成功率又减少执行步数的载荷。训练在单一任务奖励下全程稳定，没有辅助内容质量奖励、没有任务分组、没有回报塑形——支持“读取时整理使整理器学习变得直接”的论断。"
+  }
+ },
+ {
+  "id": "fig-6",
+  "kind": "figure",
+  "section_id": "appendix-b",
+  "pdf_page": 25,
+  "source": {
+   "language": "en",
+   "text": "Figure 6: GRPO training curves on WebShop (Qwen3-8B executor). Top row: training SR, training score, training executor turns. Bottom row: the same three metrics on validation."
+  },
+  "translation": {
+   "language": "zh-CN",
+   "text": "图 6：WebShop（Qwen3-8B 执行器）上的 GRPO 训练曲线。上排为训练 SR、训练分数与训练执行器轮数；下排为验证集同样三项指标。"
+  },
+  "asset_url": "../assets/figures/fig6-curves-webshop.svg"
+ }
+]

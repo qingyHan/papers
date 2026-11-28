@@ -35,7 +35,8 @@
     var element = document.querySelector('[data-count="' + key + '"]');
     if (!element) return;
     var count = key === "papers" ? cards.length : cards.filter(function (card) {
-      return !!card.querySelector('a[href$="/' + (key === "qa" ? "qa.html" : key + "/index.html") + '"]');
+      var selector = key === "qa" ? 'a[href$="/qa.html"], a[href$="/QA_REPORT.md"]' : 'a[href$="/' + key + '/index.html"]';
+      return !!card.querySelector(selector);
     }).length;
     element.textContent = count + " " + counters[key];
   });
