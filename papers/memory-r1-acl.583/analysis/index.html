@@ -72,10 +72,10 @@ window.MathJax = {
       </div>
     </header>
 
-    <div class="paper-delivery-status" data-paper-id="memory-r1-acl.583" data-block-count="161" role="group" aria-label="统一交付状态">
+    <div class="paper-delivery-status" data-paper-id="memory-r1-acl.583" data-block-count="163" role="group" aria-label="统一交付状态">
       <span class="paper-status-pill"><strong>原文身份与版本</strong>：已核验</span>
-      <span class="paper-status-pill"><strong>深度解读</strong>：全文报告完成 (cross_checked)</span>
-      <span class="paper-status-pill"><strong>双语翻译</strong>：161/161 内容块原文核验完成 (cross_checked)</span>
+      <span class="paper-status-pill"><strong>深度解读</strong>：全文报告完成 （cross_checked）</span>
+      <span class="paper-status-pill"><strong>双语翻译</strong>：163/163 内容块原文核验完成 （cross_checked）</span>
       <span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span>
       <span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：待 CI 统一验收</span>
     </div>
@@ -299,6 +299,31 @@ window.MathJax = {
         <img src="../assets/figures/figure-4.png" alt="Figure 4: Cross-benchmark generalization" loading="lazy">
         <figcaption><strong>Figure 4 (PDF p. 6)：</strong>仅在 LoCoMo 训练后零样本迁移至 MSC 与 LongMemEval 的一致增益。</figcaption>
       </figure>
+      
+      <h3>9.1 跨模型规模缩放（Table 3）与 LongMemEval 零样本迁移（Table 5）量化汇总</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 3 核心汇总 · Qwen-2.5 3B / 7B / 14B 在 LoCoMo 上的缩放表现（Overall）</caption>
+          <thead><tr><th>骨干规模</th><th>BASE (F1 / B1 / J)</th><th>PPO (F1 / B1 / J)</th><th>GRPO (F1 / B1 / J)</th><th>GRPO 相对 BASE 增益</th></tr></thead>
+          <tbody>
+            <tr><td>Qwen-2.5-3B</td><td class="num">24.18 / 19.46 / 41.24</td><td class="num">38.42 / 30.59 / 54.40</td><td class="num"><strong>40.45 / 32.48 / 57.92</strong></td><td class="num">+16.27 F1 / +16.68 J</td></tr>
+            <tr><td>Qwen-2.5-7B</td><td class="num">29.36 / 23.14 / 58.38</td><td class="num">40.59 / 33.21 / 58.07</td><td class="num"><strong>41.31 / 34.74 / 57.46</strong></td><td class="num">+11.95 F1 / −0.92 J</td></tr>
+            <tr><td>Qwen-2.5-14B</td><td class="num">36.91 / 31.28 / 50.80</td><td class="num">44.26 / 37.86 / <strong>65.26</strong></td><td class="num"><strong>44.40</strong> / 37.32 / 63.50</td><td class="num">+7.49 F1 / +12.70 J</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 5 核心汇总 · LongMemEval (Oracle) 零样本跨基准迁移综合成绩</caption>
+          <thead><tr><th>骨干模型</th><th>LoCoMo (RAG)</th><th>A-Mem</th><th>Mem0</th><th>Memory-SFT</th><th>Memory-R1-PPO</th><th>Memory-R1-GRPO</th></tr></thead>
+          <tbody>
+            <tr><td>LLaMA-3.1-8B (F1 / B1 / J)</td><td class="num">20.55 / 15.17 / 21.00</td><td class="num">38.36 / 33.30 / 54.20</td><td class="num">31.41 / 21.69 / 41.20</td><td class="num">43.89 / 36.72 / 54.80</td><td class="num">43.60 / 39.50 / 55.20</td><td class="num"><strong>45.20 / 39.30 / 55.40</strong></td></tr>
+            <tr><td>Qwen-2.5-7B (F1 / B1 / J)</td><td class="num">18.27 / 14.57 / 22.20</td><td class="num">41.55 / 36.58 / 54.80</td><td class="num">38.44 / 34.53 / 46.80</td><td class="num">43.16 / 35.04 / 54.80</td><td class="num">40.30 / 35.50 / 47.40</td><td class="num"><strong>46.70 / 41.10 / 57.80</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fact"><strong>论文事实（PDF p. 19, Tables 3–5）：</strong>仅在 LoCoMo 上微调后，Memory-R1-GRPO 在 LongMemEval 零样本迁移中于 LLaMA-3.1-8B（45.20 F1 / 55.40 J）与 Qwen-2.5-7B（46.70 F1 / 57.80 J）双骨干均排名第一；在 Qwen-2.5-3B 上亦把 LoCoMo Overall F1 从 24.18 拉升至 40.45。</div>
+
       <div class="interpret"><strong>值得注意的细节：</strong>在 Qwen-2.5-7B 的 Temporal 维度上，Memory-R1-PPO（F1 32.87 / J 53.01）显著高于 Memory-R1-GRPO（F1 23.55 / J 40.96）；而在 LongMemEval（Table 5）上，LLaMA-3.1-8B 的 Memory-R1-PPO（43.60 F1）略低于 Memory-SFT（43.89 F1），说明 <strong>GRPO 比 PPO 更稳健，而 PPO 在跨模型/跨题型上存在明显波动</strong>。</div>
     </section>
 
@@ -321,6 +346,33 @@ window.MathJax = {
         <img src="../assets/figures/figure-8.png" alt="Figure 8: Accuracy and latency vs reranker" loading="lazy">
         <figcaption><strong>Figure 8 (PDF p. 8)：</strong>相比 Base + Reranker，Memory-R1 (GRPO) 在更高准确率的同时获得更低中位与尾延迟。</figcaption>
       </figure>
+      
+      <h3>10.1 消融定量跌幅（Section 4.4）与组件级延迟对比（Appendix G）</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Section 4.4 消融实验精确数值对比（LLaMA-3.1-8B-Instruct, PDF p. 7）</caption>
+          <thead><tr><th>配置</th><th>PPO (F1 / B1 / J)</th><th>GRPO (F1 / B1 / J)</th><th>关键结论</th></tr></thead>
+          <tbody>
+            <tr><td><strong>完整 Memory-R1</strong></td><td class="num"><strong>41.0 / 32.9 / 57.5</strong></td><td class="num"><strong>45.0 / 37.5 / 62.7</strong></td><td>三组件协同达到最优</td></tr>
+            <tr><td>去除 Memory Manager RL</td><td class="num">34.5 / 28.1 / 49.0</td><td class="num">37.5 / 30.6 / 52.9</td><td>F1 下降 6.5–7.5，J 下降 8.5–9.8</td></tr>
+            <tr><td>去除 Answer Agent RL</td><td class="num">32.5 / 24.6 / 59.4</td><td class="num">33.0 / 24.9 / 59.9</td><td>F1 暴跌 8.5–12.0，B1 降幅最大</td></tr>
+            <tr><td>去除 Memory Distillation</td><td class="num">39.3 / 30.9 / 57.4</td><td class="num">41.0 / 34.4 / 60.1</td><td>GRPO 受益更明显（F1 +4.0，J +2.6）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Appendix G 推理延迟对比（p50 / p95，单位：秒，PDF pp. 19–20）</caption>
+          <thead><tr><th>流水线组件</th><th>LLaMA-3.1-8B (Base / PPO / GRPO)</th><th>Qwen-2.5-7B (Base / PPO / GRPO)</th></tr></thead>
+          <tbody>
+            <tr><td>Memory Manager</td><td class="num">p50: 1.98–2.17 s；p95: ~3.4–3.6 s</td><td class="num">p50: &lt; 1.4 s（各变体稳定）</td></tr>
+            <tr><td>Memory Search</td><td class="num">p50: &lt; 0.35 s；p95: &lt; 0.65 s</td><td class="num">p50: &lt; 0.35 s；p95: &lt; 0.65 s</td></tr>
+            <tr><td><strong>Answer Agent</strong></td><td class="num">Base 0.65/3.07 · PPO 0.91/4.67 · <strong>GRPO 0.34/0.67</strong></td><td class="num">p95: Base 1.06 · PPO 2.60 · <strong>GRPO 0.83</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="interpret"><strong>研究者解读（PDF pp. 7–8, 19–20）：</strong>Answer Agent 是尾延迟瓶颈所在；GRPO 不仅准确率最高，还把 LLaMA-3.1-8B Answer Agent 的 p95 从 3.07 s 压到 0.67 s（PPO 反而升至 4.67 s），形成精度与延迟的双重帕累托改进。</div>
+
       <div class="fact"><strong>奖励设计权衡（Table 2, p. 8）：</strong>以 LLM-as-a-Judge 作为 RL 奖励可把 J 推高至 63.58（高于 EM 奖励的 57.54），但会诱发冗长回答导致 F1 暴跌至 33.69（EM 奖励为 41.05）。因此论文选择 EM 奖励以维持三指标均衡与简洁输出。</div>
       <figure class="figure">
         <img src="../assets/figures/figure-13.png" alt="Figure 13: Latency-accuracy on LLaMA-3.1-8B" loading="lazy">

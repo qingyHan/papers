@@ -13,9 +13,9 @@
 | LLM-as-a-Judge (J) | LLM 裁判评分（J） | 语义正确性二元评测指标（CORRECT / WRONG） |
 | Temporal Memory Bank | 临时记忆库 / 时间记忆库 | 由历史轮次构建的对话记忆快照 |
 
-## 分块文件清单（共 5 文件 / 161 blocks）
+## 分块文件清单（共 5 文件 / 163 blocks）
 1. `translation/blocks/01-frontmatter-intro-related.json`：16 blocks（题录摘要 + Sec 1 + Fig 1 + Sec 2）
 2. `translation/blocks/02-method.json`：23 blocks（Sec 3 + Fig 2 + Sec 3.1/3.2 + Eq. 1–6）
 3. `translation/blocks/03-experiments-conclusion.json`：33 blocks（Sec 4 + Table 1–2 + Fig 3–8 + Sec 5 + Limitations + Acknowledgements）
 4. `translation/blocks/04-references.json`：40 blocks（全部 40 条参考文献，pp. 9–11）
-5. `translation/blocks/05-appendix.json`：49 blocks（Appendices A–G + Algorithms 1–5 + Prompts Fig. 9–12 + Tables 3–5 + Fig. 13–14）
+5. `translation/blocks/05-appendix.json`：51 blocks（Appendices A–G + Algorithms 1–5 + Prompts Fig. 9–12 + Tables 3–5 + Fig. 13–14）
