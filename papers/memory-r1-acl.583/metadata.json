@@ -1,0 +1,137 @@
+{
+  "paper_id": "memory-r1-acl.583",
+  "short_title": "Memory-R1",
+  "title": "Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning",
+  "title_zh": "Memory-R1：通过强化学习增强大语言模型智能体的记忆管理与利用能力",
+  "authors": [
+    {
+      "name": "Sikuan Yan",
+      "affiliation": "Ludwig Maximilian University of Munich; Munich Center for Machine Learning",
+      "markers": [
+        "equal_contribution"
+      ]
+    },
+    {
+      "name": "Xiufeng Yang",
+      "affiliation": "Technical University of Munich",
+      "markers": [
+        "equal_contribution"
+      ]
+    },
+    {
+      "name": "Zuchao Huang",
+      "affiliation": "Ludwig Maximilian University of Munich"
+    },
+    {
+      "name": "Ercong Nie",
+      "affiliation": "Ludwig Maximilian University of Munich; Munich Center for Machine Learning"
+    },
+    {
+      "name": "Zifeng Ding",
+      "affiliation": "Munich Center for Machine Learning; University of Cambridge"
+    },
+    {
+      "name": "Zonggen Li",
+      "affiliation": "University of Hong Kong"
+    },
+    {
+      "name": "Xiaowen Ma",
+      "affiliation": "Ludwig Maximilian University of Munich"
+    },
+    {
+      "name": "Jinhe Bi",
+      "affiliation": "Ludwig Maximilian University of Munich"
+    },
+    {
+      "name": "Kristian Kersting",
+      "affiliation": "Technical University of Darmstadt"
+    },
+    {
+      "name": "Jeff Z. Pan",
+      "affiliation": "University of Edinburgh"
+    },
+    {
+      "name": "Hinrich Schuetze",
+      "affiliation": "Ludwig Maximilian University of Munich; Munich Center for Machine Learning"
+    },
+    {
+      "name": "Volker Tresp",
+      "affiliation": "Ludwig Maximilian University of Munich; Munich Center for Machine Learning"
+    },
+    {
+      "name": "Yunpu Ma",
+      "affiliation": "Ludwig Maximilian University of Munich; Munich Center for Machine Learning",
+      "markers": [
+        "corresponding_author"
+      ]
+    }
+  ],
+  "source": {
+    "type": "ACL Anthology",
+    "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "id": "2026.acl-long.583",
+    "doi": "10.18653/v1/2026.acl-long.583",
+    "pages_in_proceedings": "12805-12825",
+    "date": "2026-07",
+    "url": "https://aclanthology.org/2026.acl-long.583/",
+    "pdf": "https://aclanthology.org/2026.acl-long.583.pdf",
+    "code": "https://github.com/yansikuan/memory-r1"
+  },
+  "source_pdf": {
+    "path": "source/original.pdf",
+    "original_filename": "Memory-R1-2026.acl-long.583.pdf",
+    "original_path": "papers_pdf_original/Memory-R1-2026.acl-long.583.pdf",
+    "pages": 21,
+    "size_bytes": 3697363,
+    "sha256": "35f4f543501f2e2d1c8cc95503bae81a31b87c550e84c8977380b5ad3985a80e",
+    "git_blob_sha": "dccc1f2b51f3df96d2f40468444e892f7dcf0ffc",
+    "preservation": "Exact ACL 2026 Anthology official PDF (3.53 MB), byte-verified against locked repository source."
+  },
+  "status": {
+    "metadata": "verified",
+    "translation": "cross_checked",
+    "analysis": "cross_checked",
+    "publication": "pending_independent_human_review"
+  },
+  "deliverables": {
+    "translation": "translation/index.html",
+    "translation_blocks": "translation/blocks/",
+    "translation_qa": "translation/QA_REPORT.md",
+    "analysis": "analysis/index.html",
+    "figures": "assets/figures/",
+    "intake": "drafts/00-intake.md",
+    "glossary": "drafts/03-glossary-and-block-plan.md"
+  },
+  "workflow_status": {
+    "schema_version": 2,
+    "source_identity": {
+      "state": "verified"
+    },
+    "analysis": {
+      "completion": "complete",
+      "evidence_review": "cross_checked"
+    },
+    "translation": {
+      "completion": "complete",
+      "total_blocks": 161,
+      "reviewed_blocks": 161,
+      "review_level": "cross_checked"
+    },
+    "human_academic_review": {
+      "state": "pending_independent_signoff",
+      "scope": "No independent human academic sign-off recorded."
+    },
+    "browser_acceptance": {
+      "state": "not_run",
+      "workflow": ".github/workflows/ci.yml"
+    },
+    "benchmark_reproduction": "not_run",
+    "display": {
+      "source": "已核验",
+      "analysis": "全文报告完成 (cross_checked)",
+      "translation": "161/161 内容块原文核验完成 (cross_checked)",
+      "human_review": "待独立学术签字",
+      "browser": "待 CI 统一验收"
+    }
+  }
+}

@@ -1,0 +1,600 @@
+{
+  "paper_id": "memory-r1-acl.583",
+  "source_version": "ACL 2026 Long Paper (2026.acl-long.583, pp. 12805-12825)",
+  "source_pdf_pages": 21,
+  "sections": [
+    {
+      "id": "sec-4-experiments",
+      "title_en": "4 Experiments",
+      "title_zh": "4 实验",
+      "pdf_pages": "5-8",
+      "blocks": [
+        {
+          "id": "s4-1-h",
+          "kind": "heading",
+          "pdf_page": "5",
+          "en": "4.1 Experimental Setup",
+          "zh": "4.1 实验设置"
+        },
+        {
+          "id": "s4-1-p1",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "Dataset and Model. We evaluate Memory-R1 on three benchmarks: LoCoMo (Maharana et al., 2024), MSC (Packer et al., 2023), and LongMemEval (Wu et al., 2024). LoCoMo contains long multi-session dialogues (about 600 turns, 26k tokens) with QA pairs covering single-hop, multi-hop, open-domain, and temporal reasoning. Following prior work (Chhikara et al., 2025), we exclude the adversarial subset and use a 1:1:8 train/validation/test split (152/81/1307 questions). Models are trained only on LoCoMo and evaluated zero-shot on MSC and LongMemEval. We use LLaMA-3.1-8B-Instruct and Qwen-2.5 Instruct backbones (3B, 7B, 14B). Dataset construction details are provided in Appendix B.",
+          "zh": "数据集与模型。我们在三个评测基准上评估 Memory-R1：LoCoMo（Maharana et al., 2024）、MSC（Packer et al., 2023）与 LongMemEval（Wu et al., 2024）。LoCoMo 包含长多会话对话（约 600 轮、26k token），问答对涵盖单跳、多跳、开放域与时间推理四类。遵循前人工作（Chhikara et al., 2025），我们剔除对抗子集并按 1:1:8 划分为训练/验证/测试集（152/81/1307 道题）。模型仅在 LoCoMo 上训练，并在 MSC 与 LongMemEval 上进行零样本迁移评测。骨干模型选用 LLaMA-3.1-8B-Instruct 以及 Qwen-2.5 Instruct 系列（3B、7B、14B）。数据集构建细节见附录 B。"
+        },
+        {
+          "id": "s4-1-p2",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "Evaluation Metrics. We evaluate performance using three metrics: token-level F1 (F1), BLEU-1 (B1), and LLM-as-a-Judge (J). F1 and B1 measure lexical overlap with ground-truth answers, while J uses a separate LLM to assess semantic correctness, relevance, completeness, and contextual appropriateness. Implementation details for LLM-as-a-Judge are provided in Appendix C.",
+          "zh": "评测指标。我们采用三项指标评测性能：词元级 F1（F1）、BLEU-1（B1）以及 LLM-as-a-Judge（J）。F1 与 B1 衡量与标准答案的词面重叠度，而 J 使用独立的 LLM 评估语义正确性、相关性、完整性与上下文恰当性。LLM-as-a-Judge 的实现细节见附录 C。"
+        },
+        {
+          "id": "s4-1-p3",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "Baselines. To evaluate the effectiveness of MEMORY-R1, we compare it against several established baselines for multi-session dialogue reasoning: (1) LoCoMo (Maharana et al., 2024), a RAG-style framework that converts entire dialogues into chunks and retrieves relevant segments for answering questions, serving as the benchmark baseline for long-range, multi-session conversation reasoning; (2) A-Mem (Xu et al., 2025), a dynamic agentic memory system that creates, links, and updates structured memories to enhance reasoning across sessions; (3) Mem0 (Chhikara et al., 2025), a modular memory system with explicit in context memory operations designed for scalable deployment; (4) MemoryOS (Kang et al., 2025), a system-level framework that treats memory as an operating system abstraction for LLMs, providing unified mechanisms for memory read, write, and management across sessions to support long-horizon reasoning; (5) Memory-SFT. To isolate the effect of RL, we implement a supervised fine-tuning variant of our framework. Memory-SFT uses the same architecture and training data as Memory-R1 but replaces RL optimization with behavior cloning from GPT-5-generated trajectories.",
+          "zh": "基线方法。为评估 MEMORY-R1 的有效性，我们将其与多会话对话推理领域的若干代表性基线进行对比：（1）LoCoMo（Maharana et al., 2024），一种 RAG 风格框架，将整段对话切分为块并检索相关片段以回答问题，作为长程多会话对话推理的基准基线；（2）A-Mem（Xu et al., 2025），一种动态智能体记忆系统，通过创建、链接与更新结构化记忆增强跨会话推理；（3）Mem0（Chhikara et al., 2025），一种面向可扩展部署、具备显式上下文记忆操作的模块化记忆系统；（4）MemoryOS（Kang et al., 2025），一种将记忆抽象为 LLM 操作系统的系统级框架，为跨会话长程推理提供统一的读写与管理机制；（5）Memory-SFT：为剥离 RL 的独立作用，我们实现了框架的监督微调变体，其架构与训练数据与 Memory-R1 完全一致，但将 RL 优化替换为基于 GPT-5 生成轨迹的行为克隆。"
+        },
+        {
+          "id": "s4-1-p4",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "For a fair comparison, we re-implemented all baselines using both the LLaMA-3.1-8B-Instruct and Qwen-2.5-7B-Instruct models as backbones, with temperature set to 0 and a maximum token limit of 2048. This consistent setup ensures reproducibility and allows us to assess how each method performs across different model architectures.",
+          "zh": "为保证公平对比，我们使用 LLaMA-3.1-8B-Instruct 与 Qwen-2.5-7B-Instruct 作为统一骨干模型复现了全部基线，并将解码温度设为 0、最大输出长度设为 2048 token。这一统一配置确保了可复现性，也便于考察各方法在不同模型架构上的表现。"
+        },
+        {
+          "id": "tab-1",
+          "kind": "table",
+          "number": 1,
+          "pdf_page": "6",
+          "title_en": "Table 1: Evaluation results of Memory-R1 and baselines across LLaMA-3.1-8B-Instruct and Qwen-2.5-7B-Instruct on the LoCoMo benchmark dataset. Models are evaluated on F1, BLEU-1 (B1), and LLM-as-a-Judge (J) across Single Hop, Multi-Hop, Open Domain, and Temporal questions. Higher values indicate better performance. The best results are marked in bold.",
+          "title_zh": "表 1：Memory-R1 与各基线在 LLaMA-3.1-8B-Instruct 和 Qwen-2.5-7B-Instruct 上于 LoCoMo 基准数据集的评测结果。跨单跳、多跳、开放域与时间四类问题评估 F1、BLEU-1（B1）与 LLM-as-a-Judge（J），数值越高越好。",
+          "headers_en": [
+            "Model",
+            "Method",
+            "MH F1↑",
+            "MH B1↑",
+            "MH J↑",
+            "Temp F1↑",
+            "Temp B1↑",
+            "Temp J↑",
+            "OD F1↑",
+            "OD B1↑",
+            "OD J↑",
+            "SH F1↑",
+            "SH B1↑",
+            "SH J↑",
+            "Overall F1↑",
+            "Overall B1↑",
+            "Overall J↑"
+          ],
+          "headers_zh": [
+            "骨干模型",
+            "方法",
+            "多跳 F1",
+            "多跳 B1",
+            "多跳 J",
+            "时间 F1",
+            "时间 B1",
+            "时间 J",
+            "开放域 F1",
+            "开放域 B1",
+            "开放域 J",
+            "单跳 F1",
+            "单跳 B1",
+            "单跳 J",
+            "总计 F1",
+            "总计 B1",
+            "总计 J"
+          ],
+          "rows": [
+            [
+              "LLaMA-3.1-8B-Instruct",
+              "LoCoMo (RAG)",
+              "12.25",
+              "9.77",
+              "13.81",
+              "13.69",
+              "10.96",
+              "20.48",
+              "11.59",
+              "8.30",
+              "15.96",
+              "9.38",
+              "8.15",
+              "4.65",
+              "11.41",
+              "8.71",
+              "13.62"
+            ],
+            [
+              "LLaMA-3.1-8B-Instruct",
+              "A-Mem",
+              "21.62",
+              "16.93",
+              "44.76",
+              "13.82",
+              "11.45",
+              "34.93",
+              "34.67",
+              "29.13",
+              "49.38",
+              "25.77",
+              "22.14",
+              "36.43",
+              "29.20",
+              "24.40",
+              "44.76"
+            ],
+            [
+              "LLaMA-3.1-8B-Instruct",
+              "Mem0",
+              "27.29",
+              "18.63",
+              "43.93",
+              "18.59",
+              "13.86",
+              "37.35",
+              "34.03",
+              "24.77",
+              "52.27",
+              "26.90",
+              "21.06",
+              "31.40",
+              "30.41",
+              "22.22",
+              "45.68"
+            ],
+            [
+              "LLaMA-3.1-8B-Instruct",
+              "MemoryOS",
+              "31.89",
+              "23.05",
+              "52.72",
+              "13.80",
+              "12.78",
+              "31.33",
+              "40.74",
+              "33.67",
+              "57.36",
+              "28.74",
+              "21.44",
+              "23.64",
+              "35.04",
+              "27.99",
+              "48.20"
+            ],
+            [
+              "LLaMA-3.1-8B-Instruct",
+              "Memory-SFT",
+              "34.64",
+              "23.73",
+              "56.90",
+              "20.80",
+              "16.26",
+              "37.35",
+              "46.47",
+              "37.35",
+              "63.27",
+              "47.18",
+              "34.58",
+              "54.65",
+              "42.81",
+              "32.98",
+              "58.76"
+            ],
+            [
+              "LLaMA-3.1-8B-Instruct",
+              "Memory-R1-PPO",
+              "32.52",
+              "24.47",
+              "53.56",
+              "26.86",
+              "23.47",
+              "42.17",
+              "45.30",
+              "39.18",
+              "64.10",
+              "41.57",
+              "26.11",
+              "47.67",
+              "41.05",
+              "32.91",
+              "57.54"
+            ],
+            [
+              "LLaMA-3.1-8B-Instruct",
+              "Memory-R1-GRPO",
+              "35.73",
+              "27.70",
+              "59.83",
+              "35.65",
+              "30.77",
+              "53.01",
+              "47.42",
+              "41.24",
+              "68.78",
+              "49.86",
+              "38.27",
+              "51.55",
+              "45.02",
+              "37.51",
+              "62.74"
+            ],
+            [
+              "Qwen-2.5-7B-Instruct",
+              "LoCoMo (RAG)",
+              "9.57",
+              "7.00",
+              "15.06",
+              "11.84",
+              "10.02",
+              "19.28",
+              "8.67",
+              "6.52",
+              "12.79",
+              "8.35",
+              "8.74",
+              "5.43",
+              "8.97",
+              "7.27",
+              "12.17"
+            ],
+            [
+              "Qwen-2.5-7B-Instruct",
+              "A-Mem",
+              "18.96",
+              "12.86",
+              "40.78",
+              "14.73",
+              "12.66",
+              "31.32",
+              "30.58",
+              "26.14",
+              "46.90",
+              "23.67",
+              "20.67",
+              "28.68",
+              "26.08",
+              "21.78",
+              "40.78"
+            ],
+            [
+              "Qwen-2.5-7B-Instruct",
+              "Mem0",
+              "24.96",
+              "18.05",
+              "61.92",
+              "20.31",
+              "15.82",
+              "48.19",
+              "32.74",
+              "25.27",
+              "65.20",
+              "33.16",
+              "26.28",
+              "38.76",
+              "30.61",
+              "23.55",
+              "53.30"
+            ],
+            [
+              "Qwen-2.5-7B-Instruct",
+              "MemoryOS",
+              "29.55",
+              "22.59",
+              "48.12",
+              "21.03",
+              "18.41",
+              "38.55",
+              "40.85",
+              "36.26",
+              "63.14",
+              "26.26",
+              "19.70",
+              "24.81",
+              "34.64",
+              "29.36",
+              "51.26"
+            ],
+            [
+              "Qwen-2.5-7B-Instruct",
+              "Memory-SFT",
+              "27.81",
+              "20.25",
+              "57.74",
+              "24.62",
+              "22.28",
+              "46.99",
+              "43.33",
+              "34.06",
+              "66.85",
+              "44.41",
+              "34.32",
+              "52.71",
+              "39.51",
+              "30.84",
+              "61.13"
+            ],
+            [
+              "Qwen-2.5-7B-Instruct",
+              "Memory-R1-PPO",
+              "34.22",
+              "23.61",
+              "57.74",
+              "32.87",
+              "29.48",
+              "53.01",
+              "44.78",
+              "38.72",
+              "66.99",
+              "42.88",
+              "30.30",
+              "42.25",
+              "41.72",
+              "33.70",
+              "59.53"
+            ],
+            [
+              "Qwen-2.5-7B-Instruct",
+              "Memory-R1-GRPO",
+              "33.64",
+              "26.06",
+              "62.34",
+              "23.55",
+              "20.71",
+              "40.96",
+              "46.86",
+              "40.92",
+              "67.81",
+              "47.75",
+              "38.49",
+              "49.61",
+              "43.14",
+              "36.44",
+              "61.51"
+            ]
+          ]
+        },
+        {
+          "id": "s4-2-h",
+          "kind": "heading",
+          "pdf_page": "6",
+          "en": "4.2 Main Results",
+          "zh": "4.2 主要实验结果"
+        },
+        {
+          "id": "s4-2-p1",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "Table 1 reports the performance of Memory-R1 across LLaMA-3.1-8B-Instruct and Qwen-2.5-7B-Instruct models on the LoCoMo benchmark, covering diverse question types including single-hop, multi-hop, open-domain, and temporal reasoning. We evaluate two variants of Memory-R1, one fine-tuned with PPO and another with GRPO, and benchmark them against leading memory-augmented baselines, including LoCoMo (RAG), A-Mem, Mem0, MemoryOS and Memory-SFT.",
+          "zh": "表 1 报告了 Memory-R1 在 LLaMA-3.1-8B-Instruct 与 Qwen-2.5-7B-Instruct 上于 LoCoMo 基准的评测表现，覆盖单跳、多跳、开放域与时间推理等多种题型。我们评估了 Memory-R1 的两个变体（PPO 与 GRPO 微调），并与主流记忆增强基线（LoCoMo (RAG)、A-Mem、Mem0、MemoryOS 与 Memory-SFT）进行对比。"
+        },
+        {
+          "id": "s4-2-p2",
+          "kind": "paragraph",
+          "pdf_page": "6",
+          "en": "Across both model families, Memory-R1 consistently achieves new state-of-the-art performance. On LLaMA-3.1-8B, Memory-R1-GRPO delivers the strongest overall performance, improving F1 by 28.5%, B1 by 34.0%, and J by 30.2% relatively over the strongest baseline MemoryOS. Similarly, Memory-R1-PPO also yields substantial improvements, raising overall F1, B1, and J scores by 17.2%, 17.6%, and 19.4%, respectively. When applied to Qwen-2.5-7B-Instruct, Memory-R1-GRPO again emerges as the top performer, surpassing MemoryOS by margins of 24.5% (F1), 24.1% (B1), and 20.0% (J). PPO remains competitive, delivering strong gains over all non-RL baselines. Notably, while Memory-SFT benefits from guidance by a powerful teacher model (GPT-5), our reinforcement learning approach still outperforms it, highlighting the effectiveness of outcome-driven optimization over purely supervised imitation.",
+          "zh": "在两大模型家族上，Memory-R1 均稳定刷新了最优表现。在 LLaMA-3.1-8B 上，Memory-R1-GRPO 取得最强综合性能，相比最强非微调基线 MemoryOS 在 F1、B1 和 J 上分别实现 28.5%、34.0% 和 30.2% 的相对提升；Memory-R1-PPO 同样带来显著增益，总计 F1、B1 和 J 分别提升 17.2%、17.6% 和 19.4%。在 Qwen-2.5-7B-Instruct 上，Memory-R1-GRPO 再次位居第一，分别超出 MemoryOS 24.5%（F1）、24.1%（B1）和 20.0%（J），PPO 亦在所有非 RL 基线上保持明显优势。值得注意的是，尽管 Memory-SFT 借助了强大教师模型（GPT-5）的轨迹监督，我们的强化学习方法依然超越了它，凸显了结果驱动优化相比纯监督模仿的有效性。"
+        },
+        {
+          "id": "fig-3",
+          "kind": "figure",
+          "number": 3,
+          "pdf_page": "6",
+          "src": "../assets/figures/figure-3.png",
+          "caption_en": "Figure 3: Scalability of Memory-R1 across model sizes (Qwen-2.5-3B, 7B, 14B-Instruct). Both PPO- and GRPO-tuned variants consistently outperform the base models across F1, BLEU-1 (B1), and LLM-as-a-Judge (J) metrics, showing strong scaling behavior.",
+          "caption_zh": "图 3：Memory-R1 在不同模型规模（Qwen-2.5-3B、7B、14B-Instruct）上的可扩展性。PPO 与 GRPO 微调变体在 F1、BLEU-1（B1）和 LLM-as-a-Judge（J）三项指标上均一致超越基座模型，展现出良好的缩放规律。"
+        },
+        {
+          "id": "fig-4",
+          "kind": "figure",
+          "number": 4,
+          "pdf_page": "6",
+          "src": "../assets/figures/figure-4.png",
+          "caption_en": "Figure 4: Generalization analysis of Memory-R1 across three benchmarks (LoCoMo, MSC, and LongMemEval), using LLaMA-3.1-8B-Instruct (left) and Qwen-2.5-7B-Instruct (right) as backbones.",
+          "caption_zh": "图 4：Memory-R1 在三个基准（LoCoMo、MSC、LongMemEval）上的泛化分析，左图为 LLaMA-3.1-8B-Instruct，右图为 Qwen-2.5-7B-Instruct。"
+        },
+        {
+          "id": "s4-3-h",
+          "kind": "heading",
+          "pdf_page": "7",
+          "en": "4.3 Generalization and Scalability",
+          "zh": "4.3 泛化性与可扩展性"
+        },
+        {
+          "id": "s4-3-p1",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "We further investigate the robustness of Memory-R1 across model scales and datasets. Figure 3 shows results on the Qwen-2.5 family (3B, 7B, 14B). Memory-R1 consistently outperforms the base model at every scale, with PPO and GRPO delivering clear gains in F1, BLEU-1, and J scores. These improvements persist as models scale, demonstrating that reinforcement learning remains effective in teaching LLMs memory management regardless of backbone capacity.",
+          "zh": "我们进一步考察了 Memory-R1 跨模型规模与跨数据集的鲁棒性。图 3 展示了在 Qwen-2.5 系列（3B、7B、14B）上的结果：在每一个参数规模上，Memory-R1 均一致超越基座模型，PPO 与 GRPO 在 F1、BLEU-1 和 J 上都带来清晰增益，且该增益随模型规模增大持续存在，说明强化学习在不同容量骨干模型上都能有效教会 LLM 管理记忆。"
+        },
+        {
+          "id": "s4-3-p2",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "To evaluate cross-task generalization, we apply the pipeline fine-tuned only on LoCoMo directly to two additional benchmarks: MSC and LongMemEval. As shown in Figure 4, Memory-R1 with both PPO and GRPO continues to achieve consistent improvements across all three datasets and metrics, despite never being trained on MSC or LongMemEval. This zero-shot transfer highlights the robustness of Memory-R1 and shows its ability to generalize beyond its training distribution. The gains extend across single-hop, multi-hop, open-domain, and temporal questions, demonstrating Memory-R1 as a generalizable framework for adaptive, memory-augmented LLMs capable of long-horizon reasoning. Detailed results on LoCoMo, MSC, and LongMemEval, with type-level breakdowns, are provided in Appendix F.",
+          "zh": "为评估跨任务泛化能力，我们将仅在 LoCoMo 上微调的完整流水线直接迁移至 MSC 与 LongMemEval 两个外部基准。如图 4 所示，尽管从未在 MSC 或 LongMemEval 上训练，采用 PPO 与 GRPO 的 Memory-R1 在全部三个数据集与三项指标上仍持续取得一致提升。这种零样本迁移凸显了 Memory-R1 超越训练分布的鲁棒性，其增益覆盖单跳、多跳、开放域与时间推理各类问题，证明 Memory-R1 是面向长程推理的通用自适应记忆框架。LoCoMo、MSC 与 LongMemEval 的分题型详表见附录 F。"
+        },
+        {
+          "id": "fig-5",
+          "kind": "figure",
+          "number": 5,
+          "pdf_page": "7",
+          "src": "../assets/figures/figure-5.png",
+          "caption_en": "Figure 5: Ablation analysis of Memory-R1. Each subfigure shows the effect of removing one component: (a) Memory Manager, (b) Answer Agent, (c) Memory Distillation, and (d) the full pipeline. Performance drops in all ablations, demonstrating that each component contributes to the final results. Grey dashed lines indicate the baseline pipeline without RL fine-tuning.",
+          "caption_zh": "图 5：Memory-R1 消融分析。各子图展示移除单个模块的影响：（a）记忆管理器、（b）回答智能体、（c）记忆蒸馏以及（d）完整流水线。每次消融均导致性能下降，表明各组件均对最终结果有正向贡献；灰色虚线表示未经 RL 微调的基线流水线。"
+        },
+        {
+          "id": "s4-4-h",
+          "kind": "heading",
+          "pdf_page": "7",
+          "en": "4.4 Ablation Studies",
+          "zh": "4.4 消融实验"
+        },
+        {
+          "id": "s4-4-p1",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "We conduct ablation studies to assess the contribution of each component in Memory-R1, isolating the effects of the Memory Manager, the Answer Agent, and the Memory Distillation mechanism. We also compare the training dynamics of PPO and GRPO.",
+          "zh": "我们开展消融实验以评估 Memory-R1 各组件的独立贡献，分别剥离记忆管理器、回答智能体与记忆蒸馏机制的作用，并对比 PPO 与 GRPO 的训练动态。"
+        },
+        {
+          "id": "s4-4-p2",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "Effect of Memory Manager. We compare the full Memory-R1 pipeline with an ablated variant without RL fine-tuning of the Memory Manager, both using LLaMA-3.1-8B-Instruct. As shown in Figure 5 (a,d), removing the RL-fine-tuned Memory Manager consistently degrades performance. Under PPO, F1, BLEU-1, and LLM-as-a-Judge drop from 41.0, 32.9, and 57.5 to 34.5, 28.1, and 49.0, respectively. Under GRPO, the corresponding scores decrease to 37.5, 30.6, and 52.9. These results confirm that outcome-driven RL enables more effective memory operations than scripted control.",
+          "zh": "记忆管理器的作用。我们在 LLaMA-3.1-8B-Instruct 上对比完整 Memory-R1 与去除记忆管理器 RL 微调的变体。如图 5（a, d）所示，移除经 RL 微调的记忆管理器后性能一致下滑：PPO 的 F1、BLEU-1 与 J 分别从 41.0、32.9、57.5 降至 34.5、28.1、49.0；GRPO 相应降至 37.5、30.6、52.9。这证实了结果驱动 RL 相比脚本化/提示式控制能够学会更有效的记忆操作。"
+        },
+        {
+          "id": "s4-4-p3",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "Effect of Answer Agent. Figure 5 (b,d) shows that RL fine-tuning the Answer Agent substantially improves answer quality. Without the Memory-R1 Answer Agent, PPO achieves F1, BLEU-1, and J scores of 32.5, 24.6, and 59.4, while GRPO reaches 33.0, 24.9, and 59.9. With the full pipeline, PPO improves to 41.0, 32.9, and 57.5, and GRPO further increases performance to 45.0, 37.5, and 62.7. This demonstrates that reward-driven fine-tuning enhances answer quality beyond static retrieval. A case study is provided in Appendix A.2.",
+          "zh": "回答智能体的作用。图 5（b, d）表明对回答智能体进行 RL 微调显著提升了作答质量：不使用 Memory-R1 回答智能体时，PPO 的 F1、BLEU-1 和 J 为 32.5、24.6、59.4，GRPO 为 33.0、24.9、59.9；启用完整流水线后，PPO 提升至 41.0、32.9、57.5，GRPO 进一步提升至 45.0、37.5、62.7。这表明奖励驱动微调能够在静态检索之外进一步提升答案质量。具体案例见附录 A.2。"
+        },
+        {
+          "id": "s4-4-p4",
+          "kind": "paragraph",
+          "pdf_page": "7",
+          "en": "Effect of Memory Distillation. We evaluate memory distillation by comparing Answer Agents trained with and without distillation (Figure 5 (c,d)). With distillation enabled, PPO improves from 39.3, 30.9, and 57.4 to 41.0, 32.9, and 57.5 on F1, BLEU-1, and J, respectively. GRPO shows larger gains, increasing from 41.0, 34.4, and 60.1 to 45.0, 37.5, and 62.7. These results indicate that filtering irrelevant memories reduces noise and improves reasoning.",
+          "zh": "记忆蒸馏的作用。我们对比了启用与关闭记忆蒸馏的回答智能体（图 5（c, d））：开启蒸馏后，PPO 的 F1、BLEU-1 和 J 分别从 39.3、30.9、57.4 提升至 41.0、32.9、57.5；GRPO 的增幅更大，从 41.0、34.4、60.1 提升至 45.0、37.5、62.7。结果表明过滤无关记忆能有效降低噪声并改善推理。"
+        },
+        {
+          "id": "s4-4-p5",
+          "kind": "paragraph",
+          "pdf_page": "7-8",
+          "en": "RL-Fine-Tuned Answer Agent Gains More with Stronger Memory Manager. We test whether Answer Agent gains depend on Memory Manager quality. Figure 6 compares PPO/GRPO agents with a LLaMA-3.1-8B manager versus a stronger GPT-4o-mini manager. Improvements are larger with the stronger manager (F1: +10.10 vs. +19.72; BLEU-1: +10.81 vs. +18.19; J: +5.05 vs. +15.76), showing that Memory-R1 compounds benefits and the Answer Agent scales with memory quality.",
+          "zh": "搭配更强记忆管理器时，RL 微调回答智能体获益更大。我们检验回答智能体的增益是否依赖记忆管理器质量。图 6 对比了搭配 LLaMA-3.1-8B 管理器与更强 GPT-4o-mini 管理器时的 PPO/GRPO 表现：搭配更强管理器时增幅显著扩大（F1：+10.10 对比 +19.72；BLEU-1：+10.81 对比 +18.19；J：+5.05 对比 +15.76），说明 Memory-R1 存在复利协同效应，回答智能体可随记忆质量提升而持续放益。"
+        },
+        {
+          "id": "fig-6",
+          "kind": "figure",
+          "number": 6,
+          "pdf_page": "8",
+          "src": "../assets/figures/figure-6.png",
+          "caption_en": "Figure 6: Performance gains of Answer Agent increase when paired with stronger Memory Managers, showing compounding benefits from higher memory quality.",
+          "caption_zh": "图 6：当搭配更强的记忆管理器时，回答智能体的性能增益进一步扩大，体现了更高质量记忆带来的复利效应。"
+        },
+        {
+          "id": "tab-2",
+          "kind": "table",
+          "number": 2,
+          "pdf_page": "8",
+          "title_en": "Table 2: Reward Design Choice Comparison. PPO with J-based reward achieves higher J scores but lower F1 and B1 due to verbose outputs, while the EM-based reward yields balanced performance across metrics.",
+          "title_zh": "表 2：奖励设计选择对比。基于 J 的奖励在 J 指标上得分更高，但因输出冗长导致 F1 与 B1 偏低；而基于 EM 的奖励在各项指标间取得更均衡的表现。",
+          "headers_en": [
+            "Method",
+            "F1↑",
+            "B1↑",
+            "J↑"
+          ],
+          "headers_zh": [
+            "方法",
+            "F1↑",
+            "B1↑",
+            "J↑"
+          ],
+          "rows": [
+            [
+              "PPO (J-based reward model)",
+              "33.69",
+              "23.36",
+              "63.58"
+            ],
+            [
+              "PPO (EM-based reward model)",
+              "41.05",
+              "32.91",
+              "57.54"
+            ]
+          ]
+        },
+        {
+          "id": "s4-4-p6",
+          "kind": "paragraph",
+          "pdf_page": "8",
+          "en": "Comparison of RL Policies. We compare PPO and GRPO for training the Answer Agent, using exact match against ground-truth answers as the reward signal. As shown in Figure 7, GRPO exhibits faster initial convergence, likely due to its grouped return normalization providing stronger early guidance. However, as training progresses, both methods steadily improve and ultimately reach comparable final reward levels.",
+          "zh": "RL 策略算法对比。我们对比了使用精确匹配奖励训练回答智能体时的 PPO 与 GRPO 动态。如图 7 所示，GRPO 初期收敛更快，可能归因于其组内回报标准化在早期提供了更强的梯度引导；随着训练推进，两种方法均稳步提升并最终达到相近的奖励水平。"
+        },
+        {
+          "id": "fig-7",
+          "kind": "figure",
+          "number": 7,
+          "pdf_page": "8",
+          "src": "../assets/figures/figure-7.png",
+          "caption_en": "Figure 7: Training reward curves for PPO and GRPO on the Answer Agent using exact match as the reward. GRPO converges faster initially, and both reach similar final rewards.",
+          "caption_zh": "图 7：以精确匹配为奖励训练回答智能体时 PPO 与 GRPO 的训练奖励曲线。GRPO 初期收敛更快，两者最终达到相近奖励。"
+        },
+        {
+          "id": "s4-4-p7",
+          "kind": "paragraph",
+          "pdf_page": "8",
+          "en": "Reward Design Analysis. We experimented with different reward models for fine-tuning the Answer Agent. As shown in Table 2, using the LLM-as-a-Judge value as reward leads to the highest J score (63.58), but performs poorly on F1 and BLEU-1. This is because the reward encourages longer, descriptive answers, which misaligns with string-overlap metrics. For example, when asked \"Did John and James study together?\", the EM-based model outputs \"Yes\", while the LLM-as-a-Judge–based model produces \"Yes, John and James studied together, as they were part of the same online programming group, as implied by the memories above.\" Although both are semantically correct, the latter is penalized under F1 and BLEU-1. This makes direct comparison with baselines difficult, since responses are no longer length-controlled. To avoid bias from relying on a single metric, we adopt the EM reward, which yields balanced improvements across all three metrics.",
+          "zh": "奖励设计分析。我们实验了用于微调回答智能体的不同奖励函数。如表 2 所示，采用 LLM-as-a-Judge 分数作为奖励可获得最高的 J 分（63.58），但在 F1 与 BLEU-1 上表现较差，因为该奖励鼓励生成更长、更具描述性的回答，与词面重叠指标错位。例如针对问题“John 和 James 一起学习过吗？”，基于 EM 的模型回答“Yes”，而基于 LLM-as-a-Judge 的模型则输出“Yes, John and James studied together, as they were part of the same online programming group, as implied by the memories above.”。尽管两者语义都正确，后者在 F1 与 BLEU-1 下会受到长度惩罚，使得回答失去长度约束而难以与基线直接比较。为避免依赖单一指标引入偏差，本文采用 EM 奖励，在三项指标上均实现了均衡提升。"
+        },
+        {
+          "id": "s4-4-p8",
+          "kind": "paragraph",
+          "pdf_page": "8",
+          "en": "Comparison of Learned Memory Distillation and Reranking. We compare learned memory distillation in Memory-R1 with reranker-based pipelines in terms of accuracy and inference latency across three settings: Base, Base + Reranker, and Memory-R1 with a GRPO-trained Answer Agent (Figure 8). While reranking provides modest accuracy gains, it incurs substantial latency overhead. In contrast, Memory-R1 achieves higher accuracy with lower median and tail latency, demonstrating a more favorable accuracy–latency trade-off. Additional analyses are provided in Appendix G.",
+          "zh": "可学习记忆蒸馏与重排器（Reranker）对比。我们在三种配置（Base、Base + Reranker、以及搭载 GRPO 训练回答智能体的 Memory-R1）下比较了准确率与推理延迟（图 8）。重排器虽能带来有限的准确率提升，但引入了显著的延迟开销；相比之下，Memory-R1 在取得更高准确率的同时拥有更低的中位延迟与尾延迟，展现出更优的精度–延迟权衡。更多分析见附录 G。"
+        },
+        {
+          "id": "fig-8",
+          "kind": "figure",
+          "number": 8,
+          "pdf_page": "8",
+          "src": "../assets/figures/figure-8.png",
+          "caption_en": "Figure 8: Accuracy and latency comparison across different inference pipelines: Base, Base + Reranker, and Memory-R1 (GRPO).",
+          "caption_zh": "图 8：不同推理流水线（Base、Base + Reranker 与 Memory-R1 (GRPO)）的准确率与延迟对比。"
+        }
+      ]
+    },
+    {
+      "id": "sec-5-conclusion",
+      "title_en": "5 Conclusion, Limitations & Acknowledgements",
+      "title_zh": "5 结论、局限性与致谢",
+      "pdf_pages": "8-9",
+      "blocks": [
+        {
+          "id": "s5-p1",
+          "kind": "paragraph",
+          "pdf_page": "8-9",
+          "en": "We presented Memory-R1, a reinforcement learning framework that enables LLM-based agents to effectively manage and utilize external memory. Unlike heuristic pipelines, Memory-R1 learns memory operations as well as memory distillation and usage for answering. With only 152 training examples, it achieves state-of-the-art results on LoCoMo, scales across model sizes, and generalizes to MSC and LongMemEval without retraining. Ablation studies confirm that reinforcement learning improves every component of the system. Overall, Memory-R1 highlights reinforcement learning as a promising direction for adaptive and agentic memory in LLMs.",
+          "zh": "本文提出了强化学习框架 Memory-R1，使基于 LLM 的智能体能够高效地管理与利用外部记忆。与启发式流水线不同，Memory-R1 同时学习记忆操作以及面向作答的记忆蒸馏与利用策略。仅凭 152 条训练样本，它便在 LoCoMo 上取得了最优结果，具有良好的模型规模可扩展性，并能在无需重新训练的情况下零样本泛化至 MSC 与 LongMemEval。消融实验证实强化学习提升了系统的每一个组件。总体而言，Memory-R1 展现了强化学习作为实现自适应与智能体式 LLM 记忆的前景方向。"
+        },
+        {
+          "id": "s5-lim-h",
+          "kind": "heading",
+          "pdf_page": "9",
+          "en": "Limitations",
+          "zh": "局限性"
+        },
+        {
+          "id": "s5-lim-p1",
+          "kind": "paragraph",
+          "pdf_page": "9",
+          "en": "Our evaluation focuses on dialogue-centric datasets. While these benchmarks cover a wide range of reasoning types, extending Memory-R1 to multimodal data may introduce challenges beyond the scope of this work. Additionally, we train the Memory Manager and Answer Agent separately to ensure stability under sparse rewards. This separation is necessary but makes the process less straightforward. An end-to-end multi-agent reinforcement learning approach could simplify training and enable richer coordination, which we view as a promising direction for future work.",
+          "zh": "我们的评测主要聚焦于以对话为核心的数据集。尽管这些基准覆盖了多种推理类型，但将 Memory-R1 扩展至多模态数据可能会引入超出本文范围的新挑战。此外，为保证稀疏奖励下的训练稳定性，我们对记忆管理器与回答智能体采用了分阶段独立训练；这种解耦虽有必要，但使训练流程不够直接。端到端多智能体强化学习有望简化训练并促成更丰富的协同，我们将此视为值得探索的未来方向。"
+        },
+        {
+          "id": "s5-ack-h",
+          "kind": "heading",
+          "pdf_page": "9",
+          "en": "Acknowledgements",
+          "zh": "致谢"
+        },
+        {
+          "id": "s5-ack-p1",
+          "kind": "paragraph",
+          "pdf_page": "9",
+          "en": "We thank the anonymous reviewers for their valuable feedback, and gratefully acknowledge the scientific support and HPC resources provided by the Karlsruhe Institute of Technology National High Performance Computing Center (NHR@KIT) under NHR projects 22189 and 22560.",
+          "zh": "我们感谢匿名审稿人提出的宝贵意见，并衷心感谢卡尔斯鲁厄理工学院国家高性能计算中心（NHR@KIT）在 NHR 项目 22189 与 22560 下提供的科研支持与高性能计算资源。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "paper_id": "memory-r1-acl.583",
+  "source_version": "ACL 2026 Long Paper (2026.acl-long.583, pp. 12805-12825)",
+  "source_pdf_pages": 21,
+  "sections": [
+    {
+      "id": "sec-frontmatter",
+      "title_en": "Front Matter & Abstract",
+      "title_zh": "论文题录与摘要",
+      "pdf_pages": "1",
+      "blocks": [
+        {
+          "id": "fm-venue",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 12805–12825. July 2-7, 2026 ©2026 Association for Computational Linguistics.",
+          "zh": "第 64 届国际计算语言学协会年会论文集（第一卷：长文），第 12805–12825 页。2026 年 7 月 2–7 日 ©2026 Association for Computational Linguistics。"
+        },
+        {
+          "id": "fm-title",
+          "kind": "heading",
+          "pdf_page": "1",
+          "en": "Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning",
+          "zh": "Memory-R1：通过强化学习增强大语言模型智能体的记忆管理与利用能力"
+        },
+        {
+          "id": "fm-authors",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Sikuan Yan*1,2, Xiufeng Yang*3, Zuchao Huang1, Ercong Nie1,2, Zifeng Ding2,4, Zonggen Li5, Xiaowen Ma1, Jinhe Bi1, Kristian Kersting6, Jeff Z. Pan7, Hinrich Schuetze1,2, Volker Tresp1,2, Yunpu Ma†1,2. 1Ludwig Maximilian University of Munich, 2Munich Center for Machine Learning, 3Technical University of Munich, 4University of Cambridge, 5University of Hong Kong, 6Technical University of Darmstadt, 7University of Edinburgh. *Equal contribution. †Corresponding author. Contact: s.yan@campus.lmu.de, cognitive.yunpu@gmail.com.",
+          "zh": "作者：Sikuan Yan*¹˒²、Xiufeng Yang*³、Zuchao Huang¹、Ercong Nie¹˒²、Zifeng Ding²˒⁴、Zonggen Li⁵、Xiaowen Ma¹、Jinhe Bi¹、Kristian Kersting⁶、Jeff Z. Pan⁷、Hinrich Schuetze¹˒²、Volker Tresp¹˒²、Yunpu Ma†¹˒²。机构：¹ 慕尼黑大学（LMU Munich）、² 慕尼黑机器学习中心（MCML）、³ 慕尼黑工业大学（TUM）、⁴ 剑桥大学、⁵ 香港大学、⁶ 达姆施塔特工业大学、⁷ 爱丁堡大学。* 共同第一作者，† 通讯作者。联系邮箱：s.yan@campus.lmu.de、cognitive.yunpu@gmail.com。"
+        },
+        {
+          "id": "fm-abstract-h",
+          "kind": "heading",
+          "pdf_page": "1",
+          "en": "Abstract",
+          "zh": "摘要"
+        },
+        {
+          "id": "fm-abstract",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Large Language Models (LLMs) have demonstrated impressive capabilities across a wide range of NLP tasks, but they remain fundamentally stateless, constrained by limited context windows that hinder long-horizon reasoning. Recent efforts to address this limitation often augment LLMs with an external memory bank, yet most existing pipelines are static and heuristic-driven, lacking a learned mechanism for deciding what to store, update, or retrieve. We present Memory-R1, a reinforcement learning (RL) framework that equips LLMs with the ability to actively manage and utilize external memory through two specialized agents: a Memory Manager that learns structured operations, including ADD, UPDATE, DELETE, and NOOP; and an Answer Agent that pre-selects and reasons over relevant entries. Both agents are fine-tuned with outcome-driven RL (PPO and GRPO), enabling adaptive memory management with minimal supervision. With only 152 training QA pairs, Memory-R1 outperforms strong baselines and generalizes across diverse question types, three benchmarks (LoCoMo, MSC, LongMemEval), and multiple model scales (3B–14B).",
+          "zh": "大语言模型（LLM）在众多自然语言处理任务中展现出令人瞩目的能力，但其本质仍是无状态的，受限于有限的上下文窗口，从而阻碍了长程推理。近期为缓解这一局限的尝试通常为 LLM 配备外部记忆库，但现有流水线大多是静态且由启发式规则驱动的，缺乏用于决定“存储什么、更新什么、检索什么”的可学习机制。本文提出 Memory-R1，一种强化学习（RL）框架，通过两个专门化智能体赋予 LLM 主动管理与利用外部记忆的能力：一是记忆管理器（Memory Manager），学习结构化记忆操作（包括 ADD、UPDATE、DELETE 和 NOOP）；二是回答智能体（Answer Agent），预先筛选相关记忆条目并据此进行推理。两个智能体均采用结果驱动的强化学习（PPO 与 GRPO）进行微调，仅需极少监督即可实现自适应记忆管理。仅使用 152 条训练问答对，Memory-R1 即可超越强基线，并在多种问题类型、三个评测基准（LoCoMo、MSC、LongMemEval）以及多个模型规模（3B–14B）上展现出良好的泛化能力。"
+        }
+      ]
+    },
+    {
+      "id": "sec-1-introduction",
+      "title_en": "1 Introduction",
+      "title_zh": "1 引言",
+      "pdf_pages": "1-3",
+      "blocks": [
+        {
+          "id": "s1-p1",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "Large Language Models (LLMs) have shown remarkable ability in understanding and generating natural language, making them central to recent advances in AI (OpenAI et al., 2024; Qwen et al., 2025). Yet, they remain fundamentally stateless (Yu et al., 2025; Fan et al., 2025; Goodyear et al., 2025): their memory is bounded by a finite context window and any information that falls outside this window is forgotten, preventing them from maintaining knowledge across long conversations or evolving tasks (Wang et al., 2024; Fei et al., 2023).",
+          "zh": "大语言模型（LLM）在自然语言理解与生成方面展现出卓越能力，已成为近期人工智能进展的核心驱动力（OpenAI et al., 2024；Qwen et al., 2025）。然而，它们在本质上仍是无状态的（Yu et al., 2025；Fan et al., 2025；Goodyear et al., 2025）：其记忆受限于有限的上下文窗口，任何落出窗口之外的信息都会被遗忘，这使得模型难以在长对话或持续演化的任务中维持知识（Wang et al., 2024；Fei et al., 2023）。"
+        },
+        {
+          "id": "s1-p2",
+          "kind": "paragraph",
+          "pdf_page": "1",
+          "en": "One early effort is the Tensor Brain framework, which uses a bilayer tensor network with index and representation layers to model episodic, semantic, and working memory (Tresp et al., 2023). Recent studies augment LLMs with explicit external memory modules (Zhang et al., 2024), most of which adopt the retrieval-augmented generation (RAG) paradigm (Pan et al., 2025; Salama et al., 2025), appending retrieved memory entries to the model's input prompt. While this extends access to past information, it also creates a fundamental retrieval challenge: heuristics may return too few entries, omitting crucial context, or too many, flooding the model with irrelevant information and degrading performance (Liu et al., 2023). In this paradigm, retrieved memories are passed to the LLM without meaningful filtering or prioritization, forcing the model to reason over both relevant and irrelevant content, which makes it prone to distraction by noise. Humans, by contrast, retrieve broadly but then filter, integrating only the most useful pieces to maintain coherent, evolving knowledge.",
+          "zh": "早期探索之一是 Tensor Brain 框架，它利用包含索引层与表征层的双层张量网络来建模情景记忆、语义记忆与工作记忆（Tresp et al., 2023）。近期研究则为 LLM 配备显式的外部记忆模块（Zhang et al., 2024），其中大多数采用检索增强生成（RAG）范式（Pan et al., 2025；Salama et al., 2025），将检索到的记忆条目直接拼接到模型输入提示中。尽管这扩展了对历史信息的访问范围，但也引入了根本性的检索难题：启发式检索可能返回过少条目从而遗漏关键上下文，也可能返回过多条目导致无关信息淹没模型并拉低性能（Liu et al., 2023）。在该范式下，检索到的记忆未经有效过滤或优先级排序便直接送入 LLM，迫使模型同时在相关与无关内容上推理，极易受到噪声干扰。相比之下，人类会先广泛召回，再进行筛选，仅整合最有用的信息片段以维持连贯且不断演化的知识。"
+        },
+        {
+          "id": "s1-p3",
+          "kind": "paragraph",
+          "pdf_page": "1-2",
+          "en": "Equally important is the challenge of memory management: deciding what to remember, update, or discard. Some systems (Packer et al., 2023; Modarressi et al., 2024; Xiong et al., 2025) adopt CRUD-style operations, namely create, read, update, and delete, which are adapted from databases (Martin, 1983). A more recent work (AIOS Foundation, 2024) augments this paradigm with a search operator, while Mem0 (Chhikara et al., 2025) investigates the operator set {ADD, UPDATE, DELETE, NOOP}. We adopt this setting, as it provides a minimal yet expressive framework for modeling memory dynamics. Existing approaches mainly rely on vanilla LLMs to choose operations from in-context instructions without any learning signal tied to correctness (Packer et al., 2023; Chhikara et al., 2025). Even simple cases can fail. Figure 1, a simplified example drawn from a LoCoMo conversation (Maharana et al., 2024), shows how a user says \"I adopted a dog named Buddy\" and later adds \"I adopted another dog named Scout\". A vanilla system misinterprets this as a contradiction, issuing DELETE+ADD and overwriting the original memory. A trained agent instead consolidates with an UPDATE: \"Andrew adopted two dogs, Buddy and Scout.\" Appendix A.1 provides a real dialogue trace illustrating this case in practice.",
+          "zh": "同样重要的是记忆管理挑战：决定应当记住、更新还是丢弃哪些信息。部分系统（Packer et al., 2023；Modarressi et al., 2024；Xiong et al., 2025）采用源自数据库领域的 CRUD 风格操作，即创建、读取、更新与删除（Martin, 1983）。较近的工作（AIOS Foundation, 2024）在此基础上增加了检索算子，而 Mem0（Chhikara et al., 2025）研究了操作集合 {ADD, UPDATE, DELETE, NOOP}。本文沿用这一设定，因为它为建模记忆动态提供了一个极简却富有表达力的框架。现有方法主要依赖未经微调的原始 LLM 依据上下文指令选择操作，缺乏与最终正确性挂钩的学习信号（Packer et al., 2023；Chhikara et al., 2025），因此即便在简单场景下也会失败。图 1 给出了一个取材自 LoCoMo 对话（Maharana et al., 2024）的简化示例：用户先说“我领养了一只名叫 Buddy 的狗”，后来又补充“我又领养了一只名叫 Scout 的狗”。原始系统会将其误判为矛盾，发出 DELETE+ADD 并覆盖原有记忆；而经过训练的智能体则会用一次 UPDATE 将其整合为“Andrew 领养了两只狗，分别是 Buddy 和 Scout”。附录 A.1 给出了该案例的真实对话轨迹。"
+        },
+        {
+          "id": "fig-1",
+          "kind": "figure",
+          "number": 1,
+          "pdf_page": "2",
+          "src": "../assets/figures/figure-1.png",
+          "caption_en": "Figure 1: Comparison of Memory-R1 and a vanilla LLM memory system. (Left) In a multi-session dialogue, the user mentions adopting two dogs across sessions. (Middle) The vanilla Memory Manager misinterprets this as a contradiction and issues DELETE+ADD, fragmenting memory. (Right) The RL-trained Memory Manager issues a single UPDATE to consolidate the fact, while the Answer Agent distills 60 retrieved memories down to the relevant one (\"Andrew adopted 2 dogs named Buddy and Scout\") and correctly answers \"2 dogs.\"",
+          "caption_zh": "图 1：Memory-R1 与原始 LLM 记忆系统的对比。（左）在多会话对话中，用户跨会话提及领养了两只狗。（中）原始记忆管理器将其误判为矛盾并发出 DELETE+ADD，造成记忆碎片化。（右）经 RL 训练的记忆管理器发出单次 UPDATE 整合事实，回答智能体再将检索到的 60 条记忆蒸馏至相关条目（“Andrew 领养了 2 只名叫 Buddy 和 Scout 的狗”）并正确回答“2 只狗”。"
+        },
+        {
+          "id": "s1-p4",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "These challenges of retrieving and managing memory remain largely unsolved. Supervised fine-tuning provides limited help because it is impractical to label every memory operation or retrieval decision. Reinforcement learning (RL), in contrast, has recently shown strong potential for aligning LLM behavior with high-level objectives, including tool use (Qian et al., 2025; Wang et al., 2025), web navigation (Wei et al., 2025), and search optimization (Jin et al., 2025; Song et al., 2025). Building on this success, we argue that RL is the missing ingredient for adaptive memory in LLM agents. By optimizing outcome-based rewards, models can learn when to add, update, delete, or retain information and how to use retrieved memories for reasoning.",
+          "zh": "上述记忆检索与管理难题在很大程度上仍未解决。监督微调（SFT）的帮助有限，因为为每一次记忆操作或检索决策提供人工标注并不现实。相比之下，强化学习（RL）近期在将 LLM 行为对齐至高层目标方面展现出强大潜力，涵盖工具使用（Qian et al., 2025；Wang et al., 2025）、网页导航（Wei et al., 2025）与搜索优化（Jin et al., 2025；Song et al., 2025）。基于这些进展，我们认为 RL 正是实现 LLM 智能体自适应记忆所缺失的关键要素：通过优化结果导向的奖励，模型能够学会何时添加、更新、删除或保留信息，以及如何利用检索到的记忆进行推理。"
+        },
+        {
+          "id": "s1-p5",
+          "kind": "paragraph",
+          "pdf_page": "2",
+          "en": "In this paper, we present Memory-R1, an RL fine-tuned, memory-augmented LLM framework with two specialized agents: (1) a Memory Manager that performs structured memory operations to maintain and evolve the memory bank, and (2) an Answer Agent that applies a Memory Distillation policy to filter memories retrieved via Retrieval-Augmented Generation (RAG) and reason over the selected entries to produce answers. Both agents are fine-tuned using PPO (Schulman et al., 2017) or GRPO (Shao et al., 2024), achieving strong performance with as few as 152 question–answer pairs. On the LoCoMo benchmark (Maharana et al., 2024), Memory-R1 delivers substantial gains over the most competitive baseline, Mem0 (Chhikara et al., 2025). Using the LLaMA-3.1-8B-Instruct backbone, Memory-R1-GRPO achieves relative improvements of 28% in F1, 34% in BLEU-1, and 30% in LLM-as-a-Judge. These improvements set a new state of the art on LoCoMo and underscore Memory-R1's ability to achieve large performance gains with minimal supervision, highlighting its efficiency.",
+          "zh": "本文提出 Memory-R1，一种经强化学习微调的记忆增强 LLM 框架，包含两个专门化智能体：（1）记忆管理器（Memory Manager），执行结构化记忆操作以维护并演化记忆库；（2）回答智能体（Answer Agent），应用记忆蒸馏（Memory Distillation）策略过滤通过检索增强生成（RAG）召回的记忆，并基于所选条目推理生成答案。两个智能体均使用 PPO（Schulman et al., 2017）或 GRPO（Shao et al., 2024）进行微调，仅需 152 条问答对即可取得强劲表现。在 LoCoMo 基准（Maharana et al., 2024）上，Memory-R1 相比极具竞争力的基线 Mem0（Chhikara et al., 2025）取得了显著提升［注：正文第 4.2 节表 1 中 28.5%/34.0%/30.2% 相对增幅实际对应最强基线 MemoryOS，见深度解读与质检报告］。以 LLaMA-3.1-8B-Instruct 为骨干模型时，Memory-R1-GRPO 在 F1、BLEU-1 和 LLM-as-a-Judge 上分别取得了 28%、34% 和 30% 的相对提升。这些改进在 LoCoMo 上刷新了最优成绩，凸显了 Memory-R1 以极少监督换取大幅性能增益的高效性。"
+        },
+        {
+          "id": "s1-p6",
+          "kind": "paragraph",
+          "pdf_page": "2-3",
+          "en": "Our contributions are summarized as follows: (1) We introduce Memory-R1, the first RL framework for memory-augmented LLMs, consisting of a Memory Manager to perform structured memory operations and an Answer Agent to filter and reason over memories retrieved via RAG. (2) We develop a data-efficient fine-tuning strategy using PPO and GRPO that enables Memory-R1 to achieve strong performance with as few as 152 question–answer pairs, demonstrating that large memory improvements can be achieved with minimal supervision. (3) We provide in-depth analysis of RL choices, model size, and memory design, offering actionable insights for building the next generation of memory-aware, reasoning-capable LLM agents.",
+          "zh": "本文的主要贡献总结如下：（1）提出首个面向记忆增强 LLM 的强化学习框架 Memory-R1，由执行结构化记忆操作的记忆管理器以及过滤并推理 RAG 召回记忆的回答智能体共同组成；（2）设计了基于 PPO 与 GRPO 的数据高效微调策略，使 Memory-R1 仅凭 152 条问答对即可取得优异表现，证明极少监督也能带来显著的记忆能力提升；（3）围绕强化学习算法选择、模型规模与记忆设计展开深入分析，为构建下一代具备记忆感知与推理能力的 LLM 智能体提供了可落地的洞见。"
+        }
+      ]
+    },
+    {
+      "id": "sec-2-related-work",
+      "title_en": "2 Related Work",
+      "title_zh": "2 相关工作",
+      "pdf_pages": "3",
+      "blocks": [
+        {
+          "id": "s2-1-h",
+          "kind": "heading",
+          "pdf_page": "3",
+          "en": "2.1 Memory Augmented LLM-based Agents",
+          "zh": "2.1 记忆增强的 LLM 智能体"
+        },
+        {
+          "id": "s2-1-p1",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "LLMs have emerged as powerful general-purpose reasoners, capable of engaging in multi-turn dialogues, decomposing tasks into actionable steps, and leveraging prior context to guide decision making (Brown et al., 2020; Chowdhery et al., 2022; OpenAI et al., 2024). However, their reliance on fixed-length context windows limits their ability to retain information over extended interactions. To overcome this, recent work augments LLM agents with external memory modules, enabling long-horizon reasoning and persistent knowledge accumulation through selective storage, retrieval, and updating of information. Several approaches illustrate this trend. LoCoMo (Maharana et al., 2024) introduces a benchmark to evaluate agents' ability to retrieve and reason over temporally distant conversational history. ReadAgent (Lee et al., 2024) proposes a human-inspired reading agent that uses gist-based memory for reasoning over very long contexts. MemoryBank (Zhong et al., 2024) proposes a compositional memory controller for lifelong agent memory. MemGPT (Packer et al., 2023) introduces working and long-term buffers with scheduling policies. For a broader perspective, we refer readers to the recent survey on memory systems in AI agents (Du et al., 2025). While most existing approaches rely on static memory designs, our work instead develops a learnable memory system trained with reinforcement learning.",
+          "zh": "LLM 已成为强大的通用推理器，能够开展多轮对话、将任务分解为可执行步骤，并利用历史上下文指导决策（Brown et al., 2020；Chowdhery et al., 2022；OpenAI et al., 2024）。然而，对固定长度上下文窗口的依赖限制了其在长期交互中保留信息的能力。为克服这一瓶颈，近期研究为 LLM 智能体引入外部记忆模块，通过选择性存储、检索与更新信息来支持长程推理与持久知识积累。多项代表性工作体现了这一趋势：LoCoMo（Maharana et al., 2024）提出了评测智能体跨时间跨度对话历史检索与推理能力的基准；ReadAgent（Lee et al., 2024）提出受人类启发的阅读智能体，利用要旨记忆（gist-based memory）在超长上下文中推理；MemoryBank（Zhong et al., 2024）提出面向终身智能体记忆的组合式记忆控制器；MemGPT（Packer et al., 2023）引入工作缓冲区与长期缓冲区及其调度策略。如需更宏观的视角，可参见近期关于 AI 智能体记忆系统的综述（Du et al., 2025）。与绝大多数依赖静态记忆设计的现有方法不同，本文开发了一套通过强化学习训练的可学习记忆系统。"
+        },
+        {
+          "id": "s2-2-h",
+          "kind": "heading",
+          "pdf_page": "3",
+          "en": "2.2 LLM and Reinforcement Learning",
+          "zh": "2.2 大语言模型与强化学习"
+        },
+        {
+          "id": "s2-2-p1",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "The intersection of LLM and RL has received increasing attention as researchers seek to move beyond static supervised fine-tuning and enable models to learn from dynamic, interactive feedback. Reinforcement Learning from Human Feedback (RLHF) (Ouyang et al., 2022) is a foundational method used to align LLM outputs with human preferences. Recent works extend RL to more structured decision-making tasks for LLMs. For instance, Toolformer (Schick et al., 2023) and ReAct-style agents (Yao et al., 2023) frame tool use as an RL problem, where the LLM learns when to query external tools or APIs. Search-R1 (Jin et al., 2025) trains LLMs to issue web search queries using RL to maximize final answer correctness. Similarly, the Trial and Error approach (Song et al., 2024) optimizes agents to select better reasoning paths. These approaches demonstrate that RL can improve complex behavior sequences in LLMs. However, memory management and utilization in LLMs remain underexplored in the RL setting. Existing memory-augmented LLM systems (Chhikara et al., 2025; Packer et al., 2023) typically rely on heuristics to control memory operations, lacking adaptability and long-term optimization. Our work, Memory-R1, is among the first to frame memory operation selection, and the utilization of relevant memories as an RL problem.",
+          "zh": "随着研究者力图超越静态监督微调、让模型从动态交互式反馈中学习，LLM 与 RL 的交叉研究受到越来越多关注。基于人类反馈的强化学习（RLHF）（Ouyang et al., 2022）是将 LLM 输出与人类偏好对齐的奠基性方法。近期工作将 RL 扩展至更具结构性的 LLM 决策任务：例如 Toolformer（Schick et al., 2023）与 ReAct 风格智能体（Yao et al., 2023）将工具调用视作决策/强化学习问题，使 LLM 学会何时查询外部工具或 API；Search-R1（Jin et al., 2025）利用 RL 训练 LLM 发起网络搜索查询以最大化最终答案正确性；类似地，Trial and Error 方法（Song et al., 2024）优化智能体以选择更优的推理路径。这些工作表明 RL 能够改进 LLM 的复杂行为序列。然而，在 RL 设定下对 LLM 记忆管理与记忆利用的探索仍十分有限——现有记忆增强 LLM 系统（Chhikara et al., 2025；Packer et al., 2023）通常依赖启发式规则控制记忆操作，缺乏自适应性与长期优化能力。我们的工作 Memory-R1 是最早将记忆操作选择及相关记忆利用建模为强化学习问题的研究之一。"
+        }
+      ]
+    }
+  ]
+}

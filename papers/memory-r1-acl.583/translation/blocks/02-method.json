@@ -1,0 +1,172 @@
+{
+  "paper_id": "memory-r1-acl.583",
+  "source_version": "ACL 2026 Long Paper (2026.acl-long.583, pp. 12805-12825)",
+  "source_pdf_pages": 21,
+  "sections": [
+    {
+      "id": "sec-3-method",
+      "title_en": "3 Method",
+      "title_zh": "3 方法",
+      "pdf_pages": "3-5",
+      "blocks": [
+        {
+          "id": "s3-p1",
+          "kind": "paragraph",
+          "pdf_page": "3",
+          "en": "We present Memory-R1, a reinforcement learning framework for multi-session dialogue tasks, where each dialogue contains multiple sessions (separate interactions occurring at different times) and each session consists of several turns (a back-and-forth exchange between two users). Answering a question always requires synthesizing information spread across sessions, posing a strong challenge for long-horizon memory management and reasoning. Figure 2 illustrates the overall pipeline. At each dialogue turn, the LLM extracts and summarizes information worth remembering, then retrieves related entries from the memory bank as part of the Retrieval-Augmented Generation (RAG) framework. The Memory Manager decides whether to ADD, UPDATE, DELETE, or NOOP, thereby maintaining and evolving the memory state. For question answering, the Answer Agent applies a memory distillation policy over retrieved memories to filter noise and reason over the most relevant content. Both agents are fine-tuned with PPO or GRPO, enabling outcome-driven learning of memory operations and selective utilization. Further implementation details, such as model hyperparameters, optimization schedule, and training setup, are provided in Appendix D.",
+          "zh": "我们提出面向多会话对话任务的强化学习框架 Memory-R1。在该任务中，每段对话包含多个会话（发生在不同时间的独立交互），每个会话由若干对话轮次（两位用户之间的往返交流）构成。回答问题往往需要综合分散在不同会话中的信息，这对长程记忆管理与推理提出了严峻挑战。图 2 展示了整体流水线：在每个对话轮次，LLM 首先抽取并总结值得记忆的信息，随后在检索增强生成（RAG）框架下从记忆库中检索相关条目；记忆管理器据此决定执行 ADD、UPDATE、DELETE 还是 NOOP，从而维护并演化记忆状态。在问答阶段，回答智能体对检索到的记忆应用记忆蒸馏策略，过滤噪声并围绕最相关内容进行推理。两个智能体均采用 PPO 或 GRPO 微调，从而实现结果驱动的记忆操作学习与选择性利用。更多实现细节（如模型超参数、优化调度与训练设置）见附录 D。"
+        },
+        {
+          "id": "fig-2",
+          "kind": "figure",
+          "number": 2,
+          "pdf_page": "4",
+          "src": "../assets/figures/figure-2.png",
+          "caption_en": "Figure 2: Overview of the Memory-R1 framework. Stage 1 (blue) constructs and updates the memory bank via the RL-fine-tuned Memory Manager, which chooses operations {ADD, UPDATE, DELETE, NOOP} for each new dialogue turn. Stage 2 (green) answers user questions via the Answer Agent, which applies a Memory Distillation policy to reason over retrieved memories.",
+          "caption_zh": "图 2：Memory-R1 框架总览。阶段 1（蓝色）通过经 RL 微调的记忆管理器构建并更新记忆库，为每个新对话轮次在 {ADD, UPDATE, DELETE, NOOP} 中选择操作；阶段 2（绿色）通过回答智能体响应用户提问，应用记忆蒸馏策略对检索到的记忆进行筛选与推理。"
+        },
+        {
+          "id": "s3-1-h",
+          "kind": "heading",
+          "pdf_page": "3",
+          "en": "3.1 RL Fine-tuning for Memory Manager",
+          "zh": "3.1 记忆管理器的强化学习微调"
+        },
+        {
+          "id": "s3-1-p1",
+          "kind": "paragraph",
+          "pdf_page": "3-4",
+          "en": "Task Formulation. The Memory Manager maintains the memory bank by selecting one of ADD, UPDATE, DELETE, NOOP for each new piece of information extracted from a dialogue, outputting both the operation and updated content m'. Training uses (i) a partially constructed memory bank and (ii) a new dialogue turn with information relevant to downstream QA. The goal is to learn which operation produces a memory state that enables the Answer Agent to answer correctly. Formally, the Memory Manager is modeled as a policy \\(\\pi_\\theta\\) that takes extracted information \\(x\\) and retrieved memories \\(M_{\\text{old}}\\) as input, and outputs an operation \\(o\\) with content \\(m'\\):",
+          "zh": "任务形式化。记忆管理器针对从对话中抽取的每条新信息，从 ADD、UPDATE、DELETE、NOOP 中择一执行，并同时输出操作类型与更新后的内容 \\(m'\\) 以维护记忆库。训练输入包含：（i）已部分构建的记忆库，以及（ii）包含与下游问答相关的新信息的当前对话轮次。训练目标是学会选择能够产出使回答智能体正确作答的记忆状态的操作。形式化地，记忆管理器被建模为策略 \\(\\pi_\\theta\\)，以抽取的新信息 \\(x\\) 与检索到的旧记忆 \\(M_{\\text{old}}\\) 为输入，输出操作 \\(o\\) 与内容 \\(m'\\)："
+        },
+        {
+          "id": "eq-1",
+          "kind": "equation",
+          "pdf_page": "4",
+          "latex": "(o, m') \\sim \\pi_\\theta(\\cdot \\mid x, M_{\\text{old}}), \\tag{1}"
+        },
+        {
+          "id": "s3-1-p1b",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "where \\(x\\) is the new information and \\(M_{\\text{old}}\\) the current memory bank. The data construction details are provided in Appendix B.2.",
+          "zh": "其中 \\(x\\) 表示新抽取的信息，\\(M_{\\text{old}}\\) 表示当前记忆库（检索得到的相关旧记忆）。数据构建细节见附录 B.2。"
+        },
+        {
+          "id": "s3-1-p2",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "PPO for Memory Manager. We fine-tune the Memory Manager with Proximal Policy Optimization (PPO; Schulman et al., 2017). Given candidate memory \\(x\\) and memory bank \\(M_{\\text{old}}\\), the manager samples an operation \\(o\\) and updated content \\(m'\\) from policy \\(\\pi_\\theta\\), applies it to the memory bank, and forwards the result to the frozen Answer Agent. Answer correctness provides a scalar reward \\(r\\), from which we estimate an advantage \\(A\\). The clipped PPO objective is:",
+          "zh": "面向记忆管理器的 PPO。我们采用近端策略优化（PPO；Schulman et al., 2017）微调记忆管理器。给定候选信息 \\(x\\) 与记忆库 \\(M_{\\text{old}}\\)，管理器从策略 \\(\\pi_\\theta\\) 中采样操作 \\(o\\) 与更新内容 \\(m'\\)，将其应用到记忆库后把结果传递给冻结的回答智能体。答案正确性提供标量奖励 \\(r\\)，据此估计优势函数 \\(A\\)。截断版 PPO 目标函数为："
+        },
+        {
+          "id": "eq-2",
+          "kind": "equation",
+          "pdf_page": "4",
+          "latex": "\\mathcal{J}(\\theta) = \\mathbb{E}\\left[\\min\\left(\\rho_\\theta A,\\; \\operatorname{clip}(\\rho_\\theta, 1 - \\epsilon, 1 + \\epsilon) A\\right)\\right], \\tag{2}"
+        },
+        {
+          "id": "s3-1-p2b",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "where \\(\\rho_\\theta = \\frac{\\pi_\\theta(o, m' \\mid x, M_{\\text{old}})}{\\pi_{\\text{old}}(o, m' \\mid x, M_{\\text{old}})}\\) is the importance ratio, \\(A\\) is the advantage estimated from the answer-based reward \\(r\\), and \\(\\epsilon\\) is the clipping threshold for stable updates.",
+          "zh": "其中 \\(\\rho_\\theta = \\frac{\\pi_\\theta(o, m' \\mid x, M_{\\text{old}})}{\\pi_{\\text{old}}(o, m' \\mid x, M_{\\text{old}})}\\) 为重要性采样比率，\\(A\\) 为基于答案奖励 \\(r\\) 估计的优势值，\\(\\epsilon\\) 为保证更新稳定的截断阈值。"
+        },
+        {
+          "id": "s3-1-p3",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "GRPO for Memory Manager. We also train the Memory Manager with Group Relative Policy Optimization (GRPO; Shao et al., 2024), which samples a group of \\(G\\) candidate actions per state and computes their relative advantages. This formulation avoids an explicit value function while maintaining PPO-style stability. For a state \\(s = (x, M_{\\text{old}})\\), the GRPO objective is:",
+          "zh": "面向记忆管理器的 GRPO。我们还使用组相对策略优化（GRPO；Shao et al., 2024）训练记忆管理器：对每个状态采样一组 \\(G\\) 个候选动作并计算其组内相对优势。该形式无需显式价值函数，同时保持类似 PPO 的训练稳定性。对于状态 \\(s = (x, M_{\\text{old}})\\)，GRPO 目标函数为："
+        },
+        {
+          "id": "eq-3",
+          "kind": "equation",
+          "pdf_page": "4",
+          "latex": "\\mathcal{J}(\\theta) = \\mathbb{E}\\left[\\frac{1}{G}\\sum_{i=1}^{G} \\rho_\\theta^{(i)} A_i - \\beta\\, D_{\\mathrm{KL}}[\\pi_\\theta \\parallel \\pi_{\\text{ref}}]\\right], \\tag{3}"
+        },
+        {
+          "id": "s3-1-p3b",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "where each candidate \\(i\\) yields reward \\(r_i\\), \\(A_i = \\frac{r_i - \\operatorname{mean}(\\mathbf{r})}{\\operatorname{std}(\\mathbf{r})}\\), \\(\\mathbf{r} = \\{r_1, \\dots, r_G\\}\\), is its standardized group-relative advantage, and \\(\\rho_\\theta^{(i)}\\) is the per-action importance ratio. The KL term regularizes updates to prevent policy drift away from the reference \\(\\pi_{\\text{ref}}\\).",
+          "zh": "其中每个候选动作 \\(i\\) 获得奖励 \\(r_i\\)，\\(A_i = \\frac{r_i - \\operatorname{mean}(\\mathbf{r})}{\\operatorname{std}(\\mathbf{r})}\\)（\\(\\mathbf{r} = \\{r_1, \\dots, r_G\\}\\)）为其标准化的组相对优势，\\(\\rho_\\theta^{(i)}\\) 为单动作重要性比率；KL 散度正则项用于约束策略更新，防止偏离参考策略 \\(\\pi_{\\text{ref}}\\)。"
+        },
+        {
+          "id": "s3-1-p4",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "Reward Design for Memory Manager. We use an outcome-driven reward: the Memory Manager's operations are judged by their effect on downstream QA. After applying operation \\(o\\) with proposed content \\(m'\\), the updated memory bank is passed to the frozen Answer Agent, and the reward is based on answer correctness:",
+          "zh": "记忆管理器的奖励设计。我们采用结果驱动的奖励机制：记忆管理器的操作优劣由其对下游问答的影响来评判。将操作 \\(o\\) 与提议内容 \\(m'\\) 应用于记忆库后，更新后的记忆库交由冻结的回答智能体作答，奖励依据答案正确性给出："
+        },
+        {
+          "id": "eq-4",
+          "kind": "equation",
+          "pdf_page": "4",
+          "latex": "R_{\\text{answer}} = \\mathrm{EM}(y_{\\text{pred}}, y_{\\text{gold}}) \\tag{4}"
+        },
+        {
+          "id": "s3-1-p4b",
+          "kind": "paragraph",
+          "pdf_page": "4",
+          "en": "where \\(y_{\\text{pred}}\\) is the predicted answer and \\(y_{\\text{gold}}\\) the ground truth. This exact-match signal requires no manual labels, remains scalable, and is sufficient to teach effective memory operations.",
+          "zh": "其中 \\(y_{\\text{pred}}\\) 为预测答案，\\(y_{\\text{gold}}\\) 为标准答案。这种精确匹配（Exact Match）信号无需人工操作标注，具有良好的可扩展性，且足以教会模型做出有效的记忆操作。"
+        },
+        {
+          "id": "s3-2-h",
+          "kind": "heading",
+          "pdf_page": "4",
+          "en": "3.2 RL Fine-Tuning for Answer Agent",
+          "zh": "3.2 回答智能体的强化学习微调"
+        },
+        {
+          "id": "s3-2-p1",
+          "kind": "paragraph",
+          "pdf_page": "4-5",
+          "en": "Task Formulation. The Answer Agent leverages the memory bank maintained by the Memory Manager to answer questions in multi-session dialogues. Following (Chhikara et al., 2025), 60 candidate memories are retrieved for each question via similarity-based RAG, and the agent performs memory distillation to select the most relevant entries before generating an answer. We model the agent as a policy \\(\\pi_\\theta\\) mapping the question \\(q\\) and retrieved set \\(M_{\\text{ret}}\\) to an answer \\(y\\):",
+          "zh": "任务形式化。回答智能体利用由记忆管理器维护的记忆库来回答多会话对话中的问题。遵循（Chhikara et al., 2025）的设定，每个问题通过基于相似度的 RAG 检索出 60 条候选记忆，回答智能体在生成答案前先执行记忆蒸馏以筛选最相关条目。我们将该智能体建模为策略 \\(\\pi_\\theta\\)，将问题 \\(q\\) 与检索集合 \\(M_{\\text{ret}}\\) 映射至答案 \\(y\\)："
+        },
+        {
+          "id": "eq-5",
+          "kind": "equation",
+          "pdf_page": "5",
+          "latex": "y \\sim \\pi_\\theta(\\cdot \\mid q, M_{\\text{ret}}). \\tag{5}"
+        },
+        {
+          "id": "s3-2-p2",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "PPO for Answer Agent. We fine-tune the Answer Agent using the same PPO algorithm as in Section 3.1. The agent takes the question \\(q\\) and retrieved memories \\(M_{\\text{ret}}\\) and generates an answer \\(y\\). The objective mirrors Equation (2), applied to the generated sequence. The importance ratio is:",
+          "zh": "面向回答智能体的 PPO。我们采用与第 3.1 节相同的 PPO 算法微调回答智能体。智能体接收问题 \\(q\\) 与检索记忆 \\(M_{\\text{ret}}\\) 并生成答案 \\(y\\)，优化目标与公式 (2) 对应并作用于生成序列。重要性采样比率定义为："
+        },
+        {
+          "id": "eq-6",
+          "kind": "equation",
+          "pdf_page": "5",
+          "latex": "\\rho_\\theta(q, M_{\\text{ret}}) = \\frac{\\pi_\\theta(y \\mid q, M_{\\text{ret}})}{\\pi_{\\text{old}}(y \\mid q, M_{\\text{ret}})}, \\tag{6}"
+        },
+        {
+          "id": "s3-2-p2b",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "where \\(y\\) is the generated answer. Advantages derive from final answer quality (e.g., exact match), and clipping ensures stable updates.",
+          "zh": "其中 \\(y\\) 为生成的答案。优势值源自最终答案质量（如精确匹配），截断机制用于保证策略更新的稳定性。"
+        },
+        {
+          "id": "s3-2-p3",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "GRPO for Answer Agent. We also fine-tune the Answer Agent with GRPO, following the formulation in Section 3.1. For each \\((q, M_{\\text{ret}})\\), the policy samples \\(G\\) candidate answers \\(\\{y_i\\}_{i=1}^{G}\\). Their exact-match rewards against \\(y_{\\text{gt}}\\) are normalized into group-relative advantages. GRPO uses the same importance ratio as PPO, computed per candidate, and stabilizes training without a value function by comparing candidates within each group.",
+          "zh": "面向回答智能体的 GRPO。我们同样参照第 3.1 节的形式用 GRPO 微调回答智能体：对每组 \\((q, M_{\\text{ret}})\\)，策略采样 \\(G\\) 个候选答案 \\(\\{y_i\\}_{i=1}^{G}\\)，将其相对于真实答案 \\(y_{\\text{gt}}\\) 的精确匹配奖励标准化为组相对优势。GRPO 采用与 PPO 相同的单候选重要性比率，并通过组内候选比较在无需价值函数的情况下稳定训练。"
+        },
+        {
+          "id": "s3-2-p4",
+          "kind": "paragraph",
+          "pdf_page": "5",
+          "en": "Reward Design for Answer Agent. We use the Exact Match (EM) score between the generated answer \\(y_{\\text{pred}}\\) and ground truth \\(y_{\\text{gold}}\\) as the reward. This design directly ties the reward to the correctness of the final answer, encouraging the agent to select and reason over memories in a way that yields accurate outputs rather than optimizing for intermediate steps.",
+          "zh": "回答智能体的奖励设计。我们使用生成答案 \\(y_{\\text{pred}}\\) 与标准答案 \\(y_{\\text{gold}}\\) 之间的精确匹配（EM）分数作为奖励。该设计将奖励直接绑定到最终答案的正确性，鼓励智能体以产出准确结果为导向去筛选与推理记忆，而非针对中间步骤做局部优化。"
+        }
+      ]
+    }
+  ]
+}

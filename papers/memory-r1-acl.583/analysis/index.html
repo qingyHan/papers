@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Memory-R1 (ACL 2026, 2026.acl-long.583) 深度学术论文阅读与实验分析报告">
+<title>Memory-R1 · 深度学术论文阅读报告</title>
+
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<link rel="stylesheet" href="../../../_shared/css/analysis-page.css?v=20261119-4">
+
+<script>
+window.MathJax = {
+  tex: {
+    packages: {'[+]': ['ams']},
+    tags: 'ams',
+    inlineMath: [['\\\\(', '\\\\)']],
+    displayMath: [['\\\\[', '\\\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style id="paper-library-standard">
+@media (max-width: 640px) {
+  .paper-delivery-status { gap: 6px; margin: 10px 0 16px; }
+  .paper-status-pill { font-size: 11px; padding: 5px 9px; }
+}
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css?v=20261119-2">
+</head>
+<body>
+
+<div class="wrap" id="reader-layout">
+  <aside class="sidebar" id="sidebar-toc" aria-label="章节目录">
+    <div class="sidebar-head">
+      <p class="side-title">CONTENTS / 目录</p>
+    </div>
+    <nav class="sidebar-nav" aria-label="章节目录">
+      <ul id="toc"></ul>
+    </nav>
+  </aside>
+
+  <main id="report">
+    <header class="cover" id="top">
+      <div class="kicker">Agentic Memory · Outcome-Driven RL · ACL 2026 Long Paper</div>
+      <h1>Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning</h1>
+      <p class="cn-title">Memory-R1：通过强化学习增强大语言模型智能体的记忆管理与利用能力</p>
+      <p class="authors">Sikuan Yan*, Xiufeng Yang*, Zuchao Huang, Ercong Nie, Zifeng Ding, Zonggen Li, Xiaowen Ma, Jinhe Bi, Kristian Kersting, Jeff Z. Pan, Hinrich Schuetze, Volker Tresp, Yunpu Ma†<br>LMU Munich · MCML · TU Munich · Cambridge · HKU · TU Darmstadt · Edinburgh</p>
+
+      <div class="cover-grid">
+        <div class="cover-meta"><b>ANTHOLOGY ID</b><span>2026.acl-long.583</span></div>
+        <div class="cover-meta"><b>VENUE &amp; DATE</b><span>ACL 2026 (July 2026)</span></div>
+        <div class="cover-meta"><b>PDF LENGTH</b><span>21 pages (pp. 12805–12825)</span></div>
+        <div class="cover-meta"><b>PAPER TYPE</b><span>RL-Trained Dual-Agent Memory</span></div>
+      </div>
+
+      <nav class="paper-nav-links" aria-label="论文交付入口">
+        <a href="../source/original.pdf">原始 PDF</a>
+        <a href="../translation/index.html">完整双语翻译</a>
+        <a href="../analysis/index.html">深度解读报告</a>
+        <a href="../translation/QA_REPORT.md">质量审查报告</a>
+        <a href="../../../index.html">返回论文库</a>
+      </nav>
+      <div class="paper-external-links" aria-label="外部资源">
+        <a href="https://aclanthology.org/2026.acl-long.583/" target="_blank" rel="noopener noreferrer">ACL Anthology</a>
+        <a href="https://github.com/yansikuan/memory-r1" target="_blank" rel="noopener noreferrer">作者代码仓库</a>
+      </div>
+    </header>
+
+    <div class="paper-delivery-status" data-paper-id="memory-r1-acl.583" data-block-count="161" role="group" aria-label="统一交付状态">
+      <span class="paper-status-pill"><strong>原文身份与版本</strong>：已核验</span>
+      <span class="paper-status-pill"><strong>深度解读</strong>：全文报告完成 (cross_checked)</span>
+      <span class="paper-status-pill"><strong>双语翻译</strong>：161/161 内容块原文核验完成 (cross_checked)</span>
+      <span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span>
+      <span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：待 CI 统一验收</span>
+    </div>
+
+    <!-- 1. 论文档案与资源入口 -->
+    <section class="section" id="sec-1-archive">
+      <h2>1. 论文档案与资源入口</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th>原始标题</th><td>Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning</td></tr>
+            <tr><th>中文标题</th><td>Memory-R1：通过强化学习增强大语言模型智能体的记忆管理与利用能力</td></tr>
+            <tr><th>发表出处</th><td>Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (ACL 2026, Volume 1: Long Papers), pp. 12805–12825</td></tr>
+            <tr><th>DOI / ID</th><td><code>10.18653/v1/2026.acl-long.583</code> · <a href="https://aclanthology.org/2026.acl-long.583/" target="_blank" rel="noopener noreferrer">ACL Anthology 页面</a></td></tr>
+            <tr><th>锁定原件</th><td><code>source/original.pdf</code>（21 页，3,697,363 bytes，SHA-256: <code>35f4f543501f...0e</code>）</td></tr>
+            <tr><th>页数与结构</th><td>正文 9 页（Sec. 1–5 + Limitations）+ 40 条参考文献（pp. 9–11）+ 附录 A–G（pp. 12–21）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. 执行摘要 -->
+    <section class="section" id="sec-2-executive">
+      <h2>2. 执行摘要</h2>
+      <p class="lead"><strong>一句话定位：</strong>Memory-R1 将外部记忆的<strong>写入/维护操作</strong>（<code>{ADD, UPDATE, DELETE, NOOP}</code>）与<strong>检索后筛选作答</strong>（Memory Distillation）拆分为两个专门化智能体，仅凭 <strong>152 条 LoCoMo 问答对</strong>与最终答案精确匹配（EM）结果奖励，通过 PPO/GRPO 端到端优化记忆管理与利用策略。</p>
+
+      <div class="kpi">
+        <div><b>152 QA 对</b><span>仅用 152 条 LoCoMo 训练问答对即完成双智能体 RL 微调</span></div>
+        <div><b>45.02 F1 / 62.74 J</b><span>LLaMA-3.1-8B GRPO 在 LoCoMo 相对 MemoryOS 提升 +28.5% F1 / +30.2% J</span></div>
+        <div><b>0.67 s p95</b><span>LLaMA-3.1-8B GRPO 回答智能体尾延迟较基座（3.07 s）降低 78%</span></div>
+      </div>
+
+      <div class="fact"><strong>论文事实（PDF pp. 1–2, 6–8, 19–20）：</strong>在 LLaMA-3.1-8B-Instruct 与 Qwen-2.5-7B-Instruct 上，Memory-R1-GRPO 在 LoCoMo 全面超越 LoCoMo (RAG)、A-Mem、Mem0、MemoryOS 与 GPT-5 教师轨迹微调的 Memory-SFT；仅在 LoCoMo 上训练即可零样本迁移至 MSC 与 LongMemEval，并在 Qwen-2.5 3B/7B/14B 上保持正向缩放。</div>
+      <div class="interpret"><strong>研究者解读：</strong>Memory-R1 的真正突破不在于提出新的记忆数据结构（它沿用了 Mem0 的 4 元操作集与 Top-60 RAG 检索），而在于<strong>用极简 Outcome-based RL 把“隐式操作策略”与“抗噪蒸馏策略”从启发式提示词迁移到了模型权重中</strong>，从而避开了人工标注每一步记忆操作的高昂成本。</div>
+      <div class="warn"><strong>重要边界：</strong>两个智能体采用两阶段解耦训练（固定一方训另一方），并非联合多智能体 RL；训练数据构造仍依赖 GPT-4o-mini 生成临时记忆库快照；此外原文存在若干内部口径差异（见第 11 节批判性审校）。</div>
+    </section>
+
+    <!-- 3. 研究背景与问题缺口 -->
+    <section class="section" id="sec-3-background">
+      <h2>3. 研究背景与问题缺口</h2>
+      <div class="fact"><strong>论文事实（PDF pp. 1–3）：</strong>现有外部记忆系统（MemGPT、Mem0、A-Mem、MemoryOS 等）主要面临两大瓶颈：（1）<strong>检索噪声瓶颈</strong>：RAG 启发式召回过多无关条目会分散 LLM 注意力（Lost in the Middle），缺乏“广召回→精过滤”的蒸馏机制；（2）<strong>管理策略瓶颈</strong>：依赖未微调 LLM 按提示词执行 CRUD/四元操作，缺乏与下游任务正确性对齐的反馈信号，易将补充信息误判为矛盾（如图 1 中将领养第二只狗 Scout 误判为取代 Buddy，触发 DELETE+ADD）。</div>
+      <figure class="figure">
+        <img src="../assets/figures/figure-1.png" alt="Figure 1: Comparison of Memory-R1 and a vanilla LLM memory system" loading="lazy">
+        <figcaption><strong>Figure 1 (PDF p. 2)：</strong>原始 LLM 记忆管理器将补充事实误判为冲突并发出 DELETE+ADD，导致 Buddy 记忆丢失；经 RL 训练的 Memory-R1 发出单次 UPDATE 整合双犬事实，并经 Answer Agent 从 60 条召回中蒸馏出关键条目。</figcaption>
+      </figure>
+      <div class="interpret"><strong>研究者解读：</strong>监督微调（SFT）难以解决上述缺口，因为长对话中不存在唯一标准的操作序列轨迹，且逐轮人工标注成本极高；而只看最终 QA 正确性的 Outcome-driven RL 天然适合作为弱监督信用分配信号。</div>
+    </section>
+
+    <!-- 4. 问题形式化与任务定义（含官方资源与复现入口强制表） -->
+    <section class="section" id="sec-4-formulation">
+      <h2>4. 问题形式化与任务定义</h2>
+      <p>多会话对话任务由若干跨时间会话组成，每个会话含多轮双人交互。Memory-R1 将系统建模为两个串联策略：</p>
+      <div class="formula">
+        \[(o, m') \sim \pi_\theta(\cdot \mid x, M_{\text{old}) \tag{1}\]
+      </div>
+      <div class="formula">
+        \[y \sim \pi_\theta(\cdot \mid q, M_{\text{ret}) \tag{5}\]
+      </div>
+      <p>其中公式 (1) 描述记忆管理器接收当前轮抽取的新信息 \(x\) 与检索到的相关旧记忆 \(M_{\text{old}\)，输出操作 \(o \in \{\text{ADD}, \text{UPDATE}, \text{DELETE}, \text{NOOP}\}\) 与更新内容 \(m'\)；公式 (5) 描述回答智能体接收问题 \(q\) 与 RAG 召回的 60 条候选记忆 \(M_{\text{ret}\)，先执行记忆蒸馏再输出答案 \(y\)。</p>
+
+      <h3>4.1 官方资源与复现入口核验表</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>资源类型</th>
+              <th>名称</th>
+              <th>完整 URL</th>
+              <th>所有者</th>
+              <th>证据出处</th>
+              <th>核验日期</th>
+              <th>版本对应关系</th>
+              <th>实际复现状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>官方论文页面</td>
+              <td>ACL Anthology</td>
+              <td><a href="https://aclanthology.org/2026.acl-long.583/" target="_blank" rel="noopener noreferrer">https://aclanthology.org/2026.acl-long.583/</a></td>
+              <td>ACL</td>
+              <td>ACL 2026 正式目录</td>
+              <td>2026-11-28</td>
+              <td>与锁定 <code>source/original.pdf</code> 完全一致</td>
+              <td>已核验元数据</td>
+            </tr>
+            <tr>
+              <td>官方代码仓库</td>
+              <td>yansikuan/memory-r1</td>
+              <td><a href="https://github.com/yansikuan/memory-r1" target="_blank" rel="noopener noreferrer">https://github.com/yansikuan/memory-r1</a></td>
+              <td>Sikuan Yan 等</td>
+              <td>公开检索与作者仓库信息</td>
+              <td>2026-11-28</td>
+              <td>对应 ACL 2026 论文版本</td>
+              <td><code>not_run</code></td>
+            </tr>
+            <tr>
+              <td>RL 训练框架</td>
+              <td>VERL / HybridFlow</td>
+              <td><a href="https://aclanthology.org/2026.acl-long.583/" target="_blank" rel="noopener noreferrer">论文引用 Sheng et al. (2025)</a></td>
+              <td>Sheng 等</td>
+              <td>Appendix D (p. 16)</td>
+              <td>2026-11-28</td>
+              <td>论文声明使用 VERL 执行 PPO/GRPO</td>
+              <td><code>not_run</code></td>
+            </tr>
+            <tr>
+              <td>评测基准</td>
+              <td>LoCoMo / MSC / LongMemEval</td>
+              <td>见参考文献 Ref. 13 / 33 / 35</td>
+              <td>Maharana / Xu / Wu 等</td>
+              <td>Section 4.1 &amp; Appendix B</td>
+              <td>2026-11-28</td>
+              <td>LoCoMo 1:1:8 划分；LongMemEval 采用 oracle 版本</td>
+              <td><code>not_run</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. 核心贡献与创新性核验 -->
+    <section class="section" id="sec-5-contributions">
+      <h2>5. 核心贡献与创新性核验</h2>
+      <ul>
+        <li><strong>贡献 1（双智能体 RL 记忆框架）</strong>：<strong>已核验</strong>。确实将记忆写管理（Memory Manager）与读利用（Answer Agent + Memory Distillation）分别纳入 RL 优化，并提供了消融证据（Figure 5）。</li>
+        <li><strong>贡献 2（152 QA 对低监督高效微调）</strong>：<strong>部分成立需加限定</strong>。虽然 RL 阶段仅用 152 条 LoCoMo 问答对，但 Appendix B.2 披露构建 Memory Manager 训练快照时依赖闭源模型 GPT-4o-mini 预处理历史对话，且基线 Memory-SFT 依赖 GPT-5 轨迹，并非完全零外部强模型辅助。</li>
+        <li><strong>贡献 3（RL 算法、规模与延迟深度分析）</strong>：<strong>已核验</strong>。覆盖 PPO vs. GRPO、EM vs. J 奖励、3B/7B/14B 缩放、跨库零样本迁移、以及 p50/p95 组件级延迟对比（Appendix F–G）。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 方法原理与系统架构 -->
+    <section class="section" id="sec-6-method">
+      <h2>6. 方法原理与系统架构</h2>
+      <figure class="figure">
+        <img src="../assets/figures/figure-2.png" alt="Figure 2: Overview of the Memory-R1 framework" loading="lazy">
+        <figcaption><strong>Figure 2 (PDF p. 4)：</strong>Memory-R1 两阶段总览。Stage 1（蓝）通过 RL 微调记忆管理器演化记忆库；Stage 2（绿）通过回答智能体执行记忆蒸馏并作答。</figcaption>
+      </figure>
+
+      <div class="flow">
+        <div class="step"><b>① 事实抽取与召回</b>每轮对话由 LLM 抽取关键事实 \(x\)，经相似度 RAG 检索旧记忆 \(M_{\text{old}\)。</div>
+        <div class="step"><b>② 记忆管理器决策</b>策略 \(\pi_\theta\) 输出四元操作 \(o\) 与内容 \(m'\)，更新外部记忆库。</div>
+        <div class="step"><b>③ 广召回 + 记忆蒸馏</b>问答时召回 Top-60 候选记忆（双说话人各 30 条），先显式筛选有用记忆。</div>
+        <div class="step"><b>④ 结果奖励反向更新</b>以 \(\mathrm{EM}(y_{\text{pred}, y_{\text{gold})\) 为唯一奖励，分阶段运行 PPO 或 GRPO。</div>
+      </div>
+
+      <h3>6.1 PPO 与 GRPO 核心目标函数</h3>
+      <div class="formula">
+        \[\mathcal{J}_{\text{PPO}(\theta) = \mathbb{E}\left[\min\left(\rho_\theta A,\; \operatorname{clip}(\rho_\theta, 1 - \epsilon, 1 + \epsilon) A\right)\right] \tag{2}\]
+      </div>
+      <div class="formula">
+        \[\mathcal{J}_{\text{GRPO}(\theta) = \mathbb{E}\left[\frac{1}{G}\sum_{i=1}^{G} \rho_\theta^{(i)} A_i - \beta\, D_{\mathrm{KL}[\pi_\theta \parallel \pi_{\text{ref}]\right], \quad A_i = \frac{r_i - \operatorname{mean}(\mathbf{r})}{\operatorname{std}(\mathbf{r})} \tag{3}\]
+      </div>
+      <div class="formula">
+        \[R_{\text{answer} = \mathrm{EM}(y_{\text{pred}, y_{\text{gold}), \quad \rho_\theta(q, M_{\text{ret}) = \frac{\pi_\theta(y \mid q, M_{\text{ret})}{\pi_{\text{old}(y \mid q, M_{\text{ret})} \tag{4, 6}\]
+      </div>
+      <div class="interpret"><strong>研究者解读：</strong>GRPO 去掉 Critic 网络后不仅降低了显存与超参负担，在稀疏二值 EM 奖励下还通过组内 \(G\) 个样本的相对比较提供了更稳定的早期梯度信号（对应 Figure 7 中 GRPO 初期收敛更快），同时引导回答智能体产出更短、更聚焦的蒸馏推理路径，直接带来 p95 尾延迟骤降。</div>
+    </section>
+
+    <!-- 7. 实现与工程细节 -->
+    <section class="section" id="sec-7-implementation">
+      <h2>7. 实现与工程细节</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>配置维度</th><th>论文明确披露（PDF pp. 5, 14–18）</th><th>论文未报告（Not Reported）</th></tr></thead>
+          <tbody>
+            <tr><td>骨干模型</td><td>LLaMA-3.1-8B-Instruct；Qwen-2.5-3B / 7B / 14B-Instruct</td><td>未报告 embedding 检索模型具体型号与向量维度</td></tr>
+            <tr><td>算力与批大小</td><td>4× NVIDIA H100 80GB（14B 用 8 卡）；total batch 128，micro-batch 2/GPU</td><td>未报告单次训练总 GPU 小时数与训练 epoch / step 总数</td></tr>
+            <tr><td>长度与解码</td><td>max prompt 4096，max response 2048；训练 \(\tau=1.0\)，验证/测试 \(\tau=0\)</td><td>未报告 GRPO 组大小 \(G\)、KL 系数 \(\beta\)、PPO clip \(\epsilon\) 具体数值</td></tr>
+            <tr><td>优化器与学习率</td><td>VERL 框架；PPO Actor lr \(1\times 10^{-6}\)、Critic lr \(1\times 10^{-5}\)，constant warmup</td><td>未报告 GRPO 学习率与随机种子数量</td></tr>
+            <tr><td>LLM-as-a-Judge 裁判</td><td>二元 JSON 输出（CORRECT / WRONG），完整 Prompt 见 Figure 12</td><td>正文与附录 C.3 未明确说明裁判模型具体型号与版本</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. 实验设计与可复现性 -->
+    <section class="section" id="sec-8-exp-design">
+      <h2>8. 实验设计与可复现性</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>基准</th><th>训练/测试角色</th><th>覆盖题型 / 维度</th><th>评测指标</th></tr></thead>
+          <tbody>
+            <tr><td>LoCoMo</td><td>唯一训练集（1:1:8 划分：152 / 81 / 1307 题，剔除对抗子集）</td><td>Single-Hop、Multi-Hop、Open Domain、Temporal</td><td>F1、BLEU-1 (B1)、LLM-as-a-Judge (J)</td></tr>
+            <tr><td>MSC（MemGPT 改版）</td><td>零样本迁移测试</td><td>跨多会话开放域对话问答</td><td>F1、B1、J</td></tr>
+            <tr><td>LongMemEval (Oracle)</td><td>零样本迁移测试</td><td>SSU、SSP、OD、MS、KU、TR 共 6 维</td><td>F1、B1、J</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fact"><strong>公平性控制（PDF p. 5）：</strong>所有基线（LoCoMo RAG、A-Mem、Mem0、MemoryOS、Memory-SFT）均在相同骨干（LLaMA-3.1-8B / Qwen-2.5-7B）、\(\tau=0\)、max tokens 2048 条件下统一复现。</div>
+    </section>
+
+    <!-- 9. 实验结果与证据解释 -->
+    <section class="section" id="sec-9-results">
+      <h2>9. 实验结果与证据解释</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 1 核心汇总 · LoCoMo Overall 对比（完整分题型见双语翻译 Table 1）</caption>
+          <thead><tr><th>骨干模型</th><th>方法</th><th>Overall F1↑</th><th>Overall B1↑</th><th>Overall J↑</th></tr></thead>
+          <tbody>
+            <tr><td>LLaMA-3.1-8B</td><td>LoCoMo (RAG)</td><td class="num">11.41</td><td class="num">8.71</td><td class="num">13.62</td></tr>
+            <tr><td>LLaMA-3.1-8B</td><td>A-Mem</td><td class="num">29.20</td><td class="num">24.40</td><td class="num">44.76</td></tr>
+            <tr><td>LLaMA-3.1-8B</td><td>Mem0</td><td class="num">30.41</td><td class="num">22.22</td><td class="num">45.68</td></tr>
+            <tr><td>LLaMA-3.1-8B</td><td>MemoryOS</td><td class="num">35.04</td><td class="num">27.99</td><td class="num">48.20</td></tr>
+            <tr><td>LLaMA-3.1-8B</td><td>Memory-SFT (GPT-5 轨迹)</td><td class="num">42.81</td><td class="num">32.98</td><td class="num">58.76</td></tr>
+            <tr><td>LLaMA-3.1-8B</td><td>Memory-R1-PPO</td><td class="num">41.05</td><td class="num">32.91</td><td class="num">57.54</td></tr>
+            <tr><td><strong>LLaMA-3.1-8B</strong></td><td><strong>Memory-R1-GRPO</strong></td><td class="num"><strong>45.02</strong></td><td class="num"><strong>37.51</strong></td><td class="num"><strong>62.74</strong></td></tr>
+            <tr><td>Qwen-2.5-7B</td><td>Mem0</td><td class="num">30.61</td><td class="num">23.55</td><td class="num">53.30</td></tr>
+            <tr><td>Qwen-2.5-7B</td><td>MemoryOS</td><td class="num">34.64</td><td class="num">29.36</td><td class="num">51.26</td></tr>
+            <tr><td>Qwen-2.5-7B</td><td>Memory-SFT (GPT-5 轨迹)</td><td class="num">39.51</td><td class="num">30.84</td><td class="num">61.13</td></tr>
+            <tr><td>Qwen-2.5-7B</td><td>Memory-R1-PPO</td><td class="num">41.72</td><td class="num">33.70</td><td class="num">59.53</td></tr>
+            <tr><td><strong>Qwen-2.5-7B</strong></td><td><strong>Memory-R1-GRPO</strong></td><td class="num"><strong>43.14</strong></td><td class="num"><strong>36.44</strong></td><td class="num"><strong>61.51</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="../assets/figures/figure-3.png" alt="Figure 3: Scalability across Qwen-2.5 3B/7B/14B" loading="lazy">
+        <figcaption><strong>Figure 3 (PDF p. 6)：</strong>Qwen-2.5 3B → 7B → 14B 缩放趋势。RL 微调在所有规模上稳定抬升基线。</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="../assets/figures/figure-4.png" alt="Figure 4: Cross-benchmark generalization" loading="lazy">
+        <figcaption><strong>Figure 4 (PDF p. 6)：</strong>仅在 LoCoMo 训练后零样本迁移至 MSC 与 LongMemEval 的一致增益。</figcaption>
+      </figure>
+      <div class="interpret"><strong>值得注意的细节：</strong>在 Qwen-2.5-7B 的 Temporal 维度上，Memory-R1-PPO（F1 32.87 / J 53.01）显著高于 Memory-R1-GRPO（F1 23.55 / J 40.96）；而在 LongMemEval（Table 5）上，LLaMA-3.1-8B 的 Memory-R1-PPO（43.60 F1）略低于 Memory-SFT（43.89 F1），说明 <strong>GRPO 比 PPO 更稳健，而 PPO 在跨模型/跨题型上存在明显波动</strong>。</div>
+    </section>
+
+    <!-- 10. 消融、敏感性与案例分析 -->
+    <section class="section" id="sec-10-ablation">
+      <h2>10. 消融、敏感性与案例分析</h2>
+      <figure class="figure">
+        <img src="../assets/figures/figure-5.png" alt="Figure 5: Ablation analysis" loading="lazy">
+        <figcaption><strong>Figure 5 (PDF p. 7)：</strong>四组消融对比显示 Memory Manager RL、Answer Agent RL 与 Memory Distillation 三者均有独立且可叠加的正向贡献。</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="../assets/figures/figure-6.png" alt="Figure 6: Stronger Memory Manager compounding gains" loading="lazy">
+        <figcaption><strong>Figure 6 (PDF p. 8)：</strong>搭配更强记忆管理器（GPT-4o-mini）时，RL 回答智能体增幅进一步放大（F1 +19.72 vs. +10.10）。</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="../assets/figures/figure-7.png" alt="Figure 7: PPO vs GRPO reward curves" loading="lazy">
+        <figcaption><strong>Figure 7 (PDF p. 8)：</strong>GRPO 初期收敛更快，最终与 PPO 收敛至相近奖励平台。</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="../assets/figures/figure-8.png" alt="Figure 8: Accuracy and latency vs reranker" loading="lazy">
+        <figcaption><strong>Figure 8 (PDF p. 8)：</strong>相比 Base + Reranker，Memory-R1 (GRPO) 在更高准确率的同时获得更低中位与尾延迟。</figcaption>
+      </figure>
+      <div class="fact"><strong>奖励设计权衡（Table 2, p. 8）：</strong>以 LLM-as-a-Judge 作为 RL 奖励可把 J 推高至 63.58（高于 EM 奖励的 57.54），但会诱发冗长回答导致 F1 暴跌至 33.69（EM 奖励为 41.05）。因此论文选择 EM 奖励以维持三指标均衡与简洁输出。</div>
+      <figure class="figure">
+        <img src="../assets/figures/figure-13.png" alt="Figure 13: Latency-accuracy on LLaMA-3.1-8B" loading="lazy">
+        <figcaption><strong>Figure 13 (PDF p. 21)：</strong>LLaMA-3.1-8B 各组件 p50/p95 延迟–准确率分布（GRPO 回答智能体 p50=0.34s、p95=0.67s）。</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="../assets/figures/figure-14.png" alt="Figure 14: Latency-accuracy on Qwen-2.5-7B" loading="lazy">
+        <figcaption><strong>Figure 14 (PDF p. 21)：</strong>Qwen-2.5-7B 各组件 p50/p95 延迟–准确率分布（GRPO 回答智能体 p95=0.83s）。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 11. 批判性评价与局限 -->
+    <section class="section" id="sec-11-critique">
+      <h2>11. 批判性评价与局限</h2>
+      <div class="note warn">
+        <strong>独立学术审校发现（4 项原文内部不一致 + 4 项方法论局限）：</strong>
+        <ul>
+          <li><strong>原文数值引用偏差（p. 2 vs. p. 6）</strong>：Introduction 声称相对 <em>Mem0</em> 提升 28%/34%/30%，但实际核验 Table 1 表明该组比例实为相对 <em>MemoryOS</em>（45.02/35.04−1 = 28.5%）。</li>
+          <li><strong>训练数据窗口矛盾（p. 14）</strong>：Appendix B.2 正文写临时记忆库用前 24 轮，同页 Algorithm 1 第 5 行写前 50 轮。</li>
+          <li><strong>LoCoMo 统计口径不一（p. 5 vs. p. 13）</strong>：Section 4.1 写约 600 轮 / 26k tokens，Appendix B.1 写平均 300 轮 / 9k tokens。</li>
+          <li><strong>伪代码与拼写疏漏（p. 16, p. 20）</strong>：Appendix E 标题拼写为 <code>Alogirthm</code>；Algorithm 5 第 14 行 UPDATE 漏写差集删除旧条目（<code>\\ M_ret</code>）。</li>
+          <li><strong>评测剔除对抗子集且 LongMemEval 用 Oracle 版</strong>：LoCoMo 排除了 adversarial 问题（拒答/防幻觉能力未测），LongMemEval 采用 oracle 子集（降低了超长海量无关会话下的真实检索难度）。</li>
+          <li><strong>关键超参与裁判模型未完整披露</strong>：GRPO 组大小 \(G\)、KL 权重 \(\beta\)、embedding 模型以及 LLM-as-a-Judge 具体裁判模型均未在论文中报告（<code>Not Reported</code>）。</li>
+          <li><strong>EM 奖励对短答偏差</strong>：Prompt 强制答案少于 5–6 个词并用 EM 奖励，虽利于 LoCoMo 短答评测，但在需要长文本解释或开放式综合的真实智能体任务中可能产生过拟合。</li>
+          <li><strong>解耦训练的协同上限</strong>：两阶段分开训练避免了稀疏奖励信用分配难题，但也阻断了 Memory Manager 面向下游不断演化的 Answer Agent 进行联合端到端博弈优化的可能。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 12. 复现指南与验证计划 -->
+    <section class="section" id="sec-12-reproduce">
+      <h2>12. 复现指南与验证计划</h2>
+      <ol>
+        <li><strong>环境准备</strong>：优先使用 <code>uv</code> 创建独立 Python 环境，按官方仓库 <a href="https://github.com/yansikuan/memory-r1" target="_blank" rel="noopener noreferrer">yansikuan/memory-r1</a> 安装 VERL（HybridFlow）与对应 CUDA/vLLM 依赖；确认 4×80GB H100（7B/8B）或 8×80GB（14B）显存预算。</li>
+        <li><strong>数据与快照对齐</strong>：下载 LoCoMo（CC BY-NC 4.0），按 1:1:8 划分（152/81/1307）并剔除对抗子集；在官方代码中核实临时记忆库窗口究竟采用 24 轮还是 50 轮。</li>
+        <li><strong>分阶段训练与优先验证</strong>：先复现 GRPO（无需 Critic、收敛更快且指标与尾延迟均最优），固定 Memory Manager 验证 Answer Agent 记忆蒸馏增益，再反训 Memory Manager。</li>
+        <li><strong>扩展压力测试</strong>：建议补测 LoCoMo 对抗子集（拒答率）与 LongMemEval 非 Oracle 全量检索设定，验证真实噪声环境下的鲁棒性。</li>
+      </ol>
+    </section>
+
+    <!-- 13. 研究启发与可验证问题 -->
+    <section class="section" id="sec-13-insights">
+      <h2>13. 研究启发与可验证问题</h2>
+      <ol>
+        <li><strong>与 JitMem 的互补视角</strong>：JitMem 把整理推迟到读取时（Just-in-Time），而 Memory-R1 在写入时用 RL 学操作、读取时用 RL 学蒸馏——能否将两者的奖励设计与检索成本统一到同一套延迟–精度帕累托框架下对比？</li>
+        <li><strong>从单步 EM 到可验证语义奖励</strong>：如何在不引发冗长“刷分”（Table 2）的前提下，引入长度惩罚 + 语义蕴含（NLI/Verifiable Rubric）奖励，使其适用于非短答复杂推理任务？</li>
+        <li><strong>端到端多智能体联合 RL</strong>：在交替 EM 调度或共享价值基线下，联合优化写入策略与读取蒸馏策略是否能突破两阶段解耦的天花板？</li>
+      </ol>
+    </section>
+
+    <!-- 14. 术语表、知识关联与参考资料 -->
+    <section class="section" id="sec-14-glossary">
+      <h2>14. 术语表、知识关联与参考资料</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>术语 (English)</th><th>统一中文译法</th><th>在本文中的学术定义</th></tr></thead>
+          <tbody>
+            <tr><td>Memory Manager</td><td>记忆管理器</td><td>对每轮新抽取事实在 <code>{ADD, UPDATE, DELETE, NOOP}</code> 中做决策的 RL 智能体</td></tr>
+            <tr><td>Answer Agent</td><td>回答智能体</td><td>对 Top-60 召回记忆执行蒸馏筛选并生成最终答案的 RL 智能体</td></tr>
+            <tr><td>Memory Distillation</td><td>记忆蒸馏</td><td>回答智能体在生成答案前显式输出高相关记忆子集的降噪步骤</td></tr>
+            <tr><td>GRPO</td><td>组相对策略优化</td><td>无 Critic、以组内候选标准化奖励估计相对优势的 RL 算法（Shao et al., 2024）</td></tr>
+            <tr><td>Outcome-driven RL</td><td>结果驱动强化学习</td><td>仅依据最终下游 QA 正确性（EM）而非中间操作标签提供奖励信号</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>与本库已有论文的谱系关联：</strong>Memory-R1 直接承接本库已建档的 <code>mem0-2504.19413</code>（沿用其 4 元操作集与 Top-60 检索框架）、<code>a-mem-2502.12110</code>、<code>memoryos-2506.06326</code> 与 <code>memgpt-2310.08560</code>，代表了从“启发式/OS 式静态记忆管理”向“RL 可学习智能体记忆”演进的关键节点。</p>
+    </section>
+
+    <footer class="footer" style="text-align:center;color:var(--muted);font-size:12px;padding:24px 0;">
+      <p>Memory-R1 (ACL 2026) 深度学术论文阅读报告 · 依据归档 <code>source/original.pdf</code> 系统解读</p>
+    </footer>
+  </main>
+</div>
+
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel">
+  <span aria-hidden="true">☰</span><span>目录</span>
+</button>
+<aside id="floating-toc-panel" class="floating-toc-panel" aria-label="浮动章节目录" hidden>
+  <div class="floating-toc-head">
+    <strong>页面目录</strong>
+    <button id="toc-close" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <nav aria-label="浮动章节目录"><ul id="floating-toc"></ul></nav>
+</aside>
+
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部">
+  <svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true">
+    <circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle>
+    <circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle>
+  </svg>
+  <span id="progress-label" class="progress-label">↑</span>
+</button>
+
+<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/report-navigation.js"></script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+{
+  "paper_id": "memory-r1-acl.583",
+  "source_version": "ACL 2026 Long Paper (2026.acl-long.583, pp. 12805-12825)",
+  "source_pdf_pages": 21,
+  "sections": [
+    {
+      "id": "sec-references",
+      "title_en": "References",
+      "title_zh": "参考文献",
+      "pdf_pages": "9-11",
+      "blocks": [
+        {
+          "id": "ref-01",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "AIOS Foundation. 2024. Aios agent sdk: Memory api. https://docs.aios.foundation/aios-docs/aios-agent-sdk/memory-api. Accessed: 2025-08-29.",
+          "zh": "AIOS Foundation (2024)：AIOS Agent SDK 记忆 API 文档。"
+        },
+        {
+          "id": "ref-02",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel M. Ziegler, Jeffrey Wu, Clemens Winter, and 12 others. 2020. Language models are few-shot learners. Preprint, arXiv:2005.14165.",
+          "zh": "Brown 等 (2020)：GPT-3 论文《语言模型是少样本学习器》（arXiv:2005.14165）。"
+        },
+        {
+          "id": "ref-03",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh, and Deshraj Yadav. 2025. Mem0: Building production-ready ai agents with scalable long-term memory. arXiv preprint arXiv:2504.19413.",
+          "zh": "Chhikara 等 (2025)：Mem0——面向生产级 AI 智能体的可扩展长期记忆（arXiv:2504.19413）。"
+        },
+        {
+          "id": "ref-04",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav Mishra, Adam Roberts, Paul Barham, Hyung Won Chung, Charles Sutton, Sebastian Gehrmann, Parker Schuh, Kensen Shi, Sasha Tsvyashchenko, Joshua Maynez, Abhishek Rao, Parker Barnes, Yi Tay, Noam Shazeer, Vinodkumar Prabhakaran, and 48 others. 2022. Palm: Scaling language modeling with pathways. Preprint, arXiv:2204.02311.",
+          "zh": "Chowdhery 等 (2022)：PaLM 论文（arXiv:2204.02311）。"
+        },
+        {
+          "id": "ref-05",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Yiming Du, Wenyu Huang, Danna Zheng, Zhaowei Wang, Sebastien Montella, Mirella Lapata, Kam-Fai Wong, and Jeff Z. Pan. 2025. Rethinking memory in ai: Taxonomy, operations, topics, and future directions. Preprint, arXiv:2505.00675.",
+          "zh": "Du 等 (2025)：AI 记忆系统综述（分类学、操作、主题与未来方向，arXiv:2505.00675）。"
+        },
+        {
+          "id": "ref-06",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Siqi Fan, Xiusheng Huang, Yiqun Yao, Xuezhi Fang, Kang Liu, Peng Han, Shuo Shang, Aixin Sun, and Yequan Wang. 2025. If an llm were a character, would it know its own story? evaluating lifelong learning in llms. arXiv preprint arXiv:2503.23514.",
+          "zh": "Fan 等 (2025)：评估大语言模型的终身学习能力（arXiv:2503.23514）。"
+        },
+        {
+          "id": "ref-07",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Weizhi Fei, Xueyan Niu, Pingyi Zhou, Lu Hou, Bo Bai, Lei Deng, and Wei Han. 2023. Extending context window of large language models via semantic compression. Preprint, arXiv:2312.09571.",
+          "zh": "Fei 等 (2023)：通过语义压缩扩展 LLM 上下文窗口（arXiv:2312.09571）。"
+        },
+        {
+          "id": "ref-08",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Lyle Goodyear, Rachel Guo, and Ramesh Johari. 2025. The effect of state representation on llm agent behavior in dynamic routing games. arXiv preprint arXiv:2506.15624.",
+          "zh": "Goodyear 等 (2025)：动态路由博弈中状态表征对 LLM 智能体行为的影响（arXiv:2506.15624）。"
+        },
+        {
+          "id": "ref-09",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Bowen Jin, Hansi Zeng, Zhenrui Yue, Jinsung Yoon, Sercan Arik, Dong Wang, Hamed Zamani, and Jiawei Han. 2025. Search-r1: Training llms to reason and leverage search engines with reinforcement learning. arXiv preprint arXiv:2503.09516.",
+          "zh": "Jin 等 (2025)：Search-R1——用强化学习训练 LLM 推理并调用搜索引擎（arXiv:2503.09516）。"
+        },
+        {
+          "id": "ref-10",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Jiazheng Kang, Mingming Ji, Zhe Zhao, and Ting Bai. 2025. Memory os of ai agent. arXiv preprint arXiv:2506.06326.",
+          "zh": "Kang 等 (2025)：MemoryOS——AI 智能体的记忆操作系统（arXiv:2506.06326）。"
+        },
+        {
+          "id": "ref-11",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Kuang-Huei Lee, Xinyun Chen, Hiroki Furuta, John Canny, and Ian Fischer. 2024. A human-inspired reading agent with gist memory of very long contexts. arXiv preprint arXiv:2402.09727.",
+          "zh": "Lee 等 (2024)：ReadAgent——受人类启发的要旨记忆长上下文阅读智能体（arXiv:2402.09727）。"
+        },
+        {
+          "id": "ref-12",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, and Percy Liang. 2023. Lost in the middle: How language models use long contexts. Preprint, arXiv:2307.03172.",
+          "zh": "Liu 等 (2023)：Lost in the Middle——语言模型如何使用长上下文（arXiv:2307.03172）。"
+        },
+        {
+          "id": "ref-13",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, Mohit Bansal, Francesco Barbieri, and Yuwei Fang. 2024. Evaluating very long-term conversational memory of llm agents. arXiv preprint arXiv:2402.17753.",
+          "zh": "Maharana 等 (2024)：LoCoMo——评估 LLM 智能体的超长期对话记忆（arXiv:2402.17753）。"
+        },
+        {
+          "id": "ref-14",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "James Martin. 1983. Managing the Data-base Environment. Prentice-Hall, Englewood Cliffs, New Jersey.",
+          "zh": "Martin (1983)：《管理数据库环境》（CRUD 概念出处）。"
+        },
+        {
+          "id": "ref-15",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "Ali Modarressi, Abdullatif Köksal, Ayyoob Imani, Mohsen Fayyaz, and Hinrich Schütze. 2024. Mem-llm: Finetuning llms to use an explicit read-write memory. arXiv preprint arXiv:2404.11672.",
+          "zh": "Modarressi 等 (2024)：MemLLM——微调 LLM 使用显式读写记忆（arXiv:2404.11672）。"
+        },
+        {
+          "id": "ref-16",
+          "kind": "reference",
+          "pdf_page": "9",
+          "en": "OpenAI, Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, Red Avila, Igor Babuschkin, Suchir Balaji, Valerie Balcom, Paul Baltescu, Haiming Bao, Mohammad Bavarian, Jeff Belgum, and 224 others. 2024. Gpt-4 technical report. Preprint, arXiv:2303.08774.",
+          "zh": "OpenAI 等 (2024)：GPT-4 技术报告（arXiv:2303.08774）。"
+        },
+        {
+          "id": "ref-17",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Long Ouyang, Jeff Wu, Xu Jiang, Diogo Almeida, Carroll L. Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, John Schulman, Jacob Hilton, Fraser Kelton, Luke Miller, Maddie Simens, Amanda Askell, Peter Welinder, Paul Christiano, Jan Leike, and Ryan Lowe. 2022. Training language models to follow instructions with human feedback. Preprint, arXiv:2203.02155.",
+          "zh": "Ouyang 等 (2022)：InstructGPT / RLHF 论文（arXiv:2203.02155）。"
+        },
+        {
+          "id": "ref-18",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Charles Packer, Vivian Fang, Shishir_G Patil, Kevin Lin, Sarah Wooders, and Joseph_E Gonzalez. 2023. Memgpt: Towards llms as operating systems. ArXiv.",
+          "zh": "Packer 等 (2023)：MemGPT——迈向作为操作系统的大语言模型。"
+        },
+        {
+          "id": "ref-19",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Zhuoshi Pan, Qianhui Wu, Huiqiang Jiang, Xufang Luo, Hao Cheng, Dongsheng Li, Yuqing Yang, Chin-Yew Lin, H Vicky Zhao, Lili Qiu, and 1 others. 2025. On memory construction and retrieval for personalized conversational agents. arXiv preprint arXiv:2502.05589.",
+          "zh": "Pan 等 (2025)：个性化对话智能体的记忆构建与检索（arXiv:2502.05589）。"
+        },
+        {
+          "id": "ref-20",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Cheng Qian, Emre Can Acikgoz, Qi He, Hongru Wang, Xiusi Chen, Dilek Hakkani-Tür, Gokhan Tur, and Heng Ji. 2025. Toolrl: Reward is all tool learning needs. Preprint, arXiv:2504.13958.",
+          "zh": "Qian 等 (2025)：ToolRL——工具学习的强化学习奖励设计（arXiv:2504.13958）。"
+        },
+        {
+          "id": "ref-21",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Qwen, An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, Huan Lin, Jian Yang, Jianhong Tu, Jianwei Zhang, Jianxin Yang, Jiaxi Yang, Jingren Zhou, Junyang Lin, and 24 others. 2025. Qwen2.5 technical report. Preprint, arXiv:2412.15115.",
+          "zh": "Qwen 团队 (2025)：Qwen2.5 技术报告（arXiv:2412.15115）。"
+        },
+        {
+          "id": "ref-22",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Rana Salama, Jason Cai, Michelle Yuan, Anna Currey, Monica Sunkara, Yi Zhang, and Yassine Benajiba. 2025. Meminsight: Autonomous memory augmentation for llm agents. Preprint, arXiv:2503.21760.",
+          "zh": "Salama 等 (2025)：MemInsight——LLM 智能体的自主记忆增强（arXiv:2503.21760）。"
+        },
+        {
+          "id": "ref-23",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Timo Schick, Jane Dwivedi-Yu, Roberto Dessì, Roberta Raileanu, Maria Lomeli, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom. 2023. Toolformer: Language models can teach themselves to use tools. Preprint, arXiv:2302.04761.",
+          "zh": "Schick 等 (2023)：Toolformer——语言模型自学调用工具（arXiv:2302.04761）。"
+        },
+        {
+          "id": "ref-24",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov. 2017. Proximal policy optimization algorithms. arXiv preprint arXiv:1707.06347.",
+          "zh": "Schulman 等 (2017)：近端策略优化算法 PPO（arXiv:1707.06347）。"
+        },
+        {
+          "id": "ref-25",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang, YK Li, and 1 others. 2024. Deepseekmath: Pushing the limits of mathematical reasoning in open language models. arXiv preprint arXiv:2402.03300.",
+          "zh": "Shao 等 (2024)：DeepSeekMath（提出 GRPO 算法，arXiv:2402.03300）。"
+        },
+        {
+          "id": "ref-26",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Guangming Sheng, Chi Zhang, Zilingfeng Ye, Xibin Wu, Wang Zhang, Ru Zhang, Yanghua Peng, Haibin Lin, and Chuan Wu. 2025. Hybridflow: A flexible and efficient rlhf framework. In Proceedings of the Twentieth European Conference on Computer Systems, pages 1279–1297.",
+          "zh": "Sheng 等 (2025)：HybridFlow / VERL 灵活高效 RLHF 框架（EuroSys 2025）。"
+        },
+        {
+          "id": "ref-27",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Huatong Song, Jinhao Jiang, Yingqian Min, Jie Chen, Zhipeng Chen, Wayne Xin Zhao, Lei Fang, and Ji-Rong Wen. 2025. R1-searcher: Incentivizing the search capability in llms via reinforcement learning. arXiv preprint arXiv:2503.05592.",
+          "zh": "Song 等 (2025)：R1-Searcher——通过 RL 激发 LLM 搜索能力（arXiv:2503.05592）。"
+        },
+        {
+          "id": "ref-28",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Yifan Song, Da Yin, Xiang Yue, Jie Huang, Sujian Li, and Bill Yuchen Lin. 2024. Trial and error: Exploration-based trajectory optimization for llm agents. Preprint, arXiv:2403.02502.",
+          "zh": "Song 等 (2024)：Trial and Error——基于探索的 LLM 智能体轨迹优化（arXiv:2403.02502）。"
+        },
+        {
+          "id": "ref-29",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Volker Tresp, Sahand Sharifzadeh, Hang Li, Dario Konopatzki, and Yunpu Ma. 2023. The tensor brain: A unified theory of perception, memory, and semantic decoding. Neural Computation, 35(2):156–227.",
+          "zh": "Tresp 等 (2023)：Tensor Brain——感知、记忆与语义解码的统一理论（Neural Computation）。"
+        },
+        {
+          "id": "ref-30",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Cangqing Wang, Yutian Yang, Ruisi Li, Dan Sun, Ruicong Cai, Yuzhu Zhang, Chengqian Fu, and Lillian Floyd. 2024. Adapting llms for efficient context processing through soft prompt compression. Preprint, arXiv:2404.04997.",
+          "zh": "Wang 等 (2024)：通过软提示压缩实现高效上下文处理（arXiv:2404.04997）。"
+        },
+        {
+          "id": "ref-31",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Hongru Wang, Cheng Qian, Wanjun Zhong, Xiusi Chen, Jiahao Qiu, Shijue Huang, Bowen Jin, Mengdi Wang, Kam-Fai Wong, and Heng Ji. 2025. Acting less is reasoning more! teaching model to act efficiently. Preprint, arXiv:2504.14870.",
+          "zh": "Wang 等 (2025)：少行动、多推理——教模型高效行动（arXiv:2504.14870）。"
+        },
+        {
+          "id": "ref-32",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Zhepei Wei, Wenlin Yao, Yao Liu, Weizhi Zhang, Qin Lu, Liang Qiu, Changlong Yu, Puyang Xu, Chao Zhang, Bing Yin, Hyokun Yun, and Lihong Li. 2025. Webagent-r1: Training web agents via end-to-end multi-turn reinforcement learning. Preprint, arXiv:2505.16421.",
+          "zh": "Wei 等 (2025)：WebAgent-R1——端到端多轮 RL 训练网页智能体（arXiv:2505.16421）。"
+        },
+        {
+          "id": "ref-33",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Di Wu, Hongwei Wang, Wenhao Yu, Yuwei Zhang, Kai-Wei Chang, and Dong Yu. 2024. Longmemeval: Benchmarking chat assistants on long-term interactive memory. arXiv preprint arXiv:2410.10813.",
+          "zh": "Wu 等 (2024)：LongMemEval——对话助手长期交互记忆评测基准（arXiv:2410.10813）。"
+        },
+        {
+          "id": "ref-34",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Zidi Xiong, Yuping Lin, Wenya Xie, Pengfei He, Jiliang Tang, Himabindu Lakkaraju, and Zhen Xiang. 2025. How memory management impacts llm agents: An empirical study of experience-following behavior. arXiv preprint arXiv:2505.16067.",
+          "zh": "Xiong 等 (2025)：记忆管理如何影响 LLM 智能体的经验遵循行为（arXiv:2505.16067）。"
+        },
+        {
+          "id": "ref-35",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Jing Xu, Arthur Szlam, and Jason Weston. 2021. Beyond goldfish memory: Long-term open-domain conversation. arXiv preprint arXiv:2107.07567.",
+          "zh": "Xu 等 (2021)：MSC（Multi-Session Chat）长期开放域对话基准（arXiv:2107.07567）。"
+        },
+        {
+          "id": "ref-36",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Wujiang Xu, Kai Mei, Hang Gao, Juntao Tan, Zujie Liang, and Yongfeng Zhang. 2025. A-mem: Agentic memory for llm agents. Preprint, arXiv:2502.12110.",
+          "zh": "Xu 等 (2025)：A-Mem——面向 LLM 智能体的智能体式记忆（arXiv:2502.12110）。"
+        },
+        {
+          "id": "ref-37",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao. 2023. React: Synergizing reasoning and acting in language models. Preprint, arXiv:2210.03629.",
+          "zh": "Yao 等 (2023)：ReAct——协同语言模型的推理与行动（arXiv:2210.03629）。"
+        },
+        {
+          "id": "ref-38",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Lingfan Yu, Jinkun Lin, and Jinyang Li. 2025. Stateful large language model serving with pensieve. In Proceedings of the Twentieth European Conference on Computer Systems, pages 144–158.",
+          "zh": "Yu 等 (2025)：Pensieve 有状态大语言模型服务系统（EuroSys 2025）。"
+        },
+        {
+          "id": "ref-39",
+          "kind": "reference",
+          "pdf_page": "10",
+          "en": "Zeyu Zhang, Quanyu Dai, Xiaohe Bo, Chen Ma, Rui Li, Xu Chen, Jieming Zhu, Zhenhua Dong, and Ji-Rong Wen. 2024. A survey on the memory mechanism of large language model based agents. ACM Transactions on Information Systems.",
+          "zh": "Zhang 等 (2024)：基于 LLM 智能体记忆机制综述（ACM TOIS）。"
+        },
+        {
+          "id": "ref-40",
+          "kind": "reference",
+          "pdf_page": "11",
+          "en": "Wanjun Zhong, Lianghong Guo, Qiqi Gao, He Ye, and Yanlin Wang. 2024. Memorybank: Enhancing large language models with long-term memory. Proceedings of the AAAI Conference on Artificial Intelligence, 38(17):19724–19731.",
+          "zh": "Zhong 等 (2024)：MemoryBank——以长期记忆增强大语言模型（AAAI 2024）。"
+        }
+      ]
+    }
+  ]
+}
