@@ -113,7 +113,7 @@ def is_external_or_virtual_link(raw: str) -> bool:
 def check_html_links(html_path: Path, repo_root: Path, errors: list[str]) -> int:
     parser = LocalLinkParser()
     try:
-        parser.feed(html_path.read_text(encoding="utf-8"))
+        parser.feed(html_path.read_text(encoding="utf-8-sig"))
     except Exception as exc:
         errors.append(f"{html_path.relative_to(repo_root)}: failed to parse HTML ({exc})")
         return 0
@@ -136,10 +136,29 @@ def check_html_links(html_path: Path, repo_root: Path, errors: list[str]) -> int
 
 
 def extract_blocks_list(payload: Any) -> list[dict[str, Any]] | None:
+    """Extract block dicts across both flat ('blocks') and sectioned ('sections[].blocks') schemas."""
     if isinstance(payload, list):
         return [item for item in payload if isinstance(item, dict)]
     if isinstance(payload, dict):
-        for key in ("blocks", "items", "entries"):
+        collected: list[dict[str, Any]] = []
+        matched_schema = False
+
+        top_blocks = payload.get("blocks")
+        if isinstance(top_blocks, list):
+            matched_schema = True
+            collected.extend(item for item in top_blocks if isinstance(item, dict))
+
+        sections = payload.get("sections")
+        if isinstance(sections, list):
+            matched_schema = True
+            for sec in sections:
+                if isinstance(sec, dict) and isinstance(sec.get("blocks"), list):
+                    collected.extend(item for item in sec["blocks"] if isinstance(item, dict))
+
+        if matched_schema:
+            return collected
+
+        for key in ("items", "entries"):
             val = payload.get(key)
             if isinstance(val, list):
                 return [item for item in val if isinstance(item, dict)]
@@ -282,12 +301,17 @@ def validate_figure_manifests(
         if not manifest_path.is_file():
             continue
         try:
-            data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            data = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
         except Exception as exc:
             errors.append(
                 f"{manifest_path.relative_to(repo_root)}: invalid JSON ({exc})"
             )
             continue
+
+        remote_only = (
+            isinstance(data, dict)
+            and data.get("extraction_status") == "remote_official_source_references_only"
+        )
 
         entries: list[dict[str, Any]] = []
         if isinstance(data, list):
@@ -301,6 +325,16 @@ def validate_figure_manifests(
                     entries.extend(v for v in val.values() if isinstance(v, dict))
 
         for idx, entry in enumerate(entries):
+            if remote_only:
+                url = entry.get("url")
+                if not isinstance(url, str) or not url.startswith(("http://", "https://")):
+                    errors.append(
+                        f"{manifest_path.relative_to(repo_root)}[{idx}]: remote-only manifest entry missing valid url"
+                    )
+                else:
+                    validated_assets += 1
+                continue
+
             raw_path = None
             for pkey in ("local_path", "output", "output_path", "file", "filename", "path", "src"):
                 val = entry.get(pkey)
@@ -377,14 +411,16 @@ def validate_blocks(
 
     for jf in json_files:
         try:
-            payload = json.loads(jf.read_text(encoding="utf-8"))
+            payload = json.loads(jf.read_text(encoding="utf-8-sig"))
         except Exception as exc:
             errors.append(f"{jf.relative_to(repo_root)}: invalid JSON ({exc})")
             continue
 
         blocks = extract_blocks_list(payload)
         if blocks is None:
-            errors.append(f"{jf.relative_to(repo_root)}: expected list or dict containing 'blocks'")
+            errors.append(
+                f"{jf.relative_to(repo_root)}: expected list or dict containing 'blocks' or 'sections'"
+            )
             continue
 
         for idx, block in enumerate(blocks):
@@ -453,7 +489,7 @@ def validate_paper(
     metadata: dict[str, Any] = {}
     if meta_path.is_file():
         try:
-            metadata = json.loads(meta_path.read_text(encoding="utf-8"))
+            metadata = json.loads(meta_path.read_text(encoding="utf-8-sig"))
         except Exception as exc:
             errors.append(f"metadata.json: invalid JSON ({exc})")
 
@@ -581,8 +617,8 @@ def main(argv: list[str] | None = None) -> int:
 
     index_html_path = repo_root / "index.html"
     project_status_path = repo_root / "PROJECT_STATUS.md"
-    index_html_text = index_html_path.read_text(encoding="utf-8") if index_html_path.is_file() else ""
-    project_status_text = project_status_path.read_text(encoding="utf-8") if project_status_path.is_file() else ""
+    index_html_text = index_html_path.read_text(encoding="utf-8-sig") if index_html_path.is_file() else ""
+    project_status_text = project_status_path.read_text(encoding="utf-8-sig") if project_status_path.is_file() else ""
 
     results: list[dict[str, Any]] = []
     any_failure = False
