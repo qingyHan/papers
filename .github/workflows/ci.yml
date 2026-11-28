@@ -1,0 +1,71 @@
+name: Paper Library CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-checks:
+    name: Static & Delivery Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate docs & root governance
+        run: python tools/validate_docs.py
+
+      - name: Validate paper index & workflow_status
+        run: python tools/validate_paper_status.py
+
+      - name: Validate all paper deliveries (unified)
+        run: python tools/validate_delivery.py --all
+
+      - name: Run inline notation unit tests
+        run: node tests/inline_notation_test.js
+
+  browser-regression:
+    name: Playwright Browser Regression
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright & Chromium
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Run reader regression tests
+        run: python tests/reader_regression.py
+
+      - name: Run analysis layout regression tests
+        run: python tests/analysis_layout_regression.py
+
+      - name: Run translation boundaries tests
+        run: python tests/translation_boundaries.py
