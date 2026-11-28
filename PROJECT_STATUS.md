@@ -12,6 +12,7 @@
 | `simplemem-2601.02553` | 已核验 | 全文报告完成（cross_checked） | 127/127 内容块原文核验完成（cross_checked） | 待独立学术签字 | 已通过（2026-11-19） | not_run |
 | `jitmem-2609.27334` | 已核验 | 全文报告完成（cross_checked） | 114/114 内容块原文核验完成（cross_checked） | 待独立学术签字 | 已通过（2026-11-27） | not_run |
 | `storage-to-experience-acl.2069` | 已核验 | 全文报告完成（cross_checked） | 381/381 内容块原文核验完成（cross_checked） | 待独立学术签字 | 已通过（2026-11-20，1440×1000 / 375×812） | not_run |
+| `memory-r1-acl.583` | 已核验 | 全文报告完成 (cross_checked) | 161/161 内容块原文核验完成 (cross_checked) | 待独立学术签字 | 待 CI 统一验收 | not_run |
 
 ## 已知问题与后续工作
 

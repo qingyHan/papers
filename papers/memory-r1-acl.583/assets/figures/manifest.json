@@ -1,0 +1,119 @@
+{
+  "paper_id": "memory-r1-acl.583",
+  "source_pdf": "../../source/original.pdf",
+  "source_pdf_sha256": "35f4f543501f2e2d1c8cc95503bae81a31b87c550e84c8977380b5ad3985a80e",
+  "extraction_method": "pymupdf_clip_240dpi",
+  "note": "Figures 9-12 in Appendix C are text-box prompt templates rendered directly as structured bilingual prompt blocks; Figures 1-8 and 13-14 are cropped verbatim from the locked PDF.",
+  "figures": [
+    {
+      "number": 1,
+      "pdf_page": 2,
+      "xref": 441,
+      "file": "figure-1.png",
+      "width": 1526,
+      "height": 693,
+      "size_bytes": 274486,
+      "sha256": "77c93c2f7a8e1d8f0d43f4e2822f31f573f5cf0bd4dfe088a7a2ed0b7ec5a9c5",
+      "caption_short": "Comparison of Memory-R1 and a vanilla LLM memory system"
+    },
+    {
+      "number": 2,
+      "pdf_page": 4,
+      "xref": 670,
+      "file": "figure-2.png",
+      "width": 1526,
+      "height": 563,
+      "size_bytes": 120277,
+      "sha256": "e6201d3c863181ef23e91d0471e44644da8911b136a6c00ed6db86b8cba5329f",
+      "caption_short": "Overview of the Memory-R1 framework"
+    },
+    {
+      "number": 3,
+      "pdf_page": 6,
+      "xref": 815,
+      "file": "figure-3.png",
+      "width": 1526,
+      "height": 345,
+      "size_bytes": 106872,
+      "sha256": "2b350e935ed77c8efcd0f6a274905978038b29d0ba0929e8ec34b337808dc028",
+      "caption_short": "Scalability of Memory-R1 across model sizes (Qwen-2.5-3B, 7B, 14B-Instruct)"
+    },
+    {
+      "number": 4,
+      "pdf_page": 6,
+      "xref": 816,
+      "file": "figure-4.png",
+      "width": 742,
+      "height": 368,
+      "size_bytes": 116153,
+      "sha256": "81ca6e69b36dfdf7ee0779ec8eb8a08b4e28f6cd3b1c4c92ba3137405faa3c63",
+      "caption_short": "Generalization analysis of Memory-R1 across LoCoMo, MSC, and LongMemEval"
+    },
+    {
+      "number": 5,
+      "pdf_page": 7,
+      "xref": 853,
+      "file": "figure-5.png",
+      "width": 1526,
+      "height": 302,
+      "size_bytes": 63688,
+      "sha256": "3ca45d481ede3a34704bed93ca44e895a2c61660746ab102e9140ed0bcd0e99b",
+      "caption_short": "Ablation analysis of Memory-R1"
+    },
+    {
+      "number": 6,
+      "pdf_page": 8,
+      "xref": 879,
+      "file": "figure-6.png",
+      "width": 742,
+      "height": 445,
+      "size_bytes": 40528,
+      "sha256": "aecb2ed932207f68528c13d8a1929614273bfbeb5eba7452e3e8742434a687ea",
+      "caption_short": "Performance gains of Answer Agent with stronger Memory Managers"
+    },
+    {
+      "number": 7,
+      "pdf_page": 8,
+      "xref": 880,
+      "file": "figure-7.png",
+      "width": 742,
+      "height": 317,
+      "size_bytes": 73931,
+      "sha256": "020ecf138b8ce3e94b09c34ee1b4a7cf064d6aed50c7f3771a1f0246bbbbc79b",
+      "caption_short": "Training reward curves for PPO and GRPO on the Answer Agent"
+    },
+    {
+      "number": 8,
+      "pdf_page": 8,
+      "xref": 881,
+      "file": "figure-8.png",
+      "width": 742,
+      "height": 288,
+      "size_bytes": 51997,
+      "sha256": "f1decbaa36c60ba0ba805e894d21b47f1503a8e7aee788c7f53b4b36feb31617",
+      "caption_short": "Accuracy and latency comparison across inference pipelines"
+    },
+    {
+      "number": 13,
+      "pdf_page": 21,
+      "xref": 1228,
+      "file": "figure-13.png",
+      "width": 742,
+      "height": 592,
+      "size_bytes": 96286,
+      "sha256": "606c3041bad1f9cebcdef297a5e5d6d900ec1eccc0b126b9f9dbe46095e7e7c4",
+      "caption_short": "Latency-accuracy comparison across pipeline components on LLaMA-3.1-8B-Instruct"
+    },
+    {
+      "number": 14,
+      "pdf_page": 21,
+      "xref": 1227,
+      "file": "figure-14.png",
+      "width": 742,
+      "height": 591,
+      "size_bytes": 89020,
+      "sha256": "220a9120fe5b460afe6435edc099e9411a9428e9b7ef33ac5b63ce67c06343b8",
+      "caption_short": "Latency-accuracy comparison across pipeline components on Qwen-2.5-7B-Instruct"
+    }
+  ]
+}
