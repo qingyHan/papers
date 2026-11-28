@@ -113,8 +113,8 @@
     },
     "translation": {
       "completion": "complete",
-      "total_blocks": 161,
-      "reviewed_blocks": 161,
+      "total_blocks": 163,
+      "reviewed_blocks": 163,
       "review_level": "cross_checked"
     },
     "human_academic_review": {
@@ -128,8 +128,8 @@
     "benchmark_reproduction": "not_run",
     "display": {
       "source": "已核验",
-      "analysis": "全文报告完成 (cross_checked)",
-      "translation": "161/161 内容块原文核验完成 (cross_checked)",
+      "analysis": "全文报告完成（cross_checked）",
+      "translation": "163/163 内容块原文核验完成（cross_checked）",
       "human_review": "待独立学术签字",
       "browser": "待 CI 统一验收"
     }

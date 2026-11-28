@@ -2,7 +2,7 @@
 
 ## 1. 核验范围与真实状态
 - **锁定 PDF 核验**：`source/original.pdf` 共 21 页，3,697,363 bytes，SHA-256 `35f4f543501f2e2d1c8cc95503bae81a31b87c550e84c8977380b5ad3985a80e`（已核验）。
-- **结构与数据覆盖**：5 个 JSON 文件共 161 个唯一 ID 内容块，100% 附带 `pdf_page` 页码溯源；6 个编号公式全部采用 MathJax AMS `\tag{n}` 语法；10 张可视化插图均从锁定 PDF 240 DPI 无损裁切并写入 `assets/figures/manifest.json`（含 SHA-256 与像素尺寸）；5 张数据表与 40 条参考文献全部核对入库。
+- **结构与数据覆盖**：5 个 JSON 文件共 163 个唯一 ID 内容块，100% 附带 `pdf_page` 页码溯源；6 个编号公式全部采用 MathJax AMS `\tag{n}` 语法；10 张可视化插图均从锁定 PDF 240 DPI 无损裁切并写入 `assets/figures/manifest.json`（含 SHA-256 与像素尺寸）；5 张数据表与 40 条参考文献全部核对入库。
 - **状态边界**：
   - `translation.review_level`: `cross_checked`（已完成对照锁定 PDF 的机器/交叉核验）
   - `analysis.evidence_review`: `cross_checked`
