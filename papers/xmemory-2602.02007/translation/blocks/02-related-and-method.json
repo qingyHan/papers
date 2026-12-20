@@ -1,0 +1,401 @@
+{
+  "sections": [
+    {
+      "id": "sec-2",
+      "title_en": "2 Related Work",
+      "title_zh": "2 相关工作",
+      "pdf_pages": "2–3",
+      "blocks": [
+        {
+          "id": "sec-2-b-001",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Many memory systems follow the standard RAG paradigm, storing past interactions as retrievable units and selecting a top- \\(k\\) set by embedding similarity [ 5, 12 ]. This works well for heterogeneous corpora, but agent memory is often a coherent interaction stream with many semantically similar spans [ 13 ]. As a result, similarity retrieval can return redundant memories while missing small updates or temporal distinctions that determine the answer. xMemory addresses the mismatch by retrieving decoupled evidence units rather than raw spans."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "许多记忆系统遵循标准 RAG 范式，将过往交互存储为可检索单元，并通过嵌入相似度选择 top-\\(k\\) 集合 [5, 12]。这在异构语料库上表现良好，但智能体记忆往往是包含大量语义相似片段的连贯交互流 [13]。因此，相似度检索可能返回冗余记忆，同时遗漏决定答案的细微更新或时间区分。xMemory 通过检索解耦后的证据单元而非原始片段来解决这一错配。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-2-b-002",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Recent systems organise memory into summaries, notes, temporal layers, semantic memories, or graph communities to improve scalability [ 14, 7, 8 ]. While these structures reduce the cost of flat retrieval, many remain summary- or schema-centric: higher-level nodes abstract over lower-level content instead of preserving fine-grained distinctions. xMemory instead follows decoupling before aggregation: it first extracts reusable memory components from local segments, and then groups related components for efficient access."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "近期系统将记忆组织为摘要、笔记、时间层、语义记忆或图社区以提升可扩展性 [14, 7, 8]。尽管这些结构降低了扁平检索的成本，但许多系统仍以摘要或模式（schema）为中心：高层节点对底层内容进行抽象，而非保留细粒度的区分信息。xMemory 则遵循“先解耦、后聚合”原则：它先从局部片段中提取可复用的记忆组件，再将相关组件分组以实现高效访问。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-2-b-003",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "RAG-style memory systems usually treat past interactions as a static retrieval corpus, accessed by top- \\(k\\) search, neighbour expansion, or multi-stage filtering [ 6, 12 ]. Some hierarchical systems support incremental updates by inserting new memories into existing clusters or nodes, but this remains distinct from retroactive reorganisation [ 15, 16 ]. This distinction matters for agent memory, where later interactions can change how earlier evidence should be grouped. xMemory therefore maintains a revisable hierarchy that uses split and merge operations to reorganise previously stored components before adaptive retrieval."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "RAG 风格的记忆系统通常将过往交互视作静态检索语料，通过 top-\\(k\\) 搜索、邻域扩展或多阶段过滤进行访问 [6, 12]。部分层次化系统支持将新记忆插入现有簇或节点的增量更新，但这与回溯性重组（retroactive reorganisation）仍然不同 [15, 16]。这一区分对智能体记忆至关重要，因为后续交互可能改变先前证据应如何分组。因此，xMemory 维护一种可修订的层次结构，在自适应检索之前利用拆分（split）与合并（merge）操作重新组织已存储的组件。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "sec-3",
+      "title_en": "3 Method",
+      "title_zh": "3 方法",
+      "pdf_pages": "3–5",
+      "blocks": [
+        {
+          "id": "sec-3-b-001",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Given an interaction history \\(H=\\{m_{1},\\dots,m_{T}\\}\\) and a query \\(q\\), the goal is to construct a context \\(C\\) for answering \\(q\\). As shown in Figure 2, xMemory first organises the interaction history into a hierarchical memory structure. The structure is built in three stages: raw messages are divided into local segments; each segment is then decoupled into memory components that isolate reusable facts, constraints, and updates; and related components are finally aggregated into higher-level groups for efficient access. Retrieval proceeds top-down over this structure, starting from relevant groups and components, and expanding to segments and original messages only when finer-grained textual evidence is needed."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "给定交互历史 \\(H=\\{m_{1},\\dots,m_{T}\\}\\) 和查询 \\(q\\)，目标是构建用于回答 \\(q\\) 的上下文 \\(C\\)。如图 2 所示，xMemory 首先将交互历史组织为层次化记忆结构。该结构分三个阶段构建：将原始消息划分为局部片段；将每个片段解耦为隔离可复用事实、约束与更新的记忆组件；最后将相关组件聚合为用于高效访问的高层组。检索在该结构上自顶向下进行，从相关组与组件出发，仅在需要更细粒度文本证据时才展开至片段与原始消息。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "figure-2",
+          "kind": "figure",
+          "number": "2",
+          "pdf_page": 3,
+          "src": "../assets/figures/figure-2.png",
+          "caption_en": "Figure 2: Overview of xMemory. xMemory follows the principle of decoupling before aggregation. It first organises raw interaction history into local segments, then decomposes each segment into reusable memory components that isolate decisive evidence, and finally aggregates related components into high-level groups for efficient retrieval. At retrieval time, the system first selects a compact backbone of relevant groups and components, and expands to segments and raw messages only when additional textual evidence reduces reader uncertainty.",
+          "caption_zh": "图 2：xMemory 总览。xMemory 遵循“先解耦、后聚合”原则：先将原始交互历史组织为局部片段，再将每个片段解耦为隔离可复用事实与区分性属性的记忆组件，然后利用稀疏性—语义忠实度目标聚合为可修订的高层组（attach/split/merge），最后执行两阶段自顶向下自适应检索。",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-002",
+          "kind": "heading",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "3.1 Building a Revisable Memory Structure"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "3.1 构建可修订的记忆结构"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-003",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "We next describe how xMemory constructs the hierarchy and updates it as new memory arrives."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "接下来我们介绍 xMemory 如何构建该层次结构，并在新记忆到达时对其进行更新。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-004",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "We first partition the message stream into contiguous segments, each capturing a coherent local event, because answer-critical evidence in agent memory is often expressed across neighbouring turns rather than in isolated messages. Segments preserve this intact local context, but they are still too coarse to retrieve directly. We therefore extract one or more memory components from each segment, where each component represents a reusable fact, constraint, attribute, relation, or state update. This is the decoupling step of xMemory: it separates the decisive evidence from the surrounding local context before retrieval, while retaining links back to the source segment so that intact context can still be recovered when needed."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们首先将消息流划分为连续的片段（segments），每个片段捕捉一个连贯的局部事件，因为智能体记忆中决定答案的关键证据往往跨越相邻轮次而非孤立存在于单条消息中。片段保留了这一完整的局部上下文，但直接检索仍显得过于粗糙。因此，我们从每个片段中提取一个或多个记忆组件（memory components），每个组件表示一条可复用的事实、约束、属性、关系或状态更新。这就是 xMemory 的解耦步骤：它在检索之前将决定性证据与周围局部上下文分离，同时保留指回源片段的链接，以便在需要时仍能恢复完整上下文。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-005",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Once evidence has been decoupled into memory components, xMemory organises these components into higher-level groups, which serve as compact access units for retrieval. This is the aggregation step: rather than building the hierarchy directly over raw spans or summaries, we aggregate over already identified evidence units. The role of grouping is to make high-level retrieval both efficient and discriminative. If groups are too broad, retrieval becomes less discriminative and more redundant; if they are too fragmented, related evidence is scattered across many small units, weakening coverage for multi-fact queries. We therefore organise components into groups using an objective that balances sparsity and semantic faithfulness."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "一旦证据被解耦为记忆组件，xMemory 就将这些组件组织为高层组（groups），作为检索的紧凑访问单元。这是聚合步骤：我们不是直接在原始片段或摘要之上构建层次结构，而是对已经识别出的证据单元进行聚合。分组的作用是让高层检索既高效又具区分度。如果组过于宽泛，检索的区分度会下降且冗余增加；如果组过于碎片化，相关证据会分散在大量小单元中，削弱多事实查询的覆盖率。因此，我们利用在稀疏性与语义忠实度之间取得平衡的目标将组件组织成组。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-006",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Let \\(\\mathcal{P}=\\{C_{k}\\}_{k=1}^{K}\\) denote a partition of \\(N\\) memory components into \\(K\\) groups, where \\(n_{k}=|C_{k}|\\). We score an organisation by"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "令 \\(\\mathcal{P}=\\{C_{k}\\}_{k=1}^{K}\\) 表示将 \\(N\\) 个记忆组件划分为 \\(K\\) 个组的划分方案，其中 \\(n_{k}=|C_{k}|\\)。我们通过以下目标对组织结构打分："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-eq-1",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "f(\\mathcal{P})=\\mathrm{SparsityScore}(\\mathcal{P})+\\mathrm{SemScore}(\\mathcal{P}). \\tag{1}",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-008",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "The sparsity term favours balanced groups by using the normalised inverse of the expected within-group scanning cost:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "稀疏性项通过组内期望扫描成本的归一化倒数来偏好规模均衡的组："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-eq-2",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "\\mathrm{SparsityScore}(\\mathcal{P})=\\frac{N^{2}}{K\\sum_{k=1}^{K}n_{k}^{2}}. \\tag{2}",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-010",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "The semantic term encourages intra-group coherence and keeps the inter-group geometry navigable by Stage I’s kNN-based retrieval (Eq. (4))."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "语义项鼓励组内一致性，并保持组间几何结构便于第一阶段（Stage I）基于 kNN 的检索（式 (4)）进行导航。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-eq-3",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "\\mathrm{SemScore}(\\mathcal{P})=\\frac{1}{K}\\sum_{k=1}^{K}\\left(\\frac{1}{n_{k}}\\sum_{i\\in C_{k}}\\cos(\\mathbf{x}_{i},\\boldsymbol{\\mu}_{k})\\right)\\cdot g(s_{k}), \\tag{3}",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-012",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "where \\(\\mathbf{x}_{i}\\) is the embedding of component \\(i\\), \\(\\boldsymbol{\\mu}_{k}\\) is the centroid of group \\(k\\), and \\(g(s_{k})=\\exp\\!\\left(-\\frac{(s_{k}-\\bar{s})^{2}}{2\\sigma^{2}}\\right)\\), with \\(s_{k}=\\max_{j\\neq k}\\cos(\\boldsymbol{\\mu}_{k},\\boldsymbol{\\mu}_{j})\\), \\(\\bar{s}=\\mathrm{median}(\\{s_{k}\\})\\), and \\(\\sigma=\\mathrm{median}(\\{|s_{k}-\\bar{s}|\\})+\\varepsilon\\). The bell-shaped \\(g(s_{k})\\) acts on inter-group geometry: near-duplicate centroids (\\(s_{k}\\) above the median) reintroduce the redundancy that decoupling removes, while isolated ones (\\(s_{k}\\) below the median) drop out of Stage I’s kNN expansion as “semantic islands” [ 17 ]. Distinctiveness of individual components is already preserved upstream by decoupling; \\(g(s_{k})\\) only shapes group-centroid geometry."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(\\mathbf{x}_{i}\\) 是组件 \\(i\\) 的嵌入向量，\\(\\boldsymbol{\\mu}_{k}\\) 是组 \\(k\\) 的质心，且 \\(g(s_{k})=\\exp\\!\\left(-\\frac{(s_{k}-\\bar{s})^{2}}{2\\sigma^{2}}\\right)\\)，\\(s_{k}=\\max_{j\\neq k}\\cos(\\boldsymbol{\\mu}_{k},\\boldsymbol{\\mu}_{j})\\)，\\(\\bar{s}=\\mathrm{median}(\\{s_{k}\\})\\)，\\(\\sigma=\\mathrm{median}(\\{|s_{k}-\\bar{s}|\\})+\\varepsilon\\)。钟形函数 \\(g(s_{k})\\) 作用于组间几何结构：近似重复的质心（\\(s_{k}\\) 高于中位数）会重新引入解耦所要消除的冗余，而孤立的质心（\\(s_{k}\\) 低于中位数）则会在 Stage I 的 kNN 扩展中作为“语义孤岛”被漏掉 [17]。单个组件的区分度已由上游的解耦步骤保留；\\(g(s_{k})\\) 仅负责塑造组质心的几何分布。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-013",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Because agent memory evolves over time, the memory structure is maintained incrementally rather than fixed after construction. A new component with embedding \\(\\mathbf{x}\\) is attached to its nearest group \\(k^{\\star}=\\arg\\max_{1\\leq k\\leq K}\\cos(\\mathbf{x},\\boldsymbol{\\mu}_{k})\\) if the similarity exceeds a threshold; otherwise a new group is created. Groups that become too large or internally incoherent are considered for splitting, while small or isolated groups are considered for merging. In both cases, the selected operation is the one that most improves Eq. (1)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "由于智能体记忆随时间演化，该记忆结构采用增量维护而非构建后固定。嵌入为 \\(\\mathbf{x}\\) 的新组件若与最近组 \\(k^{\\star}=\\arg\\max_{1\\leq k\\leq K}\\cos(\\mathbf{x},\\boldsymbol{\\mu}_{k})\\) 的相似度超过阈值，则被挂载到该组；否则创建新组。变得过大或内部不连贯的组会被考虑拆分（split），而过小或孤立的组会被考虑合并（merge）。在两种情况下，均选择对式 (1) 提升最大的操作。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-014",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "We additionally maintain top- \\(k\\) nearest-neighbour links among groups to support local retrieval. Further details and a qualitative example are provided in Appendices A.1, A.2, and D."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们还在组之间维护 top-\\(k\\) 最近邻（kNN）链接以支持局部检索。更多细节与定性示例见附录 A.1、A.2 与 D。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-015",
+          "kind": "heading",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "3.2 Retrieval from the Memory Structure"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "3.2 从记忆结构中检索"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-016",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "The memory structure separates two roles that raw interaction history entangles: groups and memory components expose high-level evidence, while segments and original messages preserve the intact local context in which that evidence was expressed. Retrieval therefore proceeds in two stages. We first identify a compact high-level backbone of relevant evidence, and only then expand to lower-level text when more context is necessary for answer generation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "该记忆结构分离了原始交互历史中纠缠的两个角色：组与记忆组件暴露高层证据，而片段与原始消息保留表达这些证据时的完整局部上下文。因此，检索分两个阶段进行：我们先识别由相关证据构成的紧凑高层骨架，仅在答案生成需要更多上下文时才展开至更底层的文本。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-017",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Answers in agent memory are often supported by multiple related evidence units rather than a single best match. Stage I therefore selects a compact set of complementary high-level units, rather than repeatedly retrieving near-duplicate evidence by pure similarity ranking. To support this, we maintain kNN links among groups in the memory structure. These links record which high-level units are semantically close, even when they belong to different groups, allowing Stage I to avoid repeatedly selecting near-duplicate evidence and to identify related evidence regions that remain uncovered."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "智能体记忆中的答案往往由多条相关证据单元共同支撑，而非单一最佳匹配。因此，Stage I 选择一组紧凑且互补的高层单元，而不是按纯粹的相似度排序反复检索近似重复的证据。为此，我们在记忆结构的组之间维护 kNN 链接。这些链接记录了哪些高层单元在语义上相近（即便它们属于不同的组），从而使 Stage I 能够避免重复选择近似重复的证据，并识别出尚未覆盖的相关证据区域。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-018",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "We first retrieve a small pool of groups by similarity between query and centroid, and include their neighbouring groups and associated components as candidate set \\(V\\). Let \\(R\\subseteq V\\) denote the selected evidence backbone. For each candidate node \\(i\\in V\\), let \\(\\mathcal{N}(i)\\) denote its neighbours under the kNN links, and let \\(w_{iu}>0\\) denote the similarity weight on edge \\((i,u)\\). We define the covered set as \\(C(R)=\\{u\\in V\\mid\\exists r\\in R,\\;u\\in\\{r\\}\\cup\\mathcal{N}(r)\\}\\), and the newly covered nodes contributed by candidate \\(i\\) as \\(\\Delta(i;R)=(\\{i\\}\\cup\\mathcal{N}(i))\\setminus C(R)\\). At each step, we greedily select the next unit by trading off structural coverage against query relevance:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们首先按查询与质心的相似度检索一个小规模的组池，并将其相邻组及关联组件纳入候选集 \\(V\\)。令 \\(R\\subseteq V\\) 表示已选的证据骨架。对于每个候选节点 \\(i\\in V\\)，令 \\(\\mathcal{N}(i)\\) 表示其在 kNN 链接下的邻居集合，\\(w_{iu}>0\\) 表示边 \\((i,u)\\) 上的相似度权重。我们定义已覆盖集合为 \\(C(R)=\\{u\\in V\\mid\\exists r\\in R,\\;u\\in\\{r\\}\\cup\\mathcal{N}(r)\\}\\)，候选节点 \\(i\\) 新贡献的覆盖节点为 \\(\\Delta(i;R)=(\\{i\\}\\cup\\mathcal{N}(i))\\setminus C(R)\\)。在每一步中，我们通过权衡结构覆盖与查询相关性贪心地选择下一个单元："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-eq-4",
+          "kind": "equation",
+          "pdf_page": 5,
+          "latex": "i^{\\star}=\\arg\\max_{i\\in V\\setminus R}\\left[\\frac{\\sum_{u\\in\\Delta(i;R)}w_{iu}}{Z}+\\tilde{s}(q,i)\\right], \\tag{4}",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-020",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "where \\(\\tilde{s}(q,i)\\in[0,1]\\) is the normalised query–node similarity, and \\(Z\\) denotes the total candidate coverage weight. We apply Eq. (4) hierarchically, first selecting groups and then refining to components."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(\\tilde{s}(q,i)\\in[0,1]\\) 是归一化后的查询—节点相似度，\\(Z\\) 表示候选总覆盖权重。我们层次化地应用式 (4)，先选择组，再细化到组件。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-021",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "The high-level backbone indicates where useful evidence resides, but it does not yet determine how much original text should be revealed to the reader. Expanding all linked segments and messages would often reintroduce the same redundancy that the high-level structure is designed to avoid. Stage II therefore adds lower-level text only when it further reduces the reader’s uncertainty."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "高层骨架指明了有用证据的位置，但尚未决定应向读取器展示多少原始文本。展开所有关联的片段与消息往往会重新引入高层结构本欲避免的冗余。因此，Stage II 仅在底层文本能进一步降低读取器不确定性时才将其加入。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-022",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Starting from the selected components, we gather their linked segments and construct a coarse context. Let \\(U(C,q)\\) denote the reader’s uncertainty under context \\(C\\) and query \\(q\\), instantiated in our implementation via predictive entropy; concrete definitions and implementation details are given in Appendix A.3. For a candidate segment \\(s\\), its marginal uncertainty reduction is"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "从已选组件出发，我们收集其关联片段并构建粗略上下文。令 \\(U(C,q)\\) 表示读取器在上下文 \\(C\\) 和查询 \\(q\\) 下的不确定性，在我们的实现中通过预测熵（predictive entropy）实例化；具体定义与实现细节见附录 A.3。对于候选片段 \\(s\\)，其边际不确定性降低量为："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-eq-5",
+          "kind": "equation",
+          "pdf_page": 5,
+          "latex": "\\Delta U(s\\mid C,q)=U(C,q)-U(C\\cup\\{s\\},q). \\tag{5}",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-b-024",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "A segment is included only if it yields a positive marginal reduction, i.e., \\(\\Delta U(s\\mid C,q)>0\\). For a candidate message \\(m\\), we analogously compute \\(\\Delta U(m\\mid C,q)=U(C,q)-U(C\\cup\\{m\\},q)\\) and include it only when it further reduces uncertainty. Retrieval stops when no remaining candidate segment or message provides additional uncertainty reduction."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "仅当片段带来正的边际不确定性降低量（即 \\(\\Delta U(s\\mid C,q)>0\\)）时才将其纳入。对于候选消息 \\(m\\)，我们类似地计算 \\(\\Delta U(m\\mid C,q)=U(C,q)-U(C\\cup\\{m\\},q)\\)，且仅当其进一步降低不确定性时才纳入。当没有剩余候选片段或消息能提供额外的不确定性降低时，检索停止。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    }
+  ]
+}

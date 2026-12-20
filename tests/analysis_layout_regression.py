@@ -7,7 +7,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-PAPERS = ("a-mem-2502.12110", "lightmem-2510.18866", "mem0-2504.19413", "memgpt-2310.08560", "memoryos-2506.06326", "simplemem-2601.02553", "storage-to-experience-acl.2069", "jitmem-2609.27334")
+PAPERS = ("a-mem-2502.12110", "lightmem-2510.18866", "mem0-2504.19413", "memgpt-2310.08560", "memoryos-2506.06326", "simplemem-2601.02553", "storage-to-experience-acl.2069", "jitmem-2609.27334", "xmemory-2602.02007", "forget-to-improve-2606.25115", "zero-mem-2607.29377", "memcon-2607.13591")
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):

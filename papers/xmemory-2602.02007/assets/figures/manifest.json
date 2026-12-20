@@ -1,0 +1,111 @@
+{
+  "source_pdf": "../../source/original.pdf",
+  "source_pdf_sha256": "dab7e73744bbf87bb27ba8b53258270775767057c759d623086e5ffbd6d44180",
+  "figures": [
+    {
+      "number": 1,
+      "pdf_page": 2,
+      "filename": "figure-1.png",
+      "crop_rect_pt": [
+        102,
+        68,
+        510,
+        192
+      ],
+      "width": 1010,
+      "height": 308,
+      "sha256": "3df0306253bd12b17b50c4e2b44577c621a95ee87c7031b259b96930efe884fc",
+      "note": "仅图面，对比传统相似度 top-k 检索与 xMemory 证据导向检索流程，排除正式图注。"
+    },
+    {
+      "number": 2,
+      "pdf_page": 3,
+      "filename": "figure-2.png",
+      "crop_rect_pt": [
+        102,
+        68,
+        510,
+        227
+      ],
+      "width": 1001,
+      "height": 393,
+      "sha256": "dbb4dbcdb47fef971fdc27fb37357ff9186f995490d43258176fe2fda11e2214",
+      "note": "仅图面，展示 xMemory 四层记忆结构构建与两阶段自顶向下检索总览，排除正式图注。"
+    },
+    {
+      "number": 3,
+      "pdf_page": 8,
+      "filename": "figure-3.png",
+      "crop_rect_pt": [
+        106,
+        70,
+        506,
+        210
+      ],
+      "width": 994,
+      "height": 317,
+      "sha256": "0965ab10dcba86eb90620dd3bb9545b0b75317168970a9dcaee6ac420d3fc58a",
+      "note": "仅图面，保留 (a) 检索阶段消融与 (b) 组内节点上限敏感性两幅子图，排除正式图注。"
+    },
+    {
+      "number": 4,
+      "pdf_page": 8,
+      "filename": "figure-4.png",
+      "crop_rect_pt": [
+        304,
+        429,
+        506,
+        535
+      ],
+      "width": 505,
+      "height": 257,
+      "sha256": "0afa47d762afe6fbe6193946b5f89635e3f663da3c28488f01df1b0664f79873",
+      "note": "仅图面，回溯性重组动态重分配比率与平均 BLEU/F1 对比，排除正式图注。"
+    },
+    {
+      "number": 5,
+      "pdf_page": 9,
+      "filename": "figure-5.png",
+      "crop_rect_pt": [
+        106,
+        70,
+        506,
+        186
+      ],
+      "width": 1000,
+      "height": 284,
+      "sha256": "16c58e838408b4caf9571444cda6c3bc3f137a7165e04bfa34447ad9cd013013",
+      "note": "仅图面，按问题类别展示 1-hit / 2-hit / multi-hit 证据密度分布，排除正式图注。"
+    },
+    {
+      "number": 6,
+      "pdf_page": 9,
+      "filename": "figure-6.png",
+      "crop_rect_pt": [
+        304,
+        490,
+        506,
+        619
+      ],
+      "width": 505,
+      "height": 322,
+      "sha256": "ee74a3d01c703dad2ada193c7dde56836d0ad8a81eaabb8fc6eb4a996550e5a6",
+      "note": "仅图面，LoCoMo 端到端总 token 成本与平均 BLEU 权衡曲线，排除正式图注。"
+    },
+    {
+      "number": 7,
+      "pdf_page": 22,
+      "filename": "figure-7.png",
+      "crop_rect_pt": [
+        104,
+        68,
+        508,
+        298
+      ],
+      "width": 1010,
+      "height": 575,
+      "sha256": "837462e96b47472272d397eb688d34f5b24f0a12243d28718677759a337e99cb",
+      "note": "仅图面，LoCoMo 上 Gina DoorDash 失业时间案例分析图面，排除正式图注。"
+    }
+  ]
+}

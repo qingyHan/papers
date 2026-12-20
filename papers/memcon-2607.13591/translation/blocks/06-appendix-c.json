@@ -1,0 +1,468 @@
+{
+  "sections": [
+    {
+      "id": "appendix-c",
+      "title_en": "Appendix C Hyperparameters and Implementation Details",
+      "title_zh": "附录 C 超参数与实现细节",
+      "pdf_pages": "20–21",
+      "blocks": [
+        {
+          "id": "app-c-p01",
+          "kind": "paragraph",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "This appendix lists the default hyperparameters for the main comparisons; supplementary variants override them as described in Appendix D . Table 9 consolidates the constants used in § 3 –§ 4 into one place; Table 10 gives the structural action set \\(\\mathcal{A}\\) which has a different layout. These are the reported experimental settings; the table distinguishes per-backbone policy settings from shared constants."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本附录列出主对比实验的默认超参数；补充变体按附录 D 所述覆盖对应项。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-9",
+          "kind": "table",
+          "number": "9",
+          "pdf_page": 20,
+          "title_en": "Table 9: Default MemCon hyperparameters for the main comparisons. The four groups—policy, warm-start priors, reward shape, and state discretisation/runtime—contain the policy and state constants. Policy hyperparameters \\((\\alpha,\\gamma,c)\\) are selected per backbone via a small grid search on a held-out 30-task ALFWorld split (Lobster); all other constants are shared across backbones.",
+          "title_zh": "表 9：主实验默认 MemCon 超参数（策略参数、热启动先验、奖励塑形与离散化分桶）。",
+          "headers_en": [
+            "Symbol",
+            "GPT-4.1-mini",
+            "Sonnet-4",
+            "DeepSeek-V3.2",
+            "Description"
+          ],
+          "rows_en": [
+            [
+              "Policy hyperparameters (per backbone, used in Eqs. ( 6 ), ( 7 ))",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "\\(\\alpha\\) (step size)",
+              "\\(0.15\\)",
+              "\\(0.12\\)",
+              "\\(0.18\\)",
+              "Terminal-return update step size"
+            ],
+            [
+              "\\(\\gamma\\) (discount)",
+              "\\(0.9\\)",
+              "\\(0.92\\)",
+              "\\(0.88\\)",
+              "Within-episode discount factor for reverse credit assignment"
+            ],
+            [
+              "\\(c\\) (UCB coeff.)",
+              "\\(1.4\\)",
+              "\\(1.2\\)",
+              "\\(1.6\\)",
+              "UCB exploration coefficient"
+            ],
+            [
+              "warm-start",
+              "enabled",
+              "enabled",
+              "enabled",
+              "Initialise unseen \\((s,a)\\) with priors below"
+            ],
+            [
+              "Warm-start priors \\(Q_{0}(s,a)\\) for unseen \\((s,a)\\) (same across backbones)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Retrieve",
+              "\\(+0.5\\)",
+              "retrieval is usually helpful",
+              "",
+              ""
+            ],
+            [
+              "PlanInject",
+              "\\(+0.3\\)",
+              "plans help when available",
+              "",
+              ""
+            ],
+            [
+              "Re-Retrieve",
+              "\\(+0.1\\)",
+              "useful only when stuck",
+              "",
+              ""
+            ],
+            [
+              "Consolidate",
+              "\\(\\phantom{+}0.0\\)",
+              "neutral",
+              "",
+              ""
+            ],
+            [
+              "Forget",
+              "\\(-0.1\\)",
+              "mildly risky",
+              "",
+              ""
+            ],
+            [
+              "NoOp",
+              "\\(-0.2\\)",
+              "doing nothing usually hurts",
+              "",
+              ""
+            ],
+            [
+              "Reward shape (Eq. ( 5 ))",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "\\(r_{\\text{succ}}\\)",
+              "\\(1.0\\)",
+              "success bonus",
+              "",
+              ""
+            ],
+            [
+              "\\(r_{\\text{fail}}\\)",
+              "\\(0.5\\)",
+              "failure penalty (subtracted)",
+              "",
+              ""
+            ],
+            [
+              "\\(\\lambda\\)",
+              "\\(0.3\\)",
+              "efficiency-bonus weight",
+              "",
+              ""
+            ],
+            [
+              "\\(T_{\\max}\\)",
+              "\\(30\\) steps (interactive); benchmark default (QA)",
+              "step horizon",
+              "",
+              ""
+            ],
+            [
+              "State discretisation bins \\(\\phi(s)\\) (used in \\(\\phi\\) for tabular Q)",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "step_phase",
+              "early ( \\(<\\!8\\) ), mid ( \\(8\\) – \\(17\\) ), late ( \\(\\geq\\!18\\) )",
+              "step-count bin for \\(s^{\\text{task}}\\)",
+              "",
+              ""
+            ],
+            [
+              "learning_phase",
+              "cold (task index \\(\\leq\\!15\\) ); warm (task index \\(>\\!15\\) )",
+              "task-index bin for \\(s^{\\text{mem}}\\)",
+              "",
+              ""
+            ],
+            [
+              "is_stuck trigger",
+              "\\(2\\) consecutive identical actions",
+              "sets the stuck flag",
+              "",
+              ""
+            ],
+            [
+              "held-objects bin",
+              "\\(\\min(\\texttt{hold},2)\\)",
+              "cap on objects-held count",
+              "",
+              ""
+            ],
+            [
+              "locations bin",
+              "\\(\\min(\\lfloor\\texttt{visited}/3\\rfloor,4)\\)",
+              "coarse unique-location bin",
+              "",
+              ""
+            ],
+            [
+              "mem-size bin",
+              "\\(\\min(\\lfloor\\texttt{mem\\_size}/10\\rfloor,5)\\)",
+              "coarse memory-size bin",
+              "",
+              ""
+            ],
+            [
+              "Persistence and runtime",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "persist_path",
+              "./memcon/policy_q.json",
+              "Q-table file",
+              "",
+              ""
+            ],
+            [
+              "flush interval",
+              "every \\(5\\) updates",
+              "Q-table write frequency",
+              "",
+              ""
+            ],
+            [
+              "LLM temperature",
+              "\\(0\\) (interactive); benchmark default (QA)",
+              "sampling temperature",
+              "",
+              ""
+            ],
+            [
+              "seed averaging",
+              "none in the main comparison tables",
+              "matches online-deployment setting",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "app-c-key-h",
+          "kind": "heading",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Discretised state key."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "离散化状态键。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-c-p02",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "The MDP state key used by the controller is"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "控制器使用的 MDP 状态键为："
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "eq-8",
+          "kind": "equation",
+          "pdf_page": 21,
+          "latex": "\\phi(s)=\\langle \\texttt{goal\\_type},\\,\\texttt{step\\_phase},\\,\\texttt{is\\_stuck},\\,\\min(\\texttt{hold},2),\\,\\min(\\lfloor\\texttt{visited}/3\\rfloor,4),\\,\\min(\\lfloor\\texttt{mem\\_size}/10\\rfloor,5),\\,\\texttt{plan\\_available},\\,\\texttt{learning\\_phase}\\rangle \\tag{8}"
+        },
+        {
+          "id": "app-c-p03",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "with the bin definitions in Table 9 . This coarse discretization bounds the representation size, but sample requirements depend on actual state revisitation and action gaps. In the original QA configuration, goal_type , step_phase , is_stuck , held objects, and locations are constant; only memory size, plan availability, and learning phase vary. Consequently, the effective QA state is smaller than the full tuple."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "分桶定义见表 9。这一粗糙离散化限制了状态表示规模，但实际样本需求仍取决于真实访问到的状态覆盖率与有效动作数。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-c-act-h",
+          "kind": "heading",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Action space."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "动作空间。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-c-p04",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Table 10 lists the default action set \\(\\mathcal{A}\\) for the main comparisons (preset \"default\" ). Additional presets ( \"retrieval_heavy\" , \"plan_first\" , \"compact\" ) are available in the released code; the action-preset ablation in § 4.3 (right panel of Figure 5 ) shows that the default preset leads on GAIA and on the two-benchmark average, while retrieval-heavy leads on WebWalkerQA."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 10 列出主实验的默认动作集 \\(\\mathcal{A}\\)（预设 \"default\"）。额外预设（\"retrieval_heavy\"、\"plan_first\" 与 \"compact\"）调整了检索与计划动作的子集，用于图 5 的敏感性比较。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-10",
+          "kind": "table",
+          "number": "10",
+          "pdf_page": 20,
+          "title_en": "Table 10: Default action space \\(\\mathcal{A}\\) for the main comparisons. Backends that do not implement maintenance hooks silently no-op on Consolidate / Forget (§ 3.3 ).",
+          "title_zh": "表 10：主对比实验默认动作空间 \\(\\mathcal{A}\\)（9 个离散动作）。",
+          "headers_en": [
+            "Idx",
+            "Operation",
+            "top_k",
+            "insight_k",
+            "hop"
+          ],
+          "rows_en": [
+            [
+              "0",
+              "Retrieve (shallow)",
+              "1",
+              "3",
+              "1"
+            ],
+            [
+              "1",
+              "Retrieve (medium)",
+              "2",
+              "5",
+              "1"
+            ],
+            [
+              "2",
+              "Retrieve (deep)",
+              "3",
+              "8",
+              "2"
+            ],
+            [
+              "3",
+              "PlanInject",
+              "1",
+              "3",
+              "–"
+            ],
+            [
+              "4",
+              "Re-Retrieve (alt. query)",
+              "2",
+              "5",
+              "2"
+            ],
+            [
+              "5",
+              "Consolidate",
+              "–",
+              "–",
+              "–"
+            ],
+            [
+              "6",
+              "Forget",
+              "–",
+              "–",
+              "–"
+            ],
+            [
+              "7",
+              "Retrieve (insight-only)",
+              "1",
+              "2",
+              "0"
+            ],
+            [
+              "8",
+              "NoOp",
+              "–",
+              "–",
+              "–"
+            ]
+          ]
+        },
+        {
+          "id": "app-c-llm-h",
+          "kind": "heading",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "LLM, agent framework, and benchmark settings."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "LLM、智能体框架与基准设置。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-c-p05",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Agent frameworks use their default configurations, modified only to share identical task loaders and evaluators. Interactive benchmarks: ALFWorld (134 tasks, 6 types), PDDL (100 tasks across blocksworld/barman/gripper/tyreworld), ScienceWorld (100 tasks). QA benchmarks: TriviaQA (200 questions), WebWalkerQA (200), GAIA (165). Each main-table number is a single realistic deployment run, with the Q-table persisted across tasks; LLM temperature, run protocol, and seed handling follow the values listed in Table 9 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "智能体框架沿用各自默认配置，仅统一任务加载器与评估器。交互式基准（ALFWorld、PDDL、ScienceWorld）使用 \\(T_{\\max}=30\\) 步；QA 基准使用对应数据集默认时域与输出格式约束。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-c-reuse-h",
+          "kind": "heading",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Reuse of the selected policy hyperparameters."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "所选策略超参数的跨基准复用。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-c-p06",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Thirty tasks is a modest tuning set. We use this held-out subset to select the per-backbone policy hyperparameters \\((\\alpha,\\gamma,c)\\) , then apply the selected values unchanged across all six benchmarks and all three runners. On GPT-4.1-mini (Table 1 ), MemCon is above the same G-Memory backend in 15 of the 18 runner–benchmark cells, tied in two, and below in one (LangGraph–WebWalkerQA), although 17 of these cells use a benchmark or a runner that was not used for selection. These results outside the tuning setting, together with the local sensitivity analyses in Figures 4.3 and 5 , provide evidence that the gains extend beyond the selection configuration. Neither analysis establishes stability across different tuning subsets or an optimal tuning-set size. We have not repeated selection on larger or resampled subsets and treat this as a limitation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "30 个任务是一个规模适中的调优集合。我们仅在该留出子集上为每个骨干选取策略超参数 \\((\\alpha,\\gamma,c)\\)，随后在全部 6 个基准与 3 个运行器上直接复用，不再针对单个基准单独调参，以降低过拟合风险；但该协议并未量化不同 30 任务调优子集之间的选择方差。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        }
+      ]
+    }
+  ]
+}

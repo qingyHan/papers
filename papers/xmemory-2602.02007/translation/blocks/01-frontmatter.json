@@ -1,0 +1,196 @@
+{
+  "sections": [
+    {
+      "id": "frontmatter",
+      "title_en": "Front matter",
+      "title_zh": "论文信息与摘要",
+      "pdf_pages": 1,
+      "blocks": [
+        {
+          "id": "title",
+          "kind": "title",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Beyond RAG for Agent Memory: Retrieval by Decoupling and Aggregation"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "超越 RAG 的智能体记忆：通过解耦与聚合实现检索"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "authors",
+          "kind": "author",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Zhanghao Hu¹,²,*, Qinglin Zhu¹,*, Runcong Zhao¹, Di Liang², Hanqi Yan¹, Yulan He¹, Lin Gui¹. ¹ King’s College London. ² Tencent, Yuanbao Team. (* Equal contribution.)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Zhanghao Hu¹、²、*，Qinglin Zhu¹、*，Runcong Zhao¹，Di Liang²，Hanqi Yan¹，Yulan He¹，Lin Gui¹。¹ 伦敦国王学院（King’s College London）。² 腾讯元宝团队（Tencent, Yuanbao Team）。（* 同等贡献。）"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "pub-note",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Preprint. arXiv:2602.02007v4 [cs.CL], 12 May 2026 (NeurIPS 2026 accepted per official repository)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "预印本。arXiv:2602.02007v4 [cs.CL]，2026 年 5 月 12 日（据官方仓库标注已被 NeurIPS 2026 接收）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "abstract-h",
+          "kind": "heading",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Abstract"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "摘要"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "abstract-p",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Standard Retrieval Augmented Generation (RAG) is poorly matched to agent memory. Unlike large heterogeneous corpora, agent memory forms a bounded and coherent interaction stream in which many spans are highly correlated or near duplicates. As a result, flat top- \\(k\\) similarity retrieval often returns redundant context, while summary-centric hierarchies can blur the subtle details that distinguish one candidate from another. We argue that agent memory should follow the principle of decoupling before aggregation: the system should first isolate reusable facts, updates, and distinguishing details from similar histories, and only then organise them for efficient retrieval. Based on this principle, we propose xMemory, which constructs a revisable hierarchical memory structure from original messages to segments, memory components, and groups. xMemory segments interaction history into local events, decouples each segment into memory components, aggregates related components into high-level groups using a sparsity–semantic faithfulness objective, and maintains this structure incrementally as memory evolves. At inference time, xMemory retrieves top-down, first selecting a compact backbone of complementary groups and components, and then expanding to segments and raw messages only when additional evidence reduces the reader’s uncertainty. Experiments on LoCoMo and PerLTQA across diverse open source and closed source LLMs show consistent gains in answer quality and inference token efficiency, supported by analyses of redundancy, evidence density, and coverage."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "标准检索增强生成（RAG）与智能体记忆高度不匹配。与大型异构语料库不同，智能体记忆构成了一条有界且连贯的交互流，其中许多片段高度相关甚至近似重复。因此，扁平的 top-\\(k\\) 相似度检索往往返回冗余上下文，而以摘要为中心的层次结构又可能模糊区分不同候选记忆的细微细节。我们主张智能体记忆应遵循“先解耦、后聚合”（decoupling before aggregation）的原则：系统应先从相似历史中分离出可复用的事实、更新与区分性细节，再将其组织起来以实现高效检索。基于这一原则，我们提出了 xMemory，构建了从原始消息到片段（segments）、记忆组件（memory components）和组（groups）的可修订层次化记忆结构。xMemory 将交互历史切分为局部事件，将每个片段解耦为记忆组件，利用稀疏性—语义忠实度目标将相关组件聚合为高层组，并在记忆演化过程中对该结构进行增量维护。在推理阶段，xMemory 采用自顶向下检索：首先选择由互补组和组件构成的紧凑骨架，仅当额外证据能够降低读取器的不确定性时，才进一步展开至片段和原始消息。在 LoCoMo 和 PerLTQA 上跨多种开源与闭源大语言模型的实验表明，该方法在答案质量和推理 token 效率上均取得一致提升，并得到冗余度、证据密度与覆盖率分析的支持。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "sec-1",
+      "title_en": "1 Introduction",
+      "title_zh": "1 引言",
+      "pdf_pages": "1–2",
+      "blocks": [
+        {
+          "id": "sec-1-b-001",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Large language model (LLM) agents increasingly rely on external memory to manage extended interaction histories, enabling capabilities such as multi-session dialogue, personalised assistance, and long-term task execution [ 1, 2, 3 ]. In these settings, an agent answers new queries by retrieving useful evidence from memory systems rather than relying only on parametric knowledge [ 4, 5 ]. Current systems often approach memory retrieval as a standard RAG problem, relying on fixed top- \\(k\\) similarity [ 6, 7, 8 ]. However, agent memory poses a different retrieval challenge from standard RAG corpora. Unlike large heterogeneous document collections, agent memory forms a coherent interaction stream with substantial overlap in events and wording [ 9, 10 ]. Consequently, the central retrieval difficulty is no longer merely locating generally relevant text, but rather distinguishing decisive evidence hidden among highly similar histories. As a result, similarity top-k retrieval often returns multiple memories that are generally relevant but largely repetitive. This is particularly problematic when the answer hinges on a small update, constraint, or factual difference among otherwise similar interactions."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "大语言模型（LLM）智能体越来越依赖外部记忆来管理长时间跨度的交互历史，从而实现多轮会话对话、个性化辅助以及长期任务执行等能力 [1, 2, 3]。在这些场景中，智能体通过从记忆系统中检索有用证据来回答新查询，而非仅依赖参数化知识 [4, 5]。当前系统通常将记忆检索视作标准 RAG 问题，依赖固定的 top-\\(k\\) 相似度检索 [6, 7, 8]。然而，智能体记忆带来了与标准 RAG 语料不同的检索挑战。与大型异构文档集合不同，智能体记忆构成了一条连贯的交互流，事件与措辞存在大量重叠 [9, 10]。因此，核心检索难点不再只是定位大体相关的文本，而是在高度相似的历史记录中分辨出决定性证据。结果，top-\\(k\\) 相似度检索往往返回多条大体相关但高度重复的记忆。当答案取决于高度相似交互中的细微更新、约束或事实时，这一问题尤为突出。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-b-002",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "This mismatch also exposes a limitation of existing memory organisation strategies. Recent systems use summaries, note structures, and hierarchical abstractions to improve scalability and navigation [ 11, 7, 8 ]. Although these structures reduce the cost of flat retrieval, many still organise memory into a progressively compressed hierarchy, where nodes become fewer and more compressed at higher levels. Such designs can improve efficiency, but they do not directly address the need to identify answer-critical evidence from highly similar histories. Repeated compression often preserves shared background information while blurring the subtle details that distinguish one candidate from another."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这种错配也暴露了现有记忆组织策略的局限性。近期系统使用摘要、笔记结构与层次化抽象来提升可扩展性和导航效率 [11, 7, 8]。尽管这些结构降低了扁平检索的成本，但许多系统仍将记忆组织为逐层压缩的层次结构，越往高层节点越少、压缩越重。这类设计可以提升效率，却未能直接解决从高度相似历史中识别答案关键证据的需求。反复压缩往往保留了共享的背景信息，却模糊了用于区分不同候选记忆的细微差异。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-b-003",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Taken together, these considerations suggest a core design principle: decoupling before aggregation. As shown in Fig. 1, rather than treating long, highly similar interaction logs as whole retrieval units, the memory system should first decompose them into smaller evidence units that isolate reusable facts, state updates, and distinguishing details. Aggregation then organises these units into a higher-level memory structure that remains compact and coherent. Crucially, this structure should be revisable rather than fixed: as agent memory evolves, new interactions can reveal better relations among previously stored components and trigger corresponding updates to the high-level organisation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "综合来看，这些考量指向了一条核心设计原则：先解耦、后聚合（decoupling before aggregation）。如图 1 所示，与其将冗长且高度相似的交互日志作为整体检索单元，记忆系统应先将其分解为更小的证据单元，以隔离可复用的事实、状态更新和区分性细节；随后再通过聚合将这些单元组织为紧凑且连贯的高层记忆结构。关键在于，该结构应当是可修订的而非固定不变的：随着智能体记忆的演化，新的交互可能揭示先前已存储组件之间更好的关联关系，并触发相应的高层组织更新。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "figure-1",
+          "kind": "figure",
+          "number": "1",
+          "pdf_page": 2,
+          "src": "../assets/figures/figure-1.png",
+          "caption_en": "Figure 1: From similarity top- \\(k\\) retrieval to evidence-oriented retrieval for agent memory. Agent memory forms a coherent and highly correlated interaction stream, in which many spans are near duplicates. As a result, fixed top- \\(k\\) similarity retrieval often overweights redundant evidence instead of surfacing what is most useful for the query. xMemory first decouples similar histories into memory components that isolate distinctive evidence, and then organises them into a retrieval hierarchy that yields shorter, more sufficient context.",
+          "caption_zh": "图 1：从相似度 top-\\(k\\) 检索到面向证据的智能体记忆检索。智能体记忆构成了一条连贯且高度相关的交互流，许多片段近似重复。扁平相似度检索往往返回冗余上下文，而逐层压缩会模糊区分不同候选记忆的关键细节。xMemory 先在检索前将历史解耦为记忆组件，再将其聚合为高层组，并在需要时自顶向下展开。",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-b-004",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Based on this principle, we propose xMemory, a framework that couples memory structuring with adaptive retrieval. Starting from raw messages, xMemory builds a hierarchical memory structure by following the principle of decoupling before aggregation: it extracts segments from raw messages as local events, decouples similar histories into memory components that isolate reusable facts and distinctive attributes, and then aggregates related components into groups for high-level access. To organise these components into useful groups, xMemory evaluates the component-to-group organisation with a guidance objective that balances sparsity and semantic faithfulness. This objective guides structure updates as memory evolves. When new memory arrives, components are attached to compatible groups when possible, and the structure is revised as needed by splitting overly large or internally heterogeneous groups and merging overly small or isolated ones. Retrieval finally proceeds from coarse units to fine ones: the system first selects complementary groups and components, and expands to segments and original messages only when more detailed evidence is needed."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "基于这一原则，我们提出了 xMemory——一个将记忆结构化与自适应检索相结合的框架。从原始消息出发，xMemory 遵循“先解耦、后聚合”原则构建层次化记忆结构：它将原始消息划分为作为局部事件的片段（segments），将相似历史解耦为隔离可复用事实与区分性属性的记忆组件（memory components），再将相关组件聚合为用于高层访问的组（groups）。为了将这些组件组织成有用的组，xMemory 采用一个在稀疏性与语义忠实度之间取得平衡的引导目标来评估组件到组的组织结构。该目标指导记忆演化过程中的结构更新：当新记忆到达时，组件在可能的情况下被挂载到兼容的组中；如有需要，则通过拆分过大或内部异质的组以及合并过小或孤立的组来修订结构。最后，检索从粗粒度单元向细粒度单元推进：系统先选择互补的组和组件，仅在需要更详细证据时才展开至片段和原始消息。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-b-005",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Our contributions are summarised as follows:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本文的贡献总结如下："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-b-006",
+          "kind": "list",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "- 1. We identify a key mismatch between standard RAG and agent memory, and argue that agent memory should follow the principle of decoupling before aggregation.\n- 2. We propose xMemory, which constructs a revisable hierarchical memory structure by segmenting local interaction history, decoupling segments into memory components, and aggregating related components into high-level groups.\n- 3. We develop a top-down adaptive retrieval method over this memory structure, and show on LoCoMo and PerLTQA that it improves both answer quality and inference token efficiency."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "- 1. 我们指出了标准 RAG 与智能体记忆之间的关键错配，并主张智能体记忆应遵循“先解耦、后聚合”的原则。\n- 2. 我们提出了 xMemory，通过将局部交互历史切分为片段、将片段解耦为记忆组件，并将相关组件聚合为高层组，构建出一种可修订的层次化记忆结构。\n- 3. 我们在该记忆结构上开发了一种自顶向下的自适应检索方法，并在 LoCoMo 和 PerLTQA 上证明其同时提升了答案质量与推理 token 效率。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    }
+  ]
+}

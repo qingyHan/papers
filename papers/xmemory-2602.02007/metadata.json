@@ -1,0 +1,78 @@
+{
+  "paper_id": "xmemory-2602.02007",
+  "topic_id": "memory-complementarity-cost",
+  "short_title": "xMemory",
+  "title": "Beyond RAG for Agent Memory: Retrieval by Decoupling and Aggregation",
+  "title_zh": "超越 RAG 的智能体记忆：通过解耦与聚合实现检索",
+  "authors": [
+    "Zhanghao Hu",
+    "Qinglin Zhu",
+    "Runcong Zhao",
+    "Di Liang",
+    "Hanqi Yan",
+    "Yulan He",
+    "Lin Gui"
+  ],
+  "affiliations": [
+    "King's College London",
+    "Tencent, Yuanbao Team"
+  ],
+  "source": {
+    "type": "arXiv",
+    "id": "2602.02007",
+    "version": "v4",
+    "date": "2026-05-12",
+    "url": "https://arxiv.org/abs/2602.02007v4",
+    "venue_note": "arXiv:2602.02007v4 [cs.CL]；官方 GitHub 仓库标注已被 NeurIPS 2026 接收（本档案以锁定 v4 PDF 与官方 HTML 为准）。",
+    "verification": "已核对 arXiv 摘要页、官方 HTML v4 及下载的 PDF 首页、页数（26 页）与 SHA-256。"
+  },
+  "source_pdf": {
+    "path": "source/original.pdf",
+    "original_filename": "2602.02007.pdf",
+    "pages": 26,
+    "size_bytes": 2141574,
+    "sha256": "dab7e73744bbf87bb27ba8b53258270775767057c759d623086e5ffbd6d44180",
+    "preservation": "直接自 https://arxiv.org/pdf/2602.02007.pdf 下载并校验 %PDF-1.7 文件头与 SHA-256。"
+  },
+  "deliverables": {
+    "source_pdf": "source/original.pdf",
+    "translation_qa": "translation/QA_REPORT.md",
+    "intake": "drafts/00-intake.md",
+    "translation": "translation/index.html",
+    "translation_blocks": "translation/blocks/",
+    "analysis": "analysis/index.html",
+    "figures": "assets/figures/"
+  },
+  "workflow_status": {
+    "schema_version": 2,
+    "source_identity": {
+      "state": "verified"
+    },
+    "analysis": {
+      "completion": "complete",
+      "evidence_review": "cross_checked"
+    },
+    "translation": {
+      "completion": "complete",
+      "total_blocks": 194,
+      "reviewed_blocks": 194,
+      "review_level": "cross_checked"
+    },
+    "human_academic_review": {
+      "state": "pending_independent_signoff",
+      "scope": "已对照锁定 PDF 与官方 HTML v4 完成 194 块双语翻译、图 1–7 原图裁切及 14 节深度解读交叉核验，待独立人工学术签字。"
+    },
+    "browser_acceptance": {
+      "state": "not_run",
+      "workflow": "待在含 Playwright/Chromium 的环境中运行桌面与窄屏验收"
+    },
+    "benchmark_reproduction": "not_run",
+    "display": {
+      "source": "PDF 及 arXiv v4 版本已核对（26 页）",
+      "analysis": "完成并已对照原文核验（14 节）",
+      "translation": "全文完成并已对照核验（26 页，194/194 块，含附录 A–G 与图 1–7）",
+      "human_review": "待独立学术签字",
+      "browser": "未运行"
+    }
+  }
+}

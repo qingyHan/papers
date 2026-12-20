@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Memory as a Controlled Process: Learned Adaptive Memory Management for LLM Agents（arXiv:2607.13591v4）深度学术论文阅读与实验分析报告">
+<title>MemCon · 深度学术论文阅读报告</title>
+
+<!-- 统一引入公共学术排版与导航控制样式表 -->
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<link rel="stylesheet" href="../../../_shared/css/analysis-page.css?v=20261119-4">
+
+<!-- 数学公式渲染 -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style id="paper-library-standard">
+@media (max-width: 640px) {
+  .paper-delivery-status { gap: 6px; margin: 10px 0 16px; }
+  .paper-status-pill { font-size: 11px; padding: 5px 9px; }
+}
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css?v=20261119-2">
+</head>
+<body>
+
+<div class="wrap" id="reader-layout">
+  <!-- 桌面端固定侧边栏目录 -->
+  <aside class="sidebar" id="sidebar-toc" aria-label="章节目录">
+    <div class="sidebar-head">
+      <p class="side-title">章节目录</p>
+    </div>
+    <nav class="sidebar-nav" aria-label="章节目录">
+      <ul id="toc"></ul>
+    </nav>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main id="report">
+    <!-- 1. 浅色学术封套卡片 -->
+    <header class="cover" id="top">
+      <div class="kicker">Memory Complementarity &amp; Execution Cost · LLM Agents · Adaptive Memory Control</div>
+      <h1>Memory as a Controlled Process: Learned Adaptive Memory Management for LLM Agents</h1>
+      <p class="cn-title">作为受控过程的记忆：面向 LLM 智能体的学习型自适应记忆管理</p>
+      <p class="authors">Eric Hanchen Jiang*、Zhi Zhang*、Yuchen Wu、Levina Li、Dong Liu、Xiao Liang、Rui Sun、Yubei Li、Edward Sun、Haozheng Luo、Zhaolu Kang、Aylin Caliskan、Kai-Wei Chang、Ying Nian Wu†<br>University of California Los Angeles · University of Washington · Northwestern University</p>
+
+      <div class="cover-grid">
+        <div class="cover-meta"><b>ARXIV ID</b><span>2607.13591v4</span></div>
+        <div class="cover-meta"><b>VERSION DATE</b><span>2026-12-07</span></div>
+        <div class="cover-meta"><b>PDF LENGTH</b><span>32 pages</span></div>
+        <div class="cover-meta"><b>PAPER TYPE</b><span>Control Policy / Wrapper</span></div>
+      </div>
+
+      <nav class="paper-nav-links" aria-label="论文交付入口">
+        <a href="../source/original.pdf">原始 PDF</a>
+        <a href="../translation/index.html">完整双语翻译</a>
+        <a href="../analysis/index.html">深度解读报告</a>
+        <a href="../translation/QA_REPORT.md">质量审查报告</a>
+        <a href="../../../index.html?topic=memory-complementarity-cost">返回论文库</a>
+      </nav>
+      <div class="paper-external-links" aria-label="外部资源">
+        <a href="https://arxiv.org/abs/2607.13591" target="_blank" rel="noopener">arXiv 页面</a>
+        <a href="https://github.com/ericjiang18/MemCon/" target="_blank" rel="noopener">官方代码仓库</a>
+      </div>
+    </header>
+
+    <!-- 标准交付状态数据容器（CSS 默认隐藏，供自动化核验） -->
+    <div class="paper-delivery-status" data-paper-id="memcon-2607.13591" data-block-count="242" role="group" aria-label="统一交付状态">
+      <span class="paper-status-pill"><strong>原文身份与版本</strong>：PDF 及 arXiv v4 版本已核对（32 页）</span>
+      <span class="paper-status-pill"><strong>深度解读</strong>：完成并已对照原文核验（14 节）</span>
+      <span class="paper-status-pill"><strong>双语翻译</strong>：全文完成并已对照核验（32 页，242/242 块）</span>
+      <span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span>
+      <span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：未运行（本环境未执行 Chromium 回归）</span>
+    </div>
+
+    <!-- 第 1 节：论文档案与资源入口 -->
+    <section class="section" id="sec-1">
+      <h2>1. 论文档案与资源入口</h2>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th>原始标题</th><td>Memory as a Controlled Process: Learned Adaptive Memory Management for LLM Agents</td></tr>
+            <tr><th>中文标题</th><td>作为受控过程的记忆：面向 LLM 智能体的学习型自适应记忆管理</td></tr>
+            <tr><th>作者列表</th><td>Eric Hanchen Jiang*, Zhi Zhang*, Yuchen Wu, Levina Li, Dong Liu, Xiao Liang, Rui Sun, Yubei Li, Edward Sun, Haozheng Luo, Zhaolu Kang, Aylin Caliskan, Kai-Wei Chang, Ying Nian Wu†</td></tr>
+            <tr><th>研究机构</th><td>University of California Los Angeles, University of Washington, Northwestern University</td></tr>
+            <tr><th>发表版本</th><td>arXiv:2607.13591v4 [cs.CL]（v1 提交 2026-07-15，v4 修订 2026-12-07）</td></tr>
+            <tr><th>页数与结构</th><td>32 页（正文 pp. 1–11，参考文献 pp. 11–13 共 39 条，附录 A–F pp. 14–32）</td></tr>
+            <tr><th>研究主题</th><td><code>memory-complementarity-cost</code>（记忆互补性与执行成本）</td></tr>
+            <tr><th>锁定原件</th><td><code>source/original.pdf</code>（1,635,080 字节，SHA-256: <code>7c69fb8b...0d995d</code>）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>官方资源与复现入口</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>资源类型</th><th>名称</th><th>完整 URL</th><th>所有者</th><th>证据出处</th><th>核验日期</th><th>版本对应</th><th>复现状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>论文版本页</td><td>arXiv Abstract</td><td><a href="https://arxiv.org/abs/2607.13591" target="_blank" rel="noopener">https://arxiv.org/abs/2607.13591</a></td><td>arXiv / 作者</td><td>页面标题与版本历史</td><td>2026-12-21</td><td>v4（2026-12-07）</td><td>已核验</td></tr>
+            <tr><td>官方 PDF</td><td>arXiv PDF</td><td><a href="https://arxiv.org/pdf/2607.13591.pdf" target="_blank" rel="noopener">https://arxiv.org/pdf/2607.13591.pdf</a></td><td>arXiv / 作者</td><td>归档为 <code>source/original.pdf</code></td><td>2026-12-21</td><td>v4（32 页）</td><td>已归档校验</td></tr>
+            <tr><td>结构化原文</td><td>arXiv HTML v4</td><td><a href="https://arxiv.org/html/2607.13591" target="_blank" rel="noopener">https://arxiv.org/html/2607.13591</a></td><td>arXiv LaTeXML</td><td>页首标头 v4</td><td>2026-12-21</td><td>v4（07 Dec 2026）</td><td>已核验</td></tr>
+            <tr><td>官方代码</td><td>MemCon GitHub</td><td><a href="https://github.com/ericjiang18/MemCon/" target="_blank" rel="noopener">https://github.com/ericjiang18/MemCon/</a></td><td>ericjiang18</td><td>摘要与 PDF p. 1 明确给出</td><td>2026-12-21</td><td>论文未注明对应 commit</td><td>未运行</td></tr>
+            <tr><td>数据集</td><td>ALFWorld / SciWorld / PDDL / TriviaQA / WebWalkerQA / GAIA</td><td>论文引用原始文献（见 §14）</td><td>各基准团队</td><td>§4.1 &amp; Appendix A.1</td><td>2026-12-21</td><td>论文未报告子集哈希</td><td>未运行</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 第 2 节：执行摘要 -->
+    <section class="section" id="sec-2">
+      <h2>2. 执行摘要</h2>
+      <p class="lead"><strong>一句话定位：</strong>MemCon 在冻结 LLM 与既有记忆存储后端之上，加装一个<strong>零额外 LLM 调用</strong>的轻量级在线 UCB 上下文强盗控制层，以自适应决定何时检索、检索深度、是否注入泛化计划、何时重检索及维护记忆库，从而在提高任务成功率的同时降低相对 G-Memory 的输入 token 消耗。</p>
+
+      <div class="kpi">
+        <div><b>+2.6 ~ +4.2 pt</b><span>GPT-4.1-mini 六基准平均 S/A 相比 G-Memory 提升（PDF p. 1, Table 1）</span></div>
+        <div><b>−10.9% ~ −24.1%</b><span>GPT-4.1-mini 相对 G-Memory 的输入 token 降幅（PDF p. 8, Table 8）</span></div>
+        <div><b>0 次额外 LLM 调用</b><span>策略选择仅查表执行，不调用骨干模型（PDF p. 3, §3.2）</span></div>
+        <div><b>44 / 54 单元领先</b><span>三大骨干×三运行器×六基准中最优或并列最优（PDF p. 8, §4.2）</span></div>
+      </div>
+
+      <div class="fact"><strong>论文事实（PDF pp. 1, 7–10）：</strong>MemCon 将记忆操作（Retrieve、PlanInject、Re-Retrieve、Consolidate、Forget、NoOp）与参数（top_k、insight_k、hop）离散化为 9 个动作；在 GPT-4.1-mini（Lobster）的 ALFWorld 消融中，仅学习型 UCB 控制器就将成功率从 59.7% 提升至 64.9%，贡献了总增益 8.2 个百分点中的 5.2 个百分点（约 63%，Table 2）。</div>
+      <div class="interpret"><strong>研究者解读：</strong>与 <code>memory-complementarity-cost</code> 主题的核心论文 <em>The Value of Memory</em>（2610.31303）相比，MemCon 给出了一个高度务实的“控制侧成本优化”实证方案：它不改变存储表示，也不引入额外的 LLM 决策开销，而是用极低计算成本的在线强盗策略去动态权衡“恢复成本（token）”与“任务收益（成功率）”。</div>
+      <div class="warn"><strong>批判性评价与关键限制：</strong>① 主表每格为单次在线部署运行，小幅差异（如 GAIA +1.2pt ≈ 多答对 2 题）缺乏统计显著性保证；② 反向折扣信用分配仅在回合内部回传，无法直接把长期维护（Consolidate/Forget）带来的跨任务收益归因给维护动作；③ “零额外调用”仅针对控制器本身，底层记忆后端的摘要或维护仍可能调用 LLM。</div>
+    </section>
+
+    <!-- 第 3 节：研究背景与问题缺口 -->
+    <section class="section" id="sec-3">
+      <h2>3. 研究背景与问题缺口</h2>
+      <p><strong>论文事实（PDF pp. 1–4, §§1–2）：</strong>现有智能体记忆研究大体分为三类：（1）<strong>存储表示路线</strong>，关注“存什么”（如轨迹、反思、技能库、层次图 G-Memory、潜变量 LatentMem）；（2）<strong>LLM 控制器路线</strong>，以 MemGPT 为代表，让 LLM 自己分页、构造查询并决策召回；（3）<strong>微调/自适应检索路线</strong>，如 Memory-R1（RL 微调记忆管理与回答模型）、MemAct（学习工作上下文编辑）、SimpleMem（查询复杂度自适应）与 xMemory（不确定性驱动扩展）。</p>
+      <div class="fact"><strong>作者声称的 Gap（PDF p. 1–2）：</strong>绝大多数记忆后端仍依赖硬编码的全局静态流水线（固定 top-k、固定跳数、固定查询模板），在早期稀疏记忆、重复目标类型、动作停滞循环和长任务流噪声膨胀等不同情境下均存在失配；而 MemGPT 等方案又把控制权交给昂贵的 LLM 推理，增加额外 token 与延迟。</div>
+      <div class="interpret"><strong>报告者判断的 Gap（研究者解读）：</strong>从“记忆互补性与执行成本”视角看，现有领域缺少一个<strong>把“控制策略本身的计算成本”压到近乎为零</strong>的参照点。若每次决定“要不要检索/检索多少”都要花 1 次 LLM 调用，控制器自身的成本可能吃掉检索省下的 token。MemCon 通过离散化表格 UCB 填补了这一工程—理论中间地带，但也把“状态表达能力”和“跨任务信用分配”留作开放瓶颈。</div>
+    </section>
+
+    <!-- 第 4 节：问题形式化与任务定义 -->
+    <section class="section" id="sec-4">
+      <h2>4. 问题形式化与任务定义</h2>
+      <p><strong>论文事实（PDF pp. 4–5, §3.1）：</strong>智能体顺序处理任务流 \(\{\tau_1,\ldots,\tau_N\}\)，每个任务在 \(T_i\) 步内交互并访问暴露 <code>retrieve</code>、<code>store</code>（以及可选 <code>maintain</code>）接口的记忆后端 \(\mathcal{M}\)。作者将其形式化为五元组 \(\mathcal{M}_{\text{mem}}=(\mathcal{S},\mathcal{A},\mathcal{T},\mathcal{R},\gamma)\)。</p>
+
+      <div class="formula-caption">状态空间分解（任务进度状态与记忆状态融合）：</div>
+      <div class="formula">
+        \[\begin{aligned}
+        s^{\text{task}} &= (\texttt{goal\_type},\;\texttt{step\_phase},\;\texttt{is\_stuck},\;\texttt{objects\_held},\;\texttt{locations}), \\
+        s^{\text{mem}} &= (\texttt{mem\_size},\;\texttt{plan\_available},\;\texttt{learning\_phase}).
+        \end{aligned} \tag{1–2}\]
+      </div>
+      <div class="formula-source">来源：§3.1，PDF p. 5。</div>
+
+      <div class="formula-caption">动作空间（离散记忆操作与参数组合）：</div>
+      <div class="formula">
+        \[\texttt{op}\in\{\textsc{Retrieve},\;\textsc{PlanInject},\;\textsc{Re-Retrieve},\;\textsc{Consolidate},\;\textsc{Forget},\;\textsc{NoOp}\}, \quad \theta=(\texttt{top\_k},\;\texttt{insight\_k},\;\texttt{hop}). \tag{3–4}\]
+      </div>
+      <div class="formula-source">来源：§3.1，PDF p. 5。默认实例为 9 个离散动作（Appendix C, Table 10）。</div>
+
+      <div class="formula-caption">回合级终止奖励函数：</div>
+      <div class="formula">
+        \[r(\tau_{i})\;=\;r_{\text{succ}}\cdot\mathbf{1}[\text{success}]\;+\;\lambda\cdot\max\!\left(0,\;1-T_{i}/T_{\max}\right)\;-\;r_{\text{fail}}\cdot\mathbf{1}[\text{failure}]. \tag{5}\]
+      </div>
+      <div class="formula-source">来源：§3.1，PDF p. 5。默认常数 \(r_{\text{succ}}=1.0,\;r_{\text{fail}}=0.5,\;\lambda=0.3\)，交互任务 \(T_{\max}=30\)（Table 9）。</div>
+
+      <div class="warn"><strong>批判性评价（形式化边界）：</strong>作者在 §3.1 坦承环境转移 \(\mathcal{T}\) 对控制器不透明，实际算法并非严格求解完整 MDP，而是将其近似为带回合级反馈的上下文强盗（无自举 bootstrapping）。同时，原始 QA 配置中交互特征恒定，状态退化为仅包含记忆规模、计划可用性与学习阶段（PDF p. 8, §4.1）。</div>
+    </section>
+
+    <!-- 第 5 节：核心贡献与创新性核验 -->
+    <section class="section" id="sec-5">
+      <h2>5. 核心贡献与创新性核验</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>作者主张</th><th>原文证据</th><th>与最接近工作的区别</th><th>实验支撑强度</th></tr></thead>
+          <tbody>
+            <tr><td>将记忆管理形式化为 Memory MDP 并以薄包装器解耦存储与策略</td><td>§3.1, §3.3, Table 11（5 种后端均获正向 ALFWorld 增益 4.5–8.2pt）</td><td>相比 G-Memory/Mem0 改表示，MemCon 只拦截接口</td><td><strong>强</strong>（接口契约清晰，但部分参数在不支持后端上退化为重复臂）</td></tr>
+            <tr><td>零预训练、零额外 LLM 调用的在线 UCB 策略与反向折扣信用分配</td><td>§3.2, Eqs. (6)–(7), Table 2, Table 12</td><td>相比 MemGPT（+1 调用）与 Memory-R1（需 RL 微调）</td><td><strong>中强</strong>（相比静态与简单自适应有优势，但 vs ε-greedy 仅多赢 2 题，未达统计显著）</td></tr>
+            <tr><td>泛化计划注入与目标分解两项增强操作</td><td>§3.3, Table 2（+1.5pt / +0.8pt）, Table 18</td><td>正则去实例化的模板复用</td><td><strong>中等</strong>（仅交互式长程任务受益，GAIA 无变化；作者明确标为可选）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 第 6 节：方法原理与系统架构 -->
+    <section class="section" id="sec-6">
+      <h2>6. 方法原理与系统架构</h2>
+      <figure class="figure">
+        <img src="../assets/figures/memcon_main.png" alt="MemCon 总体架构图">
+        <figcaption><strong>Figure 1（PDF p. 2）：</strong>MemCon 总体架构图，展示任务流、后端无关包装器、零额外 LLM 调用的 UCB 控制层以及基于终止反馈的反向折扣 Q 表更新闭环。来源：arXiv:2607.13591v4。</figcaption>
+      </figure>
+
+      <div class="flow">
+        <div class="step"><b>① 状态观测</b>构造 \(s=(s^{\text{task}},s^{\text{mem}})\) 并离散化为紧凑哈希键 \(\phi(s)\)（Appendix C 式 (8)）。</div>
+        <div class="step"><b>② UCB 策略选择</b>查表计算上置信界，零 LLM 调用选出 9 个离散动作之一。</div>
+        <div class="step"><b>③ 包装器执行</b>调用底层后端 <code>retrieve</code>/<code>maintain</code>，按需拼接泛化计划或目标分解提示。</div>
+        <div class="step"><b>④ 反向折扣更新</b>任务结束获二元成败与步数效率奖励 \(r_i\)，按式 (7) 更新回合内访问的 \((s,a)\) 并落盘。</div>
+      </div>
+
+      <h3>6.1 零 LLM 调用 UCB 动作选择</h3>
+      <div class="formula-caption">状态特定的置信上界（UCB）选择规则：</div>
+      <div class="formula">
+        \[a_{t}\;=\;\arg\max_{a\in\mathcal{A}}\left[\;Q(\phi(s_{t}),a)\;+\;c\sqrt{\frac{\ln N(\phi(s_{t}))}{N_{a}(\phi(s_{t}))}}\;\right]. \tag{6}\]
+      </div>
+      <div class="formula-source">来源：§3.2，PDF p. 5。未访问动作赋予 \(\infty\) 奖励，由热启动先验打破平局。</div>
+
+      <h3>6.2 反向折扣信用分配（Reverse-Discounted Credit Assignment）</h3>
+      <div class="formula-caption">回合结束时的常步长指数加权蒙特卡洛更新：</div>
+      <div class="formula">
+        \[Q(\phi_{j},a_{j})\;\leftarrow\;Q(\phi_{j},a_{j})\;+\;\alpha\left[\gamma^{|\text{ep}|-j-1}\cdot r_{i}\;-\;Q(\phi_{j},a_{j})\right]. \tag{7}\]
+      </div>
+      <div class="formula-source">来源：§3.2，PDF p. 6。\(j=|\text{ep}|-1\) 接收完整奖励 \(r_i\)，更早决策按 \(\gamma\) 几何衰减。</div>
+
+      <figure class="figure">
+        <img src="../assets/figures/case_study.png" alt="MemCon 记忆控制典型场景示意">
+        <figcaption><strong>Figure 2（PDF p. 4）：</strong>典型控制场景：陷入停滞时触发备选查询重新检索（Re-Retrieve），以及针对重复目标类型注入泛化计划模板（PlanInject）。来源：arXiv:2607.13591v4。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 第 7 节：实现与工程细节 -->
+    <section class="section" id="sec-7">
+      <h2>7. 实现与工程细节</h2>
+      <p><strong>论文事实（PDF pp. 6, 20–21, §3.3 &amp; Appendix C）：</strong></p>
+      <div class="formula-caption">离散化状态哈希键 \(\phi(s)\)：</div>
+      <div class="formula">
+        \[\phi(s)=\langle \texttt{goal\_type},\,\texttt{step\_phase},\,\texttt{is\_stuck},\,\min(\texttt{hold},2),\,\min(\lfloor\texttt{visited}/3\rfloor,4),\,\min(\lfloor\texttt{mem\_size}/10\rfloor,5),\,\texttt{plan\_available},\,\texttt{learning\_phase}\rangle. \tag{8}\]
+      </div>
+      <div class="formula-source">来源：Appendix C，PDF p. 21。</div>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 9 &amp; 10 摘要 · 默认超参数与 9 动作空间</caption>
+          <thead><tr><th>参数/动作项</th><th>GPT-4.1-mini</th><th>Sonnet-4</th><th>DeepSeek-V3.2</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>\(\alpha\)（步长）</td><td class="num">0.15</td><td class="num">0.12</td><td class="num">0.18</td><td>常步长更新率</td></tr>
+            <tr><td>\(\gamma\)（折扣）</td><td class="num">0.90</td><td class="num">0.92</td><td class="num">0.88</td><td>回合内反向衰减</td></tr>
+            <tr><td>\(c\)（UCB 系数）</td><td class="num">1.4</td><td class="num">1.2</td><td class="num">1.6</td><td>探索强度</td></tr>
+            <tr><td>热启动先验</td><td colspan="3">Retrieve +0.5 / PlanInject +0.3 / Re-Retrieve +0.1 / Consolidate 0.0 / Forget −0.1 / NoOp −0.2</td><td>跨骨干共享</td></tr>
+            <tr><td>动作集（9 个）</td><td colspan="3">0: Shallow (1,3,1)、1: Medium (2,5,1)、2: Deep (3,8,2)、3: PlanInject (1,3,–)、4: Re-Retrieve (2,5,2)、5: Consolidate、6: Forget、7: Insight-only (1,2,0)、8: NoOp</td><td>括号为 (top_k, insight_k, hop)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>论文未报告（Not Reported）：</strong>控制器查表本身的具体毫秒级延迟基准、Q 表持久化频率的确切间隔步数、以及官方仓库对应本文 v4 表格的具体 Git commit SHA 均未在正文报告。</p>
+    </section>
+
+    <!-- 第 8 节：实验设计与可复现性 -->
+    <section class="section" id="sec-8">
+      <h2>8. 实验设计与可复现性</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>维度</th><th>设置（PDF pp. 7–8, §4.1 &amp; Appendix A）</th></tr></thead>
+          <tbody>
+            <tr><td>基准任务（6 个）</td><td>交互式决策：ALFWorld（134 任务）、PDDL（60 任务）、ScienceWorld（100 任务）；QA/工具：TriviaQA、WebWalkerQA、GAIA（165 任务）。</td></tr>
+            <tr><td>运行器（3 个）</td><td>Lobster、LangGraph、Microsoft Agent-Framework（Agent-FW）。</td></tr>
+            <tr><td>骨干模型（3 主 + 2 增补）</td><td>主表：GPT-4.1-mini、Claude Sonnet-4、DeepSeek-V3.2（54 单元）；附录 B 补充 GPT-6-Luna、Qwen-3.8-27B。</td></tr>
+            <tr><td>基线方法</td><td>Empty（无记忆）+ 8 个适配记忆模块（G-Memory、MetaGPT、Voyager、Generative、ChatDev、MemoryBank、OAgent、ExpBank）；附加骨干表加 LatentMem。</td></tr>
+            <tr><td>超参数选择</td><td>\((\alpha,\gamma,c)\) 在留出的 30 任务 ALFWorld 子集上按骨干选择，其余参数跨基准共享。</td></tr>
+            <tr><td>评估协议与随机性</td><td>在线序贯部署（记忆与策略均跨任务持续演化），主表每格为单次运行；附录 D.8 补充三次任务顺序/采样变化汇总。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>批判性评价（公平性）：</strong>作者坦承所有记忆基线均为共享接口下的“适配实现”，并非各自原始论文端到端系统的完整复现；因此唯有 <code>MemCon vs. G-Memory</code> 严格控制了底层存储不变，跨其他基线的比较同时混入了存储后端差异。</p>
+    </section>
+
+    <!-- 第 9 节：实验结果与证据解释 -->
+    <section class="section" id="sec-9">
+      <h2>9. 实验结果与证据解释</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 1 &amp; Table 8 关键对比 · GPT-4.1-mini 准确率 S/A (%) 与输入 Token (K = 1,000)</caption>
+          <thead><tr><th>Runner</th><th>Method</th><th>ALFWorld</th><th>PDDL</th><th>SciWorld</th><th>Trivia</th><th>WebQA</th><th>GAIA</th><th>Mean S/A</th><th>Mean Tok</th></tr></thead>
+          <tbody>
+            <tr><td>Lobster</td><td>Empty</td><td class="num">43.3</td><td class="num">33.3</td><td class="num">28.0</td><td class="num">69.5</td><td class="num">17.9</td><td class="num">20.6</td><td class="num">35.4</td><td class="num">29K</td></tr>
+            <tr><td>Lobster</td><td>G-Memory</td><td class="num">59.7</td><td class="num">31.7</td><td class="num">34.0</td><td class="num">66.5</td><td class="num">19.0</td><td class="num">21.2</td><td class="num">38.7</td><td class="num">41K</td></tr>
+            <tr><td>Lobster</td><td><strong>MemCon</strong></td><td class="num"><strong>67.9</strong></td><td class="num"><strong>35.0</strong></td><td class="num"><strong>38.0</strong></td><td class="num"><strong>71.5</strong></td><td class="num"><strong>20.6</strong></td><td class="num"><strong>22.4</strong></td><td class="num"><strong>42.6</strong></td><td class="num"><strong>36K</strong></td></tr>
+            <tr><td>LangGraph</td><td>G-Memory</td><td class="num">68.7</td><td class="num">28.3</td><td class="num">38.0</td><td class="num">69.0</td><td class="num">20.9</td><td class="num">20.0</td><td class="num">40.8</td><td class="num">40K</td></tr>
+            <tr><td>LangGraph</td><td><strong>MemCon</strong></td><td class="num"><strong>68.7</strong></td><td class="num"><strong>40.0</strong></td><td class="num">40.0</td><td class="num">69.0</td><td class="num">20.2</td><td class="num"><strong>22.4</strong></td><td class="num"><strong>43.4</strong></td><td class="num"><strong>36K</strong></td></tr>
+            <tr><td>Agent-FW</td><td>G-Memory</td><td class="num">70.2</td><td class="num">33.3</td><td class="num">28.0</td><td class="num">66.0</td><td class="num">19.4</td><td class="num">20.0</td><td class="num">39.5</td><td class="num">40K</td></tr>
+            <tr><td>Agent-FW</td><td><strong>MemCon</strong></td><td class="num"><strong>71.0</strong></td><td class="num"><strong>40.0</strong></td><td class="num"><strong>38.0</strong></td><td class="num"><strong>69.0</strong></td><td class="num"><strong>20.9</strong></td><td class="num"><strong>23.0</strong></td><td class="num"><strong>43.7</strong></td><td class="num"><strong>30K</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 12 · 共享 G-Memory 存储上的自适应访问策略对比（GPT-4.1-mini, Lobster）</caption>
+          <thead><tr><th>策略</th><th>额外 LLM 调用</th><th>ALFWorld</th><th>SciWorld</th><th>GAIA</th><th>ALF Tok</th></tr></thead>
+          <tbody>
+            <tr><td>G-Memory fixed top-k</td><td class="num">0</td><td class="num">59.7</td><td class="num">34.0</td><td class="num">21.2</td><td class="num">45K</td></tr>
+            <tr><td>Query-adaptive k (SimpleMem-style)</td><td class="num">1</td><td class="num">62.7</td><td class="num">35.0</td><td class="num">21.8</td><td class="num">47K</td></tr>
+            <tr><td>Uncertainty-guided (xMemory-style)</td><td class="num">≥1</td><td class="num">64.2</td><td class="num">36.0</td><td class="num">21.8</td><td class="num">52K</td></tr>
+            <tr><td>LLM controller (MemGPT-style)</td><td class="num">1</td><td class="num">63.4</td><td class="num">35.0</td><td class="num">20.6</td><td class="num">58K</td></tr>
+            <tr><td><strong>MemCon</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>67.9</strong></td><td class="num"><strong>38.0</strong></td><td class="num"><strong>22.4</strong></td><td class="num"><strong>39K</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="../assets/figures/fig3_token_cost.png" alt="不同记忆方法的 Token 成本与成功率对比">
+        <figcaption><strong>Figure 3（PDF p. 8）：</strong>Token 成本 vs. 任务成功率气泡图（DeepSeek V3.2 / GPT-4.1-mini / Claude Sonnet 4 代表面板）。横轴为平均 S/A（%），纵轴为每任务输入 token。来源：arXiv:2607.13591v4。</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="../assets/figures/fig7_shared_store.png" alt="共享 G-Memory 存储上的自适应访问策略对比">
+        <figcaption><strong>Figure 7（PDF p. 10）：</strong>共享存储上的访问策略对比（GPT-4.1-mini，Lobster），数值对应 Table 12。来源：arXiv:2607.13591v4。</figcaption>
+      </figure>
+      <div class="interpret"><strong>研究者解读（成本—收益帕累托）：</strong>Table 12 与 Figure 7 极有力地展示了“控制成本反噬”现象：MemGPT 风格 LLM 控制器额外花费 1 次调用并把 ALFWorld token 拉高到 58K，效果（63.4%）却反而低于 0 额外调用、仅用 39K token 的 MemCon（67.9%）。这直接呼应了本主题核心命题：<strong>控制层本身的执行开销必须纳入记忆价值核算</strong>。</div>
+    </section>
+
+    <!-- 第 10 节：消融、敏感性与案例分析 -->
+    <section class="section" id="sec-10">
+      <h2>10. 消融、敏感性与案例分析</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 2 · 组件消融（GPT-4.1-mini, Lobster）</caption>
+          <thead><tr><th>Variant</th><th>ALFWorld S/A (%)</th><th>ALF Δ vs Static</th><th>GAIA S/A (%)</th></tr></thead>
+          <tbody>
+            <tr><td>Static backend (G-Memory)</td><td class="num">59.7</td><td class="num">0.0</td><td class="num">21.2</td></tr>
+            <tr><td>+ learned UCB</td><td class="num">64.9</td><td class="num">+5.2（占总增益 63%）</td><td class="num">22.4</td></tr>
+            <tr><td>+ plan injection (g)</td><td class="num">66.4</td><td class="num">+6.7</td><td class="num">22.4</td></tr>
+            <tr><td>+ goal decomposition</td><td class="num">67.2</td><td class="num">+7.5</td><td class="num">22.4</td></tr>
+            <tr><td>+ all (= MemCon)</td><td class="num">67.9</td><td class="num">+8.2</td><td class="num">22.4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="../assets/figures/fig4_sensitivity.png" alt="单参数敏感性分析">
+        <figcaption><strong>Figure 4（PDF p. 9）：</strong>学习率 \(\alpha\)、UCB 系数 \(c\)、折扣 \(\gamma\) 与失败惩罚 \(r_{\text{fail}}\) 的单参数敏感性扫描（GAIA 与 WebWalkerQA）。来源：arXiv:2607.13591v4。</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="../assets/figures/fig5_efficiency_preset.png" alt="效率权重与动作预设敏感性">
+        <figcaption><strong>Figure 5（PDF p. 9）：</strong>效率权重 \(\lambda\)（峰值 0.3）与动作预设（Default / Retrieval-heavy / Plan-first / Compact）对比。来源：arXiv:2607.13591v4。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 13 &amp; 14 摘要 · 400 任务长流记忆维护与跨任务信用（每块 100 任务）</caption>
+          <thead><tr><th>任务块 / 指标</th><th>Static</th><th>No maint.</th><th>Full</th><th>Cross-task credit</th></tr></thead>
+          <tbody>
+            <tr><td>1–100 成功率 (%)</td><td class="num">44.0</td><td class="num">47.0</td><td class="num">46.0</td><td class="num">46.0</td></tr>
+            <tr><td>301–400 成功率 (%)</td><td class="num">45.0</td><td class="num">56.0</td><td class="num">64.0</td><td class="num">65.0</td></tr>
+            <tr><td>总体成功率 (%)</td><td class="num">46.0</td><td class="num">53.8</td><td class="num">56.8</td><td class="num">57.3</td></tr>
+            <tr><td>第 400 任务洞见数 / Precision@3 / Token</td><td>412 / 41.2% / 68K</td><td>398 / 43.8% / 61K</td><td>176 / 62.5% / 44K</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="../assets/figures/fig6_long_stream.png" alt="400 任务长流分块成功率">
+        <figcaption><strong>Figure 6（PDF p. 10）：</strong>400 任务长流分块成功率变化（Static / No maint. / Full / Cross-task）。来源：arXiv:2607.13591v4。</figcaption>
+      </figure>
+      <p><strong>论文事实（Table 15 &amp; Table 25）：</strong>在冷启动（\(Q_0=0\)）与对抗性翻转先验下，前 30 任务性能明显受挫（33.3% / 26.7% vs 热启动 46.7%），但后 104 任务追至 73.1% / 71.2%（vs 74.0%）；与 \(\epsilon\)-greedy（\(\epsilon=0.1\)）相比，UCB 在 134 题 ALFWorld 上仅多赢 2 题（87/134 vs 85/134；完整版 91/134 vs 89/134）。</p>
+    </section>
+
+    <!-- 第 11 节：批判性评价与局限 -->
+    <section class="section" id="sec-11">
+      <h2>11. 批判性评价与局限</h2>
+      <div class="note warn">
+        <ul>
+          <li><strong>内部效度与统计可靠性：</strong>主表每格仅单次在线运行；Table 25 中 UCB 相比 \(\epsilon\)-greedy 仅领先 2/134 题，GAIA 领先 1.2pt 仅约 2/165 题，作者亦承认不足以证明统计显著优效。</li>
+          <li><strong>长期维护的信用分配断裂：</strong>式 (7) 的反向折扣仅限单回合内回传，而 <code>Consolidate</code> / <code>Forget</code> 的真正收益体现在后续任务流中（Table 13 前 100 题甚至 −1.0pt，第 301–400 题达 +8.0pt）；若无跨任务信用（如附录 D.2 的 length-5 trace），控制器容易低估维护动作价值。</li>
+          <li><strong>非平稳强盗的理论缺口：</strong>Appendix E 的 UCB 悔界（式 (11)）建立在理想化平稳样本均值强盗假设上，而实际部署采用常步长 \(\alpha\)（式 (12)）且底层记忆库不断演化，两者之间存在明确的理论—实现鸿沟。</li>
+          <li><strong>状态表示与领域泛化：</strong>交互式状态在 QA 基准上退化；将完整动作直方图塞入状态会导致访问状态数从 312 暴涨至 5930 并使 ALFWorld 从 67.9% 跌至 62.7%（Table 21），说明表格化 Q 学习对维度极其敏感。</li>
+          <li><strong>成本指标不完整：</strong>论文以输入 token 作为唯一效率指标，未报告端到端墙钟延迟、输出 token、API 总账单及底层后端（如 G-Memory 图更新/维护）消耗的 LLM 调用次数。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 第 12 节：复现指南与验证计划 -->
+    <section class="section" id="sec-12">
+      <h2>12. 复现指南与验证计划</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>项目</th><th>论文披露情况</th><th>复现补充要求与本档案状态</th></tr></thead>
+          <tbody>
+            <tr><td>官方代码</td><td>摘要给出 <code>https://github.com/ericjiang18/MemCon/</code></td><td>未标注对应 v4 的 commit SHA；本档案未克隆运行该仓库</td></tr>
+            <tr><td>基准数据</td><td>ALFWorld / PDDL / SciWorld / TriviaQA / WebWalkerQA / GAIA</td><td>需自行确认 30 任务 ALFWorld 调优子集与主评估任务顺序</td></tr>
+            <tr><td>超参数</td><td>Table 9 与 Table 10 已完整给出默认常数与 9 动作表</td><td>可独立实现最小包装器验证 UCB vs ε-greedy 显著性</td></tr>
+            <tr><td>算力与费用</td><td>论文未报告 API 总费用与延迟</td><td>需提前设定 API 预算上限，先在 ALFWorld 134 题复核</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 第 13 节：研究启发与可验证问题 -->
+    <section class="section" id="sec-13">
+      <h2>13. 研究启发与可验证问题（面向 <code>memory-complementarity-cost</code>）</h2>
+      <div class="interpret"><strong>与本主题的深层连接：</strong>在 <code>memory-complementarity-cost</code> 框架（参考 <em>The Value of Memory</em>, arXiv:2610.31303）下，记忆系统的净价值等于“保留+恢复带来的任务收益”减去“构建、存储、选择与检索的总执行成本”。MemCon 的“受控过程”叙事为这一理论提供了强有力的工程对照，同时也暴露了三处需要审慎区分的理论边界：
+        <ol>
+          <li><strong>零 LLM 调用控制层（消解“选择成本”，避免控制成本反噬）：</strong>在 Table 12 与 Figure 7 中，额外花费 1 次 LLM 调用做自适应路由（MemGPT 风格：63.4%，58K token）反而劣于 0 额外调用查表 UCB（MemCon：67.9%，39K token）。这证明<strong>选择成本本身必须纳入记忆净价值核算</strong>——控制策略应当用毫秒级低开销统计机制承担路由，把昂贵的 LLM 推理留给真正需要语义生成的步骤。</li>
+          <li><strong>受控过程 ≠ 完整记忆互补性证明：</strong>MemCon 在主实验中仅控制单一存储后端（G-Memory），并未像 <em>The Value of Memory</em> 那样拆分“已保存状态”与“原始证据恢复”之间的互补交互项；表 11 中包装五种后端后的正向增益证明了<strong>控制层与存储层正交可叠加</strong>，但尚不足以回答不同存储表示之间是否具备超加性互补。</li>
+          <li><strong>反向折扣信用分配与跨任务外部性（刻画“保留与修订成本”）：</strong>式 (7) 的单回合反向折扣能有效奖励“救活当前任务”的 <code>Retrieve</code> / <code>Re-Retrieve</code> / <code>PlanInject</code>，却天生低估 <code>Consolidate</code> 与 <code>Forget</code> 的跨任务正外部性（Table 13 前 100 题 −1.0pt，第 301–400 题达 +8.0pt，Precision@3 从 43.8% 升至 62.5%）。将跨任务资格迹（附录 D.2 的 \(\eta=0.8\)）纳入决策理论价值函数，是打通两篇论文的关键桥梁。</li>
+          <li><strong>成本度量口径批判（Input Token ≠ 真实总开销）：</strong>Table 8 的 <code>Avg.</code> 是将百 token 级 QA 与十万 token 级 PDDL 等权平均的结果，且忽略了输出 token、壁钟延迟以及底层后端维护动作自身可能触发的 LLM 调用；因此 “10.9–24.1% 降幅” 更适合作为相对 G-Memory 的输入提示压缩指标，而非端到端账单节省。</li>
+          <li><strong>可验证后续实验假设：</strong>（H1）在多随机种子与打乱任务顺序下，UCB 与 \(\epsilon\)-greedy 在 ALFWorld/GAIA 上的差异是否超过采样噪声？（H2）若在奖励函数式 (5) 中显式引入精确计费的总 token（含输入+输出+后端维护调用），控制器是否会自动收敛到更优的成本—准确率帕累托前沿？</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 第 14 节：术语表、知识关联与参考资料 -->
+    <section class="section" id="sec-14">
+      <h2>14. 术语表、知识关联与参考资料</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>术语 (English)</th><th>统一中文译法</th><th>在本文中的定义</th></tr></thead>
+          <tbody>
+            <tr><td>Memory MDP</td><td>记忆马尔可夫决策过程</td><td>\(\mathcal{M}_{\text{mem}}=(\mathcal{S},\mathcal{A},\mathcal{T},\mathcal{R},\gamma)\)，将记忆操作与参数选择建模为序贯决策</td></tr>
+            <tr><td>Tabular Contextual Bandit</td><td>表格型上下文强盗</td><td>在离散化状态键 \(\phi(s)\) 上维护动作值 \(Q(\phi(s),a)\) 的无自举在线策略学习器</td></tr>
+            <tr><td>Reverse-Discounted Credit Assignment</td><td>反向折扣信用分配</td><td>任务结束后从最后一次决策向前按 \(\gamma^{|\text{ep}|-j-1}\) 衰减回传终止奖励 \(r_i\)</td></tr>
+            <tr><td>PlanInject</td><td>泛化计划注入</td><td>通过正则替换实例 ID 的成功动作模板复用操作</td></tr>
+            <tr><td>Re-Retrieve</td><td>重新检索</td><td>在智能体停滞时使用备选查询后缀再次检索记忆</td></tr>
+            <tr><td>Warm-start Priors</td><td>热启动先验</td><td>在无历史反馈前为各类动作赋予的人类可读初始 Q 值</td></tr>
+            <tr><td>Backend-agnostic Wrapper</td><td>后端无关包装器</td><td>仅拦截 <code>retrieve</code>/<code>store</code>/可选 <code>maintain</code> 的薄控制层</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>知识关联与参考资料：</strong></p>
+      <ul>
+        <li>本主题第 1 篇：<em>The Value of Memory in Language Agents</em>（<code>value-of-memory-2610.31303</code>）——提供“保留价值/实现价值/恢复与修订成本”的决策理论基准。</li>
+        <li>核心引用：Auer et al. (2002) UCB；Li et al. (2010) Contextual Bandits；Packer et al. (2023) MemGPT；Zhang et al. (2025) G-Memory；Liu et al. (2026) SimpleMem；Hu et al. (2026) xMemory；Yan et al. (2026) Memory-R1（完整 39 条见 <a href="../translation/index.html#references">双语翻译页参考文献</a>）。</li>
+      </ul>
+    </section>
+
+    <footer class="footer" style="text-align:center;color:var(--muted);font-size:12px;padding:24px 0;">
+      <p>MemCon（arXiv:2607.13591v4）深度学术论文阅读报告 · 依据归档 <code>source/original.pdf</code> 与官方 HTML v4 系统解读</p>
+    </footer>
+  </main>
+</div>
+
+<!-- 移动端左上角悬浮 FAB 目录按钮与展开抽屉 -->
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel">
+  <span aria-hidden="true">☷</span><span>目录</span>
+</button>
+<aside id="floating-toc-panel" class="floating-toc-panel" aria-label="浮动章节目录" hidden>
+  <div class="floating-toc-head">
+    <strong>页面目录</strong>
+    <button id="toc-close" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <nav aria-label="浮动章节目录"><ul id="floating-toc"></ul></nav>
+</aside>
+
+<!-- 右下角 SVG 环形阅读进度条与平滑回顶按钮 -->
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部">
+  <svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true">
+    <circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle>
+    <circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle>
+  </svg>
+  <span id="progress-label" class="progress-label">↑</span>
+</button>
+
+<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/report-navigation.js"></script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+</body>
+</html>

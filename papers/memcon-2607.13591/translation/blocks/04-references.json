@@ -1,0 +1,597 @@
+{
+  "sections": [
+    {
+      "id": "references",
+      "title_en": "References",
+      "title_zh": "参考文献",
+      "pdf_pages": "11–13",
+      "blocks": [
+        {
+          "id": "ref-01",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Auer et al. (2002) P. Auer, N. Cesa-Bianchi, and P. Fischer Finite-time analysis of the multiarmed bandit problem . Machine Learning 47 , pp. 235–256 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[1]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-02",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Chhikara et al. (2025) P. Chhikara, D. Khant, S. Aryan, T. Singh, and D. Yadav Mem0: building production-ready AI agents with scalable long-term memory . arXiv preprint arXiv:2504.19413 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[2]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-03",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Fang et al. (2025) R. Fang, Y. Liang, X. Wang, J. Wu, S. Qiao, P. Xie, F. Huang, H. Chen, and N. Zhang Memp: exploring agent procedural memory . arXiv preprint arXiv:2508.06433 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[3]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-04",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Fu et al. (2026) M. Fu, X. Xue, Y. Li, Z. He, S. Huang, X. Qu, Y. Cheng, and Y. Yang LatentMem: customizing latent memory for multi-agent systems . arXiv preprint arXiv:2602.03036 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[4]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-05",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Helmert (2006) M. Helmert The fast downward planning system . Journal of Artificial Intelligence Research (JAIR) 26 , pp. 191–246 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[5]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-06",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Hong et al. (2024) S. Hong, M. Zhuge, J. Chen, X. Zheng, Y. Cheng, J. Wang, C. Zhang, Z. Wang, S. K. S. Yau, Z. Lin, L. Zhou, C. Ran, L. Xiao, C. Wu, and J. Schmidhuber MetaGPT: meta programming for a multi-agent collaborative framework . In International Conference on Learning Representations (ICLR) ,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[6]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-07",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Hu et al. (2026) Z. Hu, Q. Zhu, R. Zhao, D. Liang, H. Yan, Y. He, and L. Gui Beyond RAG for agent memory: retrieval by decoupling and aggregation . arXiv preprint arXiv:2602.02007 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[7]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-08",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Joshi et al. (2017) M. Joshi, E. Choi, D. S. Weld, and L. Zettlemoyer TriviaQA: a large scale distantly supervised challenge dataset for reading comprehension . In Annual Meeting of the Association for Computational Linguistics (ACL) ,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[8]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-09",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "LangChain Team (2024) LangChain Team LangGraph . Note: LangChain Blog"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[9]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-10",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Lattimore and Szepesvári (2020) T. Lattimore and C. Szepesvári Bandit algorithms . Cambridge University Press ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[10]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-11",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Li et al. (2010) L. Li, W. Chu, J. Langford, and R. E. Schapire A contextual-bandit approach to personalized news article recommendation . In Proceedings of the 19th International Conference on World Wide Web , pp. 661–670 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[11]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-12",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Liu et al. (2023) B. Liu, Y. Jiang, X. Zhang, Q. Liu, S. Zhang, J. Biswas, and P. Stone LLM+P: empowering large language models with optimal planning proficiency . arXiv preprint arXiv:2304.11477 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[12]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-13",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Liu et al. (2026) J. Liu, Y. Su, P. Xia, S. Han, Z. Zheng, C. Xie, M. Ding, and H. Yao SimpleMem: efficient lifelong memory for LLM agents . arXiv preprint arXiv:2601.02553 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[13]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-14",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Majumder et al. (2024) B. P. Majumder, B. D. Mishra, P. Jansen, O. Tafjord, N. Tandon, L. Zhang, C. Callison-Burch, and P. Clark CLIN: a continually learning language agent for rapid task adaptation and generalization . In Conference on Language Modeling (COLM) ,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[14]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-15",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Mi et al. (2026) Q. Mi, Z. Ma, M. Yang, H. Li, Y. Wang, H. Zhang, and J. Wang ProcMEM: learning reusable procedural memory from experience via non-parametric PPO for LLM agents . arXiv preprint arXiv:2602.01869v1 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[15]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-16",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Mialon et al. (2023) G. Mialon, C. Fourrier, C. Swift, T. Wolf, Y. LeCun, and T. Scialom GAIA: a benchmark for general AI assistants . arXiv preprint arXiv:2311.12983 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[16]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-17",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Packer et al. (2023) C. Packer, S. Wooders, K. Lin, V. Fang, S. G. Patil, I. Stoica, and J. E. Gonzalez MemGPT: towards LLMs as operating systems . arXiv preprint arXiv:2310.08560 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[17]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-18",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Park et al. (2023) J. S. Park, J. C. O’Brien, C. J. Cai, M. R. Morris, P. Liang, and M. S. Bernstein Generative agents: interactive simulacra of human behavior . In ACM Symposium on User Interface Software and Technology (UIST) ,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[18]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-19",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Qian et al. (2024) C. Qian, W. Liu, H. Liu, N. Chen, Y. Dang, J. Li, C. Yang, W. Chen, Y. Su, X. Cong, J. Xu, D. Li, Z. Liu, and M. Sun ChatDev: communicative agents for software development . In Annual Meeting of the Association for Computational Linguistics (ACL) ,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[19]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-20",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Shinn et al. (2023) N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan, and S. Yao Reflexion: language agents with verbal reinforcement learning . In Advances in Neural Information Processing Systems (NeurIPS) ,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[20]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-21",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Shridhar et al. (2021) M. Shridhar, X. Yuan, M. Côté, Y. Bisk, A. Trischler, and M. Hausknecht ALFWorld: aligning text and embodied environments for interactive learning . In International Conference on Learning Representations (ICLR) ,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[21]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-22",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Sutton and Barto (2018) R. S. Sutton and A. G. Barto Reinforcement learning: an introduction . 2nd edition , MIT Press ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[22]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-23",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Tencent WorkBuddy Bench Team (2026) Tencent WorkBuddy Bench Team Tencent WorkBuddy Bench: a multi-domain coding-agent benchmark with contamination-resistant task construction . arXiv preprint arXiv:2607.20911 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[23]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-24",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Valmeekam et al. (2023) K. Valmeekam, M. Marquez, A. Olmo, S. Sreedharan, and S. Kambhampati PlanBench: an extensible benchmark for evaluating large language models on planning and reasoning about change . In Advances in Neural Information Processing Systems , Vol. 36 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[24]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-25",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Wang et al. (2024a) G. Wang, Y. Xie, Y. Jiang, A. Mandlekar, C. Xiao, Y. Zhu, L. Fan, and A. Anandkumar Voyager: an open-ended embodied agent with large language models . Transactions on Machine Learning Research (TMLR) ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[25]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-26",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Wang et al. (2024b) L. Wang, C. Ma, X. Feng, Z. Zhang, H. Yang, J. Zhang, Z. Chen, J. Tang, X. Chen, Y. Lin, W. X. Zhao, Z. Wei, and J. Wen A survey on large language model based autonomous agents . Frontiers of Computer Science 18 ( 6 ), pp. 186345 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[26]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-27",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Wang et al. (2022) R. Wang, P. Jansen, M. Côté, and P. Ammanabrolu ScienceWorld: is your agent smarter than a 5th grader? . In Conference on Empirical Methods in Natural Language Processing (EMNLP) ,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[27]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-28",
+          "kind": "reference",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Wang et al. (2024c) Z. Z. Wang, J. Mao, D. Fried, and G. Neubig Agent workflow memory . arXiv preprint arXiv:2409.07429 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[28]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-29",
+          "kind": "reference",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Wu et al. (2025) J. Wu, W. Yin, Y. Jiang, Z. Wang, Z. Xi, R. Fang, L. Zhang, Y. He, D. Zhou, P. Xie, and F. Huang WebWalker: benchmarking LLMs in web traversal . arXiv preprint arXiv:2501.07572 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[29]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-30",
+          "kind": "reference",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Xi et al. (2023) Z. Xi, W. Chen, X. Guo, W. He, Y. Ding, B. Hong, M. Zhang, J. Wang, S. Jin, E. Zhou, R. Zheng, X. Fan, X. Wang, L. Xiong, Y. Zhou, W. Wang, C. Jiang, Y. Zou, X. Liu, Z. Yin, S. Dou, R. Weng, W. Cheng, Q. Zhang, W. Qin, Y. Zheng, X. Qiu, X. Huang, and T. Gui The rise and potential of large language model based agents: a survey . arXiv preprint arXiv:2309.07864 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[30]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-31",
+          "kind": "reference",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Xu et al. (2026) R. Xu Y. Chen et al. Harness \\({}^{2}\\) : recursive agent harnessing for an open world . arXiv preprint arXiv:2610.14224 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[31]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-32",
+          "kind": "reference",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Yan et al. (2026) S. Yan, X. Yang, Z. Huang, E. Nie, Z. Ding, Z. Li, X. Ma, J. Bi, K. Kersting, J. Z. Pan, H. Schuetze, V. Tresp, and Y. Ma Memory-R1: enhancing large language model agents to manage and utilize memories via reinforcement learning . In Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) , pp. 12805–12825 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[32]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-33",
+          "kind": "reference",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Yao et al. (2023a) S. Yao, D. Yu, J. Zhao, I. Shafran, T. L. Griffiths, Y. Cao, and K. Narasimhan Tree of thoughts: deliberate problem solving with large language models . In Advances in Neural Information Processing Systems (NeurIPS) ,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[33]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-34",
+          "kind": "reference",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Yao et al. (2023b) S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. Narasimhan, and Y. Cao ReAct: synergizing reasoning and acting in language models . In International Conference on Learning Representations (ICLR) ,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[34]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-35",
+          "kind": "reference",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Zhang et al. (2025) G. Zhang, M. Fu, G. Wan, M. Yu, K. Wang, and S. Yan G-Memory: tracing hierarchical memory for multi-agent systems . arXiv preprint arXiv:2506.07398 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[35]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-36",
+          "kind": "reference",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Zhang et al. (2026a) H. Zhang, Q. Long, J. Bao, T. Feng, W. Zhang, H. Yue, and W. Wang MemSkill: learning and evolving memory skills for self-evolving agents . arXiv preprint arXiv:2602.02474 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[36]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-37",
+          "kind": "reference",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Zhang et al. (2026b) Y. Zhang, J. Shu, Y. Ma, X. Lin, S. Wu, and J. Sang Memory as action: autonomous context curation for long-horizon agentic tasks . In Findings of the Association for Computational Linguistics: ACL 2026 , pp. 19149–19164 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[37]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-38",
+          "kind": "reference",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Zhao et al. (2024) A. Zhao, D. Huang, Q. Xu, M. Lin, Y. Liu, and G. Huang ExpeL: LLM agents are experiential learners . In Proceedings of the AAAI Conference on Artificial Intelligence , Vol. 38 , pp. 19632–19642 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[38]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-39",
+          "kind": "reference",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Zhong et al. (2024) W. Zhong, L. Guo, Q. Gao, H. Ye, and Y. Wang MemoryBank: enhancing large language models with long-term memory . In Proceedings of the AAAI Conference on Artificial Intelligence , Vol. 38 , pp. 19724–19731 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始书目信息见左栏（[39]）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    }
+  ]
+}

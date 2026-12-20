@@ -1,0 +1,1246 @@
+{
+  "sections": [
+    {
+      "id": "appendix-d",
+      "title_en": "Appendix D Additional Experiments",
+      "title_zh": "附录 D 额外实验",
+      "pdf_pages": "22–27",
+      "blocks": [
+        {
+          "id": "app-d-p-00",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "This appendix collects additional experiments reported in the rebuttal. S/A denotes success rate or answer accuracy in percent, and K denotes thousands of input tokens. Table 22 reports mean \\(\\pm\\) standard deviation over three trials. The operational convergence criterion was not specified; convergence counts and the stated resampling-test results are retained as reported."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本附录汇总了补充与审稿回复阶段的额外实验。S/A 表示任务成功率或答题准确率（%），K 表示每任务千输入 tokens。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-d-h-01",
+          "kind": "heading",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "D.1 Memory backends and adaptive access policies"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "D.1 记忆后端与自适应访问策略"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-d-p-02",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "The backend comparison holds the wrapper and its hyperparameters fixed while varying the inner store. Table 11 reports the unwrapped and wrapped results together with the number of behaviorally distinct supported actions, \\(|\\mathcal{A}_{\\mathrm{eff}}|\\) . The reported gains are positive for each of the five backends, although the quality of the underlying store still substantially affects final performance."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "后端对比固定包装器及其超参数，仅更换内部存储后端。表 11 报告五种后端包装前后的对比结果（ALFWorld 增益 4.5–8.2pt，均值 5.7pt；GAIA 在每种后端上均提高 1.2pt）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-11",
+          "kind": "table",
+          "number": "11",
+          "pdf_page": 22,
+          "title_en": "Table 11: Wrapping five memory backends. Each benchmark cell gives the original backend \\(\\to\\) backend with MemCon , followed by the reported gain in percentage points.",
+          "title_zh": "表 11：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "Inner backend",
+            "\\(|\\mathcal{A}_{\\mathrm{eff}}|\\)",
+            "ALFWorld",
+            "SciWorld",
+            "GAIA"
+          ],
+          "rows_en": [
+            [
+              "MetaGPT (flat vector)",
+              "6",
+              "\\(55.2\\to 59.7\\;(+4.5)\\)",
+              "\\(33.0\\to 36.0\\;(+3.0)\\)",
+              "\\(16.4\\to 17.6\\;(+1.2)\\)"
+            ],
+            [
+              "ChatDev (summary)",
+              "7",
+              "\\(32.8\\to 37.3\\;(+4.5)\\)",
+              "\\(24.0\\to 27.0\\;(+3.0)\\)",
+              "\\(18.2\\to 19.4\\;(+1.2)\\)"
+            ],
+            [
+              "Voyager (skills)",
+              "7",
+              "\\(53.0\\to 58.2\\;(+5.2)\\)",
+              "\\(31.0\\to 34.0\\;(+3.0)\\)",
+              "\\(16.4\\to 17.6\\;(+1.2)\\)"
+            ],
+            [
+              "MemoryBank (decay)",
+              "8",
+              "\\(57.5\\to 63.4\\;(+5.9)\\)",
+              "\\(28.0\\to 32.0\\;(+4.0)\\)",
+              "\\(17.6\\to 18.8\\;(+1.2)\\)"
+            ],
+            [
+              "G-Memory (graph)",
+              "9",
+              "\\(59.7\\to 67.9\\;(+8.2)\\)",
+              "\\(34.0\\to 38.0\\;(+4.0)\\)",
+              "\\(21.2\\to 22.4\\;(+1.2)\\)"
+            ],
+            [
+              "Mean gain",
+              "",
+              "\\(+5.7\\)",
+              "\\(+3.4\\)",
+              "\\(+1.2\\)"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-p-04",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "Table 12 compares access policies with the same memory store and Lobster harness. The SimpleMem-style, xMemory-style, and MemGPT-style rows are adaptations of the corresponding access patterns, rather than reproductions of the complete systems. Query-adaptive retrieval and uncertainty-guided expansion improve the reported task scores over fixed retrieval; MemCon attains the highest scores in this comparison with fewer input tokens."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 12 在同一 G-Memory 存储与 Lobster 运行器上比较了多种自适应访问策略。SimpleMem 风格、xMemory 风格与 MemGPT 风格为共享接口上的访问模式适配，而非对应原始完整系统复现；MemCon 以 0 次额外 LLM 调用取得最高准确率与最低 ALFWorld token 消耗。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-12",
+          "kind": "table",
+          "number": "12",
+          "pdf_page": 22,
+          "title_en": "Table 12: Adaptive access with GPT-4.1-mini and Lobster. Policies share the same store. Extra calls count LLM calls for memory-access control. Tok is the input-token count reported for this comparison.",
+          "title_zh": "表 12：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "Access policy",
+            "Extra calls",
+            "ALF",
+            "SciW",
+            "GAIA",
+            "Tok"
+          ],
+          "rows_en": [
+            [
+              "G-Memory, fixed top- \\(k\\)",
+              "0",
+              "59.7",
+              "34.0",
+              "21.2",
+              "45K"
+            ],
+            [
+              "Query-adaptive \\(k\\) (SimpleMem-style)",
+              "1",
+              "62.7",
+              "35.0",
+              "21.8",
+              "47K"
+            ],
+            [
+              "Uncertainty-guided expansion (xMemory-style)",
+              "\\(\\geq 1\\)",
+              "64.2",
+              "36.0",
+              "21.8",
+              "52K"
+            ],
+            [
+              "LLM controller (MemGPT-style)",
+              "1",
+              "63.4",
+              "35.0",
+              "20.6",
+              "58K"
+            ],
+            [
+              "MemCon",
+              "0",
+              "67.9",
+              "38.0",
+              "22.4",
+              "39K"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-h-06",
+          "kind": "heading",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "D.2 Maintenance over a longer task stream"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "D.2 长任务流上的记忆维护"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-d-p-07",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "The 400-task comparison separates a static backend, a controller without maintenance, the full controller, and a variant that credits maintenance across subsequent tasks with a length- \\(5\\) trace and discount \\(\\eta=0.8\\) . The full controller is one point below the no-maintenance variant in the first block, but the reported gap increases to eight points in the last block (Table 13 ). The cross-task-credit variant reaches 57.3% overall, compared with 56.8% for the full controller. These comparisons describe the behavior of the evaluated variants; observing later state changes alone does not assign future rewards to earlier maintenance decisions."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "400 任务对比区分了静态后端、禁用维护的控制器、完整控制器，以及使用长度 5、折扣因子 \\(\\eta=0.8\\) 的跨任务资格迹为维护动作赋信的变体。完整控制器在首个 100 任务区块较无维护低 1.0pt，但在最后 100 任务区块领先 8.0pt（表 13）；跨任务信用变体总体达 57.3%。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-13",
+          "kind": "table",
+          "number": "13",
+          "pdf_page": 23,
+          "title_en": "Table 13: Success over a 400-task stream. Results are shown in consecutive blocks of 100 tasks. The final column compares the full controller with its no-maintenance variant.",
+          "title_zh": "表 13：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "Task block",
+            "Static",
+            "No maintenance",
+            "Full",
+            "Cross-task credit",
+            "Full \\(-\\) no maintenance"
+          ],
+          "rows_en": [
+            [
+              "1–100",
+              "44.0",
+              "47.0",
+              "46.0",
+              "46.0",
+              "\\(-1.0\\)"
+            ],
+            [
+              "101–200",
+              "48.0",
+              "55.0",
+              "56.0",
+              "56.0",
+              "\\(+1.0\\)"
+            ],
+            [
+              "201–300",
+              "47.0",
+              "57.0",
+              "61.0",
+              "62.0",
+              "\\(+4.0\\)"
+            ],
+            [
+              "301–400",
+              "45.0",
+              "56.0",
+              "64.0",
+              "65.0",
+              "\\(+8.0\\)"
+            ],
+            [
+              "Overall",
+              "46.0",
+              "53.8",
+              "56.8",
+              "57.3",
+              "\\(+3.0\\)"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-p-09",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "Table 14 records store size, the reported insight score, retrieval precision, token use, and maintenance frequency. At task 400, the full controller retains fewer insights and has higher reported precision@3 than either reference configuration. The frequency of consolidation or forgetting rises from 3.2% in the first block to 14.6% in the fourth block."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 14 记录了第 400 任务时的记忆库规模、洞见平均分、检索精确率 Precision@3、每任务输入 token 与维护动作频率。完整控制器保留更少洞见（176 vs 398/412），同时 Precision@3 升至 62.5%，维护频率从首区块 3.2% 增至第四区块 14.6%。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-14",
+          "kind": "table",
+          "number": "14",
+          "pdf_page": 23,
+          "title_en": "Table 14: Store diagnostics for the long stream. The first three rows describe the store or task cost at task 400; the last row compares maintenance frequency in blocks 1 and 4.",
+          "title_zh": "表 14：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "Metric",
+            "Static",
+            "No maintenance",
+            "Full"
+          ],
+          "rows_en": [
+            [
+              "Insights / mean score",
+              "412 / 1.87",
+              "398 / 1.92",
+              "176 / 3.41"
+            ],
+            [
+              "Retrieval precision@3",
+              "41.2%",
+              "43.8%",
+              "62.5%"
+            ],
+            [
+              "Input tokens / task",
+              "68K",
+              "61K",
+              "44K"
+            ],
+            [
+              "\\(P(\\text{Consolidate}\\cup\\text{Forget})\\)",
+              "—",
+              "\\(0\\%\\to 0\\%\\)",
+              "\\(3.2\\%\\to 14.6\\%\\)"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-h-11",
+          "kind": "heading",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "D.3 Warm-start initialization"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "D.3 热启动初始化"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-d-p-12",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "The initialization comparison includes the specified priors, zero initial values, and sign-flipped priors. The largest differences occur in the first 30 tasks; the reported late-stream rates are closer, while the cold and adversarial starts require more tasks to reach the reported convergence point."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "初始化对比涵盖指定先验、零值冷启动与符号翻转的对抗性先验。最大差异出现在前 30 个任务，后续 104 个任务三者差距明显收窄，冷启动整体仍高于静态后端（表 15）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-15",
+          "kind": "table",
+          "number": "15",
+          "pdf_page": 23,
+          "title_en": "Table 15: Initialization on ALFWorld. Success rates for the early and later portions of the 134-task stream, with overall S/A and reported tasks to convergence.",
+          "title_zh": "表 15：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "Initialization",
+            "Tasks 1–30",
+            "Tasks 31–134",
+            "Overall",
+            "Convergence"
+          ],
+          "rows_en": [
+            [
+              "Warm start",
+              "46.7",
+              "74.0",
+              "67.9",
+              "30"
+            ],
+            [
+              "Cold start ( \\(Q_{0}=0\\) )",
+              "33.3",
+              "73.1",
+              "64.2",
+              "52"
+            ],
+            [
+              "Adversarial priors",
+              "26.7",
+              "71.2",
+              "61.2",
+              "68"
+            ],
+            [
+              "Static G-Memory",
+              "43.3",
+              "64.4",
+              "59.7",
+              "—"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-h-14",
+          "kind": "heading",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "D.4 Aggregate policy behavior"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "D.4 聚合策略行为分析"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-d-p-15",
+          "kind": "paragraph",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "Table 16 reports the action frequencies for the 400-task stream and several state slices. Re-retrieval is more frequent in the stuck slice, plan injection is more frequent when a plan is available, and maintenance is more frequent in the larger-memory slice. These frequencies characterize the reported policy behavior, without identifying the causal contribution of an individual state coordinate or action."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 16 报告 400 任务流在若干状态切片下的动作频率。停滞切片中重检索频率显著升高，存在可用计划时计划注入占主导，记忆规模较大时维护动作频率升高。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-16",
+          "kind": "table",
+          "number": "16",
+          "pdf_page": 24,
+          "title_en": "Table 16: Action frequencies by state slice (%). Shal/Med/Deep are shallow, medium, and deep retrieval; Plan is plan injection; ReRet is re-retrieval; Maint combines consolidation and forgetting. Cold/warm denote task index \\(\\leq 15\\) / \\(>15\\) .",
+          "title_zh": "表 16：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "State slice",
+            "Shal",
+            "Med",
+            "Deep",
+            "Plan",
+            "ReRet",
+            "Maint",
+            "NoOp"
+          ],
+          "rows_en": [
+            [
+              "All decisions",
+              "18.4",
+              "21.7",
+              "15.2",
+              "22.6",
+              "9.8",
+              "6.1",
+              "6.2"
+            ],
+            [
+              "Cold",
+              "24.1",
+              "18.6",
+              "11.3",
+              "8.2",
+              "11.5",
+              "9.4",
+              "16.9"
+            ],
+            [
+              "Warm",
+              "16.9",
+              "22.5",
+              "16.2",
+              "26.4",
+              "9.4",
+              "5.2",
+              "3.4"
+            ],
+            [
+              "Not stuck",
+              "19.6",
+              "22.8",
+              "15.7",
+              "23.9",
+              "4.3",
+              "6.4",
+              "7.3"
+            ],
+            [
+              "Stuck",
+              "8.1",
+              "12.4",
+              "11.6",
+              "12.7",
+              "51.3",
+              "2.8",
+              "1.1"
+            ],
+            [
+              "Plan unavailable",
+              "26.8",
+              "31.4",
+              "21.9",
+              "0.0",
+              "9.1",
+              "6.3",
+              "4.5"
+            ],
+            [
+              "Plan available",
+              "8.3",
+              "9.9",
+              "7.1",
+              "59.4",
+              "10.6",
+              "3.9",
+              "0.8"
+            ],
+            [
+              "Memory \\(<10\\)",
+              "27.3",
+              "19.1",
+              "8.4",
+              "14.2",
+              "10.7",
+              "1.4",
+              "18.9"
+            ],
+            [
+              "Memory \\(\\geq 30\\)",
+              "13.6",
+              "20.8",
+              "19.4",
+              "24.1",
+              "8.7",
+              "11.9",
+              "1.5"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-p-17",
+          "kind": "paragraph",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "The four contrasts in Table 17 summarize the behavior patterns motivating the controller. The reported permutation test uses 10,000 samples. The contrasts are associations between state slices and selected actions; in particular, plan availability can also constrain which actions are feasible."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 17 总结了驱动控制器设计的四组关键状态切片对比，所报告的置换检验使用 10,000 次重采样。这些对比反映了状态切片与所选动作之间的强关联。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-17",
+          "kind": "table",
+          "number": "17",
+          "pdf_page": 24,
+          "title_en": "Table 17: Reported state-slice contrasts. Frequencies and contrasts are in percentage points. The final column reproduces the reported permutation-test values.",
+          "title_zh": "表 17：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "Action probability",
+            "Compared slices",
+            "Contrast",
+            "\\(p\\)"
+          ],
+          "rows_en": [
+            [
+              "\\(P(\\text{Shal}\\cup\\text{NoOp})\\)",
+              "Cold 41.0 / warm 20.3",
+              "\\(+20.7\\)",
+              "\\(<0.001\\)"
+            ],
+            [
+              "\\(P(\\text{Plan})\\)",
+              "Available 59.4 / unavailable 0.0",
+              "\\(+59.4\\)",
+              "\\(<0.001\\)"
+            ],
+            [
+              "\\(P(\\text{ReRet})\\)",
+              "Stuck 51.3 / not stuck 4.3",
+              "\\(+47.0\\)",
+              "\\(<0.001\\)"
+            ],
+            [
+              "\\(P(\\text{Maint})\\)",
+              "Memory \\(\\geq 30\\) : 11.9 / \\(<10\\) : 1.4",
+              "\\(+10.5\\)",
+              "\\(<0.001\\)"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-h-19",
+          "kind": "heading",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "D.5 Plan generalization beyond a fixed vocabulary"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "D.5 超越固定词表的计划泛化"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-d-p-20",
+          "kind": "paragraph",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "The lexicon-free variant removes trailing integer indices, replaces task-argument tokens with slots, and collapses consecutive identical action templates. It improves the reported PDDL score while matching the lexicon-based result on ScienceWorld and GAIA (Table 18 )."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "无词表泛化变体移除末尾整数索引、将任务参数词元替换为槽位并折叠连续相同的动作模板，在 PDDL 未见词表上提升至 38.3%，同时在 ScienceWorld 与 GAIA 上保持持平（表 18）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-18",
+          "kind": "table",
+          "number": "18",
+          "pdf_page": 24,
+          "title_en": "Table 18: Plan-generalization variants. PDDL tests vocabulary held out from the household-object lexicon; S/A is reported in percent.",
+          "title_zh": "表 18：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "Generalizer",
+            "ALFWorld",
+            "SciWorld",
+            "PDDL",
+            "GAIA"
+          ],
+          "rows_en": [
+            [
+              "None (verbatim replay)",
+              "64.2",
+              "36.0",
+              "33.3",
+              "22.4"
+            ],
+            [
+              "Lexicon-based",
+              "67.9",
+              "38.0",
+              "35.0",
+              "22.4"
+            ],
+            [
+              "Lexicon-free",
+              "67.2",
+              "38.0",
+              "38.3",
+              "22.4"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-h-22",
+          "kind": "heading",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "D.6 Feature instantiation and state granularity"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "D.6 特征实例化与状态粒度"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-d-p-23",
+          "kind": "paragraph",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "In the original QA configuration, the interactive coordinates are constant: objects held and locations are zero, the stuck indicator is false, the step phase is early, and the goal type is “other.” The remaining effective coordinates are memory size, plan availability, and learning phase. The richer feature variant uses answer-type keywords, tool-call counts, repeated tool calls, unique URLs, and open files to instantiate the same semantic roles for QA and tool use. Table 19 compares the number of visited states and task scores."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在原始 QA 配置中，交互坐标恒定（持有物数与已访问位置为零，停滞标志为假）。表 19 对比了原始特征与引入更丰富 QA 特征后的表现。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-19",
+          "kind": "table",
+          "number": "19",
+          "pdf_page": 25,
+          "title_en": "Table 19: Richer state features for QA and tool use. Original \\(\\to\\) richer-feature results. The ALFWorld code path is unchanged.",
+          "title_zh": "表 19：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "Benchmark",
+            "Visited states",
+            "S/A (%)"
+          ],
+          "rows_en": [
+            [
+              "ALFWorld",
+              "\\(312\\to 312\\)",
+              "\\(67.9\\to 67.9\\)"
+            ],
+            [
+              "TriviaQA",
+              "\\(9\\to 54\\)",
+              "\\(71.5\\to 72.0\\)"
+            ],
+            [
+              "WebWalkerQA",
+              "\\(14\\to 96\\)",
+              "\\(20.6\\to 21.3\\)"
+            ],
+            [
+              "GAIA",
+              "\\(11\\to 88\\)",
+              "\\(22.4\\to 23.6\\)"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-p-25",
+          "kind": "paragraph",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "The discretization comparison varies the numbers of memory-size, location, and step-phase bins. Finer bins increase the number of visited states and the reported time to convergence on the standard stream. The 402-task fine-bin result is shown separately: its longer stream changes the evaluation conditions, so it does not establish an advantage over a default-bin controller run for the same duration. The final column in Table 20 gives the relative visited-state count, not a measured regret value."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "离散化粒度对比改变记忆规模、位置与步数阶段的分桶数量。更细的分桶大幅增加访问状态数并减慢收敛（表 20）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-20",
+          "kind": "table",
+          "number": "20",
+          "pdf_page": 25,
+          "title_en": "Table 20: Discretization granularity. Bin counts are memory/location/step. Conv. is the reported tasks to convergence; NR means not reached. The last row uses a 402-task stream.",
+          "title_zh": "表 20：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "Granularity",
+            "Bins",
+            "\\(|\\Phi|\\)",
+            "Conv.",
+            "ALF",
+            "SciW",
+            "GAIA",
+            "\\(|\\Phi|/312\\)"
+          ],
+          "rows_en": [
+            [
+              "Coarse",
+              "3/3/2",
+              "68",
+              "14",
+              "63.4",
+              "35.0",
+              "21.8",
+              "\\(0.22\\times\\)"
+            ],
+            [
+              "Default",
+              "6/5/3",
+              "312",
+              "30",
+              "67.9",
+              "38.0",
+              "22.4",
+              "\\(1.00\\times\\)"
+            ],
+            [
+              "Fine",
+              "12/9/5",
+              "1,140",
+              "78",
+              "65.7",
+              "36.0",
+              "21.8",
+              "\\(3.65\\times\\)"
+            ],
+            [
+              "Very fine",
+              "24/17/7",
+              "3,420",
+              "NR",
+              "61.2",
+              "33.0",
+              "20.6",
+              "\\(10.96\\times\\)"
+            ],
+            [
+              "Fine, 402 tasks",
+              "12/9/5",
+              "1,206",
+              "91",
+              "69.4",
+              "39.0",
+              "—",
+              "\\(3.87\\times\\)"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-h-27",
+          "kind": "heading",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "D.7 Including previous memory operations in the state"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "D.7 在状态中加入历史记忆操作"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-d-p-28",
+          "kind": "paragraph",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "Adding the last operation yields slightly higher reported interactive scores, while adding a retrieval counter or a full operation-count histogram increases the state space further and lowers scores in this comparison. The largest state representation does not reach the reported convergence point within the stream."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在状态中加入上一次记忆操作带来小幅交互得分提升，但加入检索计数器或完整动作计数直方图则显著膨胀状态空间（312 → 5930）并降低 ALFWorld 成绩（表 21）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-21",
+          "kind": "table",
+          "number": "21",
+          "pdf_page": 25,
+          "title_en": "Table 21: History-augmented state representations. The base state has eight coordinates. The retrieval count is binned; the histogram records counts by operation.",
+          "title_zh": "表 21：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "State design",
+            "\\(|\\Phi|\\)",
+            "ALF",
+            "SciW",
+            "GAIA",
+            "Conv."
+          ],
+          "rows_en": [
+            [
+              "Base \\(\\phi\\)",
+              "312",
+              "67.9",
+              "38.0",
+              "22.4",
+              "30"
+            ],
+            [
+              "\\(\\phi\\oplus\\) last operation",
+              "704",
+              "68.7",
+              "39.0",
+              "22.4",
+              "48"
+            ],
+            [
+              "\\(\\phi\\oplus\\) last operation \\(\\oplus\\) retrieval count",
+              "1,486",
+              "67.2",
+              "37.0",
+              "21.8",
+              "72"
+            ],
+            [
+              "\\(\\phi\\oplus\\) full operation-count histogram",
+              "5,930",
+              "62.7",
+              "34.0",
+              "20.6",
+              "NR"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-h-30",
+          "kind": "heading",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "D.8 Task-order and LLM-sampling variation"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "D.8 任务顺序与 LLM 采样波动"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-d-p-31",
+          "kind": "paragraph",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "The three-trial comparison varies task order and LLM sampling, reflecting the dependence of online learning on the arrival sequence. Table 22 reports the aggregate scores and the paired-bootstrap comparison against the best baseline in this table. The reported ALFWorld variability components are \\(\\sigma_{\\mathrm{stream\\mbox{-}order}}=1.8\\) and \\(\\sigma_{\\mathrm{LLM\\mbox{-}sampling}}=1.1\\) . The GAIA comparison has reported \\(p=0.087\\) , so it does not meet a 0.05 threshold."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "三次独立试验同时改变任务顺序与 LLM 采样，反映在线学习对到达顺序的敏感性（表 22，报告均值±标准差）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-22",
+          "kind": "table",
+          "number": "22",
+          "pdf_page": 26,
+          "title_en": "Table 22: Three-trial summary with task-order and sampling variation. S/A (%), reported as mean \\(\\pm\\) standard deviation over three trials. The final row gives the reported paired-bootstrap comparison with the best baseline shown.",
+          "title_zh": "表 22：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "Memory",
+            "ALFWorld",
+            "SciWorld",
+            "GAIA"
+          ],
+          "rows_en": [
+            [
+              "G-Memory",
+              "\\(59.7\\pm 2.8\\)",
+              "\\(34.0\\pm 3.1\\)",
+              "\\(21.2\\pm 1.4\\)"
+            ],
+            [
+              "MemoryBank",
+              "\\(57.5\\pm 3.4\\)",
+              "\\(28.0\\pm 2.7\\)",
+              "\\(17.6\\pm 1.6\\)"
+            ],
+            [
+              "ExperienceBank",
+              "\\(59.0\\pm 3.0\\)",
+              "\\(30.0\\pm 2.9\\)",
+              "\\(20.0\\pm 1.5\\)"
+            ],
+            [
+              "MemCon",
+              "\\(67.9\\pm 2.1\\)",
+              "\\(38.0\\pm 2.4\\)",
+              "\\(22.4\\pm 1.2\\)"
+            ],
+            [
+              "Paired-bootstrap \\(p\\)",
+              "0.004",
+              "0.011",
+              "0.087"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-h-33",
+          "kind": "heading",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "D.9 Controller transfer across domains"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "D.9 跨领域控制器迁移"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-d-p-34",
+          "kind": "paragraph",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "Table 23 compares learning from scratch with transferring an ALFWorld controller, either freezing its values or continuing online adaptation. An additional transferred variant omits goal type from the state key. The reported adapted controllers reach the stated convergence point in fewer target-domain tasks than the from-scratch controller. The goal-type-agnostic variant obtains the highest reported ScienceWorld score and matches the adapted full-state controller on PDDL and GAIA."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 23 对比从头学习与迁移 ALFWorld 学得控制器（冻结 Q 值或继续在线自适应）在目标基准上的表现与收敛任务数。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-23",
+          "kind": "table",
+          "number": "23",
+          "pdf_page": 26,
+          "title_en": "Table 23: Transfer from ALFWorld. S/A (%) and reported tasks to convergence on each target benchmark. A zero denotes the frozen-transfer setting; dashes denote non-learning references.",
+          "title_zh": "表 23：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "",
+            "SciWorld",
+            "PDDL",
+            "GAIA",
+            "",
+            "",
+            ""
+          ],
+          "rows_en": [
+            [
+              "Setting",
+              "S/A",
+              "Conv.",
+              "S/A",
+              "Conv.",
+              "S/A",
+              "Conv."
+            ],
+            [
+              "No memory (Empty)",
+              "28.0",
+              "—",
+              "33.3",
+              "—",
+              "20.6",
+              "—"
+            ],
+            [
+              "Static G-Memory",
+              "34.0",
+              "—",
+              "31.7",
+              "—",
+              "21.2",
+              "—"
+            ],
+            [
+              "MemCon from scratch",
+              "38.0",
+              "34",
+              "35.0",
+              "29",
+              "22.4",
+              "41"
+            ],
+            [
+              "Zero-shot transfer ( \\(Q\\) frozen)",
+              "35.0",
+              "0",
+              "33.3",
+              "0",
+              "21.8",
+              "0"
+            ],
+            [
+              "Transfer + online adaptation",
+              "39.0",
+              "17",
+              "36.7",
+              "15",
+              "23.0",
+              "26"
+            ],
+            [
+              "Goal-type-agnostic \\(\\phi\\) , transfer + adaptation",
+              "40.0",
+              "12",
+              "36.7",
+              "11",
+              "23.0",
+              "19"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-p-36",
+          "kind": "paragraph",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "The additional slice-level observation reports re-retrieval in 51.3% of stuck states on ALFWorld and 47.4% under frozen transfer to ScienceWorld. This is an observed frequency comparison, rather than evidence that unmatched entries in a full-tuple tabular representation automatically share values across domains."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "切片观测显示，ALFWorld 停滞状态下重检索频率为 51.3%，冻结迁移至 ScienceWorld 后仍达 47.4%。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-d-h-37",
+          "kind": "heading",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "D.10 A newer backbone on WorkBuddy Bench"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "D.10 更新骨干模型在 WorkBuddy Bench 上的测试"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-d-p-38",
+          "kind": "paragraph",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "To test a more recent model on a different task family, we evaluate the Web and Code tracks of Tencent WorkBuddy Bench ( Tencent WorkBuddy Bench Team, 2026 ) with DeepSeek-V4.1-Flash-1017 (17 October 2026 version) in the DeepSeek harness, using Harness 2 ( Xu et al., 2026 ) as the benchmark-setting reference. The policy hyperparameters \\((\\alpha,\\gamma,c)\\) are reused from the Qwen-3.8-27B configuration. Table 24 reports scores for the base harness and for the same harness with MemCon . The reported score is higher with MemCon on both tracks. The differences are small in absolute terms, and statistical significance cannot be determined from the four aggregate rates alone. Harness 2 reports the fraction of verifier checks passed for this benchmark ( Xu et al., 2026 , Appendix B) . We use it as a setting reference and make no numerical comparison with its results."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "为在更新的骨干模型与不同任务族上检验泛化性，我们在 Tencent WorkBuddy Bench 的 Web 与 Code 轨道上评估了 DeepSeek-V4.1-Flash-1017（表 24）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-24",
+          "kind": "table",
+          "number": "24",
+          "pdf_page": 27,
+          "title_en": "Table 24: WorkBuddy Bench with DeepSeek-V4.1-Flash-1017. Reported score (%) for the base DeepSeek harness and for the same harness with MemCon . Policy hyperparameters are reused from Qwen-3.8-27B. The gain is in percentage points.",
+          "title_zh": "表 24：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "Track",
+            "Base harness",
+            "With MemCon",
+            "Gain"
+          ],
+          "rows_en": [
+            [
+              "Web",
+              "34.3",
+              "37.1",
+              "\\(+2.8\\)"
+            ],
+            [
+              "Code",
+              "51.3",
+              "55.1",
+              "\\(+3.8\\)"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-h-40",
+          "kind": "heading",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "D.11 Simpler action-selection policies"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "D.11 更简单的动作选择策略对比"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-d-p-41",
+          "kind": "paragraph",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "We compare static G-Memory, random action selection, a fixed heuristic, \\(\\epsilon\\) -greedy exploration with \\(\\epsilon=0.1\\) , and learned UCB on the 134-task ALFWorld evaluation with GPT-4.1-mini and Lobster. Table 25 reports success counts and percentages. Controller-only denotes the controller component setting in Table 2 , without the plan-injection and goal-decomposition augmentations; full-system includes those augmentations described in § 3.3 . Static G-Memory is listed in both columns as the reference."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们在 ALFWorld（GPT-4.1-mini，Lobster）上比较静态 G-Memory、随机选择、固定启发式、\\(\\epsilon\\)-greedy（\\(\\epsilon=0.1\\)）与学习型 UCB（表 25）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-25",
+          "kind": "table",
+          "number": "25",
+          "pdf_page": 27,
+          "title_en": "Table 25: Simpler controllers on ALFWorld. GPT-4.1-mini with Lobster. Each cell gives successes out of 134 tasks and the corresponding percentage, rounded to one decimal.",
+          "title_zh": "表 25：附录 D 实验数据（数值忠实重建自 v4）。",
+          "headers_en": [
+            "Memory policy",
+            "Controller-only",
+            "Full-system"
+          ],
+          "rows_en": [
+            [
+              "Static G-Memory",
+              "80/134 (59.7%)",
+              "80/134 (59.7%)"
+            ],
+            [
+              "Random action selection",
+              "79/134 (59.0%)",
+              "82/134 (61.2%)"
+            ],
+            [
+              "Fixed heuristic",
+              "82/134 (61.2%)",
+              "86/134 (64.2%)"
+            ],
+            [
+              "\\(\\epsilon\\) -greedy ( \\(\\epsilon=0.1\\) )",
+              "85/134 (63.4%)",
+              "89/134 (66.4%)"
+            ],
+            [
+              "Learned UCB ( MemCon )",
+              "87/134 (64.9%)",
+              "91/134 (67.9%)"
+            ]
+          ]
+        },
+        {
+          "id": "app-d-p-43",
+          "kind": "paragraph",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "Both learned policies outperform the fixed heuristic in the reported comparison. UCB achieves the highest observed score, solving two more tasks than \\(\\epsilon\\) -greedy in each setting (1.49 percentage points) and five more than the fixed heuristic (3.73 points). The controller-only UCB gain over static G-Memory is seven tasks (5.22 points), compared with eleven tasks (8.21 points) for the full system. These results support a contribution from learned memory control while showing that the observed advantage of UCB over \\(\\epsilon\\) -greedy is modest; the aggregate counts do not establish statistical superiority of the exploration rule."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "两种学习型策略均优于固定启发式。UCB 取得最高观测分，但在仅控制器与完整系统设置下均只比 \\(\\epsilon\\)-greedy 多完成 2 个任务（87 vs 85；91 vs 89，共 134 题），属描述性优势。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1102 @@
+{
+  "sections": [
+    {
+      "id": "method",
+      "title_en": "4 Method",
+      "title_zh": "4 方法",
+      "pdf_pages": "2–5",
+      "blocks": [
+        {
+          "id": "sec-4-1-h",
+          "kind": "heading",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Overview of Zero-Mem"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Zero-Mem 概览"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-1-p-001",
+          "kind": "paragraph",
+          "pdf_page": "2–3",
+          "source": {
+            "language": "en",
+            "text": "Zero-Mem implements the memory function through token-free evidence selection. It retains original interaction traces as the authoritative memory source and builds non-generative retrieval structures over them. Zero-Mem consists of four components: a Provenance-preserving Token-Free Memory Substrate, Query-Conditioned Evidence Routing, Dual-View Evidence Retrieval and Closure, and Deterministic Evidence Calibration. The graph view recovers relational evidence, while the hierarchical view preserves local, temporal, and session context. Routing controls their relative priority, closure supplements the retrieved candidates with structurally related evidence, and calibration removes inconsistent or unsupported content. All memory operations are token-free, and only the final reader produces the answer."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Zero-Mem 通过零 token 的证据选择实现记忆函数。它将原始交互轨迹保留为权威记忆源，并在其上构建非生成式检索结构。Zero-Mem 由四个组件构成：保留溯源的零 token 记忆基座（Provenance-preserving Token-Free Memory Substrate）、查询条件证据路由（Query-Conditioned Evidence Routing）、双视图证据检索与闭合（Dual-View Evidence Retrieval and Closure）以及确定性证据校准（Deterministic Evidence Calibration）。图视图用于恢复关系证据，层次视图保留局部、时间与会话上下文。路由控制二者的相对优先级，闭合机制用结构相关证据补充检索候选，校准机制剔除不一致或缺乏支撑的内容。所有记忆操作均为零 token，仅最终阅读器生成答案。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-2-h",
+          "kind": "heading",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Provenance-preserving Token-Free Memory Substrate"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "保留溯源的零 Token 记忆基座"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-2-p-001",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Zero-Mem does not replace raw histories with generated abstractions. Each derived unit retains its original text together with source identifier, session time, boundary identifier, and other available metadata. Consequently, retrieved evidence remains traceable to observed interactions rather than model-generated memory statements."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Zero-Mem 不以生成的抽象替换原始历史。每个派生单元均保留原始文本及其源标识符、会话时间、边界标识符及其他可用元数据。因此，检索到的证据始终可追溯至实际观测到的交互，而非模型生成的记忆陈述。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-2-p-002",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Relational trace graph. Zero-Mem applies the non-generative Named Entity Recognition (NER) model (e.g., spaCy) to each context unit and constructs an observed entity–context graph from the detected entities:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "关系轨迹图。Zero-Mem 对每个上下文单元应用非生成式命名实体识别（NER）模型（例如 spaCy），并基于检测到的实体构建观测到的实体—上下文图："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-3",
+          "kind": "equation",
+          "pdf_page": 3,
+          "latex": "G=(V_{d}\\cup V_{e},E_{de}\\cup E_{dd}), \\tag{3}",
+          "source": {
+            "language": "en",
+            "text": "Equation (3)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (3)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-2-p-003",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "where \\(V_{d}\\) and \\(V_{e}\\) denote context and entity nodes, respectively. \\(E_{de}\\) contains entity–context co-occurrence edges, and \\(E_{dd}\\) contains adjacency edges between neighboring context units. An entity–context edge is added when entity \\(e\\) is detected in context unit \\(d_{i}\\), with weight:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(V_{d}\\) 和 \\(V_{e}\\) 分别表示上下文节点与实体节点。\\(E_{de}\\) 包含实体—上下文共现边，\\(E_{dd}\\) 包含相邻上下文单元之间的邻接边。当在上下文单元 \\(d_{i}\\) 中检测到实体 \\(e\\) 时，添加一条实体—上下文边，其权重为："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-4",
+          "kind": "equation",
+          "pdf_page": 3,
+          "latex": "w(d_{i},e)=\\frac{c(e,d_{i})}{\\sum_{e^{\\prime}\\in\\mathcal{E}(d_{i})}c(e^{\\prime},d_{i})}. \\tag{4}",
+          "source": {
+            "language": "en",
+            "text": "Equation (4)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (4)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-2-p-004",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "where \\(c(e,d_{i})\\) is the occurrence frequency of \\(e\\) in \\(d_{i}\\). \\(\\mathcal{E}(d_{i})\\) denotes the set of entities detected in \\(d_{i}\\). Adjacent context units are also connected to preserve local continuity. The graph records observed co-occurrence and trace adjacency rather than generating semantic triples or inferred relations."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(c(e,d_{i})\\) 是实体 \\(e\\) 在 \\(d_{i}\\) 中的出现频次，\\(\\mathcal{E}(d_{i})\\) 表示在 \\(d_{i}\\) 中检测到的实体集合。相邻上下文单元之间也会建立连接以保留局部连续性。该图记录的是观测到的共现关系与轨迹邻接关系，而非生成语义三元组或推断关系。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-2-p-005",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Hierarchical trace units. Graph structure alone does not preserve the local order and temporal state of an interaction. Zero-Mem organizes traces at multiple granularities:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "层次化轨迹单元。仅靠图结构无法保留交互的局部顺序与时间状态。Zero-Mem 在多个粒度上组织轨迹："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-5",
+          "kind": "equation",
+          "pdf_page": 3,
+          "latex": "\\mathcal{T}(\\mathcal{H})=U_{\\mathrm{turn}}\\cup U_{\\mathrm{window}}\\cup U_{\\mathrm{episode}}\\cup U_{\\mathrm{local}}. \\tag{5}",
+          "source": {
+            "language": "en",
+            "text": "Equation (5)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (5)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-2-p-006",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Turns preserve atomic utterances, windows retain short-range context, and episodes group adjacent windows into coherent event regions according to semantic continuity and available temporal or session boundaries. Local spans preserve the immediate neighborhood of a candidate turn and are used when the selected evidence requires surrounding context. All units inherit provenance from their underlying raw traces."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "轮次（turn）保留原子话语，窗口（window）保留短程上下文，情景（episode）则根据语义连续性与可用的时间或会话边界，将相邻窗口聚合成连贯的事件区域。局部跨度（local span）保留候选轮次的紧邻上下文，在所选证据需要周围语境时使用。所有单元均继承其底层原始轨迹的溯源信息。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-2-p-007",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Lexical and dense access signals. Zero-Mem additionally indexes trace units with lexical statistics (BM25) and dense embeddings (BGE-M3). Lexical signals identify exact names, dates, numbers, titles, and phrases, while dense signals provide semantic anchors when surface overlap is weak. These representations support indexing, seeding, and scoring only; they do not generate or rewrite memory content."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "词法与稠密访问信号。Zero-Mem 进一步使用词法统计（BM25）与稠密嵌入（BGE-M3）对轨迹单元建立索引。词法信号用于识别精确的人名、日期、数字、标题和短语，而稠密信号在表层重合较弱时提供语义锚点。这些表示仅支持索引、种子初始化与打分，不生成也不改写记忆内容。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-3-h",
+          "kind": "heading",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Query-Conditioned Evidence Routing"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "查询条件证据路由"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-3-p-001",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "For each query, Zero-Mem constructs a lightweight profile"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对于每条查询，Zero-Mem 构建一个轻量级画像："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-6",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "\\phi(q)=\\{\\mathrm{subject},\\mathrm{keywords},\\mathrm{answer\\mbox{-}type},\\mathrm{temporal\\mbox{-}cues},\\mathrm{boundary}\\}. \\tag{6}",
+          "source": {
+            "language": "en",
+            "text": "Equation (6)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (6)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-3-p-002",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "The subject and keywords provide content anchors, while the answer type and temporal cues characterize the structural requirements of the requested evidence. When available, the boundary specifies the admissible interaction scope. These signals are obtained from the query and available metadata without using gold answers, and are shared by routing and subsequent evidence selection. The profile determines which evidence view receives priority:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "主体（subject）与关键词（keywords）提供内容锚点，而答案类型（answer-type）与时间线索（temporal-cues）刻画所需证据的结构性要求。在可用情况下，边界（boundary）指定允许的交互范围。这些信号均直接从查询与可用元数据中获取，不使用标准答案，并由路由及后续证据选择共享。该画像决定哪种证据视图获得优先权："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-7",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "\\operatorname{Route}(q)\\in\\{\\mathrm{relational},\\mathrm{local}\\}. \\tag{7}",
+          "source": {
+            "language": "en",
+            "text": "Equation (7)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (7)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-3-p-003",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "The relational route denotes graph priority, whereas the local route denotes hierarchy priority. The routing decision is based on deterministic query-structure signals, including question form, temporal or aggregation requirements, and the availability of subject anchors. Both views are executed in the full model; routing primarily controls their relative weights during fusion. Let \\(\\rho\\) denote the globally shared primary-view weight. Relational queries assign weights \\(\\rho\\) and \\(1-\\rho\\) to the graph and hierarchical views, respectively, while local queries reverse these weights."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "关系路由表示图视图优先，局部路由表示层次视图优先。路由决策基于确定性的查询结构信号，包括问题形式、时间或聚合需求，以及主体锚点的可用性。完整模型中两种视图均会执行；路由主要控制二者在融合阶段的相对权重。令 \\(\\rho\\) 表示全局共享的主视图权重：关系型查询为图视图与层次视图分别分配权重 \\(\\rho\\) 与 \\(1-\\rho\\)，而局部型查询则交换二者权重。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-4-h",
+          "kind": "heading",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Dual-View Evidence Retrieval"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "双视图证据检索"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-4-p-001",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Graph evidence propagation. The graph view first aligns each entity \\(\\hat{e}\\) extracted from the query with its most similar observed graph entity \\(e\\). Its initial activation is:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图证据传播。图视图首先将从查询中提取的每个实体 \\(\\hat{e}\\) 与最相似的观测图实体 \\(e\\) 对齐。其初始激活度为："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-8",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "\\eta_{0}(e\\mid q)=\\cos(\\mathbf{e},\\hat{\\mathbf{e}}),\\qquad e=\\arg\\max_{e^{\\prime}\\in V_{e}}\\cos(\\mathbf{e}^{\\prime},\\hat{\\mathbf{e}}), \\tag{8}",
+          "source": {
+            "language": "en",
+            "text": "Equation (8)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (8)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-4-p-002",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "where \\(\\mathbf{e}\\) and \\(\\hat{\\mathbf{e}}\\) are their dense representations. Dense context matches provide context priors when aligned entities are available and a direct fallback ranking when none is detected, while lexical and phrase signals refine the resulting context ranking. Zero-Mem then expands activation from these matched graph entities through relevant co-occurrence sentences. Let \\(Z(e)\\) denote the set of sentences containing entity \\(e\\). The propagated activation of entity \\(e^{\\prime}\\) is"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(\\mathbf{e}\\) 与 \\(\\hat{\\mathbf{e}}\\) 是它们的稠密表示。当存在对齐实体时，稠密上下文匹配提供上下文先验；当未检测到实体时，则直接作为回退排序，同时词法与短语信号用于细化所得上下文排序。随后，Zero-Mem 通过相关共现句子从这些匹配的图实体向外扩展激活。令 \\(Z(e)\\) 表示包含实体 \\(e\\) 的句子集合，则实体 \\(e^{\\prime}\\) 的传播激活度为："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-9",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "\\eta_{t+1}(e^{\\prime})=\\sum_{e\\in\\mathcal{E}_{t}}\\eta_{t}(e)\\sum_{z\\in Z(e)\\cap Z(e^{\\prime})}\\operatorname{sim}(q,z), \\tag{9}",
+          "source": {
+            "language": "en",
+            "text": "Equation (9)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (9)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-4-p-003",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "where \\(t\\) is the propagation step, \\(\\mathcal{E}_{t}\\) is the set of active graph entities at step \\(t\\), with \\(\\mathcal{E}_{0}\\) consisting of the matched entities, and \\(\\operatorname{sim}(q,z)\\) denotes the dense similarity between query \\(q\\) and sentence \\(z\\). An entity therefore receives a high score when it co-occurs with an already activated graph entity in sentences relevant to the query. The propagated entity activations and dense context priors are combined into a query-specific reset vector \\(\\mathbf{r}_{q}\\). Personalized PageRank then distributes this evidence over the relational graph:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(t\\) 为传播步数，\\(\\mathcal{E}_{t}\\) 为第 \\(t\\) 步的活跃图实体集合（\\(\\mathcal{E}_{0}\\) 由匹配实体构成），\\(\\operatorname{sim}(q,z)\\) 表示查询 \\(q\\) 与句子 \\(z\\) 之间的稠密相似度。因此，当某实体在与查询相关的句子中与已激活图实体共现时，会获得较高得分。传播后的实体激活与稠密上下文先验被合并为查询特定的重置向量 \\(\\mathbf{r}_{q}\\)。随后，个性化 PageRank（Personalized PageRank）将这一证据分布到整个关系图上："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-10",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "\\boldsymbol{\\pi}_{q}=(1-\\gamma)\\mathbf{r}_{q}+\\gamma P^{\\top}\\boldsymbol{\\pi}_{q}, \\tag{10}",
+          "source": {
+            "language": "en",
+            "text": "Equation (10)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (10)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-4-p-004",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "where \\(\\boldsymbol{\\pi}_{q}\\) is the query-conditioned stationary node-score vector, \\(\\mathbf{r}_{q}\\) is a normalized reset distribution combining propagated entity activations and dense context priors, \\(P\\) is the row-normalized graph transition matrix, and \\(\\gamma\\in(0,1)\\) is the damping factor. PageRank values on context nodes form the graph-view ranking. Exact lexical and phrase matches are finally used to refine this ranking for names, dates, values, titles, and quoted expressions."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(\\boldsymbol{\\pi}_{q}\\) 是查询条件的稳态节点得分向量，\\(\\mathbf{r}_{q}\\) 是融合了传播实体激活与稠密上下文先验的归一化重置分布，\\(P\\) 是行归一化的图转移矩阵，\\(\\gamma\\in(0,1)\\) 是阻尼因子。上下文节点上的 PageRank 值构成图视图排序。最后，精确词法与短语匹配用于对姓名、日期、数值、标题和引用表达细化该排序。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-4-p-005",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Hierarchical evidence retrieval. The hierarchical view retrieves evidence through coarse-to-fine search. Each unit is evaluated by jointly considering its semantic relevance to the query and its structural compatibility with the query profile. The compatibility signals include subject consistency, temporal validity, boundary consistency, expected answer type, and lexical or phrase support. These signals are used to refine the semantic ranking rather than being treated as independently generated evidence. Retrieval proceeds from episodes to windows and then to individual turns:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "层次证据检索。层次视图通过由粗到细的搜索检索证据。每个单元通过综合考量其与查询的语义相关性以及与查询画像的结构兼容性进行评估。兼容性信号包括主体一致性、时间有效性、边界一致性、预期答案类型以及词法或短语支撑。这些信号用于细化语义排序，而非被视为独立生成的证据。检索依次从情景推进到窗口，再到单个轮次："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-11",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "U_{\\mathrm{episode}}\\rightarrow U_{\\mathrm{window}}\\rightarrow U_{\\mathrm{turn}}\\rightarrow U_{\\mathrm{local}}. \\tag{11}",
+          "source": {
+            "language": "en",
+            "text": "Equation (11)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (11)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-4-p-006",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Episodes identify relevant event regions, windows narrow the search to local contexts, and turns expose the original evidence. When a selected turn depends on nearby information, its local span is added to preserve the immediate narrative or conversational state. Unlike graph propagation, this view explicitly maintains ordering, temporal locality, and session-level context."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "情景用于定位相关事件区域，窗口将搜索缩小至局部上下文，轮次则暴露原始证据。当选定轮次依赖于邻近信息时，会补充其局部跨度以保留紧邻的叙事或对话状态。与图传播不同，该视图显式维护了顺序、时间局部性与会话级上下文。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "tbl-1",
+          "kind": "table",
+          "number": "1",
+          "pdf_page": 5,
+          "title_en": "Table 1: Performance comparison on LoCoMo. Results are reported across four question types under two evaluation metrics, F1 and BLEU-1, using GPT-4o-mini and Qwen2.5-14B as base LLMs. The best results are shown in bold, and the second-best results are underlined.",
+          "title_zh": "表 1：LoCoMo 基准上的性能对比。使用 GPT-4o-mini 与 Qwen2.5-14B 作为基座 LLM，在四类问题上报告 F1 与 BLEU-1 两项指标。最佳结果加粗，次佳结果在原表中加下划线。",
+          "headers_en": [
+            "Model",
+            "Method",
+            "Single Hop F1",
+            "Single Hop BLEU-1",
+            "Multi Hop F1",
+            "Multi Hop BLEU-1",
+            "Temporal F1",
+            "Temporal BLEU-1",
+            "Open Domain F1",
+            "Open Domain BLEU-1",
+            "Average F1",
+            "Average BLEU-1"
+          ],
+          "rows": [
+            [
+              "GPT-4o-mini",
+              "LONG-LLM",
+              "46.68",
+              "37.54",
+              "29.23",
+              "22.76",
+              "25.97",
+              "19.42",
+              "16.87",
+              "13.70",
+              "37.31",
+              "29.57"
+            ],
+            [
+              "GPT-4o-mini",
+              "RAG",
+              "52.45",
+              "47.94",
+              "27.50",
+              "20.13",
+              "46.07",
+              "40.35",
+              "23.23",
+              "17.94",
+              "44.73",
+              "39.40"
+            ],
+            [
+              "GPT-4o-mini",
+              "HippoRAG",
+              "54.84",
+              "48.84",
+              "33.59",
+              "25.46",
+              "48.17",
+              "39.32",
+              "28.59",
+              "23.89",
+              "47.92",
+              "41.02"
+            ],
+            [
+              "GPT-4o-mini",
+              "A-Mem",
+              "44.65",
+              "37.06",
+              "27.02",
+              "20.09",
+              "45.85",
+              "36.67",
+              "12.14",
+              "12.00",
+              "39.65",
+              "32.31"
+            ],
+            [
+              "GPT-4o-mini",
+              "Mem0",
+              "47.65",
+              "38.72",
+              "38.72",
+              "27.13",
+              "48.93",
+              "40.51",
+              "28.64",
+              "21.58",
+              "45.10",
+              "35.90"
+            ],
+            [
+              "GPT-4o-mini",
+              "MemoryOS",
+              "48.62",
+              "42.99",
+              "35.27",
+              "25.22",
+              "41.15",
+              "30.76",
+              "20.02",
+              "16.52",
+              "42.84",
+              "35.54"
+            ],
+            [
+              "GPT-4o-mini",
+              "LightMem",
+              "41.79",
+              "37.83",
+              "29.78",
+              "24.80",
+              "43.71",
+              "39.72",
+              "16.89",
+              "13.92",
+              "38.44",
+              "34.36"
+            ],
+            [
+              "GPT-4o-mini",
+              "SimpleMem",
+              "53.48",
+              "47.59",
+              "36.93",
+              "28.80",
+              "51.30",
+              "45.29",
+              "21.78",
+              "15.67",
+              "48.02",
+              "41.68"
+            ],
+            [
+              "GPT-4o-mini",
+              "CompassMem",
+              "57.36",
+              "49.79",
+              "38.84",
+              "27.98",
+              "57.96",
+              "50.51",
+              "26.61",
+              "20.01",
+              "52.18",
+              "44.09"
+            ],
+            [
+              "GPT-4o-mini",
+              "GAM",
+              "57.75",
+              "52.10",
+              "42.29",
+              "34.44",
+              "59.45",
+              "53.11",
+              "33.30",
+              "26.97",
+              "53.75",
+              "47.51"
+            ],
+            [
+              "GPT-4o-mini",
+              "Zero-Mem",
+              "66.65",
+              "60.53",
+              "41.61",
+              "32.92",
+              "61.97",
+              "57.45",
+              "35.52",
+              "30.47",
+              "59.15",
+              "52.96"
+            ],
+            [
+              "Qwen2.5-14B",
+              "LONG-LLM",
+              "46.05",
+              "39.56",
+              "32.08",
+              "24.46",
+              "30.51",
+              "24.45",
+              "14.89",
+              "11.41",
+              "38.31",
+              "31.90"
+            ],
+            [
+              "Qwen2.5-14B",
+              "RAG",
+              "47.87",
+              "42.79",
+              "26.38",
+              "19.54",
+              "30.78",
+              "25.97",
+              "14.16",
+              "10.52",
+              "38.27",
+              "33.01"
+            ],
+            [
+              "Qwen2.5-14B",
+              "HippoRAG",
+              "42.45",
+              "37.14",
+              "27.57",
+              "20.62",
+              "30.66",
+              "26.33",
+              "19.74",
+              "15.81",
+              "35.85",
+              "30.53"
+            ],
+            [
+              "Qwen2.5-14B",
+              "A-Mem",
+              "33.75",
+              "30.04",
+              "22.09",
+              "15.28",
+              "27.19",
+              "22.05",
+              "13.49",
+              "10.74",
+              "28.98",
+              "24.47"
+            ],
+            [
+              "Qwen2.5-14B",
+              "Mem0",
+              "42.58",
+              "35.15",
+              "31.73",
+              "24.82",
+              "28.96",
+              "26.24",
+              "15.03",
+              "11.28",
+              "36.04",
+              "29.91"
+            ],
+            [
+              "Qwen2.5-14B",
+              "MemoryOS",
+              "46.33",
+              "41.62",
+              "38.19",
+              "29.26",
+              "32.24",
+              "27.86",
+              "20.27",
+              "15.94",
+              "40.28",
+              "34.89"
+            ],
+            [
+              "Qwen2.5-14B",
+              "LightMem",
+              "34.92",
+              "31.22",
+              "25.45",
+              "19.61",
+              "32.03",
+              "27.70",
+              "15.81",
+              "11.81",
+              "31.39",
+              "27.15"
+            ],
+            [
+              "Qwen2.5-14B",
+              "SimpleMem",
+              "51.11",
+              "45.47",
+              "34.04",
+              "25.65",
+              "48.46",
+              "36.07",
+              "23.41",
+              "21.45",
+              "45.71",
+              "38.39"
+            ],
+            [
+              "Qwen2.5-14B",
+              "CompassMem",
+              "61.02",
+              "55.93",
+              "42.32",
+              "32.66",
+              "47.18",
+              "39.69",
+              "25.88",
+              "22.01",
+              "52.52",
+              "46.17"
+            ],
+            [
+              "Qwen2.5-14B",
+              "GAM",
+              "58.93",
+              "53.74",
+              "42.96",
+              "34.48",
+              "51.52",
+              "44.43",
+              "30.63",
+              "26.04",
+              "52.70",
+              "46.55"
+            ],
+            [
+              "Qwen2.5-14B",
+              "Zero-Mem",
+              "64.09",
+              "58.19",
+              "44.06",
+              "35.13",
+              "58.34",
+              "53.61",
+              "37.57",
+              "32.46",
+              "57.57",
+              "51.41"
+            ]
+          ],
+          "source": {
+            "language": "en",
+            "text": "Table 1: Performance comparison on LoCoMo. Results are reported across four question types under two evaluation metrics, F1 and BLEU-1, using GPT-4o-mini and Qwen2.5-14B as base LLMs. The best results are shown in bold, and the second-best results are underlined."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 1：LoCoMo 基准上的性能对比。使用 GPT-4o-mini 与 Qwen2.5-14B 作为基座 LLM，在四类问题上报告 F1 与 BLEU-1 两项指标。最佳结果加粗，次佳结果在原表中加下划线。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-5-h",
+          "kind": "heading",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Dual-View Evidence Closure"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "双视图证据闭合"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-5-p-001",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Zero-Mem first aligns the graph and hierarchical rankings through query-wise score normalization. For each view \\(v\\in\\{g,h\\}\\),"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Zero-Mem 首先通过查询级别的得分归一化对齐图视图与层次视图的排序。对于每个视图 \\(v\\in\\{g,h\\}\\)："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-12",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "\\widehat{S}_{v}(d)=\\begin{cases}0,&d\\text{ is absent from view }v,\\\\[2.0pt]\\dfrac{S_{v}(d)-S_{v}^{\\min}}{S_{v}^{\\max}-S_{v}^{\\min}},&S_{v}^{\\max}>S_{v}^{\\min},\\\\[8.0pt]1,&S_{v}^{\\max}=S_{v}^{\\min},\\end{cases} \\tag{12}",
+          "source": {
+            "language": "en",
+            "text": "Equation (12)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (12)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-5-p-002",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "where \\(S_{v}^{\\min}\\) and \\(S_{v}^{\\max}\\) are computed over the candidates returned by view \\(v\\). The normalized rankings are fused using the dual-view routing coefficient \\(\\rho\\):"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(S_{v}^{\\min}\\) 与 \\(S_{v}^{\\max}\\) 在视图 \\(v\\) 返回的候选集合上计算。归一化后的排序通过双视图路由系数 \\(\\rho\\) 融合："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-13",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "S_{\\mathrm{fuse}}(d)=\\rho\\,\\widehat{S}_{\\mathrm{primary}}(d)+(1-\\rho)\\,\\widehat{S}_{\\mathrm{secondary}}(d). \\tag{13}",
+          "source": {
+            "language": "en",
+            "text": "Equation (13)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (13)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-5-p-003",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "The graph view is primary for relational queries, whereas the hierarchical view is primary for local queries. Let \\(M(q)\\) denote the main evidence retained after fusion. Zero-Mem augments it with bounded, query-conditioned support from the two views:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "关系型查询以图视图为主视图，局部型查询以层次视图为主视图。令 \\(M(q)\\) 表示融合后保留的主要证据集合。Zero-Mem 通过来自双视图的有界、查询条件支撑对其进行扩充："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-14",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "C(q)=\\operatorname{Dedup}\\left(M(q)\\cup\\mathcal{N}_{g}(M(q))\\cup\\mathcal{N}_{h}(M(q))\\right). \\tag{14}",
+          "source": {
+            "language": "en",
+            "text": "Equation (14)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (14)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-5-p-004",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Here, \\(\\mathcal{N}_{g}\\) supplies additional graph-ranked contexts with relational or bridging support, while \\(\\mathcal{N}_{h}\\) restores neighboring turns or local spans; either support set may be empty when no addition is required. Duplicates are merged using shared unit identifiers or source provenance when available, yielding a compact evidence set with relational and local support."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中，\\(\\mathcal{N}_{g}\\) 提供具有关系或桥接支撑的额外图排序上下文，\\(\\mathcal{N}_{h}\\) 恢复相邻轮次或局部跨度；在无需补充时，任一支撑集合都可以为空。重复项通过共享单元标识符或源溯源信息合并，从而得到兼顾关系支撑与局部支撑的紧凑证据集合。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-6-h",
+          "kind": "heading",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Deterministic Evidence Calibration"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "确定性证据校准"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-6-p-001",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Zero-Mem applies deterministic calibration at both the evidence and answer levels. After evidence closure, it removes candidates that violate provenance or query-boundary constraints and ranks the remaining evidence by subject, temporal, and answer-type compatibility:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Zero-Mem 在证据层级与答案层级均应用确定性校准。在证据闭合之后，它移除违反溯源或查询边界约束的候选，并按主体、时间与答案类型兼容性对剩余证据排序："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-15",
+          "kind": "equation",
+          "pdf_page": 5,
+          "latex": "R(q)=\\operatorname{Rank}_{\\phi(q)}\\left(\\operatorname{Filter}\\left(C(q),\\phi(q)\\right)\\right). \\tag{15}",
+          "source": {
+            "language": "en",
+            "text": "Equation (15)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (15)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-6-p-002",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Here, \\(\\operatorname{Filter}\\) enforces the hard constraints, whereas \\(\\operatorname{Rank}_{\\phi(q)}\\) orders the admissible evidence without altering its content. The reader produces an initial answer \\(a_{0}\\) from \\(R(q)\\). For answer forms admitting deterministic checks, Zero-Mem extracts evidence-local candidates and calibrates the output:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中，\\(\\operatorname{Filter}\\) 执行硬约束过滤，而 \\(\\operatorname{Rank}_{\\phi(q)}\\) 在不改变证据内容的前提下对可接受证据排序。阅读器基于 \\(R(q)\\) 生成初始答案 \\(a_{0}\\)。对于允许确定性校验的答案形式，Zero-Mem 从局部证据中抽取候选并校准输出："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-16",
+          "kind": "equation",
+          "pdf_page": 5,
+          "latex": "A(q)=\\operatorname{Extract}\\left(R(q),\\phi_{\\mathrm{type}}(q)\\right),\\quad a=\\operatorname{Calibrate}\\left(a_{0},q,A(q),R(q),\\phi(q)\\right). \\tag{16}",
+          "source": {
+            "language": "en",
+            "text": "Equation (16)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (16)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-6-p-003",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Calibration preserves \\(a_{0}\\) when it is supported and well-formed; otherwise, it applies evidence-preserving normalization, extractive shortening, or item-wise list pruning. A scalar answer is replaced only by a unique type-compatible candidate in \\(A(q)\\); if no deterministic correction is available, \\(a_{0}\\) is retained."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "当 \\(a_{0}\\) 得到证据支撑且格式规范时，校准会保留 \\(a_{0}\\)；否则，它会执行保留证据的归一化、抽取式精简或逐项列表剪枝。标量答案仅在 \\(A(q)\\) 中存在唯一类型兼容候选时才会被替换；若无可用的确定性修正，则保留 \\(a_{0}\\)。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "tbl-2",
+          "kind": "table",
+          "number": "2",
+          "pdf_page": 6,
+          "title_en": "Table 2: Efficiency comparison under a unified experimental configuration. All methods use four concurrent threads, GPT-4o-mini as the backbone LLM, and identical test hardware. Relative Gain/Reduction is computed against the underlined result.",
+          "title_zh": "表 2：统一实验配置下的效率对比。所有方法均使用四并发线程、GPT-4o-mini 基座 LLM 及相同测试硬件。相对提升/降低以原表下划线结果（GAM 之于质量指标，LightMem 之于开销指标）为基准计算。",
+          "headers_en": [
+            "Method",
+            "F1 Score",
+            "BLEU-1",
+            "Tokens",
+            "Tokens / Query",
+            "Time (s)",
+            "Time / Query (s)"
+          ],
+          "rows": [
+            [
+              "SimpleMem",
+              "48.02",
+              "41.68",
+              "14,096,246",
+              "9,153.41",
+              "8,365.38",
+              "5.43"
+            ],
+            [
+              "LightMem",
+              "38.44",
+              "34.36",
+              "877,086",
+              "569.54",
+              "788.76",
+              "0.51"
+            ],
+            [
+              "GAM",
+              "53.75",
+              "47.51",
+              "28,570,674",
+              "18,552.39",
+              "9,237.25",
+              "6.00"
+            ],
+            [
+              "Zero-Mem (Ours)",
+              "59.15",
+              "52.96",
+              "0",
+              "0",
+              "334.77",
+              "0.22"
+            ],
+            [
+              "Relative Gain/Reduction",
+              "10.0% ↑",
+              "11.5% ↑",
+              "100.0% ↓",
+              "100.0% ↓",
+              "57.6% ↓",
+              "57.6% ↓"
+            ]
+          ],
+          "source": {
+            "language": "en",
+            "text": "Table 2: Efficiency comparison under a unified experimental configuration. All methods use four concurrent threads, GPT-4o-mini as the backbone LLM, and identical test hardware. Relative Gain/Reduction is computed against the underlined result."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 2：统一实验配置下的效率对比。所有方法均使用四并发线程、GPT-4o-mini 基座 LLM 及相同测试硬件。相对提升/降低以原表下划线结果（GAM 之于质量指标，LightMem 之于开销指标）为基准计算。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    }
+  ]
+}

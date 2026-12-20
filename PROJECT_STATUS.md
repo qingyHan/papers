@@ -10,6 +10,10 @@
 |---|---|---|---|---|---|---|---|---|
 | 1 | `value-of-memory-2610.31303` | 35／v4 | PDF 与 arXiv v4 已核对 | 完成，原文核验 | 35 页，401/401 块核验 | 待独立签字 | 通过 | not_run |
 | 2 | `retrieval-as-traversal-2610.40545` | 7／v1 | PDF 与 arXiv v1 已核对 | 完成，原文核验 | 7 页，107/107 块核验 | 待独立签字 | 通过 | not_run |
+| 3 | `xmemory-2602.02007` | 26／v4 | PDF 与 arXiv v4 已核对 | 完成，原文核验 | 26 页，194/194 块核验（含附录 A–G 与图 1–7） | 待独立签字 | not_run | not_run |
+| 4 | `forget-to-improve-2606.25115` | 11／v1 | PDF 与 arXiv v1 已核对 | 完成，原文核验 | 11 页，166/166 块核验（含图 1–9） | 待独立签字 | not_run | not_run |
+| 5 | `zero-mem-2607.29377` | 9／v2 | PDF 与 arXiv v2 已核对 | 完成，原文核验 | 9 页，115/115 块核验（含图 1–4） | 待独立签字 | not_run | not_run |
+| 6 | `memcon-2607.13591` | 32／v4 | PDF 与 arXiv v4 已核对 | 完成，原文核验 | 32 页，242/242 块核验（含附录 A–F 与图 1–7） | 待独立签字 | not_run | not_run |
 
 - 前两篇的全文翻译与解读已接入本地索引。逐篇证据与复现状态见 [Value of Memory 审查](papers/value-of-memory-2610.31303/translation/QA_REPORT.md) 和 [Retrieval as Traversal 审查](papers/retrieval-as-traversal-2610.40545/translation/QA_REPORT.md)。
 - 第二篇作者在附录 A 提供复现脚本入口。复核期间返回 HTTP 401，训练结果仅引用论文报告。

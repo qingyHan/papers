@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Zero-Mem: Zero-Token Memory Operations for LLM Agents（arXiv:2607.29377v2）深度学术论文阅读与实验分析报告">
+<title>Zero-Mem · 深度解读报告</title>
+
+<!-- 统一引入公共学术排版与导航控制样式表 -->
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<link rel="stylesheet" href="../../../_shared/css/analysis-page.css?v=20261119-4">
+
+<!-- MathJax 数学公式配置 -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style id="paper-library-standard">
+@media (max-width: 640px) {
+  .paper-delivery-status { gap: 6px; margin: 10px 0 16px; }
+  .paper-status-pill { font-size: 11px; padding: 5px 9px; }
+}
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css?v=20261119-2">
+</head>
+<body>
+
+<div class="wrap" id="reader-layout">
+  <!-- 桌面端固定侧边栏目录 -->
+  <aside class="sidebar" id="sidebar-toc" aria-label="章节目录">
+    <div class="sidebar-head">
+      <p class="side-title">章节目录</p>
+    </div>
+    <nav class="sidebar-nav" aria-label="章节目录">
+      <ul id="toc"></ul>
+    </nav>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main id="report">
+    <!-- 浅色学术封套卡片 -->
+    <header class="cover" id="top">
+      <div class="kicker">Agent Memory Paper Lab · 记忆互补性与执行成本 · 深度解读</div>
+      <h1>Zero-Mem: Zero-Token Memory Operations for LLM Agents</h1>
+      <p class="cn-title">Zero-Mem：面向 LLM 智能体的零 Token 记忆操作</p>
+      <p class="authors">Yilin Xiao、Zhehan Zhu、Yujing Zhang、Jin Chen、Zijin Hong、Luyao Zhuang、Qinggang Zhang、Shengyuan Chen、Xiaocao Ouyang、Lingfei Ren、Xiao Huang<br>The Hong Kong Polytechnic University · Southwestern University of Finance and Economics · Jilin University</p>
+
+      <div class="cover-grid">
+        <div class="cover-meta"><b>ARXIV ID</b><span>2607.29377v2</span></div>
+        <div class="cover-meta"><b>版本日期</b><span>2026-11-30</span></div>
+        <div class="cover-meta"><b>原文页数</b><span>9 页</span></div>
+        <div class="cover-meta"><b>文献类型</b><span>System Architecture · Preprint</span></div>
+      </div>
+
+      <nav class="paper-nav-links" aria-label="论文交付入口">
+        <a href="../source/original.pdf">原始 PDF</a>
+        <a href="../translation/index.html">完整双语翻译</a>
+        <a href="../analysis/index.html">深度解读报告</a>
+        <a href="../translation/QA_REPORT.md">质量审查报告</a>
+        <a href="../../../index.html?topic=memory-complementarity-cost">返回论文库</a>
+      </nav>
+      <div class="paper-external-links" aria-label="外部资源">
+        <a href="https://arxiv.org/abs/2607.29377v2" target="_blank" rel="noopener noreferrer">arXiv 页面</a>
+        <a href="https://github.com/Zero-Mem/Zero-mem" target="_blank" rel="noopener noreferrer">作者代码仓库</a>
+      </div>
+    </header>
+
+    <!-- 机器可读交付状态容器（由 analysis-page.css 默认隐藏） -->
+    <div class="paper-delivery-status" data-paper-id="zero-mem-2607.29377" data-block-count="115" role="group" aria-label="统一交付状态">
+      <span class="paper-status-pill"><strong>原文身份与版本</strong>：PDF 及 arXiv v2 版本已核对（9 页）</span>
+      <span class="paper-status-pill"><strong>深度解读</strong>：完成并已对照原文核验</span>
+      <span class="paper-status-pill"><strong>双语翻译</strong>：全文完成并已对照核验（9 页，115/115 块）</span>
+      <span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span>
+      <span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：未运行（需 Chromium 浏览器验收）</span>
+    </div>
+
+    <!-- 1. 论文档案与资源入口 -->
+    <section class="section" id="identity">
+      <h2>1. 论文档案与资源入口</h2>
+      <p>本报告依据锁定原件 <code>source/original.pdf</code>（arXiv:2607.29377v2 [cs.CL]，共 9 页，739,307 字节，SHA-256: <code>58bc02aa7cccfe59a0b21704b49dd20605f51a330989c001462f043de25c88f7</code>），并交叉核对了官方 arXiv HTML v2 页面。v1 提交于 2026-07-31，v2 修订于 2026-11-30。</p>
+      <h3>官方资源与复现入口</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>资源类型</th>
+              <th>名称与版本</th>
+              <th>完整 URL / 本地路径</th>
+              <th>所有者 / 证据出处</th>
+              <th>核验日期与复现状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>论文版本页</td>
+              <td>arXiv:2607.29377v2</td>
+              <td><a href="https://arxiv.org/abs/2607.29377v2" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2607.29377v2</a></td>
+              <td>Yilin Xiao 等作者；arXiv <code>cs.CL</code></td>
+              <td>2026-12-20 核验；锁定 PDF 9 页</td>
+            </tr>
+            <tr>
+              <td>锁定原文 PDF</td>
+              <td>2607.29377v2.pdf</td>
+              <td><a href="../source/original.pdf"><code>source/original.pdf</code></a></td>
+              <td>arXiv GenPDF，SHA-256 已校验</td>
+              <td>2026-12-20 下载核验（%PDF-1.7）</td>
+            </tr>
+            <tr>
+              <td>官方代码仓库</td>
+              <td>Zero-Mem/Zero-mem</td>
+              <td><a href="https://github.com/Zero-Mem/Zero-mem" target="_blank" rel="noopener noreferrer">https://github.com/Zero-Mem/Zero-mem</a></td>
+              <td>摘要（PDF p.1）直接给出</td>
+              <td>2026-12-20 确认 URL 存在；未运行复现</td>
+            </tr>
+            <tr>
+              <td>数据集（LoCoMo）</td>
+              <td>LoCoMo（Maharana et al. 2024）</td>
+              <td>论文未附直接数据 URL（Not Reported）</td>
+              <td>§5.1（PDF p.5）引用文献</td>
+              <td>未执行评测</td>
+            </tr>
+            <tr>
+              <td>数据集（HotpotQA 记忆变体）</td>
+              <td>HotpotQA / MemAgent 变体（56K/224K/448K）</td>
+              <td>论文未附直接数据 URL（Not Reported）</td>
+              <td>§5.1（PDF p.5）引用 Yang et al. 2018 及 Yu et al. 2026</td>
+              <td>未执行评测</td>
+            </tr>
+            <tr>
+              <td>补充材料 / 附录</td>
+              <td>Appendix（正文提及但缺失）</td>
+              <td>论文未提供（Not Reported）</td>
+              <td>§5.1 末尾（PDF p.5）提及 Appendix</td>
+              <td>9 页 v2 PDF 无附录</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. 执行摘要 -->
+    <section class="section" id="executive">
+      <h2>2. 执行摘要</h2>
+      <p class="lead"><strong>一句话定位：</strong>Zero-Mem 将 LLM 智能体记忆从“生成式中间抽象”重构为“零 token 非生成式结构化证据选择”，在仅由最终问答阅读器调用 LLM 的约束下，以保留溯源的双视图互补检索与确定性校准显著降低记忆操作成本并提升问答质量。</p>
+      <div class="kpi">
+        <div><b>0 Tokens</b><span>记忆操作 LLM 输入/输出 token 消耗（Table 2, p.6）</span></div>
+        <div><b>57.6% ↓</b><span>相对 LightMem 的记忆操作延迟降幅（0.22s vs 0.51s/query）</span></div>
+        <div><b>59.15 F1</b><span>LoCoMo + GPT-4o-mini 平均分（比 GAM 高 5.40 分，Table 1）</span></div>
+        <div><b>72.07 F1</b><span>HotpotQA 56K + GPT-4o-mini（比 GAM 高 8.85 分，Table 3）</span></div>
+      </div>
+      <div class="fact"><strong>论文事实（PDF pp.1–7）：</strong>Zero-Mem 提出 <em>zero-token memory operations</em> 运行范式，仅最终问答阅读器调用 LLM；记忆构建（spaCy NER + BM25 + BGE-M3）、路由、双视图检索（实体—上下文图 PPR + 时间层次结构）、证据闭合与前后两阶段确定性校准均不调用 LLM。在 LoCoMo 与 HotpotQA（56K/224K/448K）上均取得最优平均分。</div>
+      <div class="interpret"><strong>研究者解读（与 <code>memory-complementarity-cost</code> 主题关联）：</strong>在“记忆互补性与执行成本”视角下，Zero-Mem 提供了一个极具代表性的极端参照点——它证明<strong>写入端零生成抽象</strong>（保留原始轨迹作为权威源）与<strong>读取端双视图互补闭合</strong>（关系图连接跨文档证据 + 层次结构维护局部时序）可以替代昂贵的生成式写入/反思循环，从而把“遗忘/漂移风险”与“持续 token 税”一并削减。</div>
+      <div class="warn"><strong>关键限制：</strong>“零 token”仅指零 LLM 调用与零 LLM token，不等价于零计算成本（编码器 BGE-M3、NER、索引与 PPR 仍有算力与存储开销）；且 9 页 PDF 未报告具体编码器建库离线耗时、显存占用及正文中提及的 Appendix。</div>
+    </section>
+
+    <!-- 3. 研究背景与问题缺口 -->
+    <section class="section" id="background">
+      <h2>3. 研究背景与问题缺口</h2>
+      <h3>3.1 作者声称的问题缺口（论文事实，§§1–2, pp.1–2）</h3>
+      <p>作者指出既有智能体记忆呈两极分化：<strong>生成式记忆</strong>（如 Zep、Mem0、A-Mem、MemoryOS、SimpleMem、LightMem、CompassMem）依赖 LLM 生成摘要、笔记或语义三元组，虽便于索引但引入持续的生成式 token/时间开销，且可能丢失细节、合并主体或模糊时间更新；<strong>扁平原始检索</strong>（如 RAG）虽保留原始轨迹，但难以区分不同用户/会话/时间状态下的语义相似片段，在分散式多跳证据上易失效。</p>
+      <h3>3.2 研究者判断的缺口（研究者解读）</h3>
+      <p>从 <code>memory-complementarity-cost</code> 的经济学与系统权衡视角看，核心矛盾在于<strong>表征保真度（provenance fidelity）</strong>与<strong>检索结构化程度（structured access）</strong>的张力。此前系统常隐式假设“要获得结构化记忆（图/层次/事件），就必须先用 LLM 重写历史”。Zero-Mem 直接挑战这一隐式假设：如果结构（NER 共现图 + 确定性时间/情景层次 + 双路索引）可以完全由非生成式组件在原始轨迹上派生，那么生成式压缩所付出的双倍代价（token 成本 + 信息有损）可能根本不是必要的。</p>
+      <figure class="figure">
+        <img src="../assets/figures/fig1-regimes.png" alt="三种智能体记忆运行范式对比图">
+        <figcaption><strong>Figure 1（PDF p.1）：</strong>三种智能体记忆运行范式对比：生成式记忆、原始扁平检索与 Zero-Mem 的零 token 结构化证据选择。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 4. 问题形式化与任务定义 -->
+    <section class="section" id="formulation">
+      <h2>4. 问题形式化与任务定义</h2>
+      <div class="fact"><strong>论文事实（§3 Preliminaries, p.2）：</strong>将交互历史记为有序轨迹序列 \(\mathcal{H}=(s_1,\ldots,s_T)\)，其中 \(s_i\) 可含用户消息、助手回复/动作、工具观测、时间戳、说话人与会话元数据。给定查询 \(q\)，记忆函数构建证据集合，阅读器据此产出答案：</div>
+      <div class="formula-caption">记忆检索与证据集合构建（Eq. 1）</div>
+      <div class="formula">\[R(q)=\operatorname{Memory}(q,\mathcal{H}). \tag{1}\]</div>
+      <div class="formula-source">来源：§3，PDF p.2，Eq. (1)。</div>
+      <div class="formula-caption">最终问答阅读器推理（Eq. 2）</div>
+      <div class="formula">\[a=\operatorname{Reader}(q,R(q)). \tag{2}\]</div>
+      <div class="formula-source">来源：§3，PDF p.2，Eq. (2)。</div>
+      <div class="interpret"><strong>研究者解读：</strong>Zero-Mem 的形式化边界非常克制，它严格把“记忆操作成本”定义在 \(\operatorname{Memory}(q,\mathcal{H})\) 及阅读器后的确定性校准内部，并固定 \(\operatorname{Reader}\) 以隔离评价变量。论文未对查询分布、离线建库摊销成本或动态写入/遗忘冲突做形式化建模（Not Reported）。</div>
+    </section>
+
+    <!-- 5. 核心贡献与创新性核验 -->
+    <section class="section" id="contributions">
+      <h2>5. 核心贡献与创新性核验</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>作者主张（§1, p.2）</th>
+              <th>原文证据</th>
+              <th>与最接近工作的区别</th>
+              <th>实验是否支撑</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>定义 <em>zero-token agent memory</em> 运行范式</td>
+              <td>§1 p.2、§4 pp.2–5、Table 2 p.6</td>
+              <td>区别于 SimpleMem/LightMem（仍使用 LLM/SLM 做压缩或整合），将除最终 QA 外的所有 LLM 调用归零。</td>
+              <td>支撑 LLM token 为 0，但<strong>未报告</strong>编码器/NER 的 FLOPs、显存与离线建库时长对比。</td>
+            </tr>
+            <tr>
+              <td>提出 Zero-Mem 双视图保留溯源框架</td>
+              <td>§4.2–4.6 pp.3–5、Eqs. (3)–(16)</td>
+              <td>不同于 HippoRAG/Zep（可能依赖 LLM 抽取三元组），图边仅来自 spaCy 观测共现与邻接；并额外并行维护时间层次视图。</td>
+              <td>HotpotQA 56K 消融（Fig. 3, p.7）直接支撑双视图互补、证据闭合与校准的增益。</td>
+            </tr>
+            <tr>
+              <td>多基准验证与效率优势</td>
+              <td>Table 1–3 pp.5–6、Fig. 3–4 p.7</td>
+              <td>在同阅读器、同 top-5 预算下同时击败 GAM 与 LightMem/SimpleMem。</td>
+              <td>强支撑 LoCoMo 与 HotpotQA；但缺乏长期在线更新、冲突覆盖与 PersonaMem 等基准（Not Reported）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. 方法原理与系统架构 -->
+    <section class="section" id="architecture">
+      <h2>6. 方法原理与系统架构</h2>
+      <figure class="figure">
+        <img src="../assets/figures/fig2-overview.png" alt="Zero-Mem 总体架构图">
+        <figcaption><strong>Figure 2（PDF p.3）：</strong>Zero-Mem 四大模块总览：保留溯源的零 token 记忆基座、查询条件证据路由、双视图证据检索与闭合、确定性证据校准。</figcaption>
+      </figure>
+      <div class="flow">
+        <div class="step"><b>① 零 Token 记忆基座</b>保留原始文本与元数据；派生实体—上下文图（spaCy NER）+ 4 粒度时间层次（turn/window/episode/local）+ BM25/BGE-M3 索引。</div>
+        <div class="step"><b>② 查询条件证据路由</b>提取 \(\phi(q)\)，确定性判定为 <code>relational</code> 或 <code>local</code>，控制融合权重 \(\rho\)（默认 0.6）。</div>
+        <div class="step"><b>③ 双视图检索与闭合</b>图视图（实体激活传播 + PPR）与层次视图（由粗到细）并行检索；归一化融合得 \(M(q)\)，再以桥接/邻域集合 \(\mathcal{N}_g, \mathcal{N}_h\) 闭合得 \(C(q)\)。</div>
+        <div class="step"><b>④ 确定性证据与答案校准</b>前段硬过滤边界与溯源并重排得 \(R(q)\)；仅在此调用最终 QA LLM 得 \(a_0\)；后段按类型/格式做抽取式校准。</div>
+      </div>
+
+      <h3>6.1 记忆基座公式（Eqs. 3–5, PDF p.3）</h3>
+      <div class="formula-caption">观测实体—上下文图与共现权重</div>
+      <div class="formula">\[G=(V_d\cup V_e, E_{de}\cup E_{dd}),\qquad w(d_i,e)=\frac{c(e,d_i)}{\sum_{e'\in\mathcal{E}(d_i)}c(e',d_i)}. \tag{3–4}\]</div>
+      <div class="formula-source">来源：§4.2，PDF p.3，Eq. (3) 与 Eq. (4)。</div>
+      <div class="formula-caption">多粒度层次化轨迹单元</div>
+      <div class="formula">\[\mathcal{T}(\mathcal{H})=U_{\mathrm{turn}}\cup U_{\mathrm{window}}\cup U_{\mathrm{episode}}\cup U_{\mathrm{local}}. \tag{5}\]</div>
+      <div class="formula-source">来源：§4.2，PDF p.3，Eq. (5)。</div>
+
+      <h3>6.2 路由与双视图检索（Eqs. 6–11, PDF p.4）</h3>
+      <div class="formula-caption">查询画像与双路由决策</div>
+      <div class="formula">\[\phi(q)=\{\mathrm{subject},\mathrm{keywords},\mathrm{answer\mbox{-}type},\mathrm{temporal\mbox{-}cues},\mathrm{boundary}\},\qquad \operatorname{Route}(q)\in\{\mathrm{relational},\mathrm{local}\}. \tag{6–7}\]</div>
+      <div class="formula-source">来源：§4.3，PDF p.4，Eq. (6) 与 Eq. (7)。</div>
+      <div class="formula-caption">实体种子对齐、句级共现激活传播与个性化 PageRank</div>
+      <div class="formula">\[\eta_0(e\mid q)=\cos(\mathbf{e},\hat{\mathbf{e}}),\qquad \eta_{t+1}(e')=\sum_{e\in\mathcal{E}_t}\eta_t(e)\sum_{z\in Z(e)\cap Z(e')}\operatorname{sim}(q,z),\qquad \boldsymbol{\pi}_q=(1-\gamma)\mathbf{r}_q+\gamma P^\top\boldsymbol{\pi}_q. \tag{8–10}\]</div>
+      <div class="formula-source">来源：§4.4，PDF p.4，Eq. (8)–(10)。</div>
+      <div class="formula-caption">层次视图由粗到细检索路径</div>
+      <div class="formula">\[U_{\mathrm{episode}}\rightarrow U_{\mathrm{window}}\rightarrow U_{\mathrm{turn}}\rightarrow U_{\mathrm{local}}. \tag{11}\]</div>
+      <div class="formula-source">来源：§4.4，PDF p.4，Eq. (11)。</div>
+
+      <h3>6.3 检索时证据闭合与校准（Eqs. 12–16, PDF pp.4–5）</h3>
+      <div class="formula-caption">双视图得分归一化与加权融合</div>
+      <div class="formula">\[\widehat{S}_v(d)=\begin{cases}0,&d\text{ is absent from view }v,\\\dfrac{S_v(d)-S_v^{\min}}{S_v^{\max}-S_v^{\min}},&S_v^{\max}>S_v^{\min},\\1,&S_v^{\max}=S_v^{\min},\end{cases}\qquad S_{\mathrm{fuse}}(d)=\rho\,\widehat{S}_{\mathrm{primary}}(d)+(1-\rho)\,\widehat{S}_{\mathrm{secondary}}(d). \tag{12–13}\]</div>
+      <div class="formula-source">来源：§4.5，PDF p.4，Eq. (12) 与 Eq. (13)。</div>
+      <div class="formula-caption">证据闭合去重集合</div>
+      <div class="formula">\[C(q)=\operatorname{Dedup}\left(M(q)\cup\mathcal{N}_g(M(q))\cup\mathcal{N}_h(M(q))\right). \tag{14}\]</div>
+      <div class="formula-source">来源：§4.5，PDF p.4，Eq. (14)。</div>
+      <div class="formula-caption">前段硬过滤重排与后段确定性答案校准</div>
+      <div class="formula">\[R(q)=\operatorname{Rank}_{\phi(q)}\left(\operatorname{Filter}\left(C(q),\phi(q)\right)\right),\qquad A(q)=\operatorname{Extract}\left(R(q),\phi_{\mathrm{type}}(q)\right),\quad a=\operatorname{Calibrate}\left(a_0,q,A(q),R(q),\phi(q)\right). \tag{15–16}\]</div>
+      <div class="formula-source">来源：§4.6，PDF p.5，Eq. (15) 与 Eq. (16)。</div>
+      <div class="interpret"><strong>研究者解读：</strong>Eq. (14) 的<strong>检索时证据闭合（retrieval-time evidence closure）</strong>是 Zero-Mem 在不依赖生成式重写下仍能处理多跳与语境断层的核心机制：主集合 \(M(q)\) 确定锚点后，\(\mathcal{N}_g\) 负责补齐“跨文档/跨会话关系桥接”，\(\mathcal{N}_h\) 负责补齐“相邻轮次与局部语境”。这一设计与 <code>value-of-memory</code> 所强调的“保留原始档案可恢复性”高度呼应。</div>
+    </section>
+
+    <!-- 7. 实现与工程细节 -->
+    <section class="section" id="implementation">
+      <h2>7. 实现与工程细节</h2>
+      <div class="fact"><strong>论文事实（§4.2, §5.1, pp.3, 5）：</strong>
+        <ul>
+          <li>NER 组件：非生成式 NER 模型，文中以 <code>spaCy</code> 为例；具体模型权重名（如 <code>en_core_web_sm/trf</code>）论文未报告（Not Reported）。</li>
+          <li>检索索引：词法 <code>BM25</code> + 稠密嵌入 <code>BGE-M3</code>。</li>
+          <li>关键超参数：PPR 阻尼因子 \(\gamma = 0.6\)；双视图主视图权重 \(\rho = 0.6\)；主实验检索条目上限 <code>Top-5</code>。</li>
+          <li>硬件与并发：NVIDIA RTX 4090 GPUs；效率对比采用 4 并发线程。</li>
+        </ul>
+      </div>
+      <p><strong>论文未报告（Not Reported）：</strong>正文未披露精确的 episode 切分阈值、window 长度、PPR 传播步数 \(t\) 与迭代收敛阈值、\(\mathcal{N}_g/\mathcal{N}_h\) 的扩张上限、以及后段 <code>Calibrate</code> 的具体正则/规则清单。详细实现需参照官方仓库 <a href="https://github.com/Zero-Mem/Zero-mem" target="_blank" rel="noopener noreferrer">Zero-Mem/Zero-mem</a>（本档案未拉取执行）。</p>
+    </section>
+
+    <!-- 8. 实验设计与可复现性 -->
+    <section class="section" id="experiments">
+      <h2>8. 实验设计与可复现性</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>评测基准、基线与协议摘要（§5.1, PDF p.5）</caption>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>LoCoMo</th>
+              <th>HotpotQA（记忆变体）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>任务类型</td>
+              <td>单跳、多跳、时间推理、开放域（四类）</td>
+              <td>多跳问答 + 干扰段落（56K / 224K / 448K token）</td>
+            </tr>
+            <tr>
+              <td>基座 LLM（阅读器）</td>
+              <td>GPT-4o-mini；Qwen2.5-14B-Instruct</td>
+              <td>GPT-4o-mini；Qwen2.5-14B-Instruct</td>
+            </tr>
+            <tr>
+              <td>基线方法</td>
+              <td>LONG-LLM, RAG, HippoRAG, A-Mem, Mem0, MemoryOS, LightMem, SimpleMem, CompassMem, GAM</td>
+              <td>LONG-LLM, RAG, A-Mem, Mem0, MemoryOS, LightMem, GAM（未列 HippoRAG/SimpleMem/CompassMem）</td>
+            </tr>
+            <tr>
+              <td>评估指标</td>
+              <td>F1, BLEU-1</td>
+              <td>F1（Table 3）；56K 消融另报 BLEU-1（Fig. 3）</td>
+            </tr>
+            <tr>
+              <td>随机种子 / 显著性检验</td>
+              <td>论文未报告（Not Reported）</td>
+              <td>论文未报告（Not Reported）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn"><strong>可复现性异常：</strong>§5.1 末尾明确写有 “Additional baseline descriptions are provided in the Appendix.”，但官方 9 页 <code>arXiv:2607.29377v2</code> PDF 并无附录章节，基线具体提示词与实现版本均未在 PDF 中列出。</div>
+    </section>
+
+    <!-- 9. 实验结果与证据解释 -->
+    <section class="section" id="results">
+      <h2>9. 实验结果与证据解释</h2>
+      <h3>9.1 LoCoMo 主结果（Table 1, PDF p.5）</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 1 · LoCoMo 核心对比节选（完整 22 行见双语翻译页）</caption>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Method</th>
+              <th>Single Hop F1</th>
+              <th>Multi Hop F1</th>
+              <th>Temporal F1</th>
+              <th>Open Domain F1</th>
+              <th>Average F1</th>
+              <th>Average BLEU-1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>GPT-4o-mini</td><td>RAG</td><td class="num">52.45</td><td class="num">27.50</td><td class="num">46.07</td><td class="num">23.23</td><td class="num">44.73</td><td class="num">39.40</td></tr>
+            <tr><td>GPT-4o-mini</td><td>SimpleMem</td><td class="num">53.48</td><td class="num">36.93</td><td class="num">51.30</td><td class="num">21.78</td><td class="num">48.02</td><td class="num">41.68</td></tr>
+            <tr><td>GPT-4o-mini</td><td>CompassMem</td><td class="num">57.36</td><td class="num">38.84</td><td class="num">57.96</td><td class="num">26.61</td><td class="num">52.18</td><td class="num">44.09</td></tr>
+            <tr><td>GPT-4o-mini</td><td>GAM</td><td class="num">57.75</td><td class="num"><strong>42.29</strong></td><td class="num">59.45</td><td class="num">33.30</td><td class="num">53.75</td><td class="num">47.51</td></tr>
+            <tr><td>GPT-4o-mini</td><td><strong>Zero-Mem</strong></td><td class="num"><strong>66.65</strong></td><td class="num">41.61</td><td class="num"><strong>61.97</strong></td><td class="num"><strong>35.52</strong></td><td class="num"><strong>59.15</strong></td><td class="num"><strong>52.96</strong></td></tr>
+            <tr><td>Qwen2.5-14B</td><td>GAM</td><td class="num">58.93</td><td class="num">42.96</td><td class="num">51.52</td><td class="num">30.63</td><td class="num">52.70</td><td class="num">46.55</td></tr>
+            <tr><td>Qwen2.5-14B</td><td><strong>Zero-Mem</strong></td><td class="num"><strong>64.09</strong></td><td class="num"><strong>44.06</strong></td><td class="num"><strong>58.34</strong></td><td class="num"><strong>37.57</strong></td><td class="num"><strong>57.57</strong></td><td class="num"><strong>51.41</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="interpret"><strong>研究者解读：</strong>值得注意的细节是，在 GPT-4o-mini 下 Zero-Mem 在 Single Hop 上领先 GAM 达 <strong>+8.90 F1</strong>，在 Temporal 和 Open Domain 上分别领先 +2.52 和 +2.22 F1，但在 Multi Hop 上略低 GAM <strong>-0.68 F1</strong>（41.61 vs 42.29）。这暗示纯非生成式共现图在极复杂的隐式多跳关联上，仍可能与 GAM 的在线深度研究推理互有短长；而在需要精确事实保留的 Single Hop 与 Temporal 任务上，保留原始轨迹显著胜出。</div>
+
+      <h3>9.2 效率与成本对比（Table 2, PDF p.6）</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 2 · 统一配置效率对比（4 并发线程，GPT-4o-mini）</caption>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>F1 Score</th>
+              <th>BLEU-1</th>
+              <th>Tokens</th>
+              <th>Tokens / Query</th>
+              <th>Time (s)</th>
+              <th>Time / Query (s)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>SimpleMem</td><td class="num">48.02</td><td class="num">41.68</td><td class="num">14,096,246</td><td class="num">9,153.41</td><td class="num">8,365.38</td><td class="num">5.43</td></tr>
+            <tr><td>LightMem</td><td class="num">38.44</td><td class="num">34.36</td><td class="num">877,086</td><td class="num">569.54</td><td class="num">788.76</td><td class="num">0.51</td></tr>
+            <tr><td>GAM</td><td class="num">53.75</td><td class="num">47.51</td><td class="num">28,570,674</td><td class="num">18,552.39</td><td class="num">9,237.25</td><td class="num">6.00</td></tr>
+            <tr><td><strong>Zero-Mem (Ours)</strong></td><td class="num"><strong>59.15</strong></td><td class="num"><strong>52.96</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>0</strong></td><td class="num"><strong>334.77</strong></td><td class="num"><strong>0.22</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="interpret"><strong>算术核验（研究者解读）：</strong>由总 token 与单查询 token 反推，Table 2 对应约 <strong>1,540 条查询</strong>（例如 \(14,096,246 / 9,153.41 \approx 1540.0\)，\(877,086 / 569.54 \approx 1540.0\)，\(28,570,674 / 18,552.39 \approx 1540.0\)；Zero-Mem \(334.77 / 1540 = 0.2174 \approx 0.22\text{ s/query}\)）。这说明 57.6% 的延迟降幅（\((788.76-334.77)/788.76 = 57.56\%\)）在算术上完全自洽。</div>
+
+      <h3>9.3 HotpotQA 长上下文结果（Table 3, PDF p.6）</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 3 · HotpotQA 不同上下文长度 F1 分数</caption>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>GPT-4o-mini 56K</th>
+              <th>GPT-4o-mini 224K</th>
+              <th>GPT-4o-mini 448K</th>
+              <th>Qwen2.5-14B 56K</th>
+              <th>Qwen2.5-14B 224K</th>
+              <th>Qwen2.5-14B 448K</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>GAM</td><td class="num">63.22</td><td class="num">64.56</td><td class="num">59.81</td><td class="num">64.07</td><td class="num">55.99</td><td class="num">57.87</td></tr>
+            <tr><td><strong>Zero-Mem</strong></td><td class="num"><strong>72.07</strong></td><td class="num"><strong>66.43</strong></td><td class="num"><strong>65.04</strong></td><td class="num"><strong>68.58</strong></td><td class="num"><strong>65.47</strong></td><td class="num"><strong>61.02</strong></td></tr>
+            <tr><td>相对 GAM 差值</td><td class="num">+8.85</td><td class="num">+1.87</td><td class="num">+5.23</td><td class="num">+4.51</td><td class="num">+9.48</td><td class="num">+3.15</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fact"><strong>算术复核：</strong>六项相对最强基线 GAM 增益的均值恰为 \((8.85+1.87+5.23+4.51+9.48+3.15)/6 = 33.09/6 = 5.515 \approx 5.52\) 分，与论文 §5.2（PDF p.6）报告的 <code>5.52 points</code> 一致。</p>
+    </section>
+
+    <!-- 10. 消融、敏感性与案例分析 -->
+    <section class="section" id="ablation">
+      <h2>10. 消融、敏感性与案例分析</h2>
+      <figure class="figure">
+        <img src="../assets/figures/fig3-ablation.png" alt="HotpotQA 56K 消融实验柱状图">
+        <figcaption><strong>Figure 3（PDF p.7）：</strong>HotpotQA 56K（GPT-4o-mini）消融实验：Full（72.07 F1 / 69.66 BLEU-1）显著高于图单视图（62.50 / 59.90）、层次单视图（54.88 / 51.40）、无证据闭合（67.90 / 65.43）与无证据校准（70.13 / 66.45）。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <caption>Figure 3 消融数值与相对 Full 变化（HotpotQA 56K，GPT-4o-mini）</caption>
+          <thead>
+            <tr><th>Variant</th><th>F1</th><th>ΔF1 vs Full</th><th>BLEU-1</th><th>ΔBLEU-1 vs Full</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Full Zero-Mem</strong></td><td class="num"><strong>72.07</strong></td><td class="num">0.00</td><td class="num"><strong>69.66</strong></td><td class="num">0.00</td></tr>
+            <tr><td>Graph only (w/o Hierarchy)</td><td class="num">62.50</td><td class="num">-9.57</td><td class="num">59.90</td><td class="num">-9.76</td></tr>
+            <tr><td>Hierarchical only (w/o Graph)</td><td class="num">54.88</td><td class="num">-17.19</td><td class="num">51.40</td><td class="num">-18.26</td></tr>
+            <tr><td>w/o Evidence Closure</td><td class="num">67.90</td><td class="num">-4.17</td><td class="num">65.43</td><td class="num">-4.23</td></tr>
+            <tr><td>w/o Evidence Calibration</td><td class="num">70.13</td><td class="num">-1.94</td><td class="num">66.45</td><td class="num">-3.21</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="interpret"><strong>模块贡献量化（基于 PDF p.7 数值）：</strong>图视图是 HotpotQA 跨文档多跳检索的主承重柱（移除损失 -17.19 F1），而层次视图提供不可或缺的局部/时序补充（移除损失 -9.57 F1），两者构成强互补关系。证据闭合（-4.17 F1）的边际贡献超过后段确定性校准（-1.94 F1），印证了检索时结构补全在无生成重写范式中的核心作用。</div>
+      <figure class="figure">
+        <img src="../assets/figures/fig4-budget.png" alt="LoCoMo 检索预算敏感性折线图">
+        <figcaption><strong>Figure 4（PDF p.7）：</strong>LoCoMo（GPT-4o-mini）检索预算敏感性：Top-1（52.59 F1 / 46.79 BLEU-1）→ Top-5（59.15 / 52.96）→ Top-10 达峰值（59.80 / 53.79），随后趋于平稳。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <caption>Figure 4 图面 Average 曲线读数核验（LoCoMo，GPT-4o-mini）</caption>
+          <thead>
+            <tr><th>Metric</th><th>Top-1</th><th>Top-3</th><th>Top-5 (Main)</th><th>Top-10 (Peak)</th><th>Top-15</th><th>Top-20</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Average F1</td><td class="num">52.59</td><td class="num">57.26</td><td class="num"><strong>59.15</strong></td><td class="num"><strong>59.80</strong></td><td class="num">59.50</td><td class="num">59.69</td></tr>
+            <tr><td>Average BLEU-1</td><td class="num">46.79</td><td class="num">51.21</td><td class="num"><strong>52.96</strong></td><td class="num"><strong>53.79</strong></td><td class="num">53.34</td><td class="num">53.61</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fact"><strong>算术一致性核验：</strong>图面读数 <code>Top-10 − Top-5</code> 为 \(59.80 - 59.15 = 0.65\) F1、\(53.79 - 52.96 = 0.83\) BLEU-1，与论文 §5.5 正文（PDF p.7）表述的 “trails Top-10 by only 0.65 F1 and 0.83 BLEU-1” 精确吻合。</p>
+      <p><strong>案例分析：</strong>论文未提供定性失败案例或成功案例展示（Not Reported）。</p>
+    </section>
+
+    <!-- 11. 批判性评价与局限 -->
+    <section class="section" id="critique">
+      <h2>11. 批判性评价与局限</h2>
+      <div class="note warn">
+        <strong>批判性评价（研究者独立判断）：</strong>
+        <ul>
+          <li><strong>隐性非 LLM 计算账目未拆解：</strong>虽然作者诚实地说明“零 token ≠ 零计算”，但 Table 2 仅报告了记忆操作时间（<code>334.77 s</code>）与 LLM token（<code>0</code>），未拆分以下三笔成本：<strong>(a) 离线建库成本</strong>（spaCy NER 全量扫描、BGE-M3 稠密嵌入、BM25 倒排索引、实体—上下文图与 4 粒度层次构建的 GPU/CPU 时长与磁盘/显存占用）；<strong>(b) 在线非生成计算</strong>（PPR 迭代收敛步数、双视图排序归一化与闭合邻居检索）；<strong>(c) 端到端成本</strong>（含共享 final-QA 阅读器在内的总延迟与美元开销）。</li>
+          <li><strong>闭合扩张的潜在“预算不对称”风险：</strong>主实验将主候选 \(M(q)\) 限制为 Top-5，但经 Eq. (14) 闭合后 \(C(q) = \operatorname{Dedup}(M(q) \cup \mathcal{N}_g(M(q)) \cup \mathcal{N}_h(M(q)))\) 的实际长度上限及最终送入阅读器的平均输入 token 数 <code>|R(q)|</code> 在 PDF 中<strong>未报告（Not Reported）</strong>。若闭合后的上下文显著长于 RAG（5 个 2,048-token 块）或 SimpleMem 压缩摘要，部分问答增益可能来自更充裕的阅读器输入窗口，而非纯结构检索优势。</li>
+          <li><strong>Table 2 相对指标混用基准：</strong>质量提升 <code>10.0% ↑</code> / <code>11.5% ↑</code> 相对 <code>GAM</code>（53.75 F1 / 47.51 BLEU-1），而延迟降幅 <code>57.6% ↓</code> 相对 <code>LightMem</code>（788.76 s / 0.51 s/query，精确计算为 \((788.76-334.77)/788.76 = 57.56\%\)）。二者并非同一对照系统，读者应分别解读。</li>
+          <li><strong>缺失统计检验与多随机种子：</strong>Table 1–3 与 Fig. 3–4 均无标准差、置信区间或显著性检验，也缺少 LLM-as-Judge / 语义等价指标；在 GPT-4o-mini 下 Multi Hop 仍略低 GAM 0.68 F1，尚不能判断该差异是否显著。</li>
+          <li><strong>缺失附录与动态写入/冲突演化验证：</strong>§5.1 提及 Appendix 却未随 9 页 PDF 发布；此外，Zero-Mem 主要在静态只读历史 QA 上验证，尚未在高频写入、状态覆盖与矛盾事实演化（如 PersonaMem、记忆更新压力测试）下检验其确定性过滤的鲁棒性。</li>
+          <li><strong>对 <code>memory-complementarity-cost</code> 主题的启示边界：</strong>Zero-Mem 证明了“零生成写入 + 检索时双视图闭合”在静态长记忆 QA 上极具性价比，但对于必须主动维护当前可执行状态（如实时偏好覆写、多步任务状态机）的智能体，仍需进一步验证无生成台账是否足够。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 12. 复现指南与验证计划 -->
+    <section class="section" id="reproduce">
+      <h2>12. 复现指南与验证计划</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>项目</th>
+              <th>论文披露情况</th>
+              <th>验证计划与阻碍</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>官方代码</td>
+              <td>已公开：<a href="https://github.com/Zero-Mem/Zero-mem" target="_blank" rel="noopener noreferrer">Zero-Mem/Zero-mem</a></td>
+              <td>拉取仓库并核对提交哈希、依赖版本及默认配置（当前本档案<strong>未运行</strong>）。</td>
+            </tr>
+            <tr>
+              <td>评测数据</td>
+              <td>LoCoMo；HotpotQA（MemAgent 56K/224K/448K）</td>
+              <td>需单独下载公开数据集并核对样本数是否为 ~1,540 条查询。</td>
+            </tr>
+            <tr>
+              <td>模型与超参</td>
+              <td>GPT-4o-mini / Qwen2.5-14B-Instruct，\(\gamma=0.6, \rho=0.6\), Top-5</td>
+              <td>补测编码器离线建库时间、闭合后 \(|R(q)|\) 平均 token 数与端到端延迟。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 13. 研究启发与可验证问题 -->
+    <section class="section" id="future-work">
+      <h2>13. 研究启发与可验证问题</h2>
+      <ol>
+        <li><strong>混合记忆架构（Zero-Mem 基座 + 轻量状态台账）：</strong>在 <code>memory-complementarity-cost</code> 框架下，能否将 Zero-Mem 的零 token 原始轨迹基座作为“可恢复档案”，仅在频繁修订/冲突的状态变量上按需启用少量生成式台账更新？<strong>失败判据：</strong>在动态更新基准上相对纯 Zero-Mem 无显著准确率提升但增加 &gt;1,000 tokens/session。</li>
+        <li><strong>等阅读器输入 token（iso-token）严格对照：</strong>补测闭合前 \(M(q)\) 与闭合后 \(R(q)\) 的精确 token 预算，与 GAM、SimpleMem、RAG 在严格相同的最终阅读器输入 token 上重跑对比。</li>
+        <li><strong>跨领域非英语/专业实体 NER 敏感性：</strong>将 spaCy NER 替换为领域词典或弱实体输入时，Zero-Mem 图视图与 PPR 是否出现显著退化，层次视图能否有效兜底？</li>
+      </ol>
+    </section>
+
+    <!-- 14. 术语表、知识关联与参考资料 -->
+    <section class="section" id="glossary">
+      <h2>14. 术语表、知识关联与参考资料</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>英文术语</th>
+              <th>统一中文译法</th>
+              <th>本文定义与作用</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Zero-token memory operations</td><td>零 token 记忆操作</td><td>最终问答之外的所有记忆步骤均不调用 LLM、不消耗 LLM token；编码器与阅读器单独核算。</td></tr>
+            <tr><td>Entity–context graph</td><td>实体—上下文图</td><td>基于非生成式 NER 共现与轨迹邻接构建的关系图（Eq. 3–4）。</td></tr>
+            <tr><td>Temporal hierarchy</td><td>时间层次结构</td><td>由 <code>turn</code>、<code>window</code>、<code>episode</code>、<code>local</code> 构成的多粒度有序轨迹结构（Eq. 5）。</td></tr>
+            <tr><td>Query-conditioned evidence routing</td><td>查询条件证据路由</td><td>依据查询画像 \(\phi(q)\) 将查询判为 <code>relational</code> 或 <code>local</code> 并分配融合权重 \(\rho\)。</td></tr>
+            <tr><td>Dual-view evidence closure</td><td>双视图证据闭合</td><td>在融合主集 \(M(q)\) 基础上补入图桥接 \(\mathcal{N}_g\) 与局部邻域 \(\mathcal{N}_h\) 并去重（Eq. 14）。</td></tr>
+            <tr><td>Deterministic evidence calibration</td><td>确定性证据校准</td><td>前段硬过滤与重排（Eq. 15），后段按类型/格式做抽取式修正（Eq. 16）。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>知识关联与参考资料</h3>
+      <ul>
+        <li>本仓库同主题参考：<a href="../../value-of-memory-2610.31303/analysis/index.html">The Value of Memory in Language Agents (arXiv:2610.31303v4)</a> —— 探讨保留原始档案的可恢复价值与执行成本。</li>
+        <li>核心原始来源：<a href="https://arxiv.org/abs/2607.29377v2" target="_blank" rel="noopener noreferrer">Zero-Mem arXiv:2607.29377v2</a>（2026-11-30）；本地锁定原件 <a href="../source/original.pdf"><code>source/original.pdf</code></a>。</li>
+        <li>完整 30 条参考文献见 <a href="../translation/index.html#references">完整双语翻译 · 参考文献</a>。</li>
+      </ul>
+    </section>
+
+    <footer class="footer" style="text-align:center;color:var(--muted);font-size:12px;padding:24px 0;">
+      <p>Zero-Mem (arXiv:2607.29377v2) 深度学术论文阅读报告 · 依据归档 <code>source/original.pdf</code> 解读</p>
+    </footer>
+  </main>
+</div>
+
+<!-- 移动端左上角悬浮 FAB 目录按钮与展开抽屉 -->
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel">
+  <span aria-hidden="true">☷</span><span>目录</span>
+</button>
+<aside id="floating-toc-panel" class="floating-toc-panel" aria-label="浮动章节目录" hidden>
+  <div class="floating-toc-head">
+    <strong>页面目录</strong>
+    <button id="toc-close" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <nav aria-label="浮动章节目录"><ul id="floating-toc"></ul></nav>
+</aside>
+
+<!-- 右下角 SVG 环形阅读进度条与平滑回顶按钮 -->
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部">
+  <svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true">
+    <circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle>
+    <circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle>
+  </svg>
+  <span id="progress-label" class="progress-label">↑</span>
+</button>
+
+<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/report-navigation.js"></script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+</body>
+</html>

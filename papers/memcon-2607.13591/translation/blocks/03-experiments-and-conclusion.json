@@ -1,0 +1,760 @@
+{
+  "sections": [
+    {
+      "id": "sec-4",
+      "title_en": "4 Experiments",
+      "title_zh": "4 实验",
+      "pdf_pages": "7–10",
+      "blocks": [
+        {
+          "id": "sec4-p01",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "We evaluate whether learned memory control improves task success, how its gains relate to token use, and how much improvement comes from the controller versus augmented operations."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们评估学习型记忆控制是否提升任务成功率、其收益与 token 消耗的关系，以及多少提升来源于控制器本身而非增强操作。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec4-1-h",
+          "kind": "heading",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "4.1 Setup"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "4.1 实验设置"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec4-p02",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "We evaluate interactive decision-making on ALFWorld ( Shridhar et al., 2021 ) , PDDL planning , and ScienceWorld ( Wang et al., 2022 ) , and QA/web/tool use on TriviaQA ( Joshi et al., 2017 ) , WebWalkerQA ( Wu et al., 2025 ) , and GAIA ( Mialon et al., 2023 ) . Three runners (Lobster, LangGraph, Microsoft Agent-Framework) and three backbones (GPT-4.1-mini, Claude Sonnet-4, DeepSeek-V3.2) give 54 runner–backbone–benchmark configurations. Benchmark sizes, adapted baseline mechanisms, and prompts appear in Appendices A and F . Two newer backbones are added in Appendix B ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们在 ALFWorld（Shridhar et al., 2021）、PDDL 规划和 ScienceWorld（Wang et al., 2022）上评估交互式决策，在 TriviaQA（Joshi et al., 2017）、WebWalkerQA（Wu et al., 2025）和 GAIA（Mialon et al., 2023）上评估问答/网页/工具使用。三个运行器（Lobster、LangGraph、Microsoft Agent-Framework）与三个骨干模型（GPT-4.1-mini、Claude Sonnet-4、DeepSeek-V3.2）构成 54 个运行器–骨干–基准配置。基准规模、改编基线机制与提示词见附录 A 与附录 F。附录 B 额外补充了两个更新的骨干模型。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec4-p03",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "The reported MemCon configuration wraps G-Memory . Comparing MemCon with G-Memory therefore holds the inner storage design fixed; comparisons with the other memory modules also change the backend. Table 1 includes eight adapted memory baselines and the Empty control; the additional backbone tables also include LatentMem. These are shared-interface adaptations, not replications of the original systems. We report success rate / answer accuracy ( S/A , %) and average LLM-input tokens per task ( Tok ). Each main-table cell is a single online deployment run. Appendix D adds an independent-stream summary; small main-table differences remain descriptive."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "所报告的 MemCon 配置包装了 G-Memory。因此将 MemCon 与 G-Memory 对比时保持了内部存储设计固定；与其他记忆模块的对比则同时改变了后端。表 1 包含八个改编记忆基线及 Empty 对照组；附加骨干表格还包含 LatentMem。这些均是在共享接口下的适配实现，而非对原始系统的完整复现。我们报告成功率/答题准确率（S/A，%）和每任务平均 LLM 输入 token 数（Tok）。主表每个单元格均为单次在线部署运行。附录 D 补充了独立任务流汇总；主表中的微小差异仍属描述性结果。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec4-p04",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Memory and the policy accumulate experience across tasks, so these scores measure sequential adaptation rather than independent, identically distributed trials with a frozen store. Policy hyperparameters \\((\\alpha,\\gamma,c)\\) are selected per backbone on a held-out 30-task ALFWorld subset; priors, reward constants, and discretization thresholds are shared (Appendix C ). In the original QA configuration, interactive features are constant and the effective state reduces to memory size, plan availability, and learning phase. QA results therefore test memory-state adaptation, without establishing that stuck-state recovery operates in those runs."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "记忆和策略跨任务持续积累经验，因此这些得分衡量的是序贯自适应能力，而非在冻结存储下的独立同分布试验。策略超参数 \\((\\alpha,\\gamma,c)\\) 在每个骨干模型的留出 30 任务 ALFWorld 子集上选取；先验、奖励常数与离散化阈值共享（附录 C）。在原始 QA 配置中，交互式特征保持恒定，有效状态退化为记忆规模、计划可用性和学习阶段。因此 QA 结果测试的是记忆状态自适应，并未证明停滞状态恢复在这些运行中发挥了作用。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "tab-1",
+          "kind": "table",
+          "number": "1",
+          "pdf_page": 7,
+          "title_en": "Main results with GPT-4.1-mini. S/A (%) across six benchmarks and three runners.",
+          "title_zh": "GPT-4.1-mini 主实验结果：六个基准与三个运行器上的 S/A（%）。",
+          "headers_en": [
+            "Runner",
+            "Memory",
+            "ALFWorld",
+            "PDDL",
+            "SciWorld",
+            "Trivia",
+            "WebQA",
+            "GAIA",
+            "Avg."
+          ],
+          "rows_en": [
+            [
+              "Lobster",
+              "Empty",
+              "43.3",
+              "33.3",
+              "28.0",
+              "69.5",
+              "17.9",
+              "20.6",
+              "35.4"
+            ],
+            [
+              "Lobster",
+              "G-Memory",
+              "59.7",
+              "31.7",
+              "34.0",
+              "66.5",
+              "19.0",
+              "21.2",
+              "38.7"
+            ],
+            [
+              "Lobster",
+              "MetaGPT",
+              "55.2",
+              "33.3",
+              "33.0",
+              "71.5",
+              "18.2",
+              "16.4",
+              "37.9"
+            ],
+            [
+              "Lobster",
+              "Voyager",
+              "53.0",
+              "31.7",
+              "31.0",
+              "71.5",
+              "18.4",
+              "16.4",
+              "37.0"
+            ],
+            [
+              "Lobster",
+              "Generative",
+              "54.5",
+              "31.7",
+              "36.0",
+              "69.5",
+              "18.7",
+              "18.2",
+              "38.1"
+            ],
+            [
+              "Lobster",
+              "ChatDev",
+              "32.8",
+              "28.3",
+              "24.0",
+              "69.5",
+              "17.7",
+              "18.2",
+              "31.8"
+            ],
+            [
+              "Lobster",
+              "MemoryBank",
+              "57.5",
+              "33.3",
+              "28.0",
+              "69.5",
+              "16.3",
+              "17.6",
+              "37.0"
+            ],
+            [
+              "Lobster",
+              "OAgent",
+              "48.5",
+              "28.3",
+              "34.0",
+              "70.5",
+              "17.4",
+              "19.4",
+              "36.4"
+            ],
+            [
+              "Lobster",
+              "ExpBank",
+              "59.0",
+              "33.3",
+              "30.0",
+              "69.0",
+              "17.8",
+              "20.0",
+              "38.2"
+            ],
+            [
+              "Lobster",
+              "MemCon",
+              "67.9",
+              "35.0",
+              "38.0",
+              "71.5",
+              "20.6",
+              "22.4",
+              "42.6"
+            ],
+            [
+              "LangGraph",
+              "Empty",
+              "31.3",
+              "30.0",
+              "39.0",
+              "67.5",
+              "18.6",
+              "19.4",
+              "34.3"
+            ],
+            [
+              "LangGraph",
+              "G-Memory",
+              "68.7",
+              "28.3",
+              "38.0",
+              "69.0",
+              "20.9",
+              "20.0",
+              "40.8"
+            ],
+            [
+              "LangGraph",
+              "MetaGPT",
+              "57.5",
+              "38.3",
+              "35.0",
+              "69.0",
+              "18.3",
+              "18.2",
+              "39.4"
+            ],
+            [
+              "LangGraph",
+              "Voyager",
+              "59.7",
+              "33.3",
+              "40.0",
+              "67.5",
+              "17.5",
+              "20.0",
+              "39.7"
+            ],
+            [
+              "LangGraph",
+              "Generative",
+              "56.0",
+              "35.0",
+              "36.0",
+              "66.0",
+              "18.0",
+              "20.0",
+              "38.5"
+            ],
+            [
+              "LangGraph",
+              "ChatDev",
+              "39.6",
+              "33.3",
+              "27.0",
+              "67.5",
+              "18.1",
+              "18.8",
+              "34.1"
+            ],
+            [
+              "LangGraph",
+              "MemoryBank",
+              "57.5",
+              "31.7",
+              "29.0",
+              "70.0",
+              "18.7",
+              "18.8",
+              "37.6"
+            ],
+            [
+              "LangGraph",
+              "OAgent",
+              "53.7",
+              "30.0",
+              "37.0",
+              "68.0",
+              "18.1",
+              "18.8",
+              "37.6"
+            ],
+            [
+              "LangGraph",
+              "ExpBank",
+              "55.2",
+              "35.0",
+              "41.0",
+              "68.0",
+              "18.2",
+              "20.0",
+              "39.6"
+            ],
+            [
+              "LangGraph",
+              "MemCon",
+              "68.7",
+              "40.0",
+              "40.0",
+              "69.0",
+              "20.2",
+              "22.4",
+              "43.4"
+            ],
+            [
+              "Agent-FW",
+              "Empty",
+              "38.1",
+              "33.3",
+              "26.0",
+              "69.0",
+              "18.1",
+              "16.4",
+              "33.5"
+            ],
+            [
+              "Agent-FW",
+              "G-Memory",
+              "70.2",
+              "33.3",
+              "28.0",
+              "66.0",
+              "19.4",
+              "20.0",
+              "39.5"
+            ],
+            [
+              "Agent-FW",
+              "MetaGPT",
+              "55.2",
+              "30.0",
+              "38.0",
+              "68.5",
+              "17.9",
+              "18.8",
+              "38.1"
+            ],
+            [
+              "Agent-FW",
+              "Voyager",
+              "54.5",
+              "36.7",
+              "36.0",
+              "67.5",
+              "17.1",
+              "19.4",
+              "38.5"
+            ],
+            [
+              "Agent-FW",
+              "Generative",
+              "50.0",
+              "35.0",
+              "37.0",
+              "68.0",
+              "18.3",
+              "18.8",
+              "37.9"
+            ],
+            [
+              "Agent-FW",
+              "ChatDev",
+              "32.1",
+              "31.7",
+              "31.0",
+              "66.5",
+              "17.8",
+              "19.4",
+              "33.1"
+            ],
+            [
+              "Agent-FW",
+              "MemoryBank",
+              "59.0",
+              "33.3",
+              "30.0",
+              "69.5",
+              "18.7",
+              "16.4",
+              "37.8"
+            ],
+            [
+              "Agent-FW",
+              "OAgent",
+              "63.4",
+              "30.0",
+              "37.0",
+              "69.0",
+              "18.1",
+              "18.2",
+              "39.3"
+            ],
+            [
+              "Agent-FW",
+              "ExpBank",
+              "52.2",
+              "36.7",
+              "35.0",
+              "66.5",
+              "17.5",
+              "17.0",
+              "37.5"
+            ],
+            [
+              "Agent-FW",
+              "MemCon",
+              "71.0",
+              "40.0",
+              "38.0",
+              "69.0",
+              "20.9",
+              "23.0",
+              "43.7"
+            ]
+          ]
+        },
+        {
+          "id": "sec4-2-h",
+          "kind": "heading",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "4.2 Main Results"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "4.2 主实验结果"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec4-p05",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "On GPT-4.1-mini, MemCon is best or tied best in 14/18 cells: 6/6 under Lobster, 3/6 under LangGraph, and 5/6 under Agent-FW (11 strict wins). Its six-benchmark mean S/A is 42.6, 43.4, and 43.7, respectively, compared with 38.7, 40.8, and 39.5 for G-Memory. Lobster–ALFWorld improves from 59.7 to 67.9%; Agent-FW–PDDL improves from 33.3 to 40.0%. The exceptions also matter: under LangGraph, MemCon trails the best adapted baseline on ScienceWorld, TriviaQA, and WebWalkerQA. These results favor adaptive control on average without implying dominance in every setting."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在 GPT-4.1-mini 上，MemCon 在 14/18 个单元中取得最优或并列最优：Lobster 下 6/6，LangGraph 下 3/6，Agent-FW 下 5/6（11 次严格胜出）。其六基准平均 S/A 分别为 42.6、43.4 和 43.7，而 G-Memory 分别为 38.7、40.8 和 39.5。Lobster–ALFWorld 从 59.7% 提升至 67.9%；Agent-FW–PDDL 从 33.3% 提升至 40.0%。例外情况同样重要：在 LangGraph 下，MemCon 在 ScienceWorld、TriviaQA 和 WebWalkerQA 上落后于最优改编基线。这些结果在平均意义上支持自适应控制，但并不意味着在每种设置中都占优。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec4-p06",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "The same pattern extends to the other backbones (Appendix B ). MemCon leads 15/18 cells on Sonnet-4 and 15/18 on DeepSeek-V3.2. On Sonnet-4, the three deficits to the best baseline are 0.2–0.4 points; GAIA improves over the strongest alternative by 0.8, 2.6, and 2.8 points across runners. On DeepSeek-V3.2, MemCon leads all nine interactive cells; the three exceptions are GAIA, where LatentMem leads by 0.3–0.4 points. Across these three backbones, MemCon is best or tied best in 44/54 cells. Independent-stream results for selected benchmarks are reported in Appendix D ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "同一模式延伸至其他骨干模型（附录 B）。MemCon 在 Sonnet-4 上领先 15/18 个单元，在 DeepSeek-V3.2 上领先 15/18 个单元。在 Sonnet-4 上，与最优基线的三处差距仅为 0.2–0.4 个百分点；各运行器下 GAIA 较最强替代方案提高 0.8、2.6 和 2.8 个百分点。在 DeepSeek-V3.2 上，MemCon 领先全部九个交互单元；三处例外均为 GAIA，LatentMem 领先 0.3–0.4 个百分点。在这三个骨干模型上，MemCon 在 44/54 个单元中最优或并列最优。选定基准的独立任务流结果见附录 D。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec4-p07",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "MemCon reduces input-token use relative to the same G-Memory backend in all 18 GPT-4.1-mini cells (Table 8 ). On Lobster–ALFWorld, accuracy rises by 8.2 points while input tokens fall from 45K to 39K (13.3%); on Agent-FW–ALFWorld, accuracy rises from 70.2 to 71.0% while tokens fall from 43K to 37K (14.0%). Averaging the six displayed benchmark costs gives approximate reductions of 10.9%, 11.0%, and 24.1% for Lobster, LangGraph, and Agent-FW. These are descriptive averages over heterogeneous tasks, not pooled workload costs. MemCon is not always the cheapest memory: several simpler QA baselines use fewer tokens, and some no-memory runs are cheaper. The evidence supports improved efficiency relative to G-Memory rather than a universal minimum-cost claim."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在 GPT-4.1-mini 的全部 18 个单元中，MemCon 相比同一 G-Memory 后端均降低了输入 token 使用量（表 8）。在 Lobster–ALFWorld 上，准确率提高 8.2 个百分点，同时输入 token 从 45K 降至 39K（降幅 13.3%）；在 Agent-FW–ALFWorld 上，准确率从 70.2% 升至 71.0%，同时 token 从 43K 降至 37K（降幅 14.0%）。对六项基准展示的成本求平均，Lobster、LangGraph 和 Agent-FW 的近似降幅分别为 10.9%、11.0% 和 24.1%。这些是异构任务上的描述性平均值，而非汇总工作负载成本。MemCon 并非始终是最便宜的记忆方法：若干更简单的 QA 基线使用更少 token，部分无记忆运行成本更低。证据支持相对于 G-Memory 的效率提升，而非全局最小成本声明。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "fig-3",
+          "kind": "figure",
+          "number": "3",
+          "pdf_page": 8,
+          "src": "../assets/figures/fig3_token_cost.png",
+          "caption_en": "Token cost vs. task success across memories. Each panel plots, for one (framework, benchmark) pair, every memory baseline as a bubble whose horizontal position is mean S/A (%), vertical position is mean per-task input tokens, and area is proportional to per-task token cost. MemCon illustrates a favorable accuracy–cost trade-off in the displayed configurations.",
+          "caption_zh": "不同记忆方法的 token 成本与任务成功率对比。每个子图对应一组（框架，基准），气泡横坐标为平均 S/A（%），纵坐标为每任务平均输入 token 数，面积与每任务 token 成本成正比。MemCon 在展示配置中呈现有利的准确率—成本权衡。"
+        },
+        {
+          "id": "sec4-p08",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "On GPT-4.1-mini GAIA, MemCon reaches 22.4–23.0% versus 20.0–21.2% for G-Memory, while TriviaQA results are tied with or slightly below the best adapted baseline in several settings. For 165 GAIA tasks, a 1.2-point difference corresponds to approximately two additional correct answers. Thus, the QA evidence is consistent with useful control over retrieval even with a reduced state, but does not establish a large or statistically stable gain. No backbone weights are updated during these runs."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在 GPT-4.1-mini 的 GAIA 上，MemCon 达到 22.4–23.0%，而 G-Memory 为 20.0–21.2%；而在 TriviaQA 上，在若干设置中与最优改编基线持平或略低。对于 165 个 GAIA 任务，1.2 个百分点的差异大约对应多答对两题。因此，QA 证据与“即便在缩减状态下控制检索仍有帮助”相一致，但并未证明存在显著或统计稳定的收益。这些运行期间均不更新骨干模型权重。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec4-3-h",
+          "kind": "heading",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "4.3 Component Analysis and Sensitivity"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "4.3 组件分析与敏感性"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec4-p09",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Figures 4.3 and 5 assess local sensitivity around the selected configuration. These one-parameter sweeps complement the component ablation; they do not measure how stable hyperparameter selection is across different 30-task tuning subsets."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 4 与图 5 评估选定配置附近的局部敏感性。这些单参数扫描补充了组件消融；但并未衡量超参数选择在不同 30 任务调优子集间的稳定性。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "fig-4",
+          "kind": "figure",
+          "number": "4",
+          "pdf_page": 9,
+          "src": "../assets/figures/fig4_sensitivity.png",
+          "caption_en": "Single-parameter sensitivity. GPT-4.1-mini with Lobster. Each panel varies one setting (α, c, γ, r_fail) while holding the others fixed. Solid colored curves show GAIA S/A; gray dashed curves show WebWalkerQA.",
+          "caption_zh": "单参数敏感性分析（GPT-4.1-mini，Lobster）。每个子图固定其他参数，单独变化 α、c、γ 或 r_fail。彩色实线表示 GAIA S/A，灰色虚线表示 WebWalkerQA。"
+        },
+        {
+          "id": "fig-5",
+          "kind": "figure",
+          "number": "5",
+          "pdf_page": 9,
+          "src": "../assets/figures/fig5_efficiency_preset.png",
+          "caption_en": "Efficiency weight λ and action preset. The λ sweep favors 0.3. Def., Ret., Plan, and Comp. denote Default, Retrieval-heavy, Plan-first, and Compact.",
+          "caption_zh": "效率权重 λ 与动作预设对比。λ 扫描在 0.3 处达到峰值；Def.、Ret.、Plan 与 Comp. 分别代表默认、重检索、计划优先和紧凑预设。"
+        },
+        {
+          "id": "tab-2",
+          "kind": "table",
+          "number": "2",
+          "pdf_page": 9,
+          "title_en": "Component ablation. GPT-4.1-mini with Lobster; S/A (%) for all five reported variants.",
+          "title_zh": "组件消融实验：GPT-4.1-mini 与 Lobster 上的五个变体 S/A（%）。",
+          "headers_en": [
+            "Variant",
+            "ALFWorld",
+            "GAIA"
+          ],
+          "rows_en": [
+            [
+              "Static backend",
+              "59.7",
+              "21.2"
+            ],
+            [
+              "+ learned UCB",
+              "64.9",
+              "22.4"
+            ],
+            [
+              "+ plan injection (g)",
+              "66.4",
+              "22.4"
+            ],
+            [
+              "+ goal decomposition",
+              "67.2",
+              "22.4"
+            ],
+            [
+              "+ all (= MEMCON)",
+              "67.9",
+              "22.4"
+            ]
+          ]
+        },
+        {
+          "id": "sec4-p10",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Table 2 reports the complete five-variant component ablation. The learned UCB controller improves ALFWorld from 59.7 to 64.9%, accounting for 5.2 of the full 8.2-point gain (about 63%). The plan-injection and goal-decomposition configurations reach 66.4 and 67.2%, and the full system reaches 67.9%. On GAIA, all controller variants achieve 22.4%, compared with 21.2% for the static backend. Thus, learned access control contributes without relying on the augmented operations, while the full configuration offers additional gains on interactive tasks."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 2 报告完整的五变体组件消融。学习型 UCB 控制器将 ALFWorld 从 59.7% 提升至 64.9%，贡献了总计 8.2 个百分点增益中的 5.2 个百分点（约 63%）。加入计划注入和目标分解的配置分别达到 66.4% 和 67.2%，完整系统达到 67.9%。在 GAIA 上，所有控制器变体均达到 22.4%，静态后端为 21.2%。因此，学习型访问控制本身无需依赖增强操作即可产生贡献，而完整配置在交互式任务上带来额外提升。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec4-p11",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Table 21 shows that adding the previous memory operation increases ALFWorld from 67.9% to 68.7% and ScienceWorld from 38.0% to 39.0%, with GAIA unchanged at 22.4%. A full action histogram instead expands visited states from 312 to 5930 and lowers ALFWorld to 62.7%. These comparisons favor compact state features over adding history indiscriminately, while leaving open which exploration rule works best. The result concerns the tested encodings and task stream; it does not show that memory history is generally unimportant. Across five memory backends, ALFWorld gains range from 4.5 to 8.2 points (mean 5.7), while GAIA improves by 1.2 points for each store (Table 11 ). Effective action counts vary from six to nine; compatible interfaces need not support identical operations."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 21 显示，加入前一次记忆操作将 ALFWorld 从 67.9% 提升至 68.7%、ScienceWorld 从 38.0% 提升至 39.0%，GAIA 维持 22.4% 不变。相比之下，完整动作直方图将访问状态数从 312 膨胀至 5930，反而使 ALFWorld 降至 62.7%。这些对比支持紧凑状态特征而非不加区分地堆叠历史，同时保持哪一探索规则最优为开放问题。该结果针对所测试的编码与任务流，并不表明记忆历史普遍不重要。在五种记忆后端上，ALFWorld 增益范围为 4.5 至 8.2 个百分点（平均 5.7），而每个存储上的 GAIA 均提升 1.2 个百分点（表 11）。有效动作数在 6 到 9 之间变化；兼容接口无需支持完全相同的操作。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "tab-3",
+          "kind": "table",
+          "number": "3",
+          "pdf_page": 10,
+          "title_en": "Memory at task 400. Static: backend alone; No maint.: maintenance disabled; Full: full controller.",
+          "title_zh": "第 400 任务时的记忆库状态（表 14 摘要）。",
+          "headers_en": [
+            "Metric",
+            "Static",
+            "No maint.",
+            "Full"
+          ],
+          "rows_en": [
+            [
+              "Insights",
+              "412",
+              "398",
+              "176"
+            ],
+            [
+              "Precision@3",
+              "41.2%",
+              "43.8%",
+              "62.5%"
+            ],
+            [
+              "Input tokens",
+              "68K",
+              "61K",
+              "44K"
+            ]
+          ]
+        },
+        {
+          "id": "fig-6",
+          "kind": "figure",
+          "number": "6",
+          "pdf_page": 10,
+          "src": "../assets/figures/fig6_long_stream.png",
+          "caption_en": "Success over a 400-task stream. Each point covers 100 tasks (Table 13). Full denotes the full controller, reaching 64% in the final block; Cross-task adds cross-task credit.",
+          "caption_zh": "400 任务长流分块成功率（每点覆盖 100 任务，见表 13）。Full 为完整控制器，在最后区块达到 64%；Cross-task 进一步加入跨任务信用分配。"
+        },
+        {
+          "id": "fig-7",
+          "kind": "figure",
+          "number": "7",
+          "pdf_page": 10,
+          "src": "../assets/figures/fig7_shared_store.png",
+          "caption_en": "Shared-store access policies. GPT-4.1-mini with Lobster; S/A (%). Each panel uses its own scale. Values reproduce Table 12.",
+          "caption_zh": "共享存储上的自适应访问策略对比（GPT-4.1-mini，Lobster，S/A %）。各子图采用独立刻度，数值对应表 12。"
+        },
+        {
+          "id": "sec4-p12",
+          "kind": "paragraph",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "K = 1,000 input tokens/task."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "K = 1,000 输入 tokens/任务。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec4-p13",
+          "kind": "paragraph",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "Figure 7 compares access policies on the same memory store and Lobster harness. MemCon exceeds the strongest adaptive alternative by 3.7 points on ALFWorld, 2.0 on ScienceWorld, and 0.6 on GAIA, without additional LLM calls for policy selection. These are access-pattern adaptations, not full-system reproductions. Table 25 compares simpler controllers on ALFWorld with GPT-4.1-mini and Lobster: UCB exceeds \\(\\epsilon\\) -greedy ( \\(\\epsilon=0.1\\) ) by two tasks in each setting, a descriptive margin that does not establish statistical superiority. Full maintenance raises overall stream success from 53.8% to 56.8%, reaching an eight-point gain in the final 100-task block (Figure 6 ). The task-400 diagnostics in Table 3 associate this gain with fewer retained insights and higher retrieval precision; they do not isolate the causal contributions of consolidation and forgetting. Cross-task credit reaches 57.3% overall but uses a separate update. Input tokens do not measure latency or total inference cost."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 7 在同一记忆存储与 Lobster 运行器上比较了多种访问策略。MemCon 在 ALFWorld、ScienceWorld 和 GAIA 上分别超过最强自适应替代方案 3.7、2.0 和 0.6 个百分点，且策略选择不增加额外 LLM 调用。这些属于访问模式适配，而非完整系统复现。表 25 在 GPT-4.1-mini 与 Lobster 的 ALFWorld 上比较了更简单的控制器：UCB 在每种设置下比 \\(\\epsilon\\)-greedy（\\(\\epsilon=0.1\\)）多完成两项任务，这一描述性优势并未确立统计显著性。完整维护将长任务流总体成功率从 53.8% 提升至 56.8%，并在最后 100 任务区块达到 8 个百分点的提升（图 6）。表 3 中的第 400 任务诊断将该增益与更少的保留洞见数量和更高的检索精确率相关联；但并未分离整合与遗忘各自的因果贡献。跨任务信用变体总体达到 57.3%，但使用了独立更新规则。输入 token 不等同于延迟或总推理成本。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec4-p14",
+          "kind": "paragraph",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "Table 15 distinguishes warm-start priors, zero-value initialization, and adversarial sign-flipped priors. Warm, cold, and adversarial starts obtain 46.7%, 33.3%, and 26.7% in the first 30 tasks of the ALFWorld evaluation stream. Over the next 104 tasks, their rates reach 74.0%, 73.1%, and 71.2%; the early gap therefore narrows during deployment. Overall cold-start success is 64.2%, above 59.7% for the static backend, and adversarial initialization reaches 61.2%. These results show an early benefit from informed priors while preserving gains without them; they do not establish that the chosen exploration rule is uniquely necessary."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 15 区分了热启动先验、零值初始化与对抗性符号翻转先验。在 ALFWorld 评估流的前 30 个任务中，热启动、冷启动和对抗启动分别取得 46.7%、33.3% 和 26.7%。在接下来的 104 个任务中，三者成功率分别达到 74.0%、73.1% 和 71.2%；早期差距随部署推进而收窄。冷启动整体成功率为 64.2%，高于静态后端的 59.7%，对抗初始化也达到 61.2%。这些结果表明知情先验带来早期收益，而即使没有它们也能保持增益；但并未证明所选探索规则具有唯一必要性。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "sec-5",
+      "title_en": "5 Conclusion",
+      "title_zh": "5 结论",
+      "pdf_pages": "10–11",
+      "blocks": [
+        {
+          "id": "sec5-p01",
+          "kind": "paragraph",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "We introduced MemCon, a framework that treats agent memory as a controlled decision process. A lightweight online UCB controller chooses memory operations and parameters from task and memory state while keeping the LLM frozen. Across the reported benchmarks, frameworks, and backbones, MemCon improves average success. On GPT-4.1-mini, it also reduces input-token use relative to G-Memory. The component analysis attributes most of the ALFWorld gain to learned control. Together with the additional backend and long-stream experiments, these findings motivate separating memory storage from access policy and improving credit assignment for long-term maintenance."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们提出了 MemCon，一个将智能体记忆视为受控决策过程的框架。轻量级在线 UCB 控制器在冻结 LLM 的前提下，根据任务与记忆状态选择记忆操作及其参数。在所报告的基准、框架与骨干模型上，MemCon 提升了平均成功率；在 GPT-4.1-mini 上，相比 G-Memory 同时降低了输入 token 使用量。组件分析将 ALFWorld 上大部分增益归因于学习型控制。结合额外后端与长任务流实验，这些发现推动了记忆存储与访问策略的解耦，以及面向长期维护的信用分配改进。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    }
+  ]
+}

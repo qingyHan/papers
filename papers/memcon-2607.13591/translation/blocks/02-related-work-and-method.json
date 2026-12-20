@@ -1,0 +1,410 @@
+{
+  "sections": [
+    {
+      "id": "sec-2",
+      "title_en": "2 Related Work",
+      "title_zh": "2 相关工作",
+      "pdf_pages": "3–4",
+      "blocks": [
+        {
+          "id": "sec2-p01",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Agent memory stores trajectories, reflections, rules, procedures, or structured relations: Generative Agents ( Park et al., 2023 ) , MemoryBank ( Zhong et al., 2024 ) , Reflexion ( Shinn et al., 2023 ) , ExpeL ( Zhao et al., 2024 ) , and CLIN ( Majumder et al., 2024 ) provide complementary ways to retain experience. Voyager ( Wang et al., 2024a ) , Agent Workflow Memory ( Wang et al., 2024c ) , MemP ( Fang et al., 2025 ) , ProcMEM ( Mi et al., 2026 ) , and MemSkill ( Zhang et al., 2026a ) emphasize reusable procedures; G-Memory ( Zhang et al., 2025 ) and LatentMem ( Fu et al., 2026 ) organize memory for multi-agent systems. These representations address what experience is available. MemCon focuses on the policy that selects memory operations and their parameters. Our comparisons use adapted memory modules in a shared harness rather than reproductions of every original end-to-end system."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "智能体记忆存储轨迹、反思、规则、流程或结构化关系：Generative Agents（Park et al., 2023）、MemoryBank（Zhong et al., 2024）、Reflexion（Shinn et al., 2023）、ExpeL（Zhao et al., 2024）和 CLIN（Majumder et al., 2024）提供了保存经验的互补方式。Voyager（Wang et al., 2024a）、Agent Workflow Memory（Wang et al., 2024c）、MemP（Fang et al., 2025）、ProcMEM（Mi et al., 2026）和 MemSkill（Zhang et al., 2026a）强调可复用流程；G-Memory（Zhang et al., 2025）和 LatentMem（Fu et al., 2026）为多智能体系统组织记忆。这些表示解决了“有哪些经验可用”的问题。MemCon 关注选择记忆操作及其参数的策略。我们的比较在共享测试框架中使用改编后的记忆模块，而非对每个原始端到端系统的完整复现。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec2-p02",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Adaptive access is already an active research direction. MemGPT ( Packer et al., 2023 ) delegates memory operations to an LLM; SimpleMem ( Liu et al., 2026 ) adapts retrieval to query complexity, and xMemory ( Hu et al., 2026 ) expands hierarchical retrieval according to reader uncertainty. Memory-R1 ( Yan et al., 2026 ) fine-tunes memory-management and answer agents with outcome-driven reinforcement learning, while MemAct ( Zhang et al., 2026b ) learns working-context editing actions. Thus, neither adaptive retrieval nor learning memory operations is unique to MemCon. Our design combines an external cross-task store, execution and memory-state features, and a small online controller trained from terminal task feedback while keeping the LLM frozen. This targets settings where controller fine-tuning or additional LLM inference is undesirable."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "自适应访问已成为活跃的研究方向。MemGPT（Packer et al., 2023）将记忆操作委托给 LLM；SimpleMem（Liu et al., 2026）根据查询复杂度调整检索，xMemory（Hu et al., 2026）根据读取器不确定性扩展层次化检索。Memory-R1（Yan et al., 2026）使用结果驱动的强化学习微调记忆管理与回答智能体，而 MemAct（Zhang et al., 2026b）学习工作上下文编辑动作。因此，自适应检索或学习记忆操作本身并非 MemCon 所独有。我们的设计结合了外部跨任务存储、执行与记忆状态特征，以及一个在冻结 LLM 条件下从终止任务反馈中训练的小型在线控制器。这面向控制器微调或额外 LLM 推理不可取的场景。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec2-p03",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "UCB and contextual bandits ( Auer et al., 2002 ; Li et al., 2010 ; Lattimore and Szepesvári, 2020 ) motivate inexpensive exploration over discrete memory actions. MemCon uses an exponentially weighted terminal-return estimate, rather than a bootstrapped Q-learning target ( Sutton and Barto, 2018 ) ; the distinction matters for its guarantees (Appendix E ). Agent systems such as MetaGPT ( Hong et al., 2024 ) , ChatDev ( Qian et al., 2024 ) , and LangGraph ( LangChain Team, 2024 ) provide different orchestration structures. Our evaluation varies the runner while keeping the memory-control formulation fixed."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "UCB 与上下文强盗（Auer et al., 2002；Li et al., 2010；Lattimore and Szepesvári, 2020）启发了对离散记忆动作的低成本探索。MemCon 使用指数加权的终止回报估计，而非自举的 Q-learning 目标（Sutton and Barto, 2018）；这一区别对其理论保证具有重要意义（附录 E）。MetaGPT（Hong et al., 2024）、ChatDev（Qian et al., 2024）和 LangGraph（LangChain Team, 2024）等智能体系统提供了不同的编排结构。我们的评估在固定记忆控制形式化的同时改变了运行器（runner）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "sec-3",
+      "title_en": "3 Method",
+      "title_zh": "3 方法",
+      "pdf_pages": "4–6",
+      "blocks": [
+        {
+          "id": "sec3-p01",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "This section formalizes each component: the Memory MDP (§ 3.1 ), the online policy (§ 3.2 ), the backend-agnostic wrapper (§ 3.3 ), and two augmented memory operations tailored to long-horizon agentic tasks (§ 3.3 ). Figure 1 gives a high-level overview of MemCon ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本节对每个组件进行形式化：Memory MDP（§3.1）、在线策略（§3.2）、后端无关包装器（§3.3）以及面向长程智能体任务的两项增强记忆操作（§3.3）。图 1 给出了 MemCon 的高层概览。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec3-1-h",
+          "kind": "heading",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "3.1 Problem Formulation: Memory MDP"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "3.1 问题形式化：记忆 MDP"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec3-p02",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Consider an LLM agent solving tasks \\(\\{\\tau_{1},\\ldots,\\tau_{N}\\}\\) sequentially. At each task \\(\\tau_{i}\\) , the agent interacts with an environment over \\(T_{i}\\) steps with access to a memory system \\(\\mathcal{M}\\) (the backend ). Most existing memory backends expose two abstract endpoints, a retrieve call (return up to \\(K\\) items relevant to a query) and a store call (write the trajectory of the just-finished task), together with optional maintenance hooks for consolidation and eviction. In standard usage these endpoints are invoked with hard-coded hyperparameters (number of items, search depth, query template, consolidation schedule); we instead model the choice of which endpoint to invoke and with what parameters as a sequential decision problem captured by an MDP \\(\\mathcal{M}_{\\text{mem}}=(\\mathcal{S},\\mathcal{A},\\mathcal{T},\\mathcal{R},\\gamma)\\) ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "考虑一个按顺序解决任务 \\(\\{\\tau_1,\\ldots,\\tau_N\\}\\) 的 LLM 智能体。在每个任务 \\(\\tau_i\\) 中，智能体在 \\(T_i\\) 步内与环境交互，并可访问记忆系统 \\(\\mathcal{M}\\)（即后端）。大多数现有记忆后端暴露两个抽象端点：retrieve 调用（返回与查询相关的最多 \\(K\\) 条项）和 store 调用（写入刚刚完成任务的轨迹），以及用于整合与驱逐的可选维护钩子。在常规用法中，这些端点以硬编码超参数（条目数量、搜索深度、查询模板、整合计划）调用；而我们将选择调用哪个端点及其参数的决策建模为一个序贯决策问题，由 MDP \\(\\mathcal{M}_{\\text{mem}}=(\\mathcal{S},\\mathcal{A},\\mathcal{T},\\mathcal{R},\\gamma)\\) 描述。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec3-p03",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "The state \\(s=(s^{\\text{task}},s^{\\text{mem}})\\) fuses task-progress and memory-status signals:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "状态 \\(s=(s^{\\text{task}},s^{\\text{mem}})\\) 融合了任务进度与记忆状态信号："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-1-2",
+          "kind": "equation",
+          "pdf_page": 5,
+          "latex": "\\begin{aligned} s^{\\text{task}} &= (\\texttt{goal\\_type},\\;\\texttt{step\\_phase},\\;\\texttt{is\\_stuck},\\;\\texttt{objects\\_held},\\;\\texttt{locations}), \\\\ s^{\\text{mem}} &= (\\texttt{mem\\_size},\\;\\texttt{plan\\_available},\\;\\texttt{learning\\_phase}). \\end{aligned} \\tag{1–2}"
+        },
+        {
+          "id": "sec3-p04",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "where step_phase bins the step count, \\(\\texttt{is\\_stuck}\\in\\{\\text{True},\\text{False}\\}\\) is set when the agent has emitted the same physical action twice in a row, learning_phase indicates whether the agent has completed enough tasks to trust learned Q-values, and plan_available records whether a distilled success plan exists for the current goal type. We discretize \\(s\\) into a compact hashable key \\(\\phi(s)\\) for tabular learning; the exact bins, thresholds, and the discretization rule are given in Appendix C . The coarse key keeps policy selection inexpensive; effective state variation depends on the task interface."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 step_phase 对步数分桶，\\(\\texttt{is\\_stuck}\\in\\{\\text{True},\\text{False}\\}\\) 在智能体连续两次发出相同物理动作时置为 True，learning_phase 指示智能体是否已完成足够多的任务以信任学到的 Q 值，plan_available 记录当前目标类型是否存在已蒸馏的成功计划。我们将 \\(s\\) 离散化为紧凑且可哈希的键 \\(\\phi(s)\\) 用于表格型学习；精确的分桶、阈值和离散化规则见附录 C。粗糙键值使策略选择保持低廉；实际有效状态变化取决于任务接口。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec3-p05",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Each action \\(a=(\\texttt{op},\\theta)\\) specifies a memory operation together with its parameters:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "每个动作 \\(a=(\\texttt{op},\\theta)\\) 指定一个记忆操作及其参数："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-3",
+          "kind": "equation",
+          "pdf_page": 5,
+          "latex": "\\texttt{op}\\in\\{\\textsc{Retrieve},\\;\\textsc{PlanInject},\\;\\textsc{Re-Retrieve},\\;\\textsc{Consolidate},\\;\\textsc{Forget},\\;\\textsc{NoOp}\\}; \\tag{3}"
+        },
+        {
+          "id": "eq-4",
+          "kind": "equation",
+          "pdf_page": 5,
+          "latex": "\\theta=(\\texttt{top\\_k},\\;\\texttt{insight\\_k},\\;\\texttt{hop}). \\tag{4}"
+        },
+        {
+          "id": "sec3-p06",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Retrieve returns the top- top_k items from the backend together with up to insight_k derived rules (when supported) at search depth hop ; Re-Retrieve re-issues a retrieval with an alternative-approach query suffix, used to escape repeated-action loops; PlanInject prepends a generalised success plan when one is available (§ 3.3 ); Consolidate and Forget call any maintenance hooks the backend exposes (e.g., merging or pruning derived rules) and silently no-op on backends that do not implement them; NoOp skips memory access for the current step. We instantiate \\(\\mathcal{A}\\) as a small finite set of representative \\((\\texttt{op},\\theta)\\) configurations spanning shallow-to-deep retrieval plus the maintenance and plan operations; the exact action set used in our experiments is listed in Appendix C (Table 10 )."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Retrieve 在搜索深度 hop 下从后端返回 top-top_k 条目以及最多 insight_k 条衍生规则（若支持）；Re-Retrieve 使用备选方案查询后缀重新发起检索，用于跳出重复动作循环；PlanInject 在存在可用计划时前置一个泛化成功计划（§3.3）；Consolidate 和 Forget 调用后端暴露的维护钩子（例如合并或剪枝衍生规则），在未实现该钩子的后端上静默空操作；NoOp 在当前步跳过记忆访问。我们将 \\(\\mathcal{A}\\) 实例化为覆盖从浅层到深层检索以及维护和计划操作的小型有限 \\((\\texttt{op},\\theta)\\) 配置集合；实验使用的精确动作集列于附录 C（表 10）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec3-p07",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Rewards are observed at task end based on environment feedback:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "奖励在任务结束时根据环境反馈观测得到："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-5",
+          "kind": "equation",
+          "pdf_page": 5,
+          "latex": "r(\\tau_{i})\\;=\\;r_{\\text{succ}}\\cdot\\mathbf{1}[\\text{success}]\\;+\\;\\lambda\\cdot\\max\\!\\left(0,\\;1-T_{i}/T_{\\max}\\right)\\;-\\;r_{\\text{fail}}\\cdot\\mathbf{1}[\\text{failure}], \\tag{5}"
+        },
+        {
+          "id": "sec3-p08",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "where \\(r_{\\text{succ}},r_{\\text{fail}},\\lambda\\) and the horizon \\(T_{\\max}\\) are fixed scalars (values in Appendix C , Table 9 ). Successful and more efficient trajectories therefore earn larger credit; failed trajectories earn negative feedback that discourages costly or counterproductive memory usage."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(r_{\\text{succ}},r_{\\text{fail}},\\lambda\\) 与时域 \\(T_{\\max}\\) 为固定标量（取值见附录 C 表 9）。因此，成功且更高效的轨迹会获得更高信用；失败轨迹获得负反馈，从而抑制高成本或适得其反的记忆使用。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec3-p09",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "The environment transition is driven by the LLM agent and is opaque to the controller. We use a contextual-bandit approximation with episode-level feedback : decisions receive discounted terminal rewards without bootstrapping future action values. This is a tractable controller for a sequential problem, not an exact reduction of the MDP. In particular, maintenance may benefit later tasks without receiving that future credit. Appendix E separates idealized stationary-bandit guarantees from the constant-step-size, evolving-memory implementation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "环境转移由 LLM 智能体驱动，对控制器而言是不透明的。我们采用带回合级反馈的上下文强盗近似：各决策接收折扣后的终止奖励，而不对未来动作值进行自举。这是面向序贯问题的可 tractable 控制器，而非对该 MDP 的精确归约。尤其地，维护操作可能惠及后续任务，但却不会获得那些未来信用。附录 E 将理想化平稳强盗保证与常步长、演化记忆的实际实现区分开来。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec3-2-h",
+          "kind": "heading",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "3.2 Online Policy Learning"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "3.2 在线策略学习"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec3-p10",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "We learn \\(\\pi:\\mathcal{S}\\to\\mathcal{A}\\) online during deployment, with no controller pretraining and no additional LLM calls for policy selection ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们在部署期间在线学习 \\(\\pi:\\mathcal{S}\\to\\mathcal{A}\\)，无需控制器预训练，且策略选择不增加额外的 LLM 调用。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec3-p11",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "At each memory decision point we apply the Upper Confidence Bound rule ( Auer et al., 2002 ; Li et al., 2010 ) , with the exploration bonus computed using the state-specific visit count:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在每个记忆决策点，我们应用置信上界（UCB）规则（Auer et al., 2002；Li et al., 2010），探索奖励使用特定状态的访问计数计算："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-6",
+          "kind": "equation",
+          "pdf_page": 5,
+          "latex": "a_{t}\\;=\\;\\arg\\max_{a\\in\\mathcal{A}}\\left[\\;Q(\\phi(s_{t}),a)\\;+\\;c\\sqrt{\\frac{\\ln N(\\phi(s_{t}))}{N_{a}(\\phi(s_{t}))}}\\;\\right], \\tag{6}"
+        },
+        {
+          "id": "sec3-p12",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "where \\(c\\) is the UCB exploration coefficient (Appendix C , Table 9 ), \\(N(\\phi(s_{t})):=\\sum_{a\\in\\mathcal{A}}N_{a}(\\phi(s_{t}))\\) is the total number of decisions ever taken at state key \\(\\phi(s_{t})\\) , and \\(N_{a}(\\phi(s_{t}))\\) is the count of action \\(a\\) at that state. Unvisited actions receive an \\(\\infty\\) bonus, forcing the first \\(|\\mathcal{A}|\\) visits to each state to span all actions; warm-start priors (below) break ties among such \\(\\infty\\) bonuses to give a sensible initial ordering. This defines the state-specific selection rule; the stationary sample-mean comparison in Appendix E is analyzed separately."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(c\\) 为 UCB 探索系数（附录 C 表 9），\\(N(\\phi(s_t)):=\\sum_{a\\in\\mathcal{A}}N_a(\\phi(s_t))\\) 为状态键 \\(\\phi(s_t)\\) 上的累计决策总数，\\(N_a(\\phi(s_t))\\) 为动作 \\(a\\) 在该状态下的访问次数。未访问动作获得 \\(\\infty\\) 奖励，强制每个状态的前 \\(|\\mathcal{A}|\\) 次访问遍历全部动作；热启动先验（下文）在多个 \\(\\infty\\) 奖励之间打破平局以给出合理的初始顺序。这定义了状态特定选择规则；附录 E 中的平稳样本均值对比另行分析。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec3-p13",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Before any learning, Q-values are initialized with interpretable priors that encode mild domain knowledge: Retrieve and PlanInject receive positive priors (retrieval is usually helpful, plans are useful when available), Re-Retrieve a smaller positive prior (useful only when stuck), Consolidate a neutral prior, and Forget and NoOp mildly negative priors. Numerical values are listed in Appendix C (Table 9 ). These priors provide an initial preference before sufficient task feedback is available."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在任何学习开始前，Q 值由编码温和领域知识的可解释先验初始化：Retrieve 和 PlanInject 获得正先验（检索通常有益，计划在可用时有帮助），Re-Retrieve 获得较小的正先验（仅在停滞时有用），Consolidate 获得中性先验，Forget 和 NoOp 获得轻微负先验。具体数值见附录 C（表 9）。这些先验在获得足够任务反馈前提供初始偏好。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec3-p14",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "After each task \\(\\tau_{i}\\) , all \\((s,a)\\) pairs visited during the episode are updated with a reverse-discounted Monte-Carlo return, so that actions taken closer to the terminal outcome receive stronger credit:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "每个任务 \\(\\tau_i\\) 结束后，回合中访问过的所有 \\((s,a)\\) 对均以反向折扣蒙特卡洛回报进行更新，使更接近终止结果的动作获得更强信用："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-7",
+          "kind": "equation",
+          "pdf_page": 6,
+          "latex": "Q(\\phi_{j},a_{j})\\;\\leftarrow\\;Q(\\phi_{j},a_{j})\\;+\\;\\alpha\\left[\\gamma^{|\\text{ep}|-j-1}\\cdot r_{i}\\;-\\;Q(\\phi_{j},a_{j})\\right], \\tag{7}"
+        },
+        {
+          "id": "sec3-p15",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "where \\(\\alpha\\) is the step size, \\(\\gamma\\in(0,1)\\) is the within-episode discount, \\(|\\text{ep}|\\) is the total number of memory decisions executed during episode \\(\\tau_{i}\\) , and \\(j\\in\\{0,1,\\dots,|\\text{ep}|-1\\}\\) is the chronological index of the decision being credited (so the last decision receives the undiscounted \\(r_{i}\\) and earlier decisions receive geometrically attenuated credit). Numerical values for \\(\\alpha\\) and \\(\\gamma\\) are in Appendix C . The Q-table is persisted to disk every few updates, so learning carries across runs and task streams."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(\\alpha\\) 为步长，\\(\\gamma\\in(0,1)\\) 为回合内折扣因子，\\(|\\text{ep}|\\) 为回合 \\(\\tau_i\\) 中执行的记忆决策总数，\\(j\\in\\{0,1,\\dots,|\\text{ep}|-1\\}\\) 为被赋信决策的时间顺序索引（因此最后一次决策获得未折扣的 \\(r_i\\)，更早的决策获得按几何级数衰减的信用）。\\(\\alpha\\) 与 \\(\\gamma\\) 的取值见附录 C。Q 表每隔数次更新持久化到磁盘，使学习成果跨运行与任务流保留。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec3-3-h",
+          "kind": "heading",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "3.3 Backend-Agnostic Wrapper and Augmented Operations"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "3.3 后端无关包装器与增强操作"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec3-p16",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "MemCon is a thin wrapper around any memory backend \\(\\mathcal{M}_{\\text{inner}}\\) that exposes a two-method interface: retrieve (return \\(K\\) items for a query) and store (write the finished trajectory with its success label); an optional maintain hook unlocks the consolidation and eviction actions, and is silently no-op’d otherwise. On retrieve , the wrapper builds \\(s_{t}\\) , invokes the policy to pick \\((\\texttt{op}^{*},\\theta^{*})\\) , calls \\(\\mathcal{M}_{\\text{inner}}\\) with those parameters (unsupported parameters are dropped), and optionally augments the result with one of two augmented operations (described below); on store , it computes the episode reward, updates Q-values via Eq. ( 7 ), updates the plan index, and delegates persistence to \\(\\mathcal{M}_{\\text{inner}}\\) . This interface separates policy selection from storage and can be adapted to flat vector stores ( Hong et al., 2024 ; Zhong et al., 2024 ) , skill libraries ( Wang et al., 2024a ) , summarisation-based memories ( Qian et al., 2024 ) , latent-memory systems ( Fu et al., 2026 ) , and graph-structured memories ( Zhang et al., 2025 ) . The two augmented operations target failure modes in long-horizon interactive tasks: generalised plan injection (a learnable MDP action, PlanInject ) extracts the action sequence of a successful task of type \\(g\\) , replaces instance-specific identifiers (e.g. ‘‘shelf 3’’ \\(\\to\\) [shelf] ) via a regex rewriter, stores the resulting template under \\(g\\) in a lightweight JSON index, and on future tasks of type \\(g\\) prepends the template to the backend’s retrieval output (the rewriter degrades to identity on new vocabularies); goal decomposition (a deterministic heuristic, not an MDP action) uses a task-specific rule to handle composite tasks requiring the same primitive twice with two objects (e.g., “put two cellphones on the desk”) by injecting “complete all steps for object 1 first, then repeat for object 2” and additionally retrieving the single-object template when one exists. Both augmentations concatenate text to retrieved context; their parsers and task-type mappings may require domain adaptation; the component ablation (§ 4.3 , Table 2 ) shows that the learned controller alone already accounts for the majority of MemCon ’s gains, making both augmentations useful but optional."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "MemCon 是围绕任意暴露双方法接口的记忆后端 \\(\\mathcal{M}_{\\text{inner}}\\) 的轻量级包装器：retrieve（针对查询返回 \\(K\\) 条项）和 store（写入已完成轨迹及其成功标签）；可选的 maintain 钩子解锁整合与驱逐动作，否则静默空操作。在 retrieve 时，包装器构建 \\(s_t\\)，调用策略选取 \\((\\texttt{op}^*,\\theta^*)\\)，使用这些参数调用 \\(\\mathcal{M}_{\\text{inner}}\\)（不支持的参数被丢弃），并可选地使用两项增强操作之一（下文所述）对结果进行增强；在 store 时，它计算回合奖励，按式 (7) 更新 Q 值，更新计划索引，并将持久化委托给 \\(\\mathcal{M}_{\\text{inner}}\\)。该接口将策略选择与存储分离，可适配扁平向量存储（Hong et al., 2024；Zhong et al., 2024）、技能库（Wang et al., 2024a）、基于摘要的记忆（Qian et al., 2024）、潜变量记忆系统（Fu et al., 2026）和图结构记忆（Zhang et al., 2025）。两项增强操作针对长程交互任务中的失败模式：泛化计划注入（一种可学习的 MDP 动作 PlanInject）提取类型 \\(g\\) 成功任务的动作序列，通过正则改写器将实例特定标识符（如 “shelf 3” \\(\\to\\) [shelf]）替换为槽位，将模板存入轻量级 JSON 索引中并在未来同类任务中将其前置到后端检索输出（在新词表上改写器退化为恒等映射）；目标分解（一种确定性启发式规则，非 MDP 动作）使用任务特定规则处理需要对两个物体重复执行同一原语的复合任务（如“把两部手机放到桌上”），通过注入“先完成物体 1 的全部步骤，再对物体 2 重复”并额外检索单物体模板（若存在）。两项增强均向检索上下文拼接文本，其解析器和任务类型映射可能需要领域适配；组件消融（§4.3 表 2）表明仅学习控制器本身已贡献了 MemCon 大部分收益，因此两项增强有用但可选。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec3-p17",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Backend-agnostic refers to the interface contract, not to identical functionality or demonstrated gains on every store. The main evaluation wraps G-Memory; Appendix D additionally evaluates five backend pairings. Unsupported parameters can collapse distinct presets into the same effective operation; independently exploring such duplicate arms can waste samples. Backends also differ in whether maintenance calls invoke an LLM. The zero-call claim concerns the controller itself, not the underlying retrieval, summarization, or maintenance implementation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "“后端无关”指的是接口契约，而非在每个存储上具有完全相同的功能或已证实的增益。主评估包装了 G-Memory；附录 D 额外评估了五种后端组合。不支持的参数可能将不同的预设折叠为同一有效操作；独立探索此类重复臂可能浪费样本。各后端在维护调用是否触发 LLM 方面也存在差异。零额外调用声明仅针对控制器本身，而非底层检索、摘要或维护实现。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "fig-2",
+          "kind": "figure",
+          "number": "2",
+          "pdf_page": 4,
+          "src": "../assets/figures/case_study.png",
+          "caption_en": "Illustrative memory-control scenarios. Alternative-query re-retrieval helps escape stuck loops and plan reuse supplies generalized templates for recurring goals.",
+          "caption_zh": "记忆控制典型场景示意。备选查询重新检索帮助跳出停滞循环，计划复用为重复目标提供泛化模板。"
+        }
+      ]
+    }
+  ]
+}

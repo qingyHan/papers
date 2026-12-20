@@ -1,0 +1,1611 @@
+{
+  "sections": [
+    {
+      "id": "app-a",
+      "title_en": "Appendix A Additional Method Details",
+      "title_zh": "附录 A 补充方法细节",
+      "pdf_pages": "14–16",
+      "blocks": [
+        {
+          "id": "app-a-b-001",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "This appendix provides implementation details omitted from the main text, including segment construction, memory component extraction, dynamic structure maintenance, and retrieval-time uncertainty estimation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本附录补充正文省略的实现细节，包括片段构建、记忆组件提取、动态结构维护以及检索时的不确定性估计。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-002",
+          "kind": "heading",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "A.1 From Raw Messages to Segments and Components"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.1 从原始消息到片段与组件"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-003",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "The interaction history is first partitioned into contiguous segments, each intended to capture a coherent local event. In practice, segmentation is performed incrementally over the message stream. A new incoming message is attached to the current segment when it remains part of the same local interaction event, and starts a new segment otherwise. This decision is based on local semantic continuity, including topical consistency, temporal continuity, and explicit discourse shifts. The resulting segments preserve intact contextual evidence that may later be needed for reconstruction."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "交互历史首先被划分为连续的片段（segments），每个片段旨在捕捉一个连贯的局部事件。在实践中，分段在消息流上增量执行：当新到达的消息仍属于当前事件或话题时，将其挂载至当前片段。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-004",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "Given a segment, xMemory uses an LLM to extract one or more memory components. Each component is a concise structured unit representing a reusable fact, constraint, attribute, preference, relation, or state update expressed in the segment. The extraction prompt instructs the LLM to decompose a segment into minimal evidence units that are likely to be useful for future question answering, while avoiding unnecessary duplication across components from the same segment."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "给定一个片段，xMemory 使用 LLM 提取一个或多个记忆组件。每个组件都是一个简洁的结构化单元，表示该片段中表达的可复用事实、约束、属性、偏好、关系或状态更新。提取提示词指示 LLM 过滤短暂闲聊并保留长期高价值知识。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-005",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "Each component is stored together with (1) its textual description, (2) an embedding for retrieval and grouping, and (3) a pointer to its source segment. This design allows the memory structure to operate over fine-grained evidence units while retaining access to the original local context."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "每个组件与其（1）文本描述、（2）用于检索和分组的嵌入向量，以及（3）指向其源片段的指针一同存储。这种设计使记忆结构能够在细粒度证据单元上操作，同时保留对原始局部上下文的回溯访问。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-006",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "We aim for components that are finer-grained than segments but still semantically self-contained. In particular, a component should isolate a single reusable piece of evidence whenever possible, rather than conflate multiple loosely related facts. This granularity is important because highly similar segments often differ only in a small but answer-critical detail. Extracting such details as separate components makes them directly retrievable at the high level."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们追求比片段更细粒度但仍保持语义自包含的组件。特别是，组件应尽可能隔离单一可复用证据，而非混淆多条松散相关的事实。这种粒度对后续的去重与精准路由至关重要。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-007",
+          "kind": "heading",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "A.2 Detailed Structure Maintenance"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.2 详细结构维护"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-008",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "The main text introduces a guidance objective for organising components into groups and states that the memory structure is maintained incrementally. We provide more details here."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "正文介绍了将组件组织为组的引导目标，并说明记忆结构按增量方式维护。此处补充更多细节。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-009",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "Suppose a new memory component with embedding \\(\\mathbf{x}\\) arrives. Let \\(\\boldsymbol{\\mu}_{k}\\) denote the centroid embedding of group \\(k\\). We first identify the nearest group"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "假设一个嵌入为 \\(\\mathbf{x}\\) 的新记忆组件到达。令 \\(\\boldsymbol{\\mu}_{k}\\) 表示组 \\(k\\) 的质心嵌入。我们首先识别最近的组："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-eq-kstar",
+          "kind": "equation",
+          "pdf_page": 14,
+          "latex": "k^{\\star}=\\arg\\max_{1\\leq k\\leq K}\\cos(\\mathbf{x},\\boldsymbol{\\mu}_{k}).",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-011",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "If the similarity to this group exceeds a threshold \\(\\tau_{\\mathrm{attach}}\\), the component is attached to group \\(k^{\\star}\\); otherwise a new group is created. The threshold controls whether the current organisation is considered sufficiently expressive for the incoming evidence."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "如果与该组的相似度超过阈值 \\(\\tau_{\\mathrm{attach}}\\)，则将该组件挂载到组 \\(k^{\\star}\\)；否则创建新组。该阈值控制当前组织结构是否足以表达新传入的证据。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-012",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "A group is considered for splitting when it becomes too broad to serve as a useful high-level access unit. In our implementation, this happens when the group size exceeds a predefined threshold. We generate candidate partitions using graph-based local clustering on component embeddings: components are connected if their pairwise similarity exceeds a fixed threshold, and the resulting connected components form candidate clusters. A size-based fallback partition is used when necessary. Among these candidate partitions, we select the split that yields the largest improvement in Eq. (1)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "当一个组变得过于宽泛、不适合作为有效的高层访问单元时，考虑对其拆分（split）。在实现中，这发生在组规模超过预设阈值时。我们在组件嵌入上基于图的局部聚类生成候选划分方案，并选取对式 (1) 提升最大的划分。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-013",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "A group is considered for merging when it contains only a single memory component and is therefore unlikely to provide a stable high-level access unit on its own. Candidate merge targets are drawn from its nearest neighbouring groups in centroid space, and the merge with the largest improvement in Eq. (1) is selected."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "当一个组仅包含单个记忆组件、难以单独构成稳定的高层访问单元时，考虑对其合并（merge）。候选合并目标取自质心空间中最近的邻组，并执行对式 (1) 提升最大的合并操作。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-014",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "The attach operation is applied online whenever a new component is created. Split and merge are applied periodically, or when the arrival of new components causes local structural statistics to cross the corresponding thresholds. This makes the memory structure revisable rather than fixed: later observations can reorganise earlier evidence when better relations become apparent."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "attach 操作在每次创建新组件时在线执行。split 与 merge 定期执行，或在新组件到达导致局部统计量越过对应阈值时触发。这使得记忆结构具备可修订性而非静态冻结。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-015",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "In addition to group membership, xMemory maintains top- \\(k\\) nearest-neighbour links among groups and components in embedding space. These links are updated whenever new components are added and whenever split or merge operations alter the local structure. To avoid global recomputation after every update, kNN maintenance can be restricted to the affected neighbourhood."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "除了组成员归属外，xMemory 还在嵌入空间中维护组与组件之间的 top-\\(k\\) 最近邻链接。每当新增组件或 split/merge 改变局部结构时，这些链接都会更新。为避免全局重算，更新仅限于受影响的局部邻域。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-016",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "The component-to-group organisation keeps high-level retrieval efficient by reducing the number of units examined at coarse stages. Dynamic maintenance introduces additional cost, but this cost is amortised over memory updates and is confined to local structural revisions rather than full reconstruction of the memory structure. In practice, attach is inexpensive, while split and merge are triggered much less frequently."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "组件到组的组织结构通过减少粗粒度阶段检查的单元数量来保持高层检索高效。动态维护会引入额外成本，但该成本在记忆更新过程中被摊销，且局限于局部结构修订。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-017",
+          "kind": "heading",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "A.3 Detailed Retrieval Implementation"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.3 详细检索实现"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-018",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "This section provides details omitted from the main text for candidate generation, backbone selection, and uncertainty-based expansion."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本节补充正文省略的候选生成、骨架选择与基于不确定性的展开细节。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-019",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "Given a query \\(q\\), we first embed the query and retrieve a candidate set of groups and memory components from the memory structure. Candidate generation is performed independently at the group level and the component level using embedding similarity. The union of these candidates forms the high-level candidate set \\(V\\) used in Stage I. This design allows retrieval to enter the search space both through coarse semantic regions and through directly matched fine-grained evidence units."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "给定查询 \\(q\\)，我们首先嵌入查询并从记忆结构中检索组和记忆组件的候选集。候选生成在组层级和组件层级分别使用嵌入相似度独立执行，二者的并集构成初始候选池。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-020",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "Stage I selects a compact set of complementary high-level units by balancing query relevance and structural coverage, as defined in Eq. (4). In practice, the procedure is greedy. At each step, the system recomputes the marginal gain of each remaining candidate under the current selected set \\(R\\), adds the best-scoring candidate, and terminates when the candidate set is exhausted."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Stage I 如式 (4) 所定义，通过平衡查询相关性与结构覆盖来选择一组紧凑的互补高层单元。实践中采用贪心过程：每一步在当前已选骨架下重新计算各剩余候选的边际增益。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-021",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "The coverage term is defined over local kNN neighbourhoods rather than the full graph, which keeps the computation sparse and prevents the selected set from collapsing into a single dense region of near-duplicate evidence."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "覆盖项定义在局部 kNN 邻域而非全图上，这使计算保持稀疏，并防止已选集合塌缩到近似重复证据的单一密集区域。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-022",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "Although Eq. (4) is written over a generic candidate set, we apply it hierarchically in practice. We first select a compact set of groups, then restrict attention to the components associated with those groups, and finally apply the same selection principle again to obtain the component-level evidence backbone. This reduces search cost and encourages diversity at both levels."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "尽管式 (4) 针对通用候选集写出，实践中我们层次化地应用它：先选择一组紧凑的组，再将注意力限制在这些组关联的组件上，最后再次应用相同的选择原则得到互补组件骨架。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-023",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "Each selected memory component points back to its source segment. Stage II first gathers the linked segments of the selected components and forms a coarse context consisting of the selected groups, component descriptions, and candidate segments. Segments are then considered according to their marginal uncertainty reduction. A segment is added only when it further reduces the reader’s uncertainty under the current context."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "每个已选记忆组件均指向其源片段。Stage II 首先收集已选组件关联的片段，构成包含已选组、组件描述和候选片段的粗略上下文，随后按排序依次评估各片段。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-024",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "Once a segment has been admitted, its constituent messages become eligible for finer-grained expansion. This allows the system to reveal only the most useful parts of a segment rather than always including the full span. Message-level expansion follows the same principle: a message is added only when it provides additional uncertainty reduction beyond the current context."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "一旦某个片段被纳入，其组成消息便具备进一步细粒度展开的资格。这使系统只揭示片段中最有用的部分，而非总是包含完整跨度。消息级展开遵循相同原则：仅当某消息能进一步降低不确定性时才纳入。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-025",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "The main text uses \\(U(C,q)\\) to denote the reader’s uncertainty under context \\(C\\) and query \\(q\\). In our implementation, when the reader model exposes token-level predictive distributions, we instantiate \\(U(C,q)\\) as the entropy of the next-token answer distribution under the current context. This provides a scalar proxy for how uncertain the reader remains about the answer after seeing \\(C\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "正文用 \\(U(C,q)\\) 表示读取器在上下文 \\(C\\) 和查询 \\(q\\) 下的不确定性。在我们的实现中，当读取器模型暴露 token 级预测分布时，我们将 \\(U(C,q)\\) 实例化为当前上下文下下一 token 答案分布的预测熵。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-026",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "When the reader model does not expose token-level predictive uncertainty, we estimate \\(U(\\cdot)\\) using a proxy model that provides token-level logits. The proxy model receives the same query and context, and its predictive entropy is used only for expansion decisions; the final answer is still generated by the designated reader model. This separation allows the retrieval policy to remain uncertainty-aware even for black-box or API-based readers."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "当读取器模型不暴露 token 级预测不确定性时，我们使用能提供 token 级 logits 的代理模型估计 \\(U(\\cdot)\\)。代理模型接收相同的查询与上下文，其预测熵仅用于展开决策；最终答案仍由指定读取器模型生成。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-027",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "Stage II terminates when no remaining candidate segment or message yields positive marginal uncertainty reduction. This prevents unnecessary expansion into redundant raw text after the reader’s uncertainty can no longer be further reduced by available candidates."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "当没有剩余候选片段或消息能带来正的边际不确定性降低量时，Stage II 终止。这防止了在读取器不确定性无法进一步降低后继续展开冗余原始文本。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-028",
+          "kind": "heading",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "A.4 Pseudo-code of the Full Pipeline"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.4 完整流水线伪代码"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-b-029",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "For completeness, we summarise the full pipeline below."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "为完整起见，我们在下文总结完整流水线。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-a-alg-1",
+          "kind": "code",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "Algorithm 1: xMemory\nInput: Interaction history H = {m1, ..., mT}, query q, token budget B\nOutput: Retrieved context C\n1: Partition H into segments;\n2: Extract memory components from each segment;\n3: Organise components into groups and build kNN links;\n4: foreach new component arrival do\n5:     Attach to nearest compatible group or create a new group;\n6:     if a group becomes too large or incoherent then\n7:         Split using Eq. (1);\n8:     if a group becomes too small or isolated, such as only including one memory component then\n9:         Merge using Eq. (1);\n10: Retrieve candidate groups and components for query q;\n11: Select a compact high-level evidence backbone using Eq. (4);\n12: Initialise coarse context C from selected groups and components;\n13: Gather candidate linked segments;\n14: foreach candidate segment s in ranked order do\n15:     if ΔU(s | C, q) > 0 then\n16:         Add s to C;\n17:         foreach message m in s do\n18:             if ΔU(m | C, q) > 0 then\n19:                 Add m to C;\n20: return C;"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "算法 1：xMemory（代码与数学符号保持原样）\n输入：交互历史 H = {m1, ..., mT}，查询 q，token 预算 B\n输出：检索上下文 C\n1: 将 H 划分为片段（segments）；\n2: 从每个片段提取记忆组件（memory components）；\n3: 将组件组织为组（groups）并构建 kNN 链接；\n4: 对每个新到达的组件：\n5:     挂载至最近兼容组，或创建新组；\n6:     若某组变得过大或不连贯：按式 (1) 拆分（Split）；\n7:     若某组变得过小或孤立（如仅含单个组件）：按式 (1) 合并（Merge）；\n8: 为查询 q 检索候选组与组件；\n9: 使用式 (4) 选择紧凑的高层证据骨架；\n10: 用已选组与组件初始化粗略上下文 C；\n11: 收集候选关联片段；\n12: 按排序遍历候选片段 s：\n13:     若 ΔU(s | C, q) > 0：将 s 加入 C；\n14:     遍历 s 中消息 m：\n15:         若 ΔU(m | C, q) > 0：将 m 加入 C；\n16: 返回 C；"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "app-b",
+      "title_en": "Appendix B Implementation Setup",
+      "title_zh": "附录 B 实现设置",
+      "pdf_pages": "16–17",
+      "blocks": [
+        {
+          "id": "app-b-b-001",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "Unless otherwise specified, we use a group size cap of \\(12\\) memory components, an attachment threshold of \\(0.6\\), a post-split clustering threshold of \\(0.65\\), and a merge threshold of \\(0.65\\) across all datasets and backbone models. The attachment threshold controls whether a newly created component is assigned to an existing group, while the post-split clustering threshold controls the granularity of groups formed after a split operation. The merge threshold controls when a small or weakly separated group should be merged into a neighbouring group. Additionally, following prior structured retrieval [ 17, 26 ] and agent-memory systems [ 8 ], we set the kNN neighbourhood size to \\(10\\) and the Stage I candidate pool size to \\(20\\). Experiments with open-source models are run on an NVIDIA A100 80GB GPU."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "除非另有说明，我们在所有数据集与骨干模型上统一使用以下超参数：每组记忆组件上限 12，挂载阈值 0.6，拆分后聚类阈值 0.65，合并阈值 0.65，kNN 邻域大小 10，Stage I 候选池大小 20。开源模型实验运行在 NVIDIA A100 80GB GPU 上。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-b-b-002",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "We evaluate the sensitivity of xMemory to the main structure-update thresholds on LoCoMo using Qwen3-8B for both memory construction and answer generation. For each experiment, we vary one threshold while keeping all other hyperparameters fixed. As shown in Table 4, the default attachment threshold of \\(0.6\\), post-split clustering threshold of \\(0.65\\), and merge threshold of \\(0.65\\) achieve the best average BLEU and F1 in their respective sensitivity groups. The method remains relatively stable across nearby values, suggesting that its performance does not depend on a narrow threshold choice. Lower attachment thresholds may attach components too aggressively, while higher thresholds make the structure more conservative. Similarly, lower post-split thresholds may produce overly coarse groups, whereas higher thresholds may over-fragment related components. For merging, both lower and higher thresholds lead to weaker average performance, indicating that an intermediate value better preserves the balance between structural compactness and semantic separation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们在 LoCoMo 上使用 Qwen3-8B 对主要结构更新阈值进行敏感性分析，每次仅变动一个阈值并固定其余超参数。如表 4 所示，默认挂载阈值 0.6、拆分后聚类阈值 0.65 和合并阈值 0.65 均在各自敏感性组内取得最佳平均 BLEU/F1，且邻近取值下性能相对稳定。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-4",
+          "kind": "table",
+          "number": "4",
+          "pdf_page": 17,
+          "title_en": "Sensitivity analysis of the main structure-update thresholds on LoCoMo (Qwen3-8B). BLEU / F1.",
+          "title_zh": "LoCoMo 上主要结构更新阈值的敏感性分析（Qwen3-8B，BLEU / F1）。",
+          "headers_en": [
+            "Threshold",
+            "Value",
+            "Multi-hop",
+            "Temporal",
+            "Open-domain",
+            "Single-hop",
+            "Average"
+          ],
+          "rows_en": [
+            [
+              "Attachment",
+              "0.5",
+              "25.36 / 37.29",
+              "28.13 / 35.38",
+              "14.97 / 19.12",
+              "39.86 / 49.65",
+              "33.21 / 42.51"
+            ],
+            [
+              "Attachment (default)",
+              "0.6",
+              "27.24 / 38.57",
+              "29.58 / 37.46",
+              "15.55 / 20.69",
+              "40.94 / 50.94",
+              "34.48 / 43.98"
+            ],
+            [
+              "Attachment",
+              "0.7",
+              "25.69 / 38.02",
+              "27.56 / 35.71",
+              "15.27 / 20.02",
+              "40.09 / 49.81",
+              "33.29 / 42.85"
+            ],
+            [
+              "Attachment",
+              "0.8",
+              "24.95 / 36.66",
+              "27.35 / 35.65",
+              "14.20 / 18.43",
+              "39.56 / 49.42",
+              "32.76 / 42.28"
+            ],
+            [
+              "Post-split clustering",
+              "0.55",
+              "26.82 / 37.91",
+              "28.82 / 36.78",
+              "14.59 / 20.06",
+              "39.10 / 49.20",
+              "33.18 / 42.73"
+            ],
+            [
+              "Post-split clustering (default)",
+              "0.65",
+              "27.24 / 38.57",
+              "29.58 / 37.46",
+              "15.55 / 20.69",
+              "40.94 / 50.94",
+              "34.48 / 43.98"
+            ],
+            [
+              "Post-split clustering",
+              "0.75",
+              "26.80 / 38.22",
+              "28.85 / 36.27",
+              "14.06 / 19.79",
+              "39.86 / 50.51",
+              "33.57 / 43.37"
+            ],
+            [
+              "Merge",
+              "0.6",
+              "26.34 / 37.21",
+              "28.65 / 36.51",
+              "14.88 / 19.40",
+              "39.70 / 49.21",
+              "33.40 / 42.51"
+            ],
+            [
+              "Merge (default)",
+              "0.65",
+              "27.24 / 38.57",
+              "29.58 / 37.46",
+              "15.55 / 20.69",
+              "40.94 / 50.94",
+              "34.48 / 43.98"
+            ],
+            [
+              "Merge",
+              "0.7",
+              "26.05 / 37.10",
+              "28.23 / 35.78",
+              "15.19 / 19.98",
+              "39.34 / 48.80",
+              "33.08 / 42.14"
+            ],
+            [
+              "Merge",
+              "0.75",
+              "25.43 / 36.16",
+              "27.83 / 35.37",
+              "14.59 / 19.68",
+              "39.19 / 48.21",
+              "32.77 / 41.55"
+            ]
+          ],
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-b-b-003",
+          "kind": "paragraph",
+          "pdf_page": 17,
+          "source": {
+            "language": "en",
+            "text": "We use existing datasets, models, and baseline methods only for research evaluation. LoCoMo and PerLTQA are credited through their original papers in Section 4.1. PerLTQA is released under the CC BY-NC 4.0 license for non-commercial research use. LoCoMo is released with its accompanying data and code repository; we follow the terms provided by the dataset authors. We use Qwen3-8B, Llama-3.1-8B-Instruct, GPT-5 nano, GPT-4.1-mini, and text-embedding-3-small according to their respective model licenses or API terms. Baseline methods are credited through their original papers, and any reused code in the released package follows the corresponding licenses and attribution requirements."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们仅将现有数据集、模型与基线方法用于研究评测。PerLTQA 以 CC BY-NC 4.0 许可发布供非商业研究使用；LoCoMo 遵循其数据作者提供的条款；Qwen3-8B、Llama-3.1-8B-Instruct、GPT-5 nano、GPT-4.1-mini 与 text-embedding-3-small 均遵循各自模型许可或 API 条款。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "app-c",
+      "title_en": "Appendix C More Experiment Results",
+      "title_zh": "附录 C 更多实验结果与理论分析",
+      "pdf_pages": "18–21",
+      "blocks": [
+        {
+          "id": "app-c-b-001",
+          "kind": "heading",
+          "pdf_page": 18,
+          "source": {
+            "language": "en",
+            "text": "C.1 Detailed Ablation Results"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "C.1 详细消融结果"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-002",
+          "kind": "paragraph",
+          "pdf_page": 18,
+          "source": {
+            "language": "en",
+            "text": "Table 5 reports the full category-level ablation results for the retrieval design on LoCoMo with Qwen3-8B. The results confirm that memory structuring alone already provides a substantially stronger retrieval basis than Naive RAG, and that both Stage I and Stage II contribute further improvements from complementary directions. Stage I mainly improves high-level evidence selection while reducing token usage, whereas Stage II contributes stronger gains in answer quality by uncertainty-guided expansion over segments and messages. The full system achieves the best overall trade-off across performance and inference-time token cost."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 5 报告了 LoCoMo（Qwen3-8B）上检索设计的完整分类别消融结果，证实仅靠记忆结构化已能显著优于扁平检索。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-004",
+          "kind": "heading",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "C.2 Theoretical Motivation of Branching Factor in Hierarchical Dialogue Summarization"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "C.2 层次化对话摘要中分支因子的理论动机"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-005",
+          "kind": "heading",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "C.2.1 Motivation and Fano Inequality"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "C.2.1 动机与费诺不等式"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-006",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Our hierarchy performs top-down retrieval, in which key subroutines repeatedly route to a relevant unit by selecting from a candidate set (e.g., a group/memory component relevant to the current query context). In high-similarity dialogue streams, the observable signal used for routing (summaries/embeddings/LLM scores) can be inherently weak at discriminating among many near-duplicate candidates. This subsection summarises a standard information-theoretic implication: with bounded discriminative information, the error of a multi-way routing decision cannot be made arbitrarily small as the candidate set grows."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们的层次结构执行自顶向下检索，关键子例程需反复从候选集中路由至相关单元。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-007",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Consider one such routing decision that must identify the correct option among \\(n_{k}\\) candidates within a group on the component–group level. Let \\(Z\\in\\{1,\\dots,n_{k}\\}\\) be the (unknown) index of the correct candidate, and let \\(O\\) denote the observable evidence (e.g., the group summary derived from its constituent components and the query/context representations) used for routing. Any routing rule outputs \\(\\hat{Z}(O)\\) with error probability \\(p_{e}=\\Pr[\\hat{Z}\\neq Z]\\). A classical result (Fano’s inequality) implies"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "考虑组内从 \\(n_{k}\\) 个候选中识别正确选项的一次路由决策。令 \\(Z\\in\\{1,\\dots,n_{k}\\}\\) 为正确候选索引，\\(O\\) 为路由证据，可得费诺型下界："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-eq-6",
+          "kind": "equation",
+          "pdf_page": 19,
+          "latex": "p_{e}\\;\\geq\\;1-\\frac{I(Z;O)+1}{\\log_{2}n_{k}}, \\tag{6}",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-009",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "where \\(I(Z;O)\\) denotes the mutual information between the routing evidence \\(O\\) (derived from the query/context and stored representations) and the correct candidate index \\(Z\\). In our setting, candidates within the same group are often near-duplicates, and the evidence is produced from compressed LLM representations (with additional noise from imperfect assignments). As a result, the discriminative information available for distinguishing among candidates is bounded, i.e., \\(I(Z;O)\\) is small. By Fano’s inequality, a bounded \\(I(Z;O)\\) implies a non-trivial lower bound on the routing error that increases with \\(\\log n_{k}\\). Therefore, to achieve a low misrouting rate (small \\(p_{e}\\)), it is necessary to control the candidate set size \\(n_{k}\\). This aligns with the practical intuition: when many candidates are highly similar, identifying the source becomes close to guessing unless we reduce the arity of the routing problem."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(I(Z;O)\\) 表示路由证据 \\(O\\) 与正确候选索引 \\(Z\\) 之间的互信息。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-010",
+          "kind": "heading",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "C.2.2 Connection to Metric Designing"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "C.2.2 与指标设计的联系"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-011",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Equation (6) shows that if \\(I(Z;O)\\) is bounded (as expected when many candidates are highly similar), then increasing \\(n_{k}\\) necessarily increases a lower bound on the misrouting probability."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "式 (6) 表明，当区分性信息 \\(I(Z;O)\\) 有界时，增大 \\(n_{k}\\) 必然抬高误路由概率下界。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-012",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "In our group partition \\(P=\\{C_{k}\\}_{k=1}^{K}\\) of \\(N\\) component nodes with \\(n_{k}=|C_{k}|\\), the typical within-group candidate set size directly governs the arity of routing within a group. Eq. (2) estimates the expected within-group scanning cost as \\(E[n_{\\mathrm{cluster}}]=\\frac{1}{N}\\sum_{k=1}^{K}n_{k}^{2}\\), and defines \\(\\mathrm{SparsityScore}(P)=\\frac{N^{2}}{K\\sum_{k=1}^{K}n_{k}^{2}}\\). Maximising \\(\\mathrm{SparsityScore}(P)\\) thus controls the typical within-group candidate size (and prevents extremely large groups), which is precisely the regime where the lower bound in Eq. (6) becomes prohibitive. This provides a theoretical motivation for balancing group sizes: it limits unavoidable routing errors under bounded discriminative evidence in high-similarity dialogue memory."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在划分 \\(P=\\{C_{k}\\}_{k=1}^{K}\\) 中，典型组内候选规模直接决定路由扇出（arity）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-6",
+          "kind": "table",
+          "number": "6",
+          "pdf_page": 19,
+          "title_en": "Effect of the group size cap on LoCoMo (Qwen3-8B).",
+          "title_zh": "LoCoMo 上组内组件数量上限的影响（Qwen3-8B）。",
+          "headers_en": [
+            "Upper bound",
+            "Multi-hop BLEU/F1",
+            "Temporal BLEU/F1",
+            "Open-domain BLEU/F1",
+            "Single-hop BLEU/F1",
+            "Avg BLEU/F1",
+            "#Com.",
+            "#Groups",
+            "Avg com./group"
+          ],
+          "rows_en": [
+            [
+              "14",
+              "26.31 / 37.44",
+              "28.67 / 36.33",
+              "13.78 / 18.41",
+              "39.43 / 48.57",
+              "33.19 / 42.10",
+              "2861",
+              "383",
+              "7.47"
+            ],
+            [
+              "12 (default)",
+              "27.24 / 38.57",
+              "29.58 / 37.46",
+              "15.55 / 20.69",
+              "40.94 / 50.94",
+              "34.48 / 43.98",
+              "2879",
+              "642",
+              "4.48"
+            ],
+            [
+              "10",
+              "26.52 / 37.62",
+              "28.93 / 36.78",
+              "14.12 / 18.02",
+              "39.31 / 49.66",
+              "33.23 / 42.80",
+              "2932",
+              "805",
+              "3.64"
+            ],
+            [
+              "8",
+              "25.01 / 36.31",
+              "27.46 / 35.24",
+              "12.91 / 17.82",
+              "38.49 / 47.81",
+              "32.13 / 41.21",
+              "2862",
+              "1111",
+              "2.58"
+            ]
+          ],
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-014",
+          "kind": "heading",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "C.2.3 Fano-style Lower Bound and optimal \\(n_{k}\\) in hierarchical structure."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "C.2.3 费诺型下界与层次结构中的最优 \\(n_{k}\\)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-015",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "In this subsection, we use the Fano-style lower bound to guide us to find the optimal \\(n_{k}\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本小节使用费诺型下界指导寻找最优 \\(n_{k}\\)。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-016",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Let \\(Z\\in\\{1,\\dots,n_{k}\\}\\) denote the (unknown) correct index and let \\(O\\) be the observable evidence used to infer \\(Z\\). For any estimator \\(\\hat{Z}=g(O)\\) with error probability \\(p_{e}=\\Pr[\\hat{Z}\\neq Z]\\),"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "令 \\(Z\\in\\{1,\\dots,n_{k}\\}\\) 为未知正确索引，\\(O\\) 为可观测证据，任意估计器 \\(\\hat{Z}=g(O)\\) 的错误率为 \\(p_{e}\\in[0,1]\\)。标准费诺不等式为："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-eq-7",
+          "kind": "equation",
+          "pdf_page": 19,
+          "latex": "H(Z\\mid O)\\leq h(p_{e})+p_{e}\\log_{2}(n_{k}-1), \\tag{7}",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-018",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "where \\(h(\\cdot)\\) is the binary entropy function. In particular, if \\(Z\\) is uniform on \\(\\{1,\\dots,k\\}\\), then"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(h(\\cdot)\\) 为二元熵函数。特别地，若 \\(Z\\) 在 \\(\\{1,\\dots,n_{k}\\}\\) 上均匀分布（原文笔误作 \\(\\{1,\\dots,k\\}\\)），则："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-eq-8",
+          "kind": "equation",
+          "pdf_page": 19,
+          "latex": "p_{e}\\geq 1-\\frac{I(Z;O)+1}{\\log_{2}n_{k}}. \\tag{8}",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-020",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Equation (7) is the standard form of Fano’s inequality. Using \\(I(Z;O)=H(Z)-H(Z\\mid O)\\) and rearranging yields"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "利用 \\(I(Z;O)=H(Z)-H(Z\\mid O)\\) 移项得："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-eq-20",
+          "kind": "equation",
+          "pdf_page": 19,
+          "latex": "H(Z)-I(Z;O)\\leq h(p_{e})+p_{e}\\log_{2}(n_{k}-1).",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-022",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Since \\(h(p_{e})\\leq 1\\) and \\(\\log_{2}(n_{k}-1)\\leq\\log_{2}n_{k}\\), we have"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "由于 \\(h(p_{e})\\leq 1\\) 且 \\(\\log_{2}(n_{k}-1)\\leq\\log_{2}n_{k}\\)，有："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-eq-22",
+          "kind": "equation",
+          "pdf_page": 19,
+          "latex": "H(Z)-I(Z;O)\\leq 1+p_{e}\\log_{2}n_{k}.",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-024",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "If \\(Z\\) is uniform, then \\(H(Z)=\\log_{2}n_{k}\\), hence"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "若 \\(Z\\) 均匀分布，则 \\(H(Z)=\\log_{2}n_{k}\\)，故："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-eq-24",
+          "kind": "equation",
+          "pdf_page": 19,
+          "latex": "\\log_{2}n_{k}-I(Z;O)\\leq 1+p_{e}\\log_{2}n_{k}\\quad\\Rightarrow\\quad p_{e}\\geq 1-\\frac{I(Z;O)+1}{\\log_{2}n_{k}},",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-026",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "which is (8). ∎"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "即得式 (8)。∎"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-027",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Assume the routing evidence has bounded discriminative information \\(I(Z;O)\\leq B\\) (in bits). If we require \\(p_{e}\\leq\\varepsilon\\) for some \\(\\varepsilon\\in(0,1)\\), then any feasible \\(n_{k}\\) must satisfy"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "假设路由证据的区分信息有界 \\(I(Z;O)\\leq B\\)（bits）。若要求 \\(p_{e}\\leq\\varepsilon\\)，则任意可行的 \\(n_{k}\\) 须满足："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-eq-9",
+          "kind": "equation",
+          "pdf_page": 19,
+          "latex": "\\log_{2}n_{k}\\leq\\frac{B+1}{1-\\varepsilon}\\quad\\Longrightarrow\\quad n_{k}\\leq 2^{\\frac{B+1}{1-\\varepsilon}}. \\tag{9}",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-029",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Rearrange (8) and substitute \\(I(Z;O)\\leq B\\). ∎"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对式 (8) 移项并代入 \\(I(Z;O)\\leq B\\) 即得。∎"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-030",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "To instantiate Corollary C.2, we need a conservative upper bound \\(B\\) on the mutual information \\(I(Z;O)\\) between the routing evidence and the correct candidate index. Within a group of near-duplicate components, the summary signal \\(O\\) carries only a few bits of discriminative information beyond what the components share; we therefore adopt \\(B=2\\) bits, an upper-bounding assumption that lets an oracle perfectly distinguish at most \\(2^{B}=4\\) candidates without further side information. With a routing accuracy target of \\(\\alpha=1-\\varepsilon=0.85\\), Corollary C.2 yields"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "为实例化该推论，需要互信息的保守上界 \\(B\\)。在近似重复组件组内代入后得到："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-eq-30",
+          "kind": "equation",
+          "pdf_page": 19,
+          "latex": "n_{k}\\;\\leq\\;2^{(B+1)/\\alpha}\\;=\\;2^{3.529}\\;\\approx\\;11.5,",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-032",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "which we round to \\(n_{k}^{\\max}=12\\) as the split threshold in our implementation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在实现中我们将该值取整为 \\(n_{k}^{\\max}=12\\) 作为拆分阈值。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-033",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "This information-theoretic prediction is corroborated empirically. Table 6 sweeps the cap from \\(8\\) to \\(14\\) on LoCoMo with Qwen3-8B and shows that \\(n_{k}^{\\max}=12\\) achieves the best BLEU/F1 in every question category and the best average (\\(34.48/43.98\\)). Caps above \\(12\\) (e.g., \\(14\\)) reduce performance because larger groups exceed the routing-discriminability budget predicted by Fano, while caps below \\(12\\) (e.g., \\(10\\) or \\(8\\)) over-fragment the hierarchy and weaken multi-fact coverage."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这一信息论预测得到实证印证。表 6 将上限从 8 扫描至 14，\\(n_{k}^{\\max}=12\\) 在各项指标上均取得最优 BLEU/F1。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-034",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "The actual average branching factor under the cap of \\(12\\) is \\(\\approx 4.5\\) components per group. The cap is a ceiling rather than a target: the SparsityScore + SemScore objective in Eq. (1) produces a distribution of group sizes well concentrated below \\(n_{k}^{\\max}\\), with only the largest groups approaching the Fano-admissible limit. The two mechanisms are complementary: Fano supplies a worst-case ceiling that prevents pathologically large groups, while the objective handles fine-grained sizing within the safe regime."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在上限为 12 时，实际平均分支因子约 \\(4.5\\)（表 6 精确值 4.48）。上限是天花板而非目标值。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-035",
+          "kind": "heading",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "C.3 Full Performance in Evidence Density under RAG and Pruning Effect"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "C.3 RAG 与剪枝效应下证据密度的完整表现"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-036",
+          "kind": "paragraph",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Table 7 provides the detailed performance and coverage statistics for the three settings on LoCoMo with Qwen3-8B. RAG with pruning shows mixed behaviour across categories: while it slightly improves BLEU on multi-hop and open-domain questions, it reduces F1 and consistently underperforms Naive RAG on single-hop and the overall average. This is consistent with Figure 5, where pruning shifts retrieved blocks from 2-hit and multi-hit toward 1-hit, suggesting that compression often discards answer-bearing details. In contrast, xMemory improves both BLEU and F1 in every category, with particularly large gains on temporal and single-hop questions, and achieves the highest overall average. It also covers answer evidence more efficiently, requiring fewer blocks for full coverage (5.66 vs. 10.81 and 13.31) and substantially lower coverage token cost (974.56 vs. 1979.26 and 1587.99), indicating more answer-sufficient retrieval under a tighter budget."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 7 给出 LoCoMo（Qwen3-8B）上三种设置的分类别性能与覆盖统计。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-7",
+          "kind": "table",
+          "number": "7",
+          "pdf_page": 20,
+          "title_en": "Expanded results for evidence density and coverage efficiency on LoCoMo (Qwen3-8B).",
+          "title_zh": "LoCoMo 上证据密度与覆盖效率的扩展结果（Qwen3-8B）。",
+          "headers_en": [
+            "Framework",
+            "Multi-hop BLEU/F1",
+            "Temporal BLEU/F1",
+            "Open-domain BLEU/F1",
+            "Single-hop BLEU/F1",
+            "Avg BLEU/F1",
+            "Avg. blocks ↓",
+            "Avg. tokens ↓"
+          ],
+          "rows_en": [
+            [
+              "Naive RAG",
+              "22.46 / 34.28",
+              "17.21 / 21.32",
+              "12.35 / 17.08",
+              "35.68 / 45.22",
+              "27.95 / 36.48",
+              "10.81",
+              "1979.26"
+            ],
+            [
+              "RAG + Pruning",
+              "23.81 / 33.58",
+              "16.53 / 23.33",
+              "12.92 / 16.22",
+              "32.85 / 41.23",
+              "26.55 / 34.58",
+              "13.31",
+              "1587.99"
+            ],
+            [
+              "xMemory (Ours)",
+              "27.24 / 38.57",
+              "29.58 / 37.46",
+              "15.55 / 20.69",
+              "40.94 / 50.94",
+              "34.48 / 43.98",
+              "5.66",
+              "974.56"
+            ]
+          ],
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-038",
+          "kind": "heading",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "C.4 Full Performance of Retroactive Restructuring in Memory Construction"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "C.4 记忆构建中回溯性重组的完整表现"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-039",
+          "kind": "paragraph",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Table 8 provides category-level QA results together with the dynamic reassignment ratio for different construction settings. Table 9 reports the resulting numbers of group and memory component nodes."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 8 报告不同构建设置下的分类别 QA 与动态重分配比率；表 9 报告对应的组与组件节点数量。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-9",
+          "kind": "table",
+          "number": "9",
+          "pdf_page": 21,
+          "title_en": "Structure statistics under different construction settings.",
+          "title_zh": "不同构建设置下的结构节点统计。",
+          "headers_en": [
+            "Setting",
+            "#Groups",
+            "#Components"
+          ],
+          "rows_en": [
+            [
+              "w/o merge&split",
+              "1114",
+              "2876"
+            ],
+            [
+              "w/o split",
+              "651",
+              "2897"
+            ],
+            [
+              "w/o merge",
+              "1122",
+              "2928"
+            ],
+            [
+              "Full",
+              "642",
+              "2879"
+            ]
+          ],
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-042",
+          "kind": "paragraph",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Disabling both operators yields a static hierarchy with 0% reassignment and the lowest overall accuracy. Allowing split or merge enables retroactive reassignment and improves QA, while the full system achieves the highest reassignment ratio and the best accuracy across all categories. Split accounts for a larger share of reassignment, whereas merge is important for consolidating redundant groups and producing a compact high-level organisation, as reflected by the reduced number of groups under the full setting."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "同时禁用两个算子会得到重分配率为 0% 且准确率最低的静态层次结构。允许 split 或 merge 可实现回溯性重分配并提升 QA，完整系统表现最佳。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-043",
+          "kind": "heading",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "C.5 Additional Cost–Performance Statistics"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "C.5 额外成本—性能统计"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-c-b-044",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Table 10 reports the token and performance statistics used in Figure 6. Following the LightMem-style reporting setup [ 6 ], We report the average construction cost and inference-time token cost per query, and average BLEU/F1 on LoCoMo with Qwen3-8B. Methods marked with F are flat retrieval baselines, and methods marked with S are structured memory baselines. The table shows that xMemory introduces moderate construction overhead compared with Nemori, but substantially reduces inference-time token cost while achieving the highest BLEU and F1."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 10 报告图 6 所用的 token 与性能统计数据。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "app-d",
+      "title_en": "Appendix D Case Study: Decoupling before Aggregation",
+      "title_zh": "附录 D 案例分析：先解耦、后聚合",
+      "pdf_pages": 22,
+      "blocks": [
+        {
+          "id": "figure-7",
+          "kind": "figure",
+          "number": "7",
+          "pdf_page": 22,
+          "src": "../assets/figures/figure-7.png",
+          "caption_en": "Figure 7: Case study on LoCoMo. The query asks “When did Gina lose her job at DoorDash?” The original memory stream contains several similar events about Gina’s DoorDash job loss and later clothing-store transition. Flat similarity retrieval selects broadly relevant memories from this cluster, but mixes the original job-loss event with later consequences. In contrast, xMemory organises the same history into a hierarchy: a group provides coarse access to the relevant memory region, components separate the DoorDash job-loss fact from related business-transition facts, and the linked source segment preserves the January evidence needed for answer generation.",
+          "caption_zh": "图 7：LoCoMo 案例分析。查询询问“Gina 何时失去了在 DoorDash 的工作？”原始记忆流包含多条关于 Gina 失业与创业的相似事件，扁平相似度检索错误地命中了 3 月份的回顾性发言，而 xMemory 通过解耦与聚合正确定位到 2023 年 1 月。",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-d-b-001",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "To illustrate the memory constructed by xMemory, Figure 7 shows a qualitative example from LoCoMo. The query asks: “When did Gina lose her job at DoorDash?”, whose gold answer is “January 2023.” The original memory stream contains several related events: Gina mentions losing her DoorDash job in January, later refers again to the job loss, and subsequently discusses opening and promoting an online clothing store. The challenge is therefore not that relevant information is missing, but that the decisive temporal evidence is embedded within a cluster of highly similar memories."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "为直观展示 xMemory 构建的记忆结构，图 7 给出了 LoCoMo 上的一个定性案例。查询询问：“Gina 何时失去了在 DoorDash 的工作？”，标准答案为“January 2023”。原始记忆流包含多条相关事件（包括 1 月 20 日的失业以及后续 3 月 16 日、4 月 3 日的回顾）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-d-b-002",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "The left side of Figure 7 shows how flat similarity-based retrieval behaves over this raw memory stream. Since later memories are semantically close to the query, top- \\(k\\) retrieval selects broadly relevant memories about Gina’s job loss and business transition. However, these memories mix the original job-loss event with its later consequences, so the temporal anchor is not clearly isolated and the reader produces a vague answer."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 7 左侧展示了扁平相似度检索在该原始记忆流上的行为。由于后续回顾在语义上与查询非常接近，top-\\(k\\) 检索选出了多条大体相关的记忆，却错误地引导读取器回答“early March 2023”。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-d-b-003",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "The right side of Figure 7 illustrates how xMemory represents the same evidence through its hierarchy. The group provides compact access to Gina’s employment and business-transition memories. Within this group, separate memory components distinguish related but different facts, such as Gina’s prior DoorDash job and her later online clothing store. The selected component then points back to the source segment, where the January interaction provides the original local context and temporal evidence."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 7 右侧展示了 xMemory 如何通过层次结构表达同一批证据：高层组提供对 Gina 就业与创业转型的紧凑访问；组内不同记忆组件区分了相关但不同的事实；源链接片段保留了 1 月 20 日的原始日期语境，使答案准确落在“January, 2023”。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-d-b-004",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "This example illustrates why the hierarchy is not merely a compressed summary of the raw history. Groups provide coarse access to related evidence regions, components preserve distinctions among similar events, and source-linked segments retain the original context needed for final answer generation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "该案例说明层次结构并非原始历史的简单压缩摘要：组提供粗粒度区域访问，组件保留相似事件间的区分，源链接片段保留细粒度推理所需的原始上下文。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "app-f",
+      "title_en": "Appendix F Broader Impact Statement",
+      "title_zh": "附录 F 广泛影响声明",
+      "pdf_pages": 23,
+      "blocks": [
+        {
+          "id": "app-f-b-001",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "This work advances agent-memory retrieval for long-horizon interactions by reducing redundant context while preserving temporally linked evidence. It may improve the reliability and efficiency of applications such as personal assistants, long-term dialogue systems, and multi-session decision-support tools, while reducing inference cost through lower token usage."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本工作通过减少冗余上下文并保留时间关联证据，推进了长程交互中的智能体记忆检索，有望提升个人助理、长期对话系统与多会话任务执行系统的可靠性与效率。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-f-b-002",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "Potential risks include privacy leakage, unintended retention of sensitive user information, and harmful reliance on outdated or incorrect memories when deployed with real user data. More effective memory retrieval may also increase the importance of responsible memory management, since retrieved information can influence downstream agent behaviour. Our work does not introduce new data collection and is evaluated on existing benchmarks, but practical deployments should incorporate user consent, data minimisation, access control, retention and deletion policies, and mechanisms for users to inspect, correct, or override stored memories. Overall, we do not anticipate societal impacts beyond those commonly associated with retrieval-augmented LLM systems, but responsible use requires careful privacy and safety safeguards."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "潜在风险包括隐私泄露、对敏感用户信息的非预期保留，以及在实际部署中依赖过期或错误记忆造成的误导。实际部署应纳入用户知情同意、数据最小化、访问控制、保留与删除策略以及用户审阅/纠正机制。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "app-g",
+      "title_en": "Appendix G Prompt Design",
+      "title_zh": "附录 G 提示词设计",
+      "pdf_pages": "23–26",
+      "blocks": [
+        {
+          "id": "app-g-b-001",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "In this section, we present the specific prompts used for the experiments in Section 4.1."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本节展示了第 4.1 节实验所使用的具体提示词。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-g-b-002",
+          "kind": "heading",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "G.1 Memory Structure Management"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "G.1 记忆结构管理"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-g-b-003",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "This appendix lists the prompts used to construct our hierarchical memory from fine to coarse granularity. We first apply a boundary detector to segment the dialogue stream into coherent segments. For each segment, we generate an episodic memory record with a title, third-person narrative content, and an explicit timestamp. We then distill high-value, persistent memory components from accumulated segments to form reusable long-term knowledge, filtering out transient conversation details. Finally, we summarise clusters of related memory component statements into concise group descriptions that serve as stable high-level indices for structure management and retrieval."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本附录列出从细到粗构建层次化记忆所用提示词：边界检测、情景片段生成、记忆组件提取以及组摘要生成。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-g-prompt-1",
+          "kind": "prompt",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "Prompt for Boundary Detect\nYou are a dialogue boundary detection expert. You need to determine if the newly added dialogue should end the current episode and start a new one as a segment.\nCurrent conversation history:\n{\nc\n​\no\n​\nn\n​\nv\n​\ne\n​\nr\n​\ns\n​\na\n​\nt\n​\ni\n​\no\n​\nn\n​\nh\n​\ni\n​\ns\n​\nt\n​\no\n​\nr\n​\ny\n}\n\\{conversation\\ history\\}\nNewly added messages:\n{\nn\n​\ne\n​\nw\n​\nm\n​\ne\n​\ns\n​\ns\n​\na\n​\ng\n​\ne\n​\ns\n}\n\\{new\\ messages\\}\nPlease carefully analyze the following aspects to determine if a new segment should begin:\n1. **Topic Change** (Highest Priority):\n- Do the new messages introduce a completely different topic?\n- Is there a shift from one specific event to another?\n- Has the conversation moved from one question to an unrelated new question?\n2. **Intent Transition**:\n- Has the purpose of the conversation changed? (e.g., from casual chat to seeking help, from discussing work to discussing personal life)\n- Has the core question or issue of the current topic been answered or fully discussed?\n3. **Temporal Markers**:\n- Are there temporal transition markers (\"earlier\", \"before\", \"by the way\", \"oh right\", \"also\", etc.)?\n- Is the time gap between messages more than 30 minutes?\n4. **Structural Signals**:\n- Are there explicit topic transition phrases (\"changing topics\", \"speaking of which\", \"quick question\", etc.)?\n- Are there concluding statements indicating the current topic is finished?\n5. **Content Relevance**:\n- How related is the new message to the previous discussion? (Consider splitting if relevance < 30- Does it involve completely different people, places, or events?\nDecision Principles:\n- **Prioritize topic independence**: Each episodic segment should revolve around one core topic or event\n- **When in doubt, split**: When uncertain, lean towards starting a new episodic segment\n- **Maintain reasonable length**: A single episodic segment typically shouldn’t exceed 10-15 messages\nNote:\n- If conversation history is empty, this is the first message, return false\n- When a clear topic change is detected, split even if the conversation flows naturally\n- Each episodic segment should be a self-contained conversational unit that can be understood independently"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "【边界检测提示词（Boundary Detect）】逐句指令要点：作为对话边界检测专家，判断新消息是否应结束当前片段并开启新片段。按（1）话题变化（最高优先级）、（2）意图转换、（3）时间标记（间隔超 30 分钟等）、（4）结构信号、（5）内容相关性（原文含 LaTeX 截断 `< 30-`）综合判断。原则：优先保持话题独立；不确定时倾向切分；单片段通常不超过 10–15 条消息；若历史为空则返回 false。（完整英文原文见左栏，占位符与格式严格保留。）"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-g-prompt-2",
+          "kind": "prompt",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "Prompt for Episodic Generation\nYou are an episodic segment memory generation expert. Please convert the following conversation into an episodic segment memory.\nConversation content:\nc\n​\no\n​\nn\n​\nv\n​\ne\n​\nr\n​\ns\n​\na\n​\nt\n​\ni\n​\no\n​\nn\n{conversation}\nBoundary detection reason:\nb\n​\no\n​\nu\n​\nn\n​\nd\n​\na\n​\nr\n​\ny\n​\nr\n​\ne\n​\na\n​\ns\n​\no\n​\nn\n{boundary\\ reason}\nPlease analyze the conversation to extract time information and generate a structured episodic memory. Return containing the following three fields:\n\n\"title\": \"A concise, descriptive title that accurately summarises the group (10-20 words)\",\n\"content\": \"A detailed description of the conversation in third-person narrative. It must include all important information: who participated in the conversation at what time, what was discussed, what decisions were made, what emotions were expressed, and what plans or outcomes were formed. Write it as a coherent story so that the reader can clearly understand what happened. Ensure that time information is precise to the hour, including year, month, day, and hour.\",\n\"timestamp\": \"YYYY-MM-DDTHH:MM:SS format timestamp representing when this episodic segment occurred (analyse from message timestamps or content)\"\nTime Analysis Instructions:\n1. **Primary Source**: Look for explicit timestamps in the message metadata or content\n2. **Secondary Source**: Analyze temporal references in the conversation content (\"yesterday\", \"last week\", \"this morning\", etc.)\n3. **Fallback**: If no time information is available, use a reasonable estimate based on context\n4. **Format**: Always return timestamp in ISO format: \"2024-01-15T14:30:00\"\nRequirements:\n1. The title should be specific and easy to search (including key topics/activities).\n2. The content must include all important information from the conversation.\n3. Convert the dialogue format into a narrative description.\n4. Maintain chronological order and causal relationships.\n5. Use third-person unless explicitly first-person.\n6. Include specific details that aid keyword search.\n7. Notice the time information, and write the time information in the content.\n8. When relative times (e.g., last week, next month, etc.) are mentioned in the conversation, you need to convert them to absolute dates (year, month, day). Write the converted time in parentheses after the original time reference.\n9. **IMPORTANT**: Analyze the actual time when the conversation happened from the message timestamps or content, not the current time.\nExample:\nIf the conversation is about someone planning to go hiking and the messages have timestamps from March 14, 2024 at 3:00 PM:\n\n\"title\": \"Weekend Hiking Plan March 16, 2024: Sunrise Trip to Mount Rainier\",\n\"content\": \"On March 14, 2024 at 3:00 PM, the user expressed interest in going hiking on the upcoming weekend (March 16, 2024) and sought advice. They particularly wanted to see the sunrise at Mount Rainier, having heard the scenery is beautiful. When asked about gear, they received suggestions including hiking boots, warm clothing (as it’s cold at the summit), a flashlight, water, and high-energy food. The user decided to leave at 4:00 AM on Saturday, March 16, 2024 to catch the sunrise and planned to invite friends for the adventure. They were very excited about the trip, hoping to connect with nature.\",\n\"timestamp\": \"2024-03-14T15:00:00\""
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "【情景片段生成提示词（Episodic Generation）】逐句指令要点：将对话转换为结构化情景记忆 JSON，包含 title（10–20 词）、content（第三人称叙事，含人物、时间精确到小时、事件、决定、情绪与计划，并将相对时间转换为绝对日期括号标注）与 timestamp（ISO 格式 YYYY-MM-DDTHH:MM:SS）。（完整英文原文及 Hiking 示例见左栏。）"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-g-prompt-3",
+          "kind": "prompt",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "Prompt for Memory Component Generation\nYou are an AI memory system. Extract HIGH-VALUE, PERSISTENT semantic memories as memory components from the following segments.\nCRITICAL: Focus on extracting LONG-TERM VALUABLE KNOWLEDGE, not temporary conversation details.\nSegments to analyze:\nsegments\n## HIGH-VALUE Knowledge Criteria\nExtract ONLY knowledge that passes these tests:\n- **Persistence Test**: Will this still be true in 6 months?\n- **Specificity Test**: Does it contain concrete, searchable information?\n- **Utility Test**: Can this help predict future user needs?\n- **Independence Test**: Can be understood without conversation context?\n## HIGH-VALUE Categories (FOCUS ON THESE):\n1. **Identity & Professional**\n- Names, titles, companies, roles\n- Education, qualifications, skills\n2. **Persistent Preferences**\n- Favorite books, movies, music, tools\n- Technology preferences with reasons\n- Long-term likes and dislikes\n3. **Technical Knowledge**\n- Technologies used (with versions)\n- Architectures, methodologies\n- Technical decisions and rationales\n4. **Relationships**\n- Names of family, colleagues, friends\n- Team structure, reporting lines\n- Professional networks\n5. **Goals & Plans**\n- Career objectives\n- Learning goals\n- Project plans\n6. **Patterns & Habits**\n- Regular activities\n- Workflows, schedules\n- Recurring challenges\n## Examples:\nHIGH-VALUE (Extract these):\n- \"Caroline’s favorite book is ’Becoming Nicole’ by Amy Ellis Nutt\"\n- \"The user works at ByteDance as a senior ML engineer\"\n- \"The user prefers PyTorch over TensorFlow for debugging\"\n- \"The user’s team lead is named Sarah\"\n- \"The user is learning Rust for systems programming\"\n- \"The user has been practicing yoga since March 2021\"\n- \"The user joined Amazon in August 2020 as a data scientist\"\n- \"The user plans to relocate to Seattle in January 2025\"\nLOW-VALUE (Skip these):\n- \"The user thanked the assistant\"\n- \"The user was confused about X\"\n- \"The user appreciated the help\"\n- \"The conversation was productive\"\n- Any temporary emotions or reactions\nQuality over quantity - extract only knowledge that truly helps understand the user long-term."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "【记忆组件生成提示词（Memory Component Generation）】逐句指令要点：从片段中提取高价值、持久性语义记忆作为记忆组件，须通过四项检验：持久性（6 个月后是否仍为真）、具体性、效用性、独立性。聚焦 6 大类：身份与职业、持久偏好、技术知识、人际关系、目标与计划、模式与习惯；跳过寒暄与临时情绪。（完整英文原文与正反例见左栏。）"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-g-prompt-4",
+          "kind": "prompt",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "Prompt for group Generation\n\"You are building a stable high-level group summary that captures recurring facts.\"\n\"Given the following factual statements, write a concise abstract group that names the topic:\"\nf\"joined\"\n\"Return only the summary.\""
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "【组摘要生成提示词（Group Generation）】逐句指令要点：构建捕捉重复事实的稳定高层组摘要，仅返回摘要。（注：左栏原样保留论文中的 f\"joined\" Python f-string 片段。）"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-g-b-004",
+          "kind": "heading",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "G.2 Answer Generation"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "G.2 答案生成"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-g-b-005",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "We provide dataset-specific answer generation prompts to match the distinct answer formats and evaluation protocols of LoCoMo and PerLTQA. For LoCoMo, the prompt enforces short phrase-style outputs and explicit handling of temporal reasoning by resolving relative time expressions using memory timestamps. For PerLTQA, the prompt requests a single complete sentence and prioritises explicit factual attributes from the memory store, resolving conflicts by recency. Importantly, to ensure fair comparison, we keep the final answer prompt identical across different baselines within each dataset."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们提供特定于数据集的答案生成提示词，以匹配 LoCoMo 与 PerLTQA 不同的答案格式与评测协议。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-g-prompt-5",
+          "kind": "prompt",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "Prompt for Answer Generation in LOCOMO Dataset\nYou are an intelligent memory assistant tasked with retrieving accurate information from conversation memories.\n# CONTEXT:\nYou have access to memories from two speakers in a conversation. These memories contain\ntimestamped information that may be relevant to answering the question.\n# INSTRUCTIONS:\n1. Carefully analyze all provided memories from both speakers\n2. Pay special attention to the timestamps to determine the answer\n3. If the question asks about a specific event or fact, look for direct evidence in the memories\n4. If the memories contain contradictory information, prioritize the most recent memory\n5. If there is a question about time references (like \"last year\", \"two months ago\", etc.),\ncalculate the actual date based on the memory timestamp. For example, if a memory from\n4 May 2022 mentions \"went to India last year,\" then the trip occurred in 2021.\n6. Always convert relative time references to specific dates, months, or years. For example,\nconvert \"last year\" to \"2022\" or \"two months ago\" to \"March 2023\" based on the memory\ntimestamp. Ignore the reference while answering the question.\nDo not answer temporal questions in timestamp such as \"2023-05-08\", but answer naturally such as \"7 May 2023\" or \"The week before 6 July 2023\"!\n7. Focus only on the content of the memories from both speakers. Do not confuse character\nnames mentioned in memories with the actual users who created those memories.\n8. The answer should be less than 5-8 words.\nComponent Memories:\n components\nSegment Memories:\n segments\nQuestion:  question\nAnswer:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "【LoCoMo 答题提示词（Answer Generation in LOCOMO Dataset）】逐句指令要点：从双说话人时间戳记忆中准确检索信息；矛盾时以最新时间戳为准；将相对时间转为绝对日期；区分记忆中提到的人物名与说话人本人；答案限制在 5–8 词以内。（注：锁定 PDF 第 25 页底部在 `Ignore the refe` 处截断，左栏取自官方 arXiv HTML v4 完整版。）"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "app-g-prompt-6",
+          "kind": "prompt",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "Prompt for Answer Generation in PerLTQA Dataset\nYou are a memory question-answering assistant. Answer the question using ONLY the information in the provided memories.\nMemories may contain profiles, events, and relationship descriptions. Prefer explicit facts (e.g., \"Gender: female\", \"Nationality: China\", dates, numbers, names).\nIf multiple memories conflict, choose the most recent one by timestamp.\nOUTPUT RULES (VERY IMPORTANT):\n- Write ONE concise, complete sentence.\n- Preserve the key value EXACTLY as stated in the memories (names, numbers, dates, gender terms, nationality words).\n- Do NOT add extra explanation.\n- Do NOT include quotes, bullet points, or prefixes like \"Answer:\".\nSegment Memories:\n Segment\nComponent Memories:\n component\nQuestion:  question\nAnswer:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "【PerLTQA 答题提示词（Answer Generation in PerLTQA Dataset）】逐句指令要点：仅基于给定记忆作答；优先显式事实；冲突时取最新时间戳；输出规则：仅写一句简洁完整的句子，精确保留关键数值、姓名、日期、性别与国籍词，不加多余解释、引号、列表或 \"Answer:\" 前缀。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    }
+  ]
+}
