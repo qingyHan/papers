@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Retrieval as Traversal: Value-Indexed Memory for Stateful Long-Context Agents（arXiv:2610.40545v1）深度解读">
+<title>Retrieval as Traversal · 深度解读</title>
+
+<!-- 统一引入公共学术排版与导航控制样式表 -->
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<link rel="stylesheet" href="../../../_shared/css/analysis-page.css?v=20261119-4">
+
+<!-- 数学公式与语法高亮支持（如论文无公式可精简，有公式时建议保留） -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<!-- 局部边界与响应式补丁 -->
+<style id="paper-library-standard">
+@media (max-width: 640px) {
+  .paper-delivery-status { gap: 6px; margin: 10px 0 16px; }
+  .paper-status-pill { font-size: 11px; padding: 5px 9px; }
+}
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css?v=20261119-2">
+</head>
+<body>
+
+<div class="wrap" id="reader-layout">
+  <!-- 桌面端固定侧边栏目录（由 report-navigation.js 自动依据正文 h2/h3 构建并跟踪高亮） -->
+  <aside class="sidebar" id="sidebar-toc" aria-label="章节目录">
+    <div class="sidebar-head">
+      <p class="side-title">章节目录</p>
+    </div>
+    <nav class="sidebar-nav" aria-label="章节目录">
+      <ul id="toc"></ul>
+    </nav>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main id="report">
+<header class="cover" id="top">
+  <div class="kicker">Agent Memory Paper Lab · 深度解读</div>
+  <h1>Retrieval as Traversal: Value-Indexed Memory for Stateful Long-Context Agents</h1>
+  <p class="cn-title">检索即遍历：面向有状态长上下文智能体的价值索引记忆</p>
+  <p class="authors">Daniel Strauß、Zhenshan Bing、Alois Knoll<br>Technical University of Munich · Nanjing University</p>
+  <div class="cover-grid">
+    <div class="cover-meta"><b>ARXIV ID</b><span>2610.40545v1</span></div>
+    <div class="cover-meta"><b>版本日期</b><span>2026-10-29</span></div>
+    <div class="cover-meta"><b>原文页数</b><span>7 页</span></div>
+    <div class="cover-meta"><b>文献来源</b><span>NeurIPS 2026 Workshop</span></div>
+  </div>
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+     <a href="../source/original.pdf">原始 PDF</a>
+     <a href="../translation/index.html">双语翻译</a>
+     <a href="../analysis/index.html">深度解读</a>
+     <a href="../translation/QA_REPORT.md">质量审查报告</a>
+     <a href="../../../index.html?topic=memory-complementarity-cost">返回论文库</a>
+  </nav>
+</header>
+<div class="paper-delivery-status" data-paper-id="retrieval-as-traversal-2610.40545" data-block-count="107" role="group" aria-label="统一交付状态">
+  <span class="paper-status-pill"><strong>原文身份与版本</strong>：PDF 及 arXiv v1 版本已核对（7 页）</span>
+  <span class="paper-status-pill"><strong>深度解读</strong>：完成并已对照原文核验</span>
+  <span class="paper-status-pill"><strong>双语翻译</strong>：全文完成并已对照核验（7 页，107/107 块）</span>
+  <span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span>
+  <span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：桌面与窄屏通过（2026-12-20）</span>
+</div>
+<section class="section" id="identity">
+  <h2>1. 论文档案与官方资源</h2>
+  <p>Daniel Strauß、Zhenshan Bing 与 Alois Knoll 撰写。锁定的 arXiv v1 日期为 2026-10-29，共 7 页。本地 PDF 首页及 arXiv Comments 均标明 NeurIPS 2026 Workshop on Long-Context Foundation Models。</p>
+  <h3>官方资源与复现入口</h3>
+  <div class="table-wrap"><table><thead><tr><th>资源</th><th>来源与版本</th><th>核验与复现</th></tr></thead><tbody>
+    <tr><td><a href="https://arxiv.org/abs/2610.40545v1">arXiv v1</a> · <a href="../source/original.pdf">锁定 PDF</a></td><td>作者上传的 v1，含正文、表 1、参考文献与附录 A–B。</td><td>2026-12-20 核对标题、作者、版本与 Workshop 说明。</td></tr>
+    <tr><td><a href="https://anonymous.4open.science/r/Retrieval-as-Traversal-008D">作者提供的匿名代码</a></td><td>PDF p.7 附录 A 列出的链接。作者称包含复现脚本，PDF 未注明提交哈希。</td><td>2026-12-20 直接请求返回 HTTP 401，当前未取得脚本与环境锁，未运行训练。</td></tr>
+    <tr><td><a href="https://minigrid.farama.org/v2.4.0/environments/minigrid/MemoryEnv/">MiniGrid Memory 文档</a></td><td>Farama Foundation 的环境说明，列有随机 S17 变体。论文使用 S9→S17Random，见表 1。</td><td>核对任务与环境名。引用的文档版本不等于作者运行环境，附录未锁定软件版本。</td></tr>
+  </tbody></table></div>
+</section>
+<section class="section" id="summary">
+  <h2>2. 执行摘要</h2>
+  <p class="fact">论文提出用检索内容带来的期望任务效用组织地址空间，并在该空间中保留一个随时间移动的检索头。理论给出带成本的局部索引和互补性阈值。实验固定时空地址，仅比较检索头在 MiniGrid 中如何寻址（PDF pp.2–5）。</p>
+  <p class="interpret">研究价值在于把三个问题拆开：哪些证据一起使用能提高决策收益、哪些证据可以被同一个查询邻域访问、相邻查询之间能否复用已有的检索状态。</p>
+</section>
+<section class="section" id="gap">
+  <h2>3. 背景与研究缺口</h2>
+  <p>§1 将全局重搜索和事前压缩列为两类既有方案。它认为被忽略的成本是，相邻推理步骤可能反复寻找大致相同的一批证据。若检索状态能保留定位结果，低漂移的下一步可以复用它。</p>
+  <p>论文列举 Neural Turing Machines、Differentiable Neural Computers、Lie-access Neural Turing Machines 和 Neural Map。相对移动与连续地址空间有直接先例，尤其是 [12]。本文的特有研究主张是用未来决策价值及证据之间的交互组织地址几何，而实验只涉及寻址机制的一个特例。</p>
+</section>
+<section class="section" id="formulation">
+  <h2>4. 问题定义与比较条件</h2>
+  <p>写入时，上下文 \(C_j^w\) 通过 \(\Phi\) 确定地址 \(z_j\)，存入的可检索内容则是 \(M_j\) 的实现。读入时，上下文 \(c\) 和待检索集合 \(S\) 决定效用增量。地址没有出现在效用定义内（式 (1)–(3)，PDF p.2）。</p>
+  <div class="formula">\[ V(S;c)=\mathbb E[U(c\oplus M_S)-U(c)\mid C_t=c]. \]</div>
+  <p>该式描述检索之前对内容价值的条件期望，且依赖允许的下游决策方式。理论采用可自由弃用信息的单调性。实际固定模型可能被冗余或冲突内容干扰，实测得分是否随集合增大而上升需要另行测量。</p>
+</section>
+<section class="section" id="contributions">
+  <h2>5. 贡献与证据边界</h2>
+  <ul>
+    <li>式 (5) 为每条局部可访问记忆收费。若只惩罚漏掉的价值，全部地址坍缩到同一点即可消除信息缺失；加入成本会使这种做法付出整库的费用。</li>
+    <li>式 (8)–(12) 描述条件交互。弱形式的单上下文冗余，和在所有上下文、所有背景集合上成立的完全可替代性，要求的证据不同。</li>
+    <li>固定地址实验比较相对和绝对寻址的学习及行为效率。式 (5) 的几何学习、按交互组织邻域与低漂移多步复用仍是待检假设。</li>
+  </ul>
+</section>
+<section class="section" id="mechanism">
+  <h2>6. 地址邻域、互补与持久检索</h2>
+  <h3>比较净边际收益</h3>
+  <p>在上下文 \(c\) 的查询地址周围取半径 \(\epsilon\) 的球。式 (6) 对球内记忆按条收取相同价格 \(\lambda\)，以 \(J_\lambda(S;c)=V(S;c)-\lambda|S|\) 衡量净收益。逐对扩充集合须判断已有 \(i\) 时，再加入 \(j\) 的边际收益是否超过价格。</p>
+  <div class="formula">\[ \Delta_j(S\cup\{i\};c)-\lambda. \]</div>
+  <p>研究者示意。设 \(i,j\) 单独相对背景 \(S\) 都增益 0.1，联合增益 0.6，每条成本为 0.2。已选 \(i\) 再加入 \(j\) 可净增 0.3。若改为联合增益等于 \(i\) 的 0.1，再加 \(j\) 就只多花 0.2。这个示意还说明，逐项阈值是条件比较；若从空集合贪心，而两条的单独价值都低于价格，可能漏掉整组。</p>
+  <h3>沿时间步复用检索状态</h3>
+  <p>式 (13) 对每一时刻合并两种候选：当前上下文地址的邻域和持久检索头的邻域。工作窗口保留最近 \(H\) 步候选的并集。式 (15) 只计前一最优集合中没有、这一步新出现的条目数，和双向换手量、移动距离及真实检索开销分别是不同的量。</p>
+  <p class="interpret">从最优集合的低新增量到系统省时，还需要证明这些新增内容能通过少量局部移动找到，比较时也要计入寻址、窗口维护与落空后的回退开销。本文未为这种转换构造实验证据。</p>
+</section>
+<section class="section" id="implementation">
+  <h2>7. 实验实现与数据流</h2>
+  <p>实验将创建记忆时的环境坐标与时间作为手工地址 \((x_j,y_j,t_j)\)，并将策略动作拆为环境动作和记忆动作。检索观测与新观测进入共享 FIFO 窗口，再由 Transformer-XL 和 PPO 完成策略学习（§3，PDF pp.4–5）。这一路径用了 \(\Phi_0\)，所以不需要用价值目标训练地址映射。</p>
+  <p>读原文时还应区分式 (13) 中的理论窗口 \(W_t\) 与实验的五 token FIFO。前者以最近访问集合的并集定义，后者按固定 token 长度维持模型输入。论文没有给出两者的严格等价条件。</p>
+</section>
+<section class="section" id="design">
+  <h2>8. 实验设计与评估口径</h2>
+  <p>线索在决策前 7–17 个环境步出现。模型先用长度 64 在固定长度 S9 上预训练，再在随机任务上以长度 5 微调。三组带头方法为相对移动、高斯绝对位置与类别式绝对位置，每组六个种子。短窗口无头基线为三个种子。表 1 还列出保留 64 token 的预训练模型作为参照，不能把它与长度 5 的各组视为同预算。</p>
+  <p>主指标取跨种子平均回报曲线跨过 0.95 的步数。正文使用 first exceeds，表注使用 reaches。个别种子没能在预算内越过阈值，因此作者没有对逐种子越线时刻求均值。表注同时给出最小至最大范围及经过 2,048,000 步仍未确定的记号。原文没有报告显著性检验，也没有在正文交代 Avg. Excess Steps 的详细计算方式。</p>
+</section>
+<section class="section" id="results">
+  <h2>9. 实验结果</h2>
+  <div class="table-wrap"><table>
+    <caption>表 1，PDF p.5。步数单位为百万，数值及精度按原表。</caption>
+    <thead><tr><th>方法</th><th>达到 0.95 的步数</th><th>平均额外步数</th><th>上下文</th></tr></thead>
+    <tbody>
+      <tr><td>无检索头，预训练参照</td><td>0.14 (0.12–0.16)</td><td>5.08 (4.80–6.23)</td><td>64</td></tr>
+      <tr><td>无检索头，短窗口基线</td><td>1.38 (1.29–1.43)</td><td>15.0 (9.16–20.73)</td><td>5</td></tr>
+      <tr><td>相对移动</td><td>0.59 (0.52–0.65)</td><td>6.18 (5.95–6.33)</td><td>5</td></tr>
+      <tr><td>高斯绝对寻址</td><td>0.94 (0.82–&gt;2.0)</td><td>6.32 (6.09–6.58)</td><td>5</td></tr>
+      <tr><td>类别式绝对寻址</td><td>&gt;2.0 (0.63–&gt;2.0)</td><td>7.42 (5.81–9.40)</td><td>5</td></tr>
+    </tbody>
+  </table></div>
+  <p>相对移动达到阈值比高斯绝对寻址早 0.35M 步，约少 37%（由表 1 派生）。类别式方法报告的是超过预算的比较结果，没有可用于计算精确差比例的点估计。相对移动的平均额外步数接近 64 token 参照，但作者没有报告真实时间或单位调用的检索代价。</p>
+</section>
+<section class="section" id="negative-control">
+  <h2>10. 负对照和替代解释</h2>
+  <p>无检索头的短窗口智能体可以利用自己的行动保存线索。保留时间编码时，用等待步数区分线索。移除时空编码并进一步缩短窗口后，也观察到用最近转向轨迹保存线索（§3，PDF p.5）。因此，检索头不是完成任务的必要条件。</p>
+  <p>实验同时比较了动作参数化和保留位置状态，因而仅凭结果难以确定改进来自位置状态持久化、相对动作更适合空间任务，还是参数化改变了探索难度。若要区分这些因果作用，可加一个每步重置位置、但保持相对动作空间和参数化的对照。</p>
+</section>
+<section class="section" id="limitations">
+  <h2>11. 局限与开放问题</h2>
+  <p>相同的记忆对可能在不同上下文中从互补变为冗余。如果两条记忆的距离超过 \(2\epsilon\)，任何查询球都无法包含两者，这在某些上下文中可能破坏必要组合。将它们置于同球可达范围内只表明某些球可以共同包含它们，尚需验证查询位置能否区分条件。</p>
+  <p>§4 未给出 \(\Phi\) 的可执行训练过程，也未指定与价值几何同源的检索头移动规则。固定几何、一次检索和低种子数都限制外推。单条固定价格 \(\lambda\) 也无法直接代表不同长度记录的 token 成本。</p>
+</section>
+<section class="section" id="reproduction">
+  <h2>12. 复现入口与对账步骤</h2>
+  <p>作者附录 A 给出匿名仓库，并报告单次训练约三小时、显存低于 3 GB。当前访问仓库返回 401。若可取得同版代码，先固定软件依赖、环境名、预训练权重与随机种子，再重建长度 5 的四种策略分支和长度 64 的参照。保存每种子的奖励曲线、预算内是否到阈、额外步数的定义。按相同曲线平滑与取阈规则汇总，并核对未达阈值的记录。本仓库尚未运行该实验。</p>
+</section>
+<section class="section" id="implications">
+  <h2>13. 对记忆互补性与执行成本的启发</h2>
+  <p>可用显式标注的双证据问答或模拟任务构造已知 \(V\) 的检索集合。让同一记忆对在任务 A 中互补，在任务 B 中替代，比较语义匹配、价值索引和精确枚举的净收益。分别计入预算内证据覆盖、错误、检索调用、输入长度、邻域扫描与失败回退。</p>
+  <p>随后独立改变相邻查询的最优集合新增量 \(D_t\)，比较保留检索头与每步重置。在预先固定任务质量门槛后评估资源收益。低漂移情形如仍需同样多的搜索或出现更多回退，应视为对“持久状态节省开销”假设的负面证据。</p>
+</section>
+<section class="section" id="glossary">
+  <h2>14. 术语及原文定位</h2>
+  <div class="table-wrap"><table><thead><tr><th>术语</th><th>译法</th><th>原文定位</th></tr></thead><tbody>
+    <tr><td>pre-query information value</td><td>查询前信息价值</td><td>§2.1，式 (2)</td></tr>
+    <tr><td>cost-regularised local index</td><td>带成本正则项的局部索引</td><td>§2.2，式 (5)–(6)</td></tr>
+    <tr><td>conditional interaction</td><td>条件交互</td><td>§2.3，式 (8)</td></tr>
+    <tr><td>value-equivalent substitutes</td><td>价值等价的替代项</td><td>§2.3，式 (10)–(12)</td></tr>
+    <tr><td>one-step addition drift</td><td>单步新增漂移</td><td>§2.4，式 (15)</td></tr>
+  </tbody></table></div>
+</section>
+
+<footer class="footer"><p>arXiv 2610.40545v1 · 深度解读</p></footer>
+</main>
+</div>
+<!-- 移动端左上角悬浮 FAB 目录按钮与展开抽屉 -->
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel">
+  <span aria-hidden="true">☷</span><span>目录</span>
+</button>
+<aside id="floating-toc-panel" class="floating-toc-panel" aria-label="浮动章节目录" hidden>
+  <div class="floating-toc-head">
+    <strong>页面目录</strong>
+    <button id="toc-close" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <nav aria-label="浮动章节目录"><ul id="floating-toc"></ul></nav>
+</aside>
+
+<!-- 右下角 SVG 环形阅读进度条与平滑回顶按钮 -->
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部">
+  <svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true">
+    <circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle>
+    <circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle>
+  </svg>
+  <span id="progress-label" class="progress-label">↑</span>
+</button>
+
+<!-- 统一引入公共交互驱动脚本 -->
+<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/report-navigation.js"></script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+</body>
+</html>

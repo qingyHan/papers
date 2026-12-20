@@ -1,0 +1,911 @@
+{
+  "sections": [
+    {
+      "id": "sec-8",
+      "title_en": "8 Choosing what to retain, recover and revise",
+      "title_zh": "8 选择保留、恢复和修订的内容",
+      "pdf_pages": "16–18",
+      "blocks": [
+        {
+          "id": "sec8-p01",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "The value framework turns memory design into three connected decisions: what to preserve now, what to acquire when needed, and what to revise when evidence or goals change. Each allocates future decision capability across uses and resources. The following results give quantitative criteria for those choices. Allocation depends on both decision consequences and the cost of estimating them; recovery has value as an option exercised after a demand arrives; revision couples target improvement to the preservation of other uses."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "价值框架将记忆设计转化为三个相互关联的决策：现在保全什么，需要时获取什么，以及证据或目标变化时修订什么。每项决策都在不同用途和资源之间分配未来的决策能力。以下结果为这些选择提供定量准则。分配取决于决策后果及其估计成本。恢复是一种可在需求到来后行使的选项，因而具有价值。修订将目标的改进同其他用途的保全联系起来。"
+          }
+        },
+        {
+          "id": "sec8-1",
+          "kind": "heading",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "8.1 Allocate state and recovery by decision consequences"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "8.1 根据决策后果分配状态与恢复资源"
+          }
+        },
+        {
+          "id": "sec8-1-p01",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "Information acquisition and rational metareasoning choose further evidence or computation according to the improvement it can make to a decision, together with its cost (Hay et al., 2012). Memory3 already formulates memory-format allocation through writing cost and expected reuse-dependent reading cost (Yang et al., 2024). Bringing task loss and access failures into this account lets us compare retained content, a locator and direct archive search by their eventual decision consequences."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "信息获取和理性元推理根据额外证据或计算能对决策带来的改进及其成本，决定是否继续获取或计算（Hay et al., 2012）。Memory3 已通过写入成本和依赖复用的期望读取成本来表述记忆格式分配（Yang et al., 2024）。将任务损失和访问失败纳入这一账目，使我们能够根据最终决策后果比较保留内容、保留定位器和直接搜索档案。"
+          }
+        },
+        {
+          "id": "sec8-1-p02",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "Consider one future use opportunity, with demand probability \\(p\\) and upfront costs \\(c_{\\mathrm{keep}}\\) for content and \\(c_{\\mathrm{idx}}\\) for a locator. Conditional on demand, retained content is used incorrectly with probability \\(r_k\\); recovery fails with probability \\(q\\), and successfully recovered content is used incorrectly with conditional probability \\(r_r\\). Failed recovery or incorrect use incurs loss \\(L\\). Let \\(c_{\\mathrm{use}}\\) and \\(c_{\\mathrm{read}}\\) be the conditional expected runtime costs of direct use and the full recovery-and-use route. With costs priced in the same loss unit, retained content has no greater expected loss-plus-cost when"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "考虑一次未来使用机会。需求发生的概率为 \\(p\\)，预先保留内容的成本为 \\(c_{\\mathrm{keep}}\\)，预先保留定位器的成本为 \\(c_{\\mathrm{idx}}\\)。在需求发生的条件下，保留内容被错误使用的概率为 \\(r_k\\)，恢复失败的概率为 \\(q\\)，恢复成功后错误使用恢复内容的条件概率为 \\(r_r\\)。恢复失败或使用错误会产生损失 \\(L\\)。令 \\(c_{\\mathrm{use}}\\) 和 \\(c_{\\mathrm{read}}\\) 分别为直接使用路径与完整的恢复后使用路径的条件期望运行成本。若将成本折算为同一损失单位，则当下式成立时，保留内容的期望损失加成本不会更高："
+          }
+        },
+        {
+          "id": "eq-9",
+          "kind": "equation",
+          "pdf_page": 16,
+          "math_latex": "c_{\\mathrm{keep}}+p(c_{\\mathrm{use}}+r_kL)\\leq c_{\\mathrm{idx}}+p\\bigl(c_{\\mathrm{read}}+[q+(1-q)r_r]L\\bigr).\\tag{9}"
+        },
+        {
+          "id": "sec8-1-p03",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "The reliable-use special case sets \\(r_k=r_r=c_{\\mathrm{use}}=0\\). Consequences, access reliability, reader use and price can each change the allocation. Appendix A.10 derives the condition and gives a preference reversal caused by retained-content use failure."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在可靠使用的特例中，取 \\(r_k=r_r=c_{\\mathrm{use}}=0\\)。决策后果、访问可靠性、读取器的使用情况以及价格，都可能改变分配结果。附录 A.10 推导这一条件，并给出了因保留内容未能正确使用而造成偏好反转的例子。"
+          }
+        },
+        {
+          "id": "sec8-1-p04",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "Shared memory extends this accounting across future demands. A retained state or index incurs its construction cost once; over \\(m\\) uses, the upfront contribution to average cost is \\(c_{\\mathrm{keep}}/m\\) or \\(c_{\\mathrm{idx}}/m\\). Reading and revision costs accrue as the state is used. This amortization can make an initially expensive representation economical when it supports repeated decisions. The complete-split profiles in Figure 3 expose this distinction directly: writing is spread over many questions in LoCoMo and charged to a single question per history in LongMemEval-S. Interactions between uses enter through their joint trajectory loss, preserving the complementarity illustrated in Section 5.3."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "共享记忆将这种核算扩展到多个未来需求。保留的状态或索引只付出一次构建成本，使用 \\(m\\) 次时，前期成本对平均成本的贡献是 \\(c_{\\mathrm{keep}}/m\\) 或 \\(c_{\\mathrm{idx}}/m\\)。随状态被使用，读取和修订成本不断累积。一个初始成本较高的表示，若支持多次决策，经此摊销也可能更经济。图 3 的完整数据划分结果直接展示了这一区别：在 LoCoMo 中，写入成本分摊到许多问题，而在 LongMemEval-S 中，每份历史的写入成本由一道题承担。不同用途之间的交互通过这些用途的联合轨迹损失计入，从而保留第 5.3 节所示的互补性。"
+          }
+        },
+        {
+          "id": "sec8-1-p05",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "To choose an allocation, fix a demand law, a reader and a finite feasible family \\(\\mathcal{A}\\) containing a frequency-based allocation \\(a_F\\). Let"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "为选择分配方案，固定需求分布、读取器，以及包含基于频率的分配方案 \\(a_F\\) 的有限可行集合 \\(\\mathcal{A}\\)。令"
+          }
+        },
+        {
+          "id": "eq-allocation-objective",
+          "kind": "equation",
+          "pdf_page": 16,
+          "math_latex": "J(a)=\\mathbb{E}[\\ell(\\tau_a)]+\\lambda^\\top\\mathbb{E}[C(\\tau_a)]"
+        },
+        {
+          "id": "sec8-1-p06",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "charge writing, maintenance and use at prices \\(\\lambda\\succeq0\\) in the declared loss unit. The computation used to select an allocation has its own cost. Denote the opportunity beyond frequency allocation by \\(\\Delta_F=J(a_F)-\\min_{a\\in\\mathcal{A}}J(a)\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "该目标按价格 \\(\\lambda\\succeq0\\) 对写入、维护和使用计费，并以声明的损失单位计量。用于选择分配方案的计算也有自己的成本。用 \\(\\Delta_F=J(a_F)-\\min_{a\\in\\mathcal{A}}J(a)\\) 表示相对于频率分配可获得的改善空间。"
+          }
+        },
+        {
+          "id": "sec8-prop2",
+          "kind": "paragraph",
+          "pdf_page": 17,
+          "source": {
+            "language": "en",
+            "text": "Proposition 2 (Allocation with estimated value). Suppose \\(\\sup_{a\\in\\mathcal{A}}|\\widehat{J}(a)-J(a)|\\leq\\epsilon\\) and the selected allocation satisfies \\(\\widehat{J}(\\widehat{a})\\leq\\min_{a\\in\\mathcal{A}}\\widehat{J}(a)+\\zeta\\). If selection costs are \\(c_H\\) and \\(c_F\\), then"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "命题 2（利用估计价值进行分配）。假设 \\(\\sup_{a\\in\\mathcal{A}}|\\widehat{J}(a)-J(a)|\\leq\\epsilon\\)，且选中的分配方案满足 \\(\\widehat{J}(\\widehat{a})\\leq\\min_{a\\in\\mathcal{A}}\\widehat{J}(a)+\\zeta\\)。若选择成本分别为 \\(c_H\\) 与 \\(c_F\\)，则"
+          }
+        },
+        {
+          "id": "eq-10",
+          "kind": "equation",
+          "pdf_page": 17,
+          "math_latex": "[J(\\widehat{a})+c_H]-[J(a_F)+c_F]\\leq-\\Delta_F+2\\epsilon+\\zeta+(c_H-c_F).\\tag{10}"
+        },
+        {
+          "id": "sec8-prop2-scope",
+          "kind": "paragraph",
+          "pdf_page": 17,
+          "source": {
+            "language": "en",
+            "text": "Consequently, \\(\\Delta_F>2\\epsilon+\\zeta+(c_H-c_F)\\) suffices for a strict reduction in total loss plus cost."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "因此，若 \\(\\Delta_F>2\\epsilon+\\zeta+(c_H-c_F)\\)，总损失加成本就会严格下降。"
+          }
+        },
+        {
+          "id": "sec8-1-p07",
+          "kind": "paragraph",
+          "pdf_page": 17,
+          "source": {
+            "language": "en",
+            "text": "The margin separates available improvement from estimation error, optimization error and the extra work of making the choice. Appendix A.11 proves the bound and derives an allocation rule for separable items. In the plan example, let \\(w_Q,w_R,w_V\\) weight Quince’s implementation action, Rue’s audit action and Verbena’s joint release decision. Comparing a memory that retains only Quince’s completion bit \\(A\\) with one that retains only Rue’s receipt bit \\(B\\) gives \\(R^*(A)-R^*(B)=(w_R-w_Q)/2\\). Changing the consequence of an audit error can therefore change which predicate is worth retaining at unchanged access frequency. Interacting facts remain in the joint objective \\(J(a)\\). Under hard resource limits, selection and execution both enter feasibility; comparing the resulting choices across budgets produces the risk–cost profile."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这个阈值将能够得到的改善同估计误差、优化误差和为做出选择额外付出的工作区分开。附录 A.11 证明了该界，并导出了针对可分离条目的分配规则。在计划示例中，令 \\(w_Q,w_R,w_V\\) 分别为 Quince 的实现行动、Rue 的审计行动及 Verbena 的联合发布决策的权重。比较仅保留 Quince 完成比特 \\(A\\) 与仅保留 Rue 回执比特 \\(B\\) 的记忆，可得 \\(R^*(A)-R^*(B)=(w_R-w_Q)/2\\)。因此，即使访问频率不变，审计错误的后果改变后，也可能改变哪个谓词值得保留。相互作用的事实仍保留在联合目标 \\(J(a)\\) 中。在严格资源限制下，选择和执行都会影响可行性。跨不同预算比较所得方案，形成风险与成本曲线。"
+          }
+        },
+        {
+          "id": "sec8-h1",
+          "kind": "paragraph",
+          "pdf_page": 17,
+          "source": {
+            "language": "en",
+            "text": "Empirical implication (H1). A prospective comparison estimates allocation values on development histories and freezes its policy before future demands in evaluation histories are revealed. Varying error stakes and access or use reliability independently of frequency tests whether the predicted changes in allocation occur. Frequency allocation, direct recovery and complete-history use supply concrete alternatives. The comparison measures predicted and realized value together with estimation and selection costs, including regimes where the opportunity is too small to pay for the more elaborate choice."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "实证推论（H1）。一项前瞻性比较可以先在开发用的历史上估计分配价值，在评估用历史中的未来需求揭示前冻结策略。独立于频率改变错误的后果、访问可靠性或使用可靠性，即可检验预计的分配变化是否会发生。按频率分配、直接恢复和使用完整历史，构成具体的对照方案。该比较同时测量预测价值、实现价值、估计成本和选择成本，并纳入改进机会太小、无法抵偿复杂选择开销的情形。"
+          }
+        },
+        {
+          "id": "sec8-2",
+          "kind": "heading",
+          "pdf_page": 17,
+          "source": {
+            "language": "en",
+            "text": "8.2 Preserve options for demands revealed later"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "8.2 为之后才揭示的需求保留选项"
+          }
+        },
+        {
+          "id": "sec8-2-p01",
+          "kind": "paragraph",
+          "pdf_page": 17,
+          "source": {
+            "language": "en",
+            "text": "Irreversible-decision theory values the ability to respond to information arriving after an initial commitment (Arrow and Fisher, 1974). A retained route to an authorized source gives memory such an option: the agent can decide whether to acquire evidence once it sees the demand. Versioned evidence, stable locators and rollback add this flexibility at a storage and maintenance cost."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "不可逆决策理论考察在初始决策之后应对新信息的能力有何价值（Arrow and Fisher, 1974）。保留通往授权来源的路径，为记忆提供了这样的选项。智能体可以在看到需求后决定是否获取证据。带版本的证据、稳定的定位器和回滚机制能提供这种灵活性，同时产生存储和维护成本。"
+          }
+        },
+        {
+          "id": "sec8-2-p02",
+          "kind": "paragraph",
+          "pdf_page": 17,
+          "source": {
+            "language": "en",
+            "text": "Consider one future decision under a fixed exogenous law. The agent first observes \\(W\\), containing its memory, demand and lawful side information. It can pay conditional expected acquisition cost \\(c(W)\\) to observe \\(Z\\), including any failure signal. In a finite decision problem, let \\(r_0(w)\\) be the minimum expected terminal loss before acquisition and \\(r_Z(w)\\) the expected minimum after observing \\(Z\\); action-dependent terminal costs are included in that loss. Define \\(G(w)=r_0(w)-r_Z(w)\\). The post-acquisition policy can retain the original action, so \\(G(w)\\geq0\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "考虑固定外生分布下的一次未来决策。智能体先观察 \\(W\\)，其中包含其记忆、需求和获准使用的旁信息。它可以支付条件期望获取成本 \\(c(W)\\) 来观察 \\(Z\\)，后者可以包含获取失败的信号。在有限决策问题中，令 \\(r_0(w)\\) 为获取前的最小期望终端损失，\\(r_Z(w)\\) 为观测到 \\(Z\\) 后最小终端损失的期望。损失中计入依赖行动的终端成本。定义 \\(G(w)=r_0(w)-r_Z(w)\\)。获取后的策略仍可采用原来的行动，所以 \\(G(w)\\geq0\\)。"
+          }
+        },
+        {
+          "id": "sec8-prop3",
+          "kind": "paragraph",
+          "pdf_page": 17,
+          "source": {
+            "language": "en",
+            "text": "Proposition 3 (Value of a priced recovery option). If keeping the path preserves the original state and actions, costs \\(c_0\\) upfront, and permits optional acquisition after observing \\(W\\), its net value is"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "命题 3（付费恢复选项的价值）。若保留该路径能够保留原始状态和行动，预先成本为 \\(c_0\\)，并允许在观测到 \\(W\\) 后自主选择是否获取，则其净价值为"
+          }
+        },
+        {
+          "id": "eq-11",
+          "kind": "equation",
+          "pdf_page": 17,
+          "math_latex": "V_{\\mathrm{path}}=\\mathbb{E}[(G(W)-c(W))_+]-c_0.\\tag{11}"
+        },
+        {
+          "id": "sec8-prop3-scope",
+          "kind": "paragraph",
+          "pdf_page": 17,
+          "source": {
+            "language": "en",
+            "text": "An optimal continuation acquires when \\(G(W)>c(W)\\). The path is worth retaining when its expected exercised value exceeds \\(c_0\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "最优后续策略在 \\(G(W)>c(W)\\) 时获取证据。若这条路径在有利时被行使的期望价值超过 \\(c_0\\)，就值得保留。"
+          }
+        },
+        {
+          "id": "sec8-2-p03",
+          "kind": "paragraph",
+          "pdf_page": 17,
+          "source": {
+            "language": "en",
+            "text": "The result prices the option before the demand is revealed and the read after its value becomes apparent. It follows by choosing between \\(r_0(w)\\) and \\(c(w)+r_Z(w)\\) at each observation; Appendix A.12 gives the proof, a state-capacity lower bound and the cost of content displaced by a locator. With implemented readers, the comparison uses the actual conditional improvement and resource use of the available continuation policies."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这一结果在需求揭示前为选项定价，在读取的价值可见后为读取定价。只需对每种观测在 \\(r_0(w)\\) 与 \\(c(w)+r_Z(w)\\) 之间选择即可导出这一结果。附录 A.12 给出证明、状态容量下界，以及定位器挤占其他内容所产生的成本。对于实际实现的读取器，比较使用可用后续策略实际产生的条件收益和资源用量。"
+          }
+        },
+        {
+          "id": "sec8-2-p04",
+          "kind": "paragraph",
+          "pdf_page": 17,
+          "source": {
+            "language": "en",
+            "text": "In the optimal-reader account of the plan example, a receipt read is worth \\(1/8\\) when Quince is incomplete and \\(3/8\\) when it is complete. After constructing the common base state, let the read cost \\(1/4\\) and the additional upfront recovery-route price be \\(1/32\\), including its archive, locator and reserved storage allowance. Reading only in the second case gives task risk \\(1/16\\) and continuation loss plus cost \\(7/32\\), improving on the no-path objective \\(1/4\\) by \\(1/32\\). Reading every time gives \\(9/32\\). Conditional acquisition concentrates the expense on continuations where the receipt changes a more consequential decision. Source failure changes both the read decision and whether the path should be retained at all, as the same calculation in Appendix A.13 shows."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在计划示例的最优读取器情形下，Quince 未完成时读取回执值 \\(1/8\\)，已完成时值 \\(3/8\\)。在构建共同基准状态后，设读取成本为 \\(1/4\\)，恢复路径额外的前期价格为 \\(1/32\\)，计入档案、定位器及预留的存储额度。只在第二种情形读取，任务风险为 \\(1/16\\)，后续损失加成本为 \\(7/32\\)，比无恢复路径的目标值 \\(1/4\\) 改善 \\(1/32\\)。每次都读取则得到 \\(9/32\\)。按条件获取证据，将支出集中在回执能改变更重要决策的情形。附录 A.13 的同类计算表明，来源失效既会改变读取决策，也可能改变是否应该保留这条路径。"
+          }
+        },
+        {
+          "id": "sec8-h2",
+          "kind": "paragraph",
+          "pdf_page": 18,
+          "source": {
+            "language": "en",
+            "text": "Empirical implication (H2). The corresponding test reveals a new objective after writing, estimates its recovery value from separately calibrated evidence, and then chooses whether to acquire. Always recovering and directly rereading history provide alternatives at declared lifetime budgets. After any persistent repair, the original uses are evaluated alongside the changed target. The resulting observations test the predicted acquisition thresholds and place recovery policies on the correction-cost set in Equation (6); source expiry, higher read prices and displaced content change which choices are worthwhile."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "实证推论（H2）。相应的检验在写入后揭示一个新目标，使用另行校准的证据估计恢复价值，再选择是否获取信息。在声明的生命周期预算下，始终恢复和直接重读历史可作为对照方案。每次持久修复后，将旧有用途与变化后的目标一并评估。取得的观测可用于检验预测的获取阈值，并将恢复策略置于式 (6) 的纠正成本集合中。来源到期、读取价格上升和其他内容被挤占，都会改变哪些选择值得采用。"
+          }
+        },
+        {
+          "id": "sec8-3",
+          "kind": "heading",
+          "pdf_page": 18,
+          "source": {
+            "language": "en",
+            "text": "8.3 Revise along evidence dependencies and preserve validity"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "8.3 沿证据依赖修订并保全有效性"
+          }
+        },
+        {
+          "id": "sec8-3-p01",
+          "kind": "paragraph",
+          "pdf_page": 18,
+          "source": {
+            "language": "en",
+            "text": "Truth-maintenance systems retain justifications and revise dependent beliefs when their supporting assumptions change (Doyle, 1979). Incremental computation also preserves validity information: Adapton marks dependencies dirty and propagates changes to restore consistency when results are demanded (Hammer et al., 2014). For agent memory, this motivates retaining the source, object, version and reason behind a claim, together with unresolved checks from earlier revisions. A changed premise can affect claims and plans across project boundaries."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "真值维护系统保留论据，并在支撑假设发生变化时修订依赖这些假设的信念（Doyle, 1979）。增量计算也保留有效性信息。Adapton 会将受影响的依赖标为脏，并在需要结果时传播变更以恢复一致性（Hammer et al., 2014）。对智能体记忆而言，这为保留一项声明背后的来源、对象、版本和理由，以及早期修订尚待解决的检查，提供了依据。某项前提变化可能跨项目影响声明与计划。"
+          }
+        },
+        {
+          "id": "sec8-3-p02",
+          "kind": "paragraph",
+          "pdf_page": 18,
+          "source": {
+            "language": "en",
+            "text": "Revision principle: preserve opportunities and evaluate realization. Dependency records identify the uses affected by a change; unresolved checks retain obligations that later revisions must still address. Let \\(C_t\\) be changed sources and \\(D_{t-1}\\) contain the previously failed maintenance checks. The revision scope becomes"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "修订原则：保全机会并评估价值实现。依赖记录指明变动影响的用途，未解决的检查则保留后续修订仍须处理的义务。令 \\(C_t\\) 为发生变化的来源，\\(D_{t-1}\\) 包含之前未通过的维护检查。修订范围为"
+          }
+        },
+        {
+          "id": "eq-revision-scope",
+          "kind": "equation",
+          "pdf_page": 18,
+          "math_latex": "S_t=\\operatorname{Desc}^{*}(C_t\\cup D_{t-1})\\cap V_{\\mathrm{artifact}}."
+        },
+        {
+          "id": "sec8-3-p03",
+          "kind": "paragraph",
+          "pdf_page": 18,
+          "source": {
+            "language": "en",
+            "text": "With conservative dependencies and complete recording of failed local checks, editing inside this scope preserves local validity outside it (Proposition 6). This retains access to unfinished repairs."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "如果依赖关系的记录是保守的，且完整记录所有未通过的局部检查，那么在这一范围内进行编辑，可以保全范围外的局部有效性（命题 6）。这也保留了继续进行未完成修复的机会。"
+          }
+        },
+        {
+          "id": "sec8-3-p04",
+          "kind": "paragraph",
+          "pdf_page": 18,
+          "source": {
+            "language": "en",
+            "text": "A commit rule addresses a second question: which proposed changes preserve already correct content? Under the functional maintenance model, atomic and ancestral acceptance provide that preservation; ancestral acceptance can also admit useful progress on independently certified branches (Proposition 7)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "提交规则解决第二个问题：哪些提议的变更能保全已有的正确内容？在函数式维护模型下，原子接受与祖先约束接受均提供这种保全。祖先约束接受还可以允许独立通过有效性验证的分支取得有用进展（命题 7）。"
+          }
+        },
+        {
+          "id": "sec8-3-p05",
+          "kind": "paragraph",
+          "pdf_page": 18,
+          "source": {
+            "language": "en",
+            "text": "The measured value of these mechanisms includes the reader’s execution and the price of checking. Retained obligations let GLM complete the same repairs with fewer calls and checks, while DeepSeek uses some opportunities to propagate an upstream error. Ancestral validation prevents that form of damage under the maintenance model but can withhold useful updates whose support remains uncertified. Rechecking retained support can release additional correct commits when its justifications survive; its value must therefore be assessed together with the search and checking cost. These outcomes connect restored target value, preservation of other uses and resource use, motivating the allocation of checks by the expected loss they avoid."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这些机制的测量价值包含读取器的执行效果和检查价格。保留修复义务让 GLM 用更少的调用和检查完成相同修复，而 DeepSeek 的一些修复尝试传播了一个上游错误。在维护模型下，祖先验证可以防止这种损害，但也可能暂缓有用且支撑依据尚未通过验证的更新。如果保留的支撑依然有据，重新检查可允许更多正确提交。因此，应同时评估重检的价值和查找及检查成本。这些结果把恢复的目标价值、其他用途的保全以及资源用量联系起来，提出了按预期可避免的损失分配检查资源的依据。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-9",
+      "title_en": "9 Limitations",
+      "title_zh": "9 局限",
+      "pdf_pages": 18,
+      "blocks": [
+        {
+          "id": "sec9-p01",
+          "kind": "paragraph",
+          "pdf_page": 18,
+          "source": {
+            "language": "en",
+            "text": "The public-benchmark profiles use English-language tasks, one query-blind DeepSeek writer, and fixed ledger and recovery budgets. Their measured values depend on these choices as well as the reader. Varying writers, languages and budgets would map how retention and recovery trade off across a broader range of deployments."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公开基准的表现曲线基于英语任务、一个不知晓查询的 DeepSeek 写入器，以及固定的台账与恢复预算。测得的价值取决于这些选择，也取决于读取器。改变写入器、语言和预算，就能考察更广泛的部署中，保留与恢复之间如何权衡。"
+          }
+        },
+        {
+          "id": "sec9-p02",
+          "kind": "paragraph",
+          "pdf_page": 18,
+          "source": {
+            "language": "en",
+            "text": "The controlled revision studies use authored workspaces, deterministic maintenance predicates and two source changes per trajectory. These exact targets make preservation and collateral damage observable. Applying the same analysis to natural-language maintenance requires calibrated semantic checks, with false acceptances, rejections and checking costs measured together. The longitudinal cases add one owner’s project experience; longer trajectories with natural goal changes and a wider range of users would extend the empirical account of memory’s correction and preservation value."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "受控修订研究使用人工构建的工作空间、确定性维护谓词，以及每条轨迹两次的来源变更。这些精确目标让保全与附带损害可观测。若把同样的分析应用于自然语言维护，需要经过校准的语义检查，并同时测量误接受、误拒绝与检查成本。纵向案例加入了一位所有者的项目经历。如果使用包含自然目标变化的更长轨迹，并涵盖更广泛的用户，就可扩展对记忆纠正价值和保全价值的实证分析。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-10",
+      "title_en": "10 Conclusion",
+      "title_zh": "10 结论",
+      "pdf_pages": 19,
+      "blocks": [
+        {
+          "id": "sec10-p01",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Memory allocates decision capability across time. Its value begins with the distinctions available in historical information, continues through what the stored state preserves and the agent can use, and changes through recovery and revision. Expressing these stages in avoided task loss connects retention, access, computation and updating within a common decision-theoretic account. Risk–cost profiles then describe the resources required to support different uses under changing demands."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "记忆在时间上分配决策能力。它的价值始于历史信息所提供的区分，在存储状态保留的信息与智能体可使用的信息中继续体现，并随恢复和修订变化。用避免的任务损失描述这些阶段，可在同一决策理论框架中联系保留、访问、计算和更新。风险与成本曲线则描述需求变化时，支持不同用途所需的资源。"
+          }
+        },
+        {
+          "id": "sec10-p02",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "The theoretical constructions show how timing, interfaces, reader capabilities and feedback shape these profiles. The allocation bound identifies when available improvement pays for estimation and selection; the recovery-option identity identifies when later access pays for its preservation and use. The complete-benchmark studies quantify complementary value from retention and recovery, the effect of reader interfaces, and the dependence of cost on reuse. The project studies extend this account to revision, where restoring one capability can preserve, delay or damage another and where checking has its own price. This provides a foundation for choosing what to preserve, which options to keep available, and how to adapt memory while sustaining its value across projects and sessions."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "理论构造说明信息揭示时机、接口、读取器能力和反馈怎样影响这些曲线。分配界给出可实现的改进何时能抵偿估计与选择成本。恢复选项恒等式则给出后续访问何时能抵偿维护路径与使用路径的成本。完整基准实验量化了保留与恢复的互补价值、读取器接口的影响，以及复用次数对成本的影响。项目实验将这一框架扩展到修订。在修订过程中，恢复一项能力可以保全、延迟或损害另一项能力，而检查也有自己的代价。由此可以为日后决定保全什么、保留哪些选项，以及如何调整记忆并维持其跨项目与跨会话的价值提供基础。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title_en": "References",
+      "title_zh": "参考文献",
+      "pdf_pages": "19–21",
+      "blocks": [
+        {
+          "id": "ref-bib-01",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Sasank Annapureddy and Anjaneya Prasad Thamatani. The epistemics of agent memory: Measuring, and governing, the consolidation decision in long-horizon LLM agents, 2026. URL https://arxiv.org/abs/2609.33013v1. Version 1."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：智能体记忆的认识论：测量并规范长时程 LLM 智能体的整合决策。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-02",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Kenneth J. Arrow and Anthony C. Fisher. Environmental preservation, uncertainty, and irreversibility. The Quarterly Journal of Economics, 88(2):312–319, 1974. doi: 10.2307/1883074. URL https://doi.org/10.2307/1883074."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：环境保全、不确定性与不可逆性。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-03",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Nishant Bhargava and Rodrigo Sobral Barrento. MemAudit: An exact package-oracle evaluation protocol for budgeted long-term LLM memory writing, 2026. URL https://arxiv.org/abs/2605.02199v1. Version 1."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：MemAudit：面向预算受限的 LLM 长期记忆写入的精确候选包最优评估协议。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-04",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "David Blackwell. Comparison of experiments. In Proceedings of the Second Berkeley Symposium on Mathematical Statistics and Probability, pages 93–102, 1951. URL https://digicoll.lib.berkeley.edu/record/112749."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：试验的比较。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-05",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh, and Deshraj Yadav. Mem0: Building production-ready AI agents with scalable long-term memory, 2025. URL https://arxiv.org/abs/2504.19413v1. Version 1."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：Mem0：通过可扩展的长期记忆构建面向生产环境的 AI 智能体。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-06",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Derrick Coetzee, Anand Bhaskar, and George Necula. A model and framework for reliable build systems. Technical Report UCB/EECS-2012-27, University of California, Berkeley, 2012. URL https://people.eecs.berkeley.edu/~necula/Papers/build-tr2012.pdf."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：可靠构建系统的模型与框架。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-07",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Ashwin Gerard Colaco and Nada Lahjouji. What to keep, what to forget: A rate–distortion view of memory compaction in LLMs and agents, 2026. URL https://arxiv.org/abs/2607.08032v1. Version 1."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：保留什么、遗忘什么：LLM 与智能体记忆压缩的率失真视角。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-08",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Jon Doyle. A truth maintenance system. Artificial Intelligence, 12(3):231–272, 1979. doi: 10.1016/0004-3702(79)90008-0. URL https://doi.org/10.1016/0004-3702(79)90008-0."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：一个真值维护系统。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-09",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Matthew A. Hammer, Khoo Yit Phang, Michael Hicks, and Jeffrey S. Foster. Adapton: Composable, demand-driven incremental computation. In Proceedings of the 35th ACM SIGPLAN Conference on Programming Language Design and Implementation, pages 156–166. ACM, 2014. doi: 10.1145/2594291.2594324. URL https://matthewhammer.org/adapton/adapton-pldi2014.pdf."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：Adapton：可组合、需求驱动的增量计算。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-10",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Xixuan Hao, Zeyu Zhang, Zehao Lin, Yihang Sun, Ziliang Guo, Xichong Zhang, Yuxuan Liang, Feiyu Xiong, and Zhiyu Li. MemOps: Benchmarking lifecycle memory operations in long-horizon conversations, 2026. URL https://arxiv.org/abs/2607.12893v1. Version 1."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：MemOps：评测长时程对话中的记忆生命周期操作。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-11",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Nicholas Hay, Stuart Russell, David Tolpin, and Solomon Eyal Shimony. Selecting computations: Theory and applications. In Proceedings of the 28th Conference on Uncertainty in Artificial Intelligence, volume R10 of Proceedings of Machine Learning Research, pages 344–353. PMLR, 2012. URL https://proceedings.mlr.press/r10/hay12a.html. Reissued by PMLR on 4 October 2026."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：选择计算：理论与应用。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-12",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Tim C. Hesterberg. What teachers should know about the bootstrap: Resampling in the undergraduate statistics curriculum. The American Statistician, 69(4):371–386, 2015. doi: 10.1080/00031305.2015.1089789. URL https://doi.org/10.1080/00031305.2015.1089789."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：教师应了解哪些 bootstrap 知识：本科统计课程中的重采样。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-13",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Wassily Hoeffding. Probability inequalities for sums of bounded random variables. Journal of the American Statistical Association, 58(301):13–30, 1963. doi: 10.1080/01621459.1963.10500830. URL https://doi.org/10.1080/01621459.1963.10500830."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：有界随机变量之和的概率不等式。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-14",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Bowen Jiang, Zhuoqun Hao, Young-Min Cho, Bryan Li, Yuan Yuan, Sihao Chen, Lyle Ungar, Camillo J. Taylor, and Dan Roth. Know me, respond to me: Benchmarking LLMs for dynamic user profiling and personalized responses at scale. In Conference on Language Modeling, 2025. URL https://arxiv.org/abs/2504.14225."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：了解我，回应我：评测 LLM 大规模动态用户建模与个性化响应能力。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-15",
+          "kind": "reference",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Masahiro Kato and Taka Kato. Handover of in-context learning state across session boundaries, 2026. URL https://arxiv.org/abs/2608.14528v1. Version 1."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：跨会话边界交接上下文学习状态。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-16",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Zhiyu Li, Chenyang Xi, Chunyu Li, Ding Chen, Boyu Chen, Shichao Song, Simin Niu, Hanyu Wang, Jiawei Yang, Chen Tang, Qingchen Yu, Jihao Zhao, Yezhaohui Wang, Peng Liu, Zehao Lin, Pengyuan Wang, Jiahao Huo, Tianyi Chen, Kai Chen, Kehang Li, Zhen Tao, Huayi Lai, Hao Wu, Bo Tang, Zhengren Wang, Zhaoxin Fan, Ningyu Zhang, Linfeng Zhang, Junchi Yan, Mingchuan Yang, Tong Xu, Wei Xu, Huajun Chen, Haofen Wang, Hongkang Yang, Wentao Zhang, Zhi-Qin John Xu, Siheng Chen, and Feiyu Xiong. MemOS: A memory OS for AI system, 2025. URL https://arxiv.org/abs/2507.03724v4. Version 4."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：MemOS：面向 AI 系统的记忆操作系统。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-17",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Adyasha Maharana, Dong-Ho Lee, Sergey Tulyakov, Mohit Bansal, Francesco Barbieri, and Yuwei Fang. Evaluating very long-term conversational memory of LLM agents. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 13851–13870, 2024. doi: 10.18653/v1/2024.acl-long.747. URL https://aclanthology.org/2024.acl-long.747/."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：评估 LLM 智能体的超长期对话记忆。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-18",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Charles F. Manski. Identification and statistical decision theory. Econometric Theory, 41(4):977–993, 2025. doi: 10.1017/S0266466624000197. URL https://doi.org/10.1017/S0266466624000197."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：识别与统计决策理论。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-19",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "MemTensor Team. MemT-1.0: Towards memory-native evolution, 2026. URL https://arxiv.org/abs/2610.26825v2. Version 2."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：MemT-1.0：迈向记忆原生演化。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-20",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Alliot Nagle, Adway Girish, Marco Bondaschi, Michael Gastpar, Ashok Vardhan Makkuva, and Hyeji Kim. Fundamental limits of prompt compression: A rate-distortion framework for black-box language models. In Advances in Neural Information Processing Systems, volume 37, pages 94934–94970, 2024. doi: 10.52202/079017-3009. URL https://doi.org/10.52202/079017-3009."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：提示压缩的基本极限：面向黑盒语言模型的率失真框架。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-21",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G. Patil, Ion Stoica, and Joseph E. Gonzalez. MemGPT: Towards LLMs as operating systems, 2023. URL https://arxiv.org/abs/2310.08560v2. Version 2, revised February 2024."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：MemGPT：迈向作为操作系统的 LLM。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-22",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Joon Sung Park, Joseph O’Brien, Carrie Jun Cai, Meredith Ringel Morris, Percy Liang, and Michael S. Bernstein. Generative agents: Interactive simulacra of human behavior. In Proceedings of the 36th Annual ACM Symposium on User Interface Software and Technology, pages 1–22, 2023. doi: 10.1145/3586183.3606763. URL https://doi.org/10.1145/3586183.3606763."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：生成式智能体：人类行为的交互式模拟。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-23",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Juan Perdomo, Tijana Zrnic, Celestine Mendler-Dünner, and Moritz Hardt. Performative prediction. In Proceedings of the 37th International Conference on Machine Learning, volume 119 of Proceedings of Machine Learning Research, pages 7599–7609, 2020. URL https://proceedings.mlr.press/v119/perdomo20a.html."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：施为预测。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-24",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Haim H. Permuter and Tsachy Weissman. Source coding with a side information “vending machine”. IEEE Transactions on Information Theory, 57(7):4530–4544, 2011. doi: 10.1109/TIT.2011.2145510. URL https://doi.org/10.1109/TIT.2011.2145510."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：使用旁信息“自动售货机”的信源编码。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-25",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Amir Pnueli, Michael Siegel, and Eli Singerman. Translation validation. In Bernhard Steffen, editor, Tools and Algorithms for the Construction and Analysis of Systems, volume 1384 of Lecture Notes in Computer Science, pages 151–166. Springer, 1998. doi: 10.1007/BFb0054170. URL https://doi.org/10.1007/BFb0054170."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：翻译验证。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-26",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Theodore R. Sumers, Shunyu Yao, Karthik Narasimhan, and Thomas L. Griffiths. Cognitive architectures for language agents. Transactions on Machine Learning Research, 2024. URL https://openreview.net/forum?id=1i6ZCvflQJ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：语言智能体的认知架构。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-27",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Peng Wang, Zexi Li, Ningyu Zhang, Ziwen Xu, Yunzhi Yao, Yong Jiang, Pengjun Xie, Fei Huang, and Huajun Chen. WISE: Rethinking the knowledge memory for lifelong model editing of large language models. In Advances in Neural Information Processing Systems, volume 37, pages 53764–53797, 2024. doi: 10.52202/079017-1703. URL https://doi.org/10.52202/079017-1703."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：WISE：重新思考大语言模型终身编辑的知识记忆。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-28",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Di Wu, Hongwei Wang, Wenhao Yu, Yuwei Zhang, Kai-Wei Chang, and Dong Yu. LongMemEval: Benchmarking chat assistants on long-term interactive memory. In International Conference on Learning Representations, pages 86809–86836, 2025. URL https://openreview.net/forum?id=pZiyCaVuti."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：LongMemEval：评测聊天助手的长期交互记忆。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-29",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, and Yongfeng Zhang. A-Mem: Agentic memory for LLM agents. In Advances in Neural Information Processing Systems, volume 38, 2025. doi: 10.52202/085713-0593. URL https://doi.org/10.52202/085713-0593."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：A-Mem：面向 LLM 智能体的智能体式记忆。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-30",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Yilun Xu, Shengjia Zhao, Jiaming Song, Russell Stewart, and Stefano Ermon. A theory of usable information under computational constraints. In International Conference on Learning Representations, 2020. URL https://arxiv.org/abs/2002.10689."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：计算约束下的可用信息理论。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-31",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Hongkang Yang, Zehao Lin, Wenjin Wang, Hao Wu, Zhiyu Li, Bo Tang, Wenqiang Wei, Jinbo Wang, Zeyun Tang, Shichao Song, Chenyang Xi, Yu Yu, Kai Chen, Feiyu Xiong, Linpeng Tang, and Weinan E. Memory3: Language modeling with explicit memory. Journal of Machine Learning, 3(3):300–346, 2024. doi: 10.4208/jml.240708. URL https://www.global-sci.com/jml/article/view/13203."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：Memory3：采用显式记忆的语言建模。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-32",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Muquan Yu and Dihan Hu. VitaBench: Memory lifecycles beyond retrieval, 2026. URL https://arxiv.org/abs/2610.14731v1. Version 1."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：VitaBench：超越检索的记忆生命周期。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-33",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Guangzhe Zhang. Correct now, insufficient later: Auditing update sufficiency in context compression, 2026. URL https://arxiv.org/abs/2609.20045v1. Version 1."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：当前正确，日后不足：审计上下文压缩中的更新充分性。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-34",
+          "kind": "reference",
+          "pdf_page": 20,
+          "source": {
+            "language": "en",
+            "text": "Zeyu Zhang, Ziliang Guo, Yihang Sun, Xichong Zhang, Xixuan Hao, Zehao Lin, Yang Zhang, Xiaoyan Zhao, Tong Shen, Bo Tang, Zhi-Qin John Xu, Junchi Yan, Haofen Wang, Xu Chen, Feiyu Xiong, Zhiyu Li, and Tat-Seng Chua. Metis: Memory foundation model, 2026. URL https://arxiv.org/abs/2607.26760v2. Version 2."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：Metis：记忆基础模型。作者、版本及出版信息见原文。"
+          }
+        },
+        {
+          "id": "ref-bib-35",
+          "kind": "reference",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Mingxi Zou, Zhihan Guo, Langzhang Liang, Zhuo Wang, Qifan Wang, Qingsong Wen, Irwin King, Lizhen Qu, and Zenglin Xu. Remember the decision, not the description: A rate-distortion framework for agent memory, 2026. URL https://arxiv.org/abs/2605.10870v1. Version 1."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "题名译文：记住决策而非描述：智能体记忆的率失真框架。作者、版本及出版信息见原文。"
+          }
+        }
+      ]
+    }
+  ]
+}

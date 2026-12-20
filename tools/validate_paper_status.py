@@ -11,6 +11,7 @@ KEYS = ("source", "analysis", "translation", "human_review", "browser")
 # 总索引只展示三项，具体状态放在 title；完整五项保留在论文页与 README。
 CATALOG = (("analysis", "analysis", "深度解读"), ("translation", "translation", "双语翻译"), ("review", "human_review", "审查检验"))
 PILLS = {"pill-completed", "pill-in-progress", "pill-not-started"}
+DEFAULT_TOPIC = "agent-memory-systems"
 
 
 def blocks_in(data):
@@ -34,13 +35,28 @@ class Links(HTMLParser):
 def main():
     errors = []
     index = (ROOT / "index.html").read_text(encoding="utf-8-sig")
-    cards = dict(re.findall(r'<article class="card paper-card" data-paper-id="([^"]+)">([\s\S]*?)</article>', index))
-    for paper_id, card in cards.items():
+    entries = re.findall(r'<article class="card paper-card" data-paper-id="([^"]+)"([^>]*)>([\s\S]*?)</article>', index)
+    cards = {pid: (attrs, body) for pid, attrs, body in entries}
+    if len(cards) != len(entries):
+        errors.append("duplicate paper_id in catalog")
+    if not cards:
+        errors.append("catalog has no paper entries")
+    topic_filters = set(re.findall(r'data-topic-filter="([^"]+)"', index)) - {"all"}
+    metadata_ids = {p.parent.name for p in (ROOT / "papers").glob("*/metadata.json")}
+    if set(cards) != metadata_ids:
+        errors.append(f"catalog/archive mismatch: missing={sorted(metadata_ids - set(cards))}, extra={sorted(set(cards) - metadata_ids)}")
+    for paper_id, (attrs, card) in cards.items():
         folder = ROOT / "papers" / paper_id
         try:
             meta = json.loads((folder / "metadata.json").read_text(encoding="utf-8-sig"))
             if meta.get("paper_id") != paper_id:
                 errors.append(f"{paper_id}: metadata paper_id mismatch")
+            topic = meta.get("topic_id", DEFAULT_TOPIC)
+            card_topic = re.search(r'\bdata-topic="([^"]+)"', attrs)
+            if not card_topic or card_topic.group(1) != topic:
+                errors.append(f"{paper_id}: catalog topic differs from metadata/default")
+            if topic not in topic_filters:
+                errors.append(f"{paper_id}: no topic filter for {topic}")
             workflow = meta["workflow_status"]
             if list(workflow["display"]) != list(KEYS):
                 errors.append(f"{paper_id}: five display fields missing or out of order")
@@ -57,7 +73,7 @@ def main():
                     errors.append(f"{paper_id}: catalog {key} title differs from metadata")
             for path in ("source/original.pdf", "README.md"):
                 if not (folder / path).is_file(): errors.append(f"{paper_id}: missing {path}")
-            if workflow["translation"]["completion"] == "complete":
+            if workflow["translation"]["completion"] in {"in_progress", "complete"}:
                 files = sorted((folder / "translation/blocks").glob("*.json"))
                 blocks = [b for f in files for b in blocks_in(json.loads(f.read_text(encoding="utf-8-sig")))]
                 ids = [b.get("id") for b in blocks]
@@ -66,7 +82,7 @@ def main():
                 if len(blocks) != workflow["translation"]["total_blocks"]:
                     errors.append(f"{paper_id}: actual {len(blocks)} blocks differs from metadata")
                 if not (folder / "translation/index.html").is_file(): errors.append(f"{paper_id}: missing translation page")
-            if workflow["analysis"]["completion"] == "complete" and not (folder / "analysis/index.html").is_file():
+            if workflow["analysis"]["completion"] in {"in_progress", "complete"} and not (folder / "analysis/index.html").is_file():
                 errors.append(f"{paper_id}: missing analysis page")
         except (OSError, ValueError, KeyError, TypeError) as exc:
             errors.append(f"{paper_id}: {exc}")

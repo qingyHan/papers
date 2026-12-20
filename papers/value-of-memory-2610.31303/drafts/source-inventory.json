@@ -1,0 +1,182 @@
+{
+  "paper_id": "value-of-memory-2610.31303",
+  "source_pdf_sha256": "39f27b58bc3056ac21ca5643bd35ce20969fc3c0eaeee166391bd500e22528bc",
+  "method": "PyMuPDF get_text; machine inventory only, not reviewed reading order",
+  "pages": [
+    {
+      "pdf_page": 1,
+      "extracted_characters": 3301,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 2,
+      "extracted_characters": 3395,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 3,
+      "extracted_characters": 4366,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 4,
+      "extracted_characters": 3489,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 5,
+      "extracted_characters": 3097,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 6,
+      "extracted_characters": 4048,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 7,
+      "extracted_characters": 3585,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 8,
+      "extracted_characters": 3076,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 9,
+      "extracted_characters": 2250,
+      "extracted_image_objects": 1
+    },
+    {
+      "pdf_page": 10,
+      "extracted_characters": 3386,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 11,
+      "extracted_characters": 4148,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 12,
+      "extracted_characters": 3144,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 13,
+      "extracted_characters": 4315,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 14,
+      "extracted_characters": 4215,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 15,
+      "extracted_characters": 4322,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 16,
+      "extracted_characters": 4264,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 17,
+      "extracted_characters": 4293,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 18,
+      "extracted_characters": 3754,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 19,
+      "extracted_characters": 4913,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 20,
+      "extracted_characters": 5384,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 21,
+      "extracted_characters": 3125,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 22,
+      "extracted_characters": 4062,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 23,
+      "extracted_characters": 3726,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 24,
+      "extracted_characters": 4318,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 25,
+      "extracted_characters": 3964,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 26,
+      "extracted_characters": 3799,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 27,
+      "extracted_characters": 3931,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 28,
+      "extracted_characters": 4059,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 29,
+      "extracted_characters": 4286,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 30,
+      "extracted_characters": 3488,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 31,
+      "extracted_characters": 3259,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 32,
+      "extracted_characters": 3857,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 33,
+      "extracted_characters": 3732,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 34,
+      "extracted_characters": 4341,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 35,
+      "extracted_characters": 3596,
+      "extracted_image_objects": 0
+    }
+  ]
+}

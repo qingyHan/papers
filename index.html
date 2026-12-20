@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Memory Papers · 论文档案库</title>
-<meta name="description" content="Agent Memory 方向核心论文的原始文献、完整双语翻译、深度解读与质量审查档案库。">
+<title>Agent Memory Paper Lab · 研究文献库</title>
+<meta name="description" content="按研究主题组织的论文档案：记忆互补性与执行成本、Agent Memory 系统与综述。">
 <style>
 :root {
   --ink: #162330;
@@ -416,6 +416,7 @@ h1 {
   .card { break-inside: avoid; box-shadow: none; }
 }
 </style>
+<link rel="stylesheet" href="_shared/css/catalog-topics.css">
 </head>
 <body>
 <main class="container">
@@ -423,22 +424,38 @@ h1 {
   <div class="hero-top">
     <div>
       <div class="eyebrow">Research Library · Agent Memory Paper Lab</div>
-      <h1>Agent Memory 论文档案库</h1>
-      <p class="subtitle">收录已核验的 Agent Memory 论文档案，提供原始文献、逐块双语翻译、四层证据深度解读与质量审查入口；各项状态以各论文 <code>metadata.json</code> 为唯一事实来源。</p>
+      <h1>Agent Memory 研究文献库</h1>
+      <p class="subtitle">按主题独立开展论文阅读。新一轮聚焦记忆互补性与执行成本；原有系统类文献保留在独立主题中，翻译与解读按实际进度逐篇开放。</p>
     </div>
   </div>
   <div class="stats" aria-label="档案统计">
-    <span class="stat" data-count="papers">9 篇论文档案</span>
-    <span class="stat" data-count="translation">9 份双语翻译</span>
-    <span class="stat" data-count="analysis">9 份深度解读报告</span>
-    <span class="stat" data-count="qa">9 份质量审查报告</span>
+    <span class="stat" data-count="papers">2 篇论文档案</span>
+    <span class="stat" data-count="translation">2 份双语翻译</span>
+    <span class="stat" data-count="analysis">2 份深度解读报告</span>
+    <span class="stat" data-count="qa">2 份质量审查记录</span>
   </div>
 </header>
+
+<nav class="topic-switcher" aria-label="研究主题">
+  <button type="button" class="topic-option" data-topic-filter="memory-complementarity-cost" aria-pressed="true" data-title="记忆互补性与执行成本" data-description="本批收录记忆的价值与局部遍历检索两篇论文，已开放全文翻译、深度解读与质量审查记录。">
+    <span><strong>记忆互补性与执行成本</strong><small>本轮阅读 · 按指定顺序开展</small></span><span class="topic-number" data-topic-count>2</span>
+  </button>
+  <button type="button" class="topic-option" data-topic-filter="agent-memory-systems" aria-pressed="false" data-title="Agent Memory 系统与综述" data-description="原有九篇论文独立保留。各篇历史交付状态与核验范围不代表新主题的完成进度。">
+    <span><strong>Agent Memory 系统与综述</strong><small>既有档案 · 独立保留</small></span><span class="topic-number" data-topic-count>9</span>
+  </button>
+  <button type="button" class="topic-option" data-topic-filter="all" aria-pressed="false" data-title="全部研究文献" data-description="跨主题查看全部档案。每篇的交付入口仅在相应文件已经存在时开放；建档核验不等于全文审校。">
+    <span><strong>全部文献</strong><small>跨主题检索</small></span><span class="topic-number" data-topic-count>11</span>
+  </button>
+</nav>
+<section class="topic-context" aria-live="polite" aria-atomic="true">
+  <h2 id="topic-title">记忆互补性与执行成本</h2>
+  <p id="topic-description">本批收录记忆的价值与局部遍历检索两篇论文，已开放全文翻译、深度解读与质量审查记录。</p>
+</section>
 
 <div class="toolbar">
   <div class="toolbar-left">
     <h2>论文目录</h2>
-    <span class="result-badge" id="result-count">共 9 篇</span>
+    <span class="result-badge" id="result-count">共 4 篇</span>
   </div>
   <div class="toolbar-controls">
     <input id="paper-search" class="search-input" type="search" placeholder="搜索论文简称、标题或关键词…" aria-label="搜索论文">
@@ -450,8 +467,50 @@ h1 {
 </div>
 
 <div class="grid" id="paper-grid">
+  <article class="card paper-card" data-paper-id="value-of-memory-2610.31303" data-topic="memory-complementarity-cost">
+    <div class="card-head">
+      <div class="card-title-group"><span class="paper-idx">01</span><h3>The Value of Memory</h3></div>
+      <span class="venue-tag">arXiv 2026</span>
+    </div>
+    <p class="title" title="The Value of Memory in Language Agents">The Value of Memory in Language Agents</p>
+    <p class="desc">从记忆的决策价值与恢复、修订成本切入。</p>
+    <div class="statusline" aria-label="论文交付状态">
+      <span class="paper-status-pill pill-completed" data-status="analysis" title="深度解读：完成并已对照原文核验">深度解读</span>
+      <span class="paper-status-pill pill-completed" data-status="translation" title="双语翻译：全文完成并已对照核验（35 页，401/401 块）">双语翻译</span>
+      <span class="paper-status-pill pill-in-progress" data-status="review" title="审查检验：待独立学术签字">审查检验</span>
+    </div>
+    <p class="intake-note">35 页全文与解读 · 原文核验和读页验收通过</p>
+    <nav class="paper-nav-links" aria-label="The Value of Memory 交付入口">
+      <a href="papers/value-of-memory-2610.31303/source/original.pdf">原始文献</a>
+      <a href="papers/value-of-memory-2610.31303/translation/index.html">双语翻译</a>
+      <a href="papers/value-of-memory-2610.31303/analysis/index.html">深度解读</a>
+      <a href="papers/value-of-memory-2610.31303/translation/QA_REPORT.md" title="查看当前翻译与解读覆盖范围">质量审查</a>
+    </nav>
+  </article>
+
+  <article class="card paper-card" data-paper-id="retrieval-as-traversal-2610.40545" data-topic="memory-complementarity-cost">
+    <div class="card-head">
+      <div class="card-title-group"><span class="paper-idx">02</span><h3>Retrieval as Traversal</h3></div>
+      <span class="venue-tag" title="NeurIPS 2026 Workshop on Long-Context Foundation Models">NeurIPS 2026 Workshop</span>
+    </div>
+    <p class="title" title="Retrieval as Traversal: Value-Indexed Memory for Stateful Long-Context Agents">Retrieval as Traversal: Value-Indexed Memory for Stateful Long-Context Agents</p>
+    <p class="desc">从有状态局部遍历、记忆互补性与检索成本切入。</p>
+    <div class="statusline" aria-label="论文交付状态">
+      <span class="paper-status-pill pill-completed" data-status="analysis" title="深度解读：完成并已对照原文核验">深度解读</span>
+      <span class="paper-status-pill pill-completed" data-status="translation" title="双语翻译：全文完成并已对照核验（7 页，107/107 块）">双语翻译</span>
+      <span class="paper-status-pill pill-in-progress" data-status="review" title="审查检验：待独立学术签字">审查检验</span>
+    </div>
+    <p class="intake-note">7 页全文与解读 · 原文核验和读页验收通过</p>
+    <nav class="paper-nav-links" aria-label="Retrieval as Traversal 交付入口">
+      <a href="papers/retrieval-as-traversal-2610.40545/source/original.pdf">原始文献</a>
+      <a href="papers/retrieval-as-traversal-2610.40545/translation/index.html">双语翻译</a>
+      <a href="papers/retrieval-as-traversal-2610.40545/analysis/index.html">深度解读</a>
+      <a href="papers/retrieval-as-traversal-2610.40545/translation/QA_REPORT.md" title="查看翻译与解读的审查记录">质量审查</a>
+    </nav>
+  </article>
+
   <!-- 1. A-Mem -->
-  <article class="card paper-card" data-paper-id="a-mem-2502.12110">
+  <article class="card paper-card" data-paper-id="a-mem-2502.12110" data-topic="agent-memory-systems" hidden>
     <div class="card-head">
       <div class="card-title-group"><span class="paper-idx">01</span><h3>A-Mem</h3></div>
       <span class="venue-tag">NeurIPS 2025</span>
@@ -473,7 +532,7 @@ h1 {
   </article>
 
   <!-- 2. LightMem -->
-  <article class="card paper-card" data-paper-id="lightmem-2510.18866">
+  <article class="card paper-card" data-paper-id="lightmem-2510.18866" data-topic="agent-memory-systems" hidden>
     <div class="card-head">
       <div class="card-title-group"><span class="paper-idx">02</span><h3>LightMem</h3></div>
       <span class="venue-tag">arXiv 2025</span>
@@ -495,7 +554,7 @@ h1 {
   </article>
 
   <!-- 3. Mem0 -->
-  <article class="card paper-card" data-paper-id="mem0-2504.19413">
+  <article class="card paper-card" data-paper-id="mem0-2504.19413" data-topic="agent-memory-systems" hidden>
     <div class="card-head">
       <div class="card-title-group"><span class="paper-idx">03</span><h3>Mem0</h3></div>
       <span class="venue-tag">arXiv 2025</span>
@@ -517,7 +576,7 @@ h1 {
   </article>
 
   <!-- 4. MemGPT -->
-  <article class="card paper-card" data-paper-id="memgpt-2310.08560">
+  <article class="card paper-card" data-paper-id="memgpt-2310.08560" data-topic="agent-memory-systems" hidden>
     <div class="card-head">
       <div class="card-title-group"><span class="paper-idx">04</span><h3>MemGPT</h3></div>
       <span class="venue-tag">arXiv 2023</span>
@@ -539,7 +598,7 @@ h1 {
   </article>
 
   <!-- 5. MemoryOS -->
-  <article class="card paper-card" data-paper-id="memoryos-2506.06326">
+  <article class="card paper-card" data-paper-id="memoryos-2506.06326" data-topic="agent-memory-systems" hidden>
     <div class="card-head">
       <div class="card-title-group"><span class="paper-idx">05</span><h3>MemoryOS</h3></div>
       <span class="venue-tag">arXiv 2025</span>
@@ -561,7 +620,7 @@ h1 {
   </article>
 
   <!-- 6. SimpleMem -->
-  <article class="card paper-card" data-paper-id="simplemem-2601.02553">
+  <article class="card paper-card" data-paper-id="simplemem-2601.02553" data-topic="agent-memory-systems" hidden>
     <div class="card-head">
       <div class="card-title-group"><span class="paper-idx">06</span><h3>SimpleMem</h3></div>
       <span class="venue-tag">arXiv 2026</span>
@@ -583,7 +642,7 @@ h1 {
   </article>
 
   <!-- 7. Storage to Experience -->
-  <article class="card paper-card" data-paper-id="storage-to-experience-acl.2069">
+  <article class="card paper-card" data-paper-id="storage-to-experience-acl.2069" data-topic="agent-memory-systems" hidden>
     <div class="card-head">
       <div class="card-title-group"><span class="paper-idx">07</span><h3>Storage to Experience</h3></div>
       <span class="venue-tag">ACL 2026 Survey</span>
@@ -605,7 +664,7 @@ h1 {
   </article>
 
   <!-- 8. JitMem -->
-  <article class="card paper-card" data-paper-id="jitmem-2609.27334">
+  <article class="card paper-card" data-paper-id="jitmem-2609.27334" data-topic="agent-memory-systems" hidden>
     <div class="card-head">
       <div class="card-title-group"><span class="paper-idx">08</span><h3>JitMem</h3></div>
       <span class="venue-tag">arXiv 2026</span>
@@ -626,7 +685,7 @@ h1 {
   </article>
 
   <!-- 9. Memory-R1 -->
-  <article class="card paper-card" data-paper-id="memory-r1-acl.583">
+  <article class="card paper-card" data-paper-id="memory-r1-acl.583" data-topic="agent-memory-systems" hidden>
     <div class="card-head">
       <div class="card-title-group"><span class="paper-idx">09</span><h3>Memory-R1</h3></div>
       <span class="venue-tag">ACL 2026</span>
@@ -650,49 +709,11 @@ h1 {
 <div class="empty-state" id="empty-state">未找到匹配的论文，请尝试更换关键词。</div>
 
 <footer class="foot">
-  核心状态说明：深度解读、双语翻译、审查检验三项直接由颜色表达进度（灰色：未开始；黄色：进行中；绿色：彻底完成）。<br>
-  严格事实准则：只有当原文身份、双语翻译、深度解读、人工学术审校与多端验收全部彻底通过时，审查检验才亮起绿色；任何一项未完成均保持黄色进行中。点击“质量审查”可查看完整审查与核验详情。
+  阅读状态：灰色为未开始，黄色为进行中，绿色表示该项达到已记录的交付等级；具体范围见状态提示与质量记录。<br>
+  已复制 PDF 不等于已完成翻译或解读；原文交叉核验、独立人工学术审校、浏览器验收与实验复现分别记录。
 </footer>
 </main>
-<script>
-(function() {
-  var grid = document.getElementById("paper-grid");
-  var btnGrid = document.getElementById("btn-grid");
-  var btnList = document.getElementById("btn-list");
-  var searchInput = document.getElementById("paper-search");
-  var resultCount = document.getElementById("result-count");
-  var emptyState = document.getElementById("empty-state");
-  var cards = Array.prototype.slice.call(grid.querySelectorAll(".paper-card"));
-
-  function setView(mode) {
-    var isList = mode === "list";
-    grid.classList.toggle("list-view", isList);
-    btnGrid.classList.toggle("active", !isList);
-    btnList.classList.toggle("active", isList);
-    btnGrid.setAttribute("aria-pressed", String(!isList));
-    btnList.setAttribute("aria-pressed", String(isList));
-    try { localStorage.setItem("paper_lab_view", mode); } catch (e) {}
-  }
-
-  btnGrid.addEventListener("click", function() { setView("grid"); });
-  btnList.addEventListener("click", function() { setView("list"); });
-  try {
-    if (localStorage.getItem("paper_lab_view") === "list") setView("list");
-  } catch (e) {}
-
-  searchInput.addEventListener("input", function() {
-    var q = searchInput.value.trim().toLowerCase();
-    var visible = 0;
-    cards.forEach(function(card) {
-      var hit = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
-      card.style.display = hit ? "" : "none";
-      if (hit) visible += 1;
-    });
-    resultCount.textContent = q ? ("匹配 " + visible + " / " + cards.length + " 篇") : ("共 " + cards.length + " 篇");
-    emptyState.style.display = visible === 0 ? "block" : "none";
-  });
-})();
-</script>
-<script defer src="_shared/js/catalog-status.js?v=20261119-2"></script>
+<script defer src="_shared/js/catalog-topics.js"></script>
+<script defer src="_shared/js/catalog-status.js?v=20261219-2"></script>
 </body>
 </html>

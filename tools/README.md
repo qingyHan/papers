@@ -29,13 +29,17 @@ python tools/validate_delivery.py --all
 
 ```bash
 python tests/reader_regression.py
+python tests/catalog_topics.py
+python tests/topic_readers.py
 python tests/analysis_layout_regression.py
 python tests/translation_boundaries.py
 node tests/inline_notation_test.js
 ```
 
 - `reader_regression.py`：索引状态、目录断点、收起侧栏、代码换行、公式复制与新建论文模板。
-- `analysis_layout_regression.py`：六篇解读的宽屏收起、四种窄视口、CSS 缩放、封面、图片加载与键盘操作。
+- `catalog_topics.py`：新旧主题隔离、主题内搜索与统计、仅建档入口、主题直链与浏览器返回、列表偏好及 1440／900／375／320px 布局。
+- `topic_readers.py`：检查首批两篇的完整块序列、原图、表格、公式复制、引用跳转、状态同步、目录和四种视口。
+- `analysis_layout_regression.py`：脚本所列八篇既有解读的宽屏收起、四种窄视口、CSS 缩放、封面、图片加载与键盘操作，不含 Memory-R1 或本轮仅建档论文。
 - `translation_boundaries.py`：多视口与缩放组合下，正文、行内公式与对照列的边界。
 - `inline_notation_test.js`：常见下标、已有 TeX 与非数学标识符。
 

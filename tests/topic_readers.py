@@ -1,0 +1,150 @@
+"""Run the paper reader smoke checks on the completed first two topic archives."""
+import functools
+import http.server
+import json
+import os
+from pathlib import Path
+import threading
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+PAPERS = {
+    "value-of-memory-2610.31303": {"pages": 35, "figures": 4, "tables": 16, "references": 35, "tag_count": 14},
+    "retrieval-as-traversal-2610.40545": {"pages": 7, "figures": 0, "tables": 1, "references": 12, "tag_count": 16},
+}
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def translation_blocks(archive):
+    return [
+        block
+        for file in sorted((archive / "translation/blocks").glob("*.json"))
+        for section in json.loads(file.read_text(encoding="utf-8"))["sections"]
+        for block in section["blocks"]
+    ]
+
+
+def check_paper(browser, base, slug, evidence):
+    archive = ROOT / "papers" / slug
+    meta = json.loads((archive / "metadata.json").read_text(encoding="utf-8"))
+    workflow = meta["workflow_status"]
+    blocks = translation_blocks(archive)
+    context = browser.new_context(viewport={"width": 1440, "height": 1000})
+    context.grant_permissions(["clipboard-read", "clipboard-write"], origin=base)
+    try:
+        for mode in ("translation", "analysis"):
+            page = context.new_page()
+            failures = []
+            page.on("pageerror", lambda error: failures.append(str(error)))
+            url = f"{base}/papers/{slug}/{mode}/"
+            response = page.goto(url, wait_until="domcontentloaded")
+            assert response and response.ok, url
+            state_panel = page.locator(".paper-delivery-status")
+            assert state_panel.get_attribute("data-block-count") == str(len(blocks))
+            for value in workflow["display"].values():
+                assert value in state_panel.text_content(), (slug, mode, value)
+            expect(page.locator("#toc a").first).to_be_visible()
+            hrefs = page.locator("#toc a").evaluate_all("items => items.map(a => a.hash)")
+            assert hrefs and page.evaluate(
+                "ids => ids.every(id => document.getElementById(decodeURIComponent(id.slice(1))))", hrefs
+            )
+
+            if mode == "translation":
+                expect(page.locator("#content [data-block-id]")).to_have_count(len(blocks))
+                actual_ids = page.locator("#content [data-block-id]").evaluate_all(
+                    "nodes => nodes.map(node => node.dataset.blockId)"
+                )
+                assert actual_ids == [block["id"] for block in blocks]
+                formula_count = sum(block["kind"] == "equation" for block in blocks)
+                expect(page.locator(".equation-block mjx-container")).to_have_count(formula_count, timeout=25000)
+                expect(page.locator(".equation-block .formula-copy")).to_have_count(formula_count)
+                expect(page.locator(".table-block")).to_have_count(evidence["tables"])
+                expect(page.locator(".reference")).to_have_count(evidence["references"])
+                citation = page.locator(".citation a").first
+                expect(citation).to_be_attached()
+                reference = citation.get_attribute("href")
+                expect(page.locator(reference)).to_have_class("pair reference")
+                citation.click()
+                assert page.evaluate("location.hash") == reference
+                expect(page.locator("main figure img")).to_have_count(evidence["figures"])
+                assert meta["source_pdf"]["pages"] == evidence["pages"]
+                assert page.locator(".equation-block .math-display").evaluate_all(
+                    r"items => items.filter(x => /\\tag\{\d+\}/.test(x.dataset.latex)).length"
+                ) == evidence["tag_count"]
+                math = page.locator(".equation-block .math-display").first
+                math.locator("button.formula-copy").click()
+                assert page.evaluate("navigator.clipboard.readText()") == math.get_attribute("data-latex")
+                if slug == "value-of-memory-2610.31303":
+                    expect(page.locator("#table-11 table")).to_have_count(2)
+                    expect(page.locator("#table-12 tbody")).to_have_count(2)
+                else:
+                    expect(page.locator('#toc a[href="#sec-experiment"]')).to_have_text(
+                        "3 一项高度简化的固定 Φ 原理验证"
+                    )
+                    expect(page.locator("#table-1 tbody tr")).to_have_count(5)
+                    expect(page.locator("#appendix-a")).to_contain_text("Retrieval-as-Traversal-008D")
+                    expect(page.locator("#appendix-b")).to_contain_text("Claude")
+            else:
+                expect(page.locator("main section > h2")).to_have_count(14)
+                expect(page.locator("main .formula mjx-container").first).to_be_attached(timeout=25000)
+                expect(page.locator("main .formula-copy").first).to_be_visible()
+            expect(page.locator("mjx-merror")).to_have_count(0)
+            for figure in page.locator("main figure img").all():
+                figure.scroll_into_view_if_needed()
+                figure.evaluate("image => image.decode()")
+                assert figure.evaluate("image => image.naturalWidth > 0")
+
+            if mode == "translation":
+                expect(page.locator(".pair").first).to_be_visible()
+                first_pair = page.locator(".pair").first
+                assert first_pair.evaluate("node => node.children[0].offsetTop === node.children[1].offsetTop")
+            expect(page.locator("#toc-fab")).to_be_hidden()
+            page.locator(".sidebar-toggle").click()
+            assert page.locator("#reader-layout").evaluate("el => el.classList.contains('toc-collapsed')")
+            page.locator(".sidebar-toggle").click()
+            for width in (900, 375, 320):
+                page.set_viewport_size({"width": width, "height": 812})
+                expect(page.locator(".sidebar")).to_be_hidden()
+                expect(page.locator("#toc-fab")).to_be_visible()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (url, width)
+                if mode == "translation":
+                    assert first_pair.evaluate("node => node.children[0].offsetTop < node.children[1].offsetTop")
+            page.locator("#toc-fab").click()
+            expect(page.locator("#floating-toc-panel")).to_be_visible()
+            page.keyboard.press("Escape")
+            expect(page.locator("#floating-toc-panel")).to_be_hidden()
+            assert not failures, (url, failures)
+            page.close()
+            print(f"PASS: {slug} {mode}, 1440/900/375/320px", flush=True)
+    finally:
+        context.close()
+
+
+def main():
+    server = http.server.ThreadingHTTPServer(
+        ("127.0.0.1", 0), functools.partial(QuietHandler, directory=str(ROOT))
+    )
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with sync_playwright() as playwright:
+            executable = os.environ.get("PAPER_CHROMIUM_PATH")
+            browser = playwright.chromium.launch(**({"executable_path": executable} if executable else {}))
+            try:
+                for slug, evidence in PAPERS.items():
+                    check_paper(browser, f"http://127.0.0.1:{server.server_port}", slug, evidence)
+            finally:
+                browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+
+if __name__ == "__main__":
+    main()

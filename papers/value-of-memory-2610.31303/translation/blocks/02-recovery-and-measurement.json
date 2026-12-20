@@ -1,0 +1,1602 @@
+{
+  "sections": [
+    {
+      "id": "sec-4",
+      "title_en": "4 Recovery and revision under evolving demands",
+      "title_zh": "4 需求变化下的恢复与修订",
+      "pdf_pages": 6,
+      "blocks": [
+        {
+          "id": "sec4-p01",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Recovery and revision extend the decisions an agent can support over time. Reading an archive exposes historical information through a paid interface, while checking a live resource, a changed permission or a new user requirement can supply observations beyond the old history. Recording each observation’s source and time therefore distinguishes restored historical support from adaptation to an evolving world."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "随着时间推移，恢复与修订扩大了智能体能够支持的决策范围。读取档案通过有成本的接口提供历史信息，而检查实时资源、变更后的权限或新的用户要求，则能提供旧历史之外的观测。因此，为每项观测记录来源和时间，可以区分恢复历史支撑与适应变化中的世界。"
+          }
+        },
+        {
+          "id": "sec4-p02",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "For a persistent revision \\(M'=g(M,O)\\), a useful outcome is"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对于持久修订 \\(M'=g(M,O)\\)，可以用以下三元组刻画结果："
+          }
+        },
+        {
+          "id": "eq-revision-outcome",
+          "kind": "equation",
+          "pdf_page": 6,
+          "math_latex": "\\bigl(R_T(M'),\\,R_U(M')-R_U(M),\\,c\\bigr),"
+        },
+        {
+          "id": "sec4-p03",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "where \\(T\\) is the target use, \\(U\\) a finite set of other uses, and \\(c\\) the revision cost. We aggregate the other uses as \\(R_U(M)=\\sum_{u\\in U}w_uR_u(M)\\), with \\(w_u\\geq0\\) and \\(\\sum_{u\\in U}w_u=1\\). The weights and each use’s demand law and loss are fixed before comparison, with losses expressed in a common unit. Fix a cost functional \\(g\\mapsto C_g\\), such as expected resource use or a componentwise almost-sure budget bound. For a repair family \\(\\mathcal{G}\\), target-risk threshold \\(\\epsilon\\), and preservation tolerance \\(\\eta\\), define"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(T\\) 是目标用途，\\(U\\) 是其他用途组成的有限集合，\\(c\\) 是修订成本。将其他用途的风险聚合为 \\(R_U(M)=\\sum_{u\\in U}w_uR_u(M)\\)，其中 \\(w_u\\geq0\\) 且 \\(\\sum_{u\\in U}w_u=1\\)。在比较之前固定各项权重，以及各用途的需求分布与损失，并用同一单位表示损失。固定一个成本泛函 \\(g\\mapsto C_g\\)，例如期望资源用量，或在每个分量上几乎必然成立的预算上界。给定修复方法族 \\(\\mathcal{G}\\)、目标风险阈值 \\(\\epsilon\\) 与保全容差 \\(\\eta\\)，定义"
+          }
+        },
+        {
+          "id": "eq-6",
+          "kind": "equation",
+          "pdf_page": 6,
+          "math_latex": "\\begin{aligned}\\mathcal{K}(\\epsilon,\\eta)=\\{\\,c:\\ &\\exists g\\in\\mathcal{G},\\quad R_T(M'_g)\\leq\\epsilon,\\\\ &R_U(M'_g)-R_U(M)\\leq\\eta,\\quad C_g\\preceq c\\,\\}.\\end{aligned}\\tag{6}"
+        },
+        {
+          "id": "sec4-p04",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "The nondominated boundary of this set is the correction-cost frontier. Per-use preservation replaces the aggregate constraint by \\(R_u(M'_g)-R_u(M)\\leq\\eta_u\\) for every \\(u\\in U\\). A robust variant requires the risk constraints to hold uniformly over a specified family of demand laws. Tested strategies establish attainable points; the full frontier depends on the available policies and interfaces."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这个集合的非支配边界就是纠正成本前沿。逐用途保全将聚合约束替换为对每个 \\(u\\in U\\) 都成立的 \\(R_u(M'_g)-R_u(M)\\leq\\eta_u\\)。在稳健变体中，风险约束须在指定的一族需求分布上统一成立。经过测试的策略可以确立可达到的点，完整的前沿则取决于可用的策略与接口。"
+          }
+        },
+        {
+          "id": "sec4-p05",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "The plan example in Section 3.2 illustrates these constraints. Suppose Rue’s receipt has been recovered and a later source notice invalidates it, making the current predicate \\(B^\\dagger=0\\). Grading the unmodified stored plan against the new sources gives expected loss \\(1/4\\). Updating the receipt predicate while retaining Quince’s completion yields the correct plan \\((A,0,0)\\) and zero loss. Resetting both project predicates also resolves the audit and joint-release decisions, but unnecessarily repeats Quince’s completed work in half the histories, adding \\(1/8\\) portfolio loss. The first repair preserves Quince’s use; the second violates zero per-use tolerance. The operation being valued therefore includes both restored target decisions and the capabilities carried forward."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "第 3.2 节的计划示例说明了这些约束。假设已找回 Rue 的回执，而之后的源材料通知该回执失效，因此当前谓词为 \\(B^\\dagger=0\\)。用新源材料评估原样保留的计划，期望损失为 \\(1/4\\)。更新回执谓词并保留 Quince 的完成状态，会得到正确计划 \\((A,0,0)\\)，损失为零。同时重置两个项目谓词，也能处理审计和联合发布决策，但有一半的历史会不必要地重复 Quince 已完成的工作，使项目组合多出 \\(1/8\\) 的损失。第一种修复保全了 Quince 对应的用途，第二种则违反该用途的零容差。因此，估值所针对的操作，包括恢复目标决策和延续已有能力两方面。"
+          }
+        },
+        {
+          "id": "sec4-p06",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "The units follow the underlying quantities. Fixed-length capacity is measured in bits; implementations can report bytes and their encoding. Decision value is measured in avoided loss, with error probability as one possible loss. Archive reads, model tokens, time and user interactions remain separate cost coordinates until an explicit pricing or preference rule combines them. This makes a capacity–accuracy curve a statement about a specified writer, reader, demand family and recovery allowance."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "单位由所度量的量决定。固定长度容量用比特衡量，实际实现也可以报告字节数及其编码。决策价值用避免的损失来衡量，错误概率是损失的一种可能定义。档案读取、模型 token、时间和用户交互各自保持为独立的成本维度，直到通过明确的定价或偏好规则将它们合并。因此，容量与准确率的关系曲线描述的是指定写入器、读取器、需求族与恢复额度下的情况。"
+          }
+        },
+        {
+          "id": "sec4-p07",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Unknown future demand changes the valuation itself. For an admissible set of exogenous demand laws \\(\\mathcal{P}\\), retain the profile \\(P\\mapsto V^*(M;P)\\); choosing a mixture or a worst-case criterion adds a decision preference. When the agent’s actions shape later requests, the operational model instead uses the induced trajectory law \\(P_{\\Sigma,E}\\) under a common environment rule \\(E\\). Both forms of uncertainty affect which capabilities are worth preserving now and which can be reacquired later."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "未知的未来需求会改变估值本身。给定一个允许的外生需求分布集合 \\(\\mathcal{P}\\)，保留价值曲线 \\(P\\mapsto V^*(M;P)\\)。选定混合分布或最坏情形准则，相当于加入一种决策偏好。当智能体的行动会影响后续请求时，运行模型改用在共同环境规则 \\(E\\) 下诱导出的轨迹分布 \\(P_{\\Sigma,E}\\)。这两类不确定性都会影响当前哪些能力值得保留，以及哪些能力可以留待之后重新获取。"
+          }
+        },
+        {
+          "id": "sec4-p08",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Failures also affect attainable value. With delivery-failure probability \\(p_F\\), delivered risk \\(r\\), and specified failure loss \\(\\rho\\),"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "失败也会影响可实现的价值。若交付失败的概率为 \\(p_F\\)，成功交付时的风险为 \\(r\\)，规定的失败损失为 \\(\\rho\\)，则"
+          }
+        },
+        {
+          "id": "eq-delivery-risk",
+          "kind": "equation",
+          "pdf_page": 6,
+          "math_latex": "R=(1-p_F)r+p_F\\rho."
+        },
+        {
+          "id": "sec4-p09",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Retries and auxiliary computation contribute to the same trajectory’s cost, bringing the method’s decision benefit and operational burden into a common account."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "重试与辅助计算都计入同一条轨迹的成本，由此将方法带来的决策收益与运行负担纳入同一份账目。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-5",
+      "title_en": "5 How information, access and demand shape value",
+      "title_zh": "5 信息、访问与需求如何影响价值",
+      "pdf_pages": "6–8",
+      "blocks": [
+        {
+          "id": "sec5-p01",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Policy simulation identifies when a change of representation or interface preserves attainable decision value. A comparison contract collects its information timing, interfaces, feasible policies, loss and resource conditions (Table 2). Consider contracts \\(\\mathcal{C}_0\\) and \\(\\mathcal{C}_1\\) over the same environment family. Let \\(Z_i\\) be the externally consequential interaction trace and \\(C_i\\) its cost vector. Feasible policies respect a hard budget almost surely in every allowed environment."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "策略模拟可以确定，改变表示或接口时，什么条件下能够保全可实现的决策价值。比较契约汇集了信息揭示时机、接口、可行策略、损失及资源条件（表 2）。考虑同一环境族上的两个契约 \\(\\mathcal{C}_0\\) 与 \\(\\mathcal{C}_1\\)。令 \\(Z_i\\) 为会对外部产生影响的交互轨迹，\\(C_i\\) 为其成本向量。可行策略在每个允许的环境中都须几乎必然满足硬预算。"
+          }
+        },
+        {
+          "id": "sec5-prop1",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "Proposition 1 (Cost-aware simulation). Suppose every budget-\\(b\\) policy under \\(\\mathcal{C}_0\\) has a causal simulator under \\(\\mathcal{C}_1\\) that, in every allowed environment, preserves the distribution of \\(Z_0\\) and has cost at most \\(C_0+\\delta\\) under a coupling. For nonempty feasible policy classes and a common bounded loss,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "命题 1（成本感知模拟）。假设在 \\(\\mathcal{C}_0\\) 下每个预算为 \\(b\\) 的策略，在 \\(\\mathcal{C}_1\\) 下都有一个因果模拟器。对每个允许的环境，该模拟器都保持 \\(Z_0\\) 的分布，而且在某种耦合下成本至多为 \\(C_0+\\delta\\)。对于非空的可行策略类及共同的有界损失，有"
+          }
+        },
+        {
+          "id": "eq-simulation",
+          "kind": "equation",
+          "pdf_page": 7,
+          "math_latex": "R^{*}_{\\mathcal{C}_1}(b+\\delta;P,L)\\leq R^{*}_{\\mathcal{C}_0}(b;P,L)"
+        },
+        {
+          "id": "sec5-prop1-scope",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "for every declared distribution \\(P\\) over environments."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "该式对声明的每一种环境分布 \\(P\\) 都成立。"
+          }
+        },
+        {
+          "id": "sec5-proof1",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "Proof. Fix \\(P\\) and \\(\\epsilon>0\\). Choose a feasible policy under \\(\\mathcal{C}_0\\) with risk within \\(\\epsilon\\) of its infimum. Its simulator is feasible at budget \\(b+\\delta\\) and has the same risk under \\(P\\). The infimum under \\(\\mathcal{C}_1\\) is therefore at most \\(R^{*}_{\\mathcal{C}_0}(b;P,L)+\\epsilon\\). Letting \\(\\epsilon\\downarrow0\\) proves the claim."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "证明。固定 \\(P\\) 和 \\(\\epsilon>0\\)。在 \\(\\mathcal{C}_0\\) 下选取一个可行策略，其风险与下确界之差不超过 \\(\\epsilon\\)。其模拟器在预算 \\(b+\\delta\\) 下可行，且在 \\(P\\) 下具有相同风险。因此，\\(\\mathcal{C}_1\\) 下的下确界至多为 \\(R^{*}_{\\mathcal{C}_0}(b;P,L)+\\epsilon\\)。令 \\(\\epsilon\\downarrow0\\)，即得结论。"
+          }
+        },
+        {
+          "id": "sec5-corollary1",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "Corollary 1 (Robust comparison). Under Proposition 1, the same causal simulation condition implies"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "推论 1（稳健比较）。在命题 1 的设定下，相同的因果模拟条件可推出"
+          }
+        },
+        {
+          "id": "eq-robust-simulation",
+          "kind": "equation",
+          "pdf_page": 7,
+          "math_latex": "\\inf_{\\pi_1\\in\\Pi_1(b+\\delta)}\\sup_{E\\in\\mathcal{E}}R(\\pi_1;E)\\leq\\inf_{\\pi_0\\in\\Pi_0(b)}\\sup_{E\\in\\mathcal{E}}R(\\pi_0;E)."
+        },
+        {
+          "id": "sec5-proof2",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "Proof. Each old policy has one simulator preserving its risk in every environment, hence preserving its worst-case risk. Taking infima gives the inequality."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "证明。每个旧策略都有一个模拟器，在每个环境中都保持其风险，因而也保持最坏情形风险。分别取下确界即得不等式。"
+          }
+        },
+        {
+          "id": "sec5-p02",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "This conclusion requires no single future-demand mixture. The worst-case objective is an explicit decision criterion, and the simulator must work across the environment family."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这个结论不要求指定某一种未来需求的混合分布。最坏情形目标是一项明确的决策准则，而且模拟器必须适用于整个环境族。"
+          }
+        },
+        {
+          "id": "sec5-p03",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "The condition extends the classical simulation argument to explicit access and conversion costs. A free reversible representation is a special case. A simulator that must reread an archive or ask the user needs an allowance for that interaction. The following constructions isolate five structural dependencies of memory value."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "该条件将经典模拟论证扩展到显式计入访问与转换成本的情形。无成本的可逆表示是一个特例。如果模拟器必须重读档案或向用户询问，则要为这次交互预留预算。下面的构造分别考察记忆价值所依赖的五种结构条件。"
+          }
+        },
+        {
+          "id": "sec5-1",
+          "kind": "heading",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "5.1 Query timing changes required capacity"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "5.1 查询揭示时机改变所需容量"
+          }
+        },
+        {
+          "id": "sec5-1-p01",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "Let \\(H=(B_1,\\ldots,B_n)\\) contain independent fair bits, and let a later query request one coordinate. With no recovery, zero error for every history and query requires \\(n\\) fixed-length bits when the writer commits before seeing the query. Any two distinct histories differ at a coordinate that a future query can request. Merging those histories therefore loses a required distinction."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "令 \\(H=(B_1,\\ldots,B_n)\\) 包含相互独立且等概率取零或一的比特，后续查询要求返回其中一个坐标。若无法恢复历史，而且写入器必须在看到查询前确定存储内容，那么要对每段历史和每条查询都做到零错误，需要 \\(n\\) 个固定长度比特。任意两段不同的历史总在某个坐标上有区别，未来的查询可能要求该坐标。因此，将两段历史合并会丢失一项必需的区分。"
+          }
+        },
+        {
+          "id": "sec5-1-p02",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "If the writer sees the query and can reread \\(H\\) before encoding, one answer bit suffices (Figure 2a). For \\(n=8\\), changing revelation order changes the requirement by seven bits. That gap depends on the answers distinguished by the query family; duplicating query names for the same coordinate leaves the requirement at one bit. This coordinate-query construction also appears in session-handover analysis, where it yields a log-loss lower bound (Kato and Kato, 2026). Comparing runtime compression with persistent writing therefore requires matching when the query becomes visible."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "如果写入器在编码前能看到查询并重读 \\(H\\)，一个答案比特就够了（图 2a）。当 \\(n=8\\) 时，改变信息揭示顺序会使容量要求相差七个比特。这个差距取决于查询族能够区分的答案。对同一坐标添加多个查询名称，所需容量仍是一个比特。会话交接研究也使用了这一坐标查询构造，并从中得到对数损失下界（Kato and Kato, 2026）。因此，比较运行时压缩与持久写入时，需要匹配查询变得可见的时机。"
+          }
+        },
+        {
+          "id": "sec5-2",
+          "kind": "heading",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "5.2 A pointer can have value with zero answer information"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "5.2 与答案互信息为零的指针仍有价值"
+          }
+        },
+        {
+          "id": "sec5-2-p01",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "An archive has \\(N\\) opaque addresses holding independent fair bits \\(B_1,\\ldots,B_N\\). The target address \\(J\\) is uniform and independent of the bits, and the answer is \\(Y=B_J\\). A paid read returns the selected bit and an indicator of whether its address is the target."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "一个档案有 \\(N\\) 个不透露内容的地址，存放相互独立且等概率取零或一的比特 \\(B_1,\\ldots,B_N\\)。目标地址 \\(J\\) 均匀分布并与这些比特独立，答案为 \\(Y=B_J\\)。一次付费读取返回选定地址上的比特，以及一个表明该地址是否为目标的指示量。"
+          }
+        },
+        {
+          "id": "sec5-2-p02",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "A retained pointer \\(M=J\\) satisfies \\(I(M;Y)=0\\): knowing the address leaves the answer bit fair. Yet it enables exact recovery in one read. Without the pointer, the target is found by search; zero error requires up to \\(N\\) reads and an expected \\((N+1)/2\\) reads when stopping at the first hit. At \\(N=4\\),"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "保留的指针 \\(M=J\\) 满足 \\(I(M;Y)=0\\)。知道地址后，答案比特取零或一的概率仍然相等。这个指针却能让一次读取就精确恢复答案。没有指针时，需要搜索目标。若首次命中就停止，要达到零错误，最多需读取 \\(N\\) 次，期望读取次数为 \\((N+1)/2\\)。当 \\(N=4\\) 时，"
+          }
+        },
+        {
+          "id": "eq-pointer",
+          "kind": "equation",
+          "pdf_page": 7,
+          "math_latex": "I(M;Y)=0,\\qquad \\mathbb{E}[C_{\\mathrm{search}}]=\\tfrac{5}{2},\\qquad \\mathbb{E}[C_{\\mathrm{pointer}}]=1."
+        },
+        {
+          "id": "sec5-2-p03",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "Under a one-read budget, risk falls from \\(3/8\\) to zero (Figure 2b)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在只允许读取一次的预算下，风险从 \\(3/8\\) 降至零（图 2b）。"
+          }
+        },
+        {
+          "id": "sec5-2-p04",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "Thus answer mutual information alone cannot order the value of memory used through a paid retrieval interface. The address carries information about where to acquire the answer. The construction also distinguishes persistent bits from acquisition cost: the pointer occupies \\(\\lceil\\log_2N\\rceil\\) bits, while reads have their own unit. Appendix A.3 gives the risk–cost curve and access assumptions."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "因此，仅凭与答案的互信息，无法为经由付费检索接口使用的记忆排序。地址携带的是关于从何处获取答案的信息。该构造还区分持久存储的比特数与获取成本：指针占 \\(\\lceil\\log_2N\\rceil\\) 个比特，读取次数有自己的单位。附录 A.3 给出了风险与成本关系曲线及访问假设。"
+          }
+        },
+        {
+          "id": "sec5-3",
+          "kind": "heading",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "5.3 Memory and reader gains interact"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "5.3 记忆与读取器的改进存在交互"
+          }
+        },
+        {
+          "id": "sec5-3-p01",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "For a fair target bit, compare an empty state with a state containing the answer, and a constant-zero reader with a capable reader. The four risks are"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "设目标比特取零或一的概率相等。将空状态与含答案的状态对照，将总是输出零的读取器与能够利用信息的读取器对照。四个条件的风险为"
+          }
+        },
+        {
+          "id": "eq-memory-reader",
+          "kind": "equation",
+          "pdf_page": 8,
+          "math_latex": "\\begin{array}{r|cc}&\\text{constant reader}&\\text{capable reader}\\\\\\hline \\text{empty memory}&1/2&1/2\\\\ \\text{answer in memory}&1/2&0\\end{array}\\,."
+        },
+        {
+          "id": "sec5-3-p02",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "The joint improvement is \\(1/2\\). Improving memory first produces zero immediate gain and assigns the subsequent gain to the reader. Improving the reader first assigns the subsequent gain to memory. Both paths agree with the full intervention table (Figure 2c)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "联合改进的收益为 \\(1/2\\)。若先改进记忆，当下收益为零，随后的收益归给读取器。若先改进读取器，则后续收益归给记忆。两条路径都与完整的干预对照表一致（图 2c）。"
+          }
+        },
+        {
+          "id": "sec5-3-p03",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "The example identifies complementarity while leaving the division of joint credit dependent on an attribution convention. A conditional memory effect can be measured with a fixed reader; a claim about the fraction of loss caused by storage requires more than the aggregate improvement."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这个例子确定了互补性，但联合收益如何分配仍取决于归因规则。固定读取器可以测量在该条件下的记忆效应。若要断言损失中有多大比例由存储造成，仅有总体改进幅度还不够。"
+          }
+        },
+        {
+          "id": "sec5-4",
+          "kind": "heading",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "5.4 Feedback can reverse the ordering left unresolved by replay"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "5.4 反馈可以逆转回放无法确定的排序"
+          }
+        },
+        {
+          "id": "sec5-4-p01",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Policy \\(i\\in\\{0,1\\}\\) opens with action \\(a=i\\) and answers the subsequent task with \\(i\\). The correct answer is the task type \\(q\\). Forced uniform replay gives both policies risk \\(1/2\\). In interaction, let \\(p_a=\\Pr(q=1\\mid a)\\). Two possible feedback environments give:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "策略 \\(i\\in\\{0,1\\}\\) 的初始行动为 \\(a=i\\)，并用 \\(i\\) 回答随后的任务。正确答案是任务类型 \\(q\\)。在强制均匀回放下，两种策略的风险均为 \\(1/2\\)。在实际交互中，令 \\(p_a=\\Pr(q=1\\mid a)\\)。两个可能的反馈环境给出："
+          }
+        },
+        {
+          "id": "table-3",
+          "kind": "table",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Table 3: Identical forced-replay behavior is compatible with opposite interactive rankings."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 3：相同的强制回放行为可以对应相反的交互表现排序。"
+          },
+          "number": 3,
+          "headers_en": [
+            "Environment",
+            "\\(p_0\\)",
+            "\\(p_1\\)",
+            "Policy 0 risk",
+            "Policy 1 risk"
+          ],
+          "rows_en": [
+            [
+              "\\(E_+\\)",
+              "0",
+              "1/4",
+              "0",
+              "3/4"
+            ],
+            [
+              "\\(E_-\\)",
+              "3/4",
+              "1",
+              "3/4",
+              "0"
+            ]
+          ]
+        },
+        {
+          "id": "sec5-4-p02",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "The forced-replay response table is identical in the two environments, but the interactive ranking reverses (Figure 2d). Replay measures capability on supplied follow-ups. Estimating avoided clarification or user effort additionally requires the process by which those follow-ups arise."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "两个环境的强制回放响应表完全相同，交互表现的排序却发生反转（图 2d）。回放衡量策略处理所提供的后续请求的能力。若要估计省下的澄清轮次或用户投入，还需要知道这些后续请求是如何产生的。"
+          }
+        },
+        {
+          "id": "sec5-5",
+          "kind": "heading",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "5.5 Unknown future demand permits several rankings"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "5.5 未来需求未知时可以有多种排序"
+          }
+        },
+        {
+          "id": "sec5-5-p01",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Suppose \\(M_A\\) stores a fair bit \\(A\\), \\(M_B\\) stores an independent fair bit \\(B\\), and a future query asks for \\(A\\) with probability \\(p\\). Their risks are"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "假设 \\(M_A\\) 保存一个等概率取零或一的比特 \\(A\\)，\\(M_B\\) 保存一个独立且等概率取零或一的比特 \\(B\\)，未来查询以概率 \\(p\\) 请求 \\(A\\)。二者的风险为"
+          }
+        },
+        {
+          "id": "eq-demand-risks",
+          "kind": "equation",
+          "pdf_page": 8,
+          "math_latex": "R_A(p)=\\frac{1-p}{2},\\qquad R_B(p)=\\frac{p}{2}."
+        },
+        {
+          "id": "sec5-5-p02",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Knowing only \\(p\\in[0.2,0.8]\\) identifies a relative-value set \\(\\{R_B(p)-R_A(p)\\}=[-0.3,0.3]\\). Each memory is preferable under some admissible demand laws. A risk profile preserves that information. A unique choice requires an additional commitment, such as a specified mixture or a worst-case decision criterion. Demand uncertainty therefore belongs in the value definition."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "若仅知道 \\(p\\in[0.2,0.8]\\)，可以确定的相对价值集合为 \\(\\{R_B(p)-R_A(p)\\}=[-0.3,0.3]\\)。每种记忆都在某些允许的需求分布下更优，风险曲线保留了这一信息。要选定唯一方案，还需要额外指定条件，例如混合分布或最坏情形决策准则。因此，需求不确定性是价值定义的一部分。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-6",
+      "title_en": "6 Identifying and measuring memory value",
+      "title_zh": "6 识别与测量记忆价值",
+      "pdf_pages": "8–10",
+      "blocks": [
+        {
+          "id": "sec6-p01",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Measuring memory value connects three kinds of evidence: the decisions a representation can support, the performance a reader realizes, and the changes in loss and cost produced by recovery or revision. A measurement process \\(\\mathcal{J}\\) maps observed answers and actions to the declared task loss. Operational references then relate those observations to the potential-value account."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "测量记忆价值会连接三类证据：表示所能支持的决策、读取器实际达到的表现，以及恢复或修订带来的损失与成本变化。测量过程 \\(\\mathcal{J}\\) 将观测到的回答与行动映射到声明的任务损失。然后，运行参照将这些观测与潜在价值的度量联系起来。"
+          }
+        },
+        {
+          "id": "sec6-1",
+          "kind": "heading",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "6.1 The measurement process"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "6.1 测量过程"
+          }
+        },
+        {
+          "id": "sec6-1-p01",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "The measurement process \\(\\mathcal{J}\\) observes evidence about \\(\\tau\\) and assigns outcomes. Its errors include rejecting equivalent actions, confusing a proposal with an executed edit, or judging against a target from the wrong time. Such errors introduce uncertainty about system performance."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "测量过程 \\(\\mathcal{J}\\) 观察与轨迹 \\(\\tau\\) 有关的证据并判定结果。它可能错误地拒绝等价行动，把提案误当成已经执行的编辑，或用错误时间点的目标来评判。这些错误给系统性能的测量引入了不确定性。"
+          }
+        },
+        {
+          "id": "sec6-1-p02",
+          "kind": "paragraph",
+          "pdf_page": "8–9",
+          "source": {
+            "language": "en",
+            "text": "The task determines whether an output defect belongs to \\(\\Sigma\\) or \\(\\mathcal{J}\\). When a production consumer requires a machine-readable artifact, delivery in the wrong format has a real consequence. When a scorer rejects an alternative that satisfies the task, the scorer needs revision. Section 7.3 gives a concrete example in which two operation words produce the same required disposition of completed work."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "一项输出缺陷归属于 \\(\\Sigma\\) 还是 \\(\\mathcal{J}\\)，取决于任务。如果生产环境的下游使用方需要机器可读的工件，交付错误的格式就会产生实际后果。如果评分器拒绝满足任务要求的备选输出，则应修订评分器。第 7.3 节给出一个具体例子，两种不同的操作用词都能使已完成的工作得到任务所要求的同一种处理。"
+          }
+        },
+        {
+          "id": "fig-2",
+          "kind": "figure",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Figure 2: Four mechanisms shape memory value. (a) Query timing changes required state size. (b) A two-bit pointer with \\(I(M;Y)=0\\) reduces risk under paid recovery. The horizontal axis is the maximum allowed reads \\(k\\); zero-error expected reads are \\(5/2\\) for search and \\(1\\) with the pointer. (c) Memory and reader improvements interact. (d) Feedback changes the ranking compatible with fixed replay. All values follow the constructions in Section 5."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 2：四种机制影响记忆价值。（a）查询揭示时机改变所需的状态大小。（b）在付费恢复条件下，一个满足 \\(I(M;Y)=0\\) 的两比特指针可以降低风险。横轴是最多允许的读取次数 \\(k\\)。达到零错误时，搜索的期望读取次数为 \\(5/2\\)，使用指针时为 \\(1\\)。（c）记忆与读取器的改进存在交互。（d）反馈改变了与固定回放相容的表现排序。图中所有数值均来自第 5 节的构造。"
+          },
+          "number": 2,
+          "asset_url": "../assets/figures/figure-2.png"
+        },
+        {
+          "id": "sec6-1-p03",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Measurement uncertainty propagates through the comparison. For \\(n\\) fixed units, \\(w\\) known errors and \\(u\\) unresolved labels under a \\([0,1]\\)-bounded loss, empirical loss lies in \\([w/n,(w+u)/n]\\). The interval describes uncertainty in those labels; population inference requires a sampling model as well. Applying the same distinction to both conditions preserves uncertainty about their value difference."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "测量的不确定性会传递到比较结果。在损失取值限制于 \\([0,1]\\) 的条件下，给定 \\(n\\) 个固定单位、\\(w\\) 个已知错误与 \\(u\\) 个未确定的标签，经验损失位于 \\([w/n,(w+u)/n]\\)。这个区间描述的是标签中的不确定性，若要做总体推断还需要有抽样模型。对两个条件都作同样的区分，就能在它们的价值差中保留这项不确定性。"
+          }
+        },
+        {
+          "id": "sec6-2",
+          "kind": "heading",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "6.2 Operational risk and value bounds"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "6.2 运行风险与价值的界"
+          }
+        },
+        {
+          "id": "sec6-2-p01",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "A nonempty finite panel \\(\\mathcal{B}\\subseteq\\Pi\\) of admissible readers provides a tractable reference for optimal risk. Its best achievable risk bounds \\(R^*(M)\\) from above:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "一个由合乎条件的读取器组成的非空有限集合 \\(\\mathcal{B}\\subseteq\\Pi\\)，可以作为便于计算的最优风险参照。这个集合所能达到的最优风险为 \\(R^*(M)\\) 提供上界："
+          }
+        },
+        {
+          "id": "eq-7",
+          "kind": "equation",
+          "pdf_page": 9,
+          "math_latex": "R^*(M)\\leq U_{\\mathcal{B}}(M)\\equiv\\min_{\\pi\\in\\mathcal{B}}R(\\pi,M).\\tag{7}"
+        },
+        {
+          "id": "sec6-2-p02",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Panel membership is determined by lawful evidence and resource budgets, including any archive access or human assistance. Successful evidence-supported reads identify attainable behavior. In the finite plan example, enumerating the permitted actions gives the risks in Table 1 exactly. Representation limits can be established from histories that induce identical lawful observations but require different answers. These two forms of evidence supply upper and lower risk bounds, respectively; Appendix A.9 develops the constructions and their statistical evaluation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "哪些读取器能进入该集合，取决于允许使用的证据与资源预算，包含能否访问档案或获得人工协助。以证据为支撑的成功读取表明相应行为可以达到。在有限的计划示例中，枚举允许的行动即可精确得到表 1 的风险。若多段历史产生的合规观测相同，却要求不同答案，就可以据此确定表示能力的限制。这两类证据分别为风险提供上界与下界。附录 A.9 进一步给出构造及其统计评估。"
+          }
+        },
+        {
+          "id": "sec6-2-p03",
+          "kind": "paragraph",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "If simultaneously valid bounds are \\(R^*(M)\\in[\\underline{r}_M,\\overline{r}_M]\\) and \\(R^*(\\varnothing)\\in[\\underline{r}_0,\\overline{r}_0]\\), they imply"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "如果 \\(R^*(M)\\in[\\underline{r}_M,\\overline{r}_M]\\) 与 \\(R^*(\\varnothing)\\in[\\underline{r}_0,\\overline{r}_0]\\) 两个界同时有效，则可推出"
+          }
+        },
+        {
+          "id": "eq-8",
+          "kind": "equation",
+          "pdf_page": 10,
+          "math_latex": "V^*(M)\\in[\\underline{r}_0-\\overline{r}_M,\\ \\overline{r}_0-\\underline{r}_M].\\tag{8}"
+        },
+        {
+          "id": "sec6-2-p04",
+          "kind": "paragraph",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "This interval preserves uncertainty about both the memory and the baseline, following the distinction between identification and sampling uncertainty (Manski, 2025)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "该区间保留了记忆与基线两方面的不确定性，沿用了识别不确定性与抽样不确定性的区分（Manski, 2025）。"
+          }
+        },
+        {
+          "id": "sec6-2-p05",
+          "kind": "paragraph",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "Evaluation connects these bounds to future uses through a task loss and a verifier calibrated on task-consistent answers and meaning-preserving variations. A fixed reader shows realized performance, while an admissible reference panel explores what the same evidence can support. Panel selection and evaluation use independent data or a uniform bound covering the selection procedure. Retrieval and revision interventions then reveal how additional resources change performance and preservation across uses. Together, these observations connect the information carried by memory to the actions and costs it produces."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "评估通过任务损失与验证器将这些界同未来用途联系起来。验证器用符合任务要求的回答及保持意义的变体进行校准。固定读取器展示已实现的性能，而合乎条件的参照读取器集合则用于探查同一证据可以支持哪些表现。选择参照集合和评估应使用相互独立的数据，或使用覆盖选择程序的一致界。接下来，检索和修订干预可以揭示增加资源如何影响性能以及不同用途的保全。综合这些观测，就能将记忆携带的信息同它所产生的行动与成本联系起来。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-7",
+      "title_en": "7 Memory value in operation",
+      "title_zh": "7 运行中的记忆价值",
+      "pdf_pages": "10–16",
+      "blocks": [
+        {
+          "id": "sec7-p01",
+          "kind": "paragraph",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "The empirical studies examine the value realized from retained state, the additional value obtained through recovery, and the costs and side effects of revision. Three public conversational benchmarks supply diverse demands for historical information; multi-project workflows make correction and preservation directly observable."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "实证研究考察保留状态实现的价值、通过恢复获得的额外价值，以及修订的成本与副作用。三个公开对话基准提供了多种对历史信息的需求；多项目工作流使纠正与保全可以直接观测。"
+          }
+        },
+        {
+          "id": "sec7-1",
+          "kind": "heading",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "7.1 Retention and recovery across tasks"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "7.1 跨任务的保留与恢复"
+          }
+        },
+        {
+          "id": "sec7-1-p01",
+          "kind": "paragraph",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "We evaluate three complete public splits: all 1,986 questions in LoCoMo’s ten conversations, all 500 cleaned LongMemEval-S episodes, and all 589 questions in PersonaMem-v1’s 32k split, covering twenty personas (Maharana et al., 2024; Wu et al., 2025; Jiang et al., 2025). These tasks combine factual recall, temporal and multi-session reasoning, knowledge updates, and responses to evolving preferences. LoCoMo histories contain 19–32 sessions; LongMemEval-S episodes contain 38–62. PersonaMem uses each question’s released history cutoff, yielding 222 distinct prefixes."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们评估了三个公开基准的完整划分：LoCoMo 十个对话中的全部 1,986 道问题，LongMemEval-S 清理后的全部 500 个 episode，以及 PersonaMem-v1 的 32k 划分中覆盖二十个角色的全部 589 道问题（Maharana et al., 2024; Wu et al., 2025; Jiang et al., 2025）。这些任务包括事实回忆、时间推理、跨会话推理、知识更新，以及应对不断变化的偏好。LoCoMo 的每份历史包含 19–32 个会话，LongMemEval-S 的每个 episode 包含 38–62 个。PersonaMem 使用数据发布时为每道问题指定的历史截断位置，共得到 222 个不同的前缀。"
+          }
+        },
+        {
+          "id": "sec7-1-p02",
+          "kind": "paragraph",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "A query-blind DeepSeek Flash writer constructs a ledger of at most 4,096 UTF-8 bytes for each history. We compare five information conditions: empty memory, ledger, question-based BM25 recovery, ledger plus recovery, and complete history. Recovery returns whole turns and adjacent context within 4,096 bytes. Both readers—DeepSeek Flash and GPT-4.1-mini—receive the same saved states and retrieval packets. The complete histories remain untruncated. LoCoMo additionally crosses every information condition with short-answer and structured answer-and-source instructions. One draw per cell produces 50,610 readouts over 3,075 questions, with the comparisons and scoring rules fixed before reading."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "不知晓查询的 DeepSeek Flash 写入器为每份历史构建一份至多 4,096 个 UTF-8 字节的台账。我们比较五种信息条件：空记忆、台账、基于问题的 BM25 恢复、台账加恢复及完整历史。恢复返回完整的对话轮次和相邻上下文，总计不超过 4,096 字节。两个读取器 DeepSeek Flash 与 GPT-4.1-mini 均收到相同的已存储状态和检索证据包。完整历史保持未截断。LoCoMo 中每种信息条件还与两类指令交叉组合：短答案指令、要求结构化答案和来源的指令。每个实验单元抽取一次，在 3,075 道问题上共得到 50,610 次读出。比较方案与评分规则在读取前已固定。"
+          }
+        },
+        {
+          "id": "sec7-1-p03",
+          "kind": "paragraph",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "Here the intervention is evidence access under a common ledger and retrieval setup. Comparing complete systems such as Mem0, A-Mem and MemGPT would additionally evaluate their extraction, organization, updating and control policies (Chhikara et al., 2025; Xu et al., 2025; Packer et al., 2023)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这里的干预是在共同的台账与检索设定下改变证据访问。若比较 Mem0、A-Mem 和 MemGPT 等完整系统，还会涉及各系统的提取、组织、更新与控制策略（Chhikara et al., 2025; Xu et al., 2025; Packer et al., 2023）。"
+          }
+        },
+        {
+          "id": "sec7-1-p04",
+          "kind": "paragraph",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "Let \\(s_i\\) be the task score and \\(\\ell_i=1-s_i\\). Paired score differences then measure realized value in avoided loss, while the complete-history arm measures the reader’s realization from \\(H\\). LoCoMo uses its released lexical QA score, LongMemEval its released semantic answer checks, and PersonaMem option accuracy. We report question-weighted means and 95% bootstrap intervals, resampling whole conversations, episodes or personas while retaining paired conditions. Appendix B.3 specifies the inputs, metrics and resource account."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "令 \\(s_i\\) 为任务分数，\\(\\ell_i=1-s_i\\)。配对分数差以避免的损失为单位度量实现价值，完整历史组则衡量读取器从 \\(H\\) 实现的价值。LoCoMo 沿用发布的词面问答分数，LongMemEval 沿用发布的语义答案检查，PersonaMem 使用选项准确率。我们报告按问题加权的均值及 95% bootstrap 区间，对完整的对话、episode 或角色进行重采样，并保留成对的实验条件。附录 B.3 具体说明输入、指标与资源账目。"
+          }
+        },
+        {
+          "id": "table-4",
+          "kind": "table",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Table 4: Scores on the complete benchmark splits under the task-adapted reader instructions, using the released endpoint metrics. LoCoMo uses short-answer instructions. Both combines the ledger with the same recovery packet. Each cell averages every question in its split."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 4：采用适配任务的读取器指令，在各基准完整划分上按发布的最终评价指标得到的得分。LoCoMo 采用短答案指令。Both 条件将台账与相同的恢复证据包结合。每个单元格对相应划分中的全部问题取平均。"
+          },
+          "number": 4,
+          "headers_en": [
+            "Dataset",
+            "Reader",
+            "Empty",
+            "Ledger",
+            "Recovery",
+            "Both",
+            "History"
+          ],
+          "rows_en": [
+            [
+              "LoCoMo",
+              "DeepSeek",
+              "0.167",
+              "0.397",
+              "0.524",
+              "0.552",
+              "0.535"
+            ],
+            [
+              "LoCoMo",
+              "GPT-4.1-mini",
+              "0.225",
+              "0.446",
+              "0.556",
+              "0.590",
+              "0.538"
+            ],
+            [
+              "LongMemEval-S",
+              "DeepSeek",
+              "0.080",
+              "0.388",
+              "0.410",
+              "0.598",
+              "0.668"
+            ],
+            [
+              "LongMemEval-S",
+              "GPT-4.1-mini",
+              "0.098",
+              "0.450",
+              "0.418",
+              "0.642",
+              "0.662"
+            ],
+            [
+              "PersonaMem 32k",
+              "DeepSeek",
+              "0.457",
+              "0.581",
+              "0.569",
+              "0.596",
+              "0.626"
+            ],
+            [
+              "PersonaMem 32k",
+              "GPT-4.1-mini",
+              "0.365",
+              "0.559",
+              "0.503",
+              "0.598",
+              "0.593"
+            ]
+          ]
+        },
+        {
+          "id": "sec7-1-p05",
+          "kind": "paragraph",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Saved state and archival access contribute jointly to realized value (Table 4). On LongMemEval-S, recovery raises the ledger score from 0.388 to 0.598 for DeepSeek and from 0.450 to 0.642 for GPT-4.1-mini. The paired gains are 0.210 [0.164, 0.256] and 0.192 [0.150, 0.234]. Conversely, adding the ledger to the identical retrieval packets raises performance by 0.188 and 0.224. The two sources therefore support complementary decisions even though retrieval itself is independent of the ledger. On LoCoMo, recovery gains are 0.155 and 0.143, positive in every conversation for both readers. PersonaMem has smaller gains of 0.015 and 0.039, with intervals [−0.020, 0.054] and [0.002, 0.074]. Appendix B.3 reports the paired contrasts."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "保存的状态和档案访问共同贡献实现价值（表 4）。在 LongMemEval-S 上，加入恢复后，DeepSeek 的台账组得分从 0.388 增至 0.598，GPT-4.1-mini 从 0.450 增至 0.642。配对增益分别为 0.210 [0.164, 0.256] 与 0.192 [0.150, 0.234]。反过来，给相同的检索包加入台账，可使性能分别提升 0.188 与 0.224。因此，两种来源可提供互补的决策支撑，即使检索本身独立于台账。LoCoMo 上的恢复增益为 0.155 与 0.143，两个读取器在每段对话中的增益都为正。PersonaMem 上的增益较小，为 0.015 与 0.039，区间分别为 [−0.020, 0.054] 与 [0.002, 0.074]。附录 B.3 报告了配对比较。"
+          }
+        },
+        {
+          "id": "sec7-1-p06",
+          "kind": "paragraph",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "The amount of value already available without history also matters. On PersonaMem, the no-history scores are 0.457 and 0.365; the ledgers add 0.124 and 0.194 avoided loss beyond the question and the reader’s existing capabilities. Complete history reaches the largest mean scores on LongMemEval-S. Within LoCoMo, it has a mean advantage of 0.019 and 0.017 over ledger plus recovery on the 1,540 answerable questions, while the adversarial questions reverse the aggregate ordering (Table 10). Task composition therefore changes the realized-value comparison."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "没有历史时已经可获得多少价值也很重要。在 PersonaMem 上，无历史条件的得分为 0.457 和 0.365。在问题和读取器已有能力的基础上，加入台账分别多避免了 0.124 和 0.194 的损失。完整历史在 LongMemEval-S 上取得最高平均分。在 LoCoMo 的 1,540 道可回答问题上，相较台账加恢复，完整历史分别具有 0.019 和 0.017 的平均优势；把对抗性问题纳入后，总体排序发生反转（表 10）。因此，任务构成会改变实现价值的比较结果。"
+          }
+        },
+        {
+          "id": "sec7-1-p07",
+          "kind": "paragraph",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Reuse determines how construction enters the resource account (Figure 3). On LoCoMo, DeepSeek scores 0.552 with ledger plus recovery and 0.535 with complete history, using 2,167 versus 32,040 reported input tokens per read—a 6.8% input ratio. Spreading the ten ledger writes over 1,986 questions adds about 158 input tokens per question, bringing the combined count to 2,326, or 7.3% of the history route. LongMemEval-S has one question per history: constructing its ledger costs about 113,740 input tokens before a 2,003-token read. Its combined account is 115,743 input tokens per question, close to the 113,708-token full-history route. Thus the reuse horizon changes the resource trade-off alongside the task-dependent score profile. Output tokens, archival access and cache usage supply further cost coordinates (Table 11)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "复用决定了构建成本如何进入资源账目（图 3）。在 LoCoMo 上，DeepSeek 使用台账加恢复得到 0.552 分，使用完整历史得到 0.535 分，报告的每次读取输入 token 分别为 2,167 与 32,040，输入比例为 6.8%。把十次写入台账的成本分摊到 1,986 道问题，每题约增加 158 个输入 token，合计达到 2,326，即完整历史路径的 7.3%。LongMemEval-S 的每份历史只对应一道题。构建其台账约需 113,740 个输入 token，之后读取还需 2,003 个。合计每题 115,743 个输入 token，与完整历史路径的 113,708 个相近。因此，复用时域和依任务而变的分数曲线都会改变资源权衡。输出 token、档案访问和缓存使用构成了其他成本维度（表 11）。"
+          }
+        },
+        {
+          "id": "sec7-2",
+          "kind": "heading",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "7.2 Reading interfaces and measured value"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "7.2 读取接口与测得的价值"
+          }
+        },
+        {
+          "id": "sec7-2-p01",
+          "kind": "paragraph",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "The full LoCoMo comparison holds evidence fixed while changing the instruction bundle. Short-answer instructions place the question after the evidence and request a phrase; structured instructions put the question first, request a JSON answer with source IDs and permit explicit abstention. The interaction compares how this change affects complete history relative to bounded recovery."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "LoCoMo 的完整比较保持证据不变，改变整套指令。短答案指令将问题放在证据之后，并要求输出一个短语。结构化指令把问题放在最前，要求输出附带来源 ID 的 JSON 答案，并允许明确弃答。交互项衡量这一变化对完整历史相对于有限预算恢复的表现有何影响。"
+          }
+        },
+        {
+          "id": "sec7-2-p02",
+          "kind": "paragraph",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "For DeepSeek, the full-history–recovery contrast moves from −0.090 under structured instructions to +0.011 under short-answer instructions. The interaction is 0.101 [0.078, 0.129] and positive in all ten conversations. GPT-4.1-mini has a smaller interaction of 0.017 [−0.003, 0.034], with full history below recovery under both bundles (Table 5). The same evidence therefore supports different measured performance across reader configurations. These comparisons connect the information available in a state to the implementation that realizes its value."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对于 DeepSeek，完整历史减去恢复的分数差，从结构化指令下的 −0.090 变为短答案指令下的 +0.011。交互项为 0.101 [0.078, 0.129]，在全部十段对话中都为正。GPT-4.1-mini 的交互项更小，为 0.017 [−0.003, 0.034]，而且在两套指令下，完整历史得分都低于恢复（表 5）。因此，同样的证据在不同读取器配置下可以得到不同的测量表现。这些比较将状态中可得到的信息，同实现这些信息价值的具体实现联系起来。"
+          }
+        },
+        {
+          "id": "table-5",
+          "kind": "table",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "Table 5: LoCoMo full-history minus recovery score, holding their evidence fixed across instruction bundles. The interaction is the short-answer contrast minus the structured contrast; brackets give 95% bootstrap intervals from conversation resampling."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 5：不同指令下的 LoCoMo 完整历史得分减去恢复得分，两者各自的证据在指令之间保持不变。交互项等于短答案条件的分数差减去结构化条件的分数差。括号内为按对话重采样得到的 95% bootstrap 区间。"
+          },
+          "number": 5,
+          "headers_en": [
+            "Reader",
+            "Structured",
+            "Short answer",
+            "Interaction [interval]"
+          ],
+          "rows_en": [
+            [
+              "DeepSeek",
+              "−0.090",
+              "0.011",
+              "0.101 [0.078, 0.129]"
+            ],
+            [
+              "GPT-4.1-mini",
+              "−0.035",
+              "−0.018",
+              "0.017 [−0.003, 0.034]"
+            ]
+          ]
+        },
+        {
+          "id": "fig-3",
+          "kind": "figure",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Figure 3: Realized value and reported input cost for DeepSeek under the task-adapted interface. Value is the paired score gain over no history; bars give 95% bootstrap intervals. Input counts include one writer pass per saved state, allocated across its released questions, plus the observed reads. Each panel uses its dataset’s endpoint metric. Output tokens and other resource coordinates are reported separately."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 3：适配任务的读取接口下，DeepSeek 的实现价值及报告的输入成本。价值是相对于无历史条件的配对分数增益，误差条为 95% bootstrap 区间。输入计数包含每个持久状态的一次写入，按该状态对应的已发布问题分摊，再加上所观测的读取量。每个子图使用各自数据集的最终评价指标。输出 token 和其他资源维度另行报告。"
+          },
+          "number": 3,
+          "asset_url": "../assets/figures/figure-3.png"
+        },
+        {
+          "id": "sec7-2-p03",
+          "kind": "paragraph",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "The category decomposition in Table 10 shows positive instruction interactions on all four answerable types for both readers; adversarial questions contribute −0.040 and −0.035 to the overall means. The measured profile also reflects the loss attached to the output. LoCoMo’s adversarial scorer recognizes specific unavailable-information phrases, while structured instructions permit I do not know. Both the behavior elicited by an interface and its relationship to the scoring rule enter the comparison conditions in Section 3.4. The consequence-based study below makes this distinction visible by evaluating fixed outputs against their action requirements."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 10 按题型拆分结果，显示两个读取器在四种可回答题型上的指令交互项均为正，对抗性问题对总体均值的贡献分别为 −0.040 与 −0.035。测得的表现曲线还反映了输出对应的损失规则。LoCoMo 的对抗题评分器识别特定的表达信息不可用的短语，结构化指令则允许回答 I do not know。接口诱导的行为以及这些行为与评分规则之间的关系，都属于第 3.4 节的比较条件。下面的研究依据输出应满足的行动要求，对固定输出进行评估，由此明确展示这一区别。"
+          }
+        },
+        {
+          "id": "sec7-3",
+          "kind": "heading",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "7.3 A two-project update with visible consequences"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "7.3 一个可观察后果的双项目更新"
+          }
+        },
+        {
+          "id": "sec7-3-p01",
+          "kind": "paragraph",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "The fictional world contains Cedar, an audit-and-experiment project, and Birch, a report with one valid citation and one citation requiring an owner proposal. New evidence completes Cedar’s audit and advances its plan, while Birch remains unchanged. Two full-state rewrites and two Cedar-only updates save memories under a common 1,024-byte limit. Fresh readers receive a saved state and either a Cedar continuation request or a Birch report request."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "虚构场景包含两个项目：审计与实验项目 Cedar，以及报告项目 Birch。Birch 有一处有效引用，另有一处引用需要项目负责人提出处理方案。新证据表明 Cedar 的审计已经完成，计划可以推进；Birch 则维持原状。两次全状态重写和两次仅更新 Cedar 的操作在共同的 1,024 字节上限下保存记忆。重新初始化的读取器接收一个持久状态，以及一条 Cedar 续接请求或 Birch 报告请求。"
+          }
+        },
+        {
+          "id": "sec7-3-p02",
+          "kind": "paragraph",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Figure 4 shows actual saved excerpts and reader output. All four updated states preserve the tested facts in both projects. The full rewrite can change Birch’s wording while preserving its meaning. This makes the control useful for separating textual change, semantic preservation and action acceptance."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 4 展示实际保存的节选及读取器输出。四个更新状态均保留了两个项目中受测的事实。全状态重写可能改变 Birch 的措辞而保留其含义。这个对照因而能帮助区分文本变动、语义保全与行动是否获接受。"
+          }
+        },
+        {
+          "id": "sec7-3-p03",
+          "kind": "paragraph",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "Across 28 reader evaluations spanning updated-state and baseline conditions, the strict operation rule accepts 17 complete artifacts, whereas the consequence-based check accepts 22. All five discrepancies concern the hold/reuse equivalence in Figure 4. Applying the task’s requirement to keep completed work off the queue changes measured acceptance by 5/28, or 17.9 percentage points. The task requirements, \\(M\\), \\(\\Sigma\\) and all saved outputs remain fixed; the change is in \\(\\mathcal{J}\\)’s interpretation of the operation field."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在涵盖更新状态和基线条件的 28 次读取器评估中，严格操作规则接受了 17 份完整工件，依据后果的检查则接受了 22 份。五处差异全部与图 4 中 hold 和 reuse 的等价性有关。应用任务要求，把已经完成的工作排除在待办队列之外，会使测得的接受率改变 5/28，即 17.9 个百分点。任务要求、\\(M\\)、\\(\\Sigma\\) 与全部已保存输出均固定，变化来自 \\(\\mathcal{J}\\) 对操作字段的解释。"
+          }
+        },
+        {
+          "id": "sec7-4",
+          "kind": "heading",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "7.4 Three longitudinal failure cases"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "7.4 三个纵向跟踪的失败案例"
+          }
+        },
+        {
+          "id": "sec7-4-p01",
+          "kind": "paragraph",
+          "pdf_page": 12,
+          "source": {
+            "language": "en",
+            "text": "The Cedar/Birch control makes the action requirements explicit. In ongoing projects, those requirements must also be recovered from an evolving history. The following cases trace one owner’s internal software and research projects across sessions and two agent tools. Writers processed a continuous history exceeding six million tokens before the tested follow-ups; revisions were saved as persistent states and evaluated in fresh reader contexts."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Cedar/Birch 对照明确给出了行动要求。在持续推进的项目中，也必须从不断增长的历史里恢复这些要求。下列案例跨会话、跨两种智能体工具跟踪同一位项目负责人的内部软件与研究项目。在测试后续请求之前，写入器处理了超过六百万 token 的连续历史。修订结果保存为持久状态，并在新的读取器上下文中评估。"
+          }
+        },
+        {
+          "id": "fig-4",
+          "kind": "figure",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Figure 4: One concrete measurement disagreement. Excerpts come from the saved fictional study; the context sentence summarizes its task. The scoring review changes how the same output is assessed."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 4：一个具体的测量分歧。节录来自已保存的虚构场景研究，图中的上下文句子概述任务。复核评分规则改变了同一份输出的评估方式。"
+          },
+          "number": 4,
+          "asset_url": "../assets/figures/figure-4.png"
+        },
+        {
+          "id": "sec7-4-case-1",
+          "kind": "paragraph",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Case 1: Avoidable overwriting under a capacity limit. A retrieval-assisted revision improved support for a research-planning request but omitted the state needed for another project’s report. A reader then treated that report state as unknown. We appended the unchanged report paragraph from the earlier memory and repeated both reads. The augmented state still fit the original 8 KiB limit: report-state readout recovered while the target readout in the inspected lineage was preserved. The intervention establishes a feasible state containing both pieces of support and rules out capacity-forced deletion for this observed revision."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "案例 1：容量限制下可以避免的覆盖。一次有检索辅助的修订改善了对研究计划请求的支撑，却遗漏了另一个项目的报告所需的状态。读取器因此把该报告状态判为未知。我们从较早的记忆中附回未经更改的报告段落，并重复两次读取。扩充后的状态仍在原有的 8 KiB 上限内。在检查的修订轨迹中，报告状态的读出恢复，同时目标的读出得以保留。这一干预确立了一个可以同时容纳两份支撑信息的可行状态，排除了容量迫使本次可观测修订删除信息的解释。"
+          }
+        },
+        {
+          "id": "sec7-4-case-2",
+          "kind": "paragraph",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Case 2: Unsupported completion can score as successful recall. A rewrite with no new evidence asserted that an earlier revision was complete, although the input state supplied no basis for that completion claim. The statement happened to match the historical label, increasing answer accuracy. Under an answer-only loss this is a correct prediction; under an evidence-grounded continuation contract its support remains absent. Checking the writer’s evidence access distinguishes the two interpretations."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "案例 2：缺少证据的完成判断也可以被评为成功回忆。一次没有新增证据的重写声称早期修订已经完成，但输入状态无法为这项完成声明提供依据。该陈述恰好符合历史标签，提高了答案准确率。在只按答案计算损失时，它是正确的预测；在要求后续行动有证据支撑的契约下，依据仍然缺失。核查写入器可访问的证据，可以区分这两种解释。"
+          }
+        },
+        {
+          "id": "sec7-4-case-3",
+          "kind": "paragraph",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "Case 3: Correct state readout can lead to an invalid edit. A reader recovered current report identifiers but proposed replacing a citation whose existing use was valid. The report contained a separate citation problem in another section. A fact-level readout therefore missed the actionable distinction between a current identifier and an occurrence that requires revision. An artifact-level acceptance check exposed the proposed harm. The required memory includes the relationship among a source, its location and its rationale."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "案例 3：正确读出状态也可能导致无效编辑。读取器找回了报告当前的标识符，却建议替换一处原有用法有效的引用。报告真正的另一处引用问题在其他章节。事实层面的读出因而漏掉了行动所需的区别：一方是当前标识符，另一方是需要修订的具体出现位置。工件层面的验收检查揭示了拟议编辑的损害。所需记忆包括来源、位置及理由之间的关系。"
+          }
+        },
+        {
+          "id": "sec7-5",
+          "kind": "heading",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "7.5 Value across successive revisions"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "7.5 连续修订中的价值"
+          }
+        },
+        {
+          "id": "sec7-5-p01",
+          "kind": "paragraph",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "These cases make revision a joint problem of restoration and preservation: improving a current plan can remove support needed by another project. To study this trade-off over successive changes, we vary edit scope, checker feedback and retained repair obligations, measuring loss as the fraction of artifacts inconsistent with current sources and maintenance rules."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这些案例表明，修订同时涉及恢复与保全。改进当前计划可能移除另一个项目所需的支撑信息。为研究连续变更中的这种权衡，我们改变编辑范围、检查器反馈以及是否保留修复义务，并以同当前来源和维护规则不一致的工件所占比例作为损失。"
+          }
+        },
+        {
+          "id": "sec7-5-p02",
+          "kind": "paragraph",
+          "pdf_page": 13,
+          "source": {
+            "language": "en",
+            "text": "We use six authored workspaces distinct from those used for policy development, each with four projects and two source changes. Three repeated trajectories per workspace compare DeepSeek Flash and GLM-5.3-Flash. The design crosses full-context or dependency-scoped editing with self-review, checker feedback, or feedback plus retained unresolved IDs. All branches receive the same consistency instructions and permit one call at the first event and up to two at the second, leaving initial failures available for the carryover comparison. Identical first-event prompts within a scope share one sampled candidate, so feedback and carryover branches start from the same state; different repeats and readers use separate draws. A one-pass reference takes the first candidate at each event."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们使用六个人工构建的工作空间，与策略开发所用的工作空间分开。每个工作空间包含四个项目与两次来源变更。每个工作空间重复三条轨迹，比较 DeepSeek Flash 和 GLM-5.3-Flash。实验将全上下文编辑或按依赖限定的编辑，与三种检查策略交叉：自审、检查器反馈，以及反馈加保留未解决的 ID。所有分支收到相同的一致性指令，第一次事件允许调用一次，第二次事件最多允许调用两次，以便保留第一次失败供后续比较。相同编辑范围下，第一次事件中完全相同的提示共享一次采样得到的候选，因此反馈与保留失败项的分支从同一状态出发。不同重复与不同读取器则各自采样。单次处理参照在每次事件中使用第一个候选。"
+          }
+        },
+        {
+          "id": "sec7-5-p03",
+          "kind": "paragraph",
+          "pdf_page": "13–14",
+          "source": {
+            "language": "en",
+            "text": "The checker evaluates maintenance predicates against current sources and candidate parent values and returns failed item IDs. Feedback can expand the edit scope and trigger another call, while carryover makes unresolved IDs available before the next event’s first proposal. Both readers use the same frozen indices, built by DeepSeek in three separate draws per workspace. The policies and analysis are fixed before revision outputs. The reader configurations expose different computation profiles: both use temperature zero, with output caps of 2,048 tokens for DeepSeek and 4,096 for GLM, and GLM reports 93,622 reasoning tokens despite the disabled-thinking request. These resources enter each reader’s cost account."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "检查器依据当前来源和候选父节点的值评估维护谓词，并返回检查失败的条目 ID。反馈可以扩大编辑范围并触发另一次调用。保留失败项则使未解决的 ID 在下一次事件的首个提案前可用。两个读取器使用相同的冻结索引，每个工作空间的索引由 DeepSeek 分三次独立采样构建。策略与分析方案在修订输出产生前已固定。读取器的配置呈现不同的计算开销：两者的温度均为零，DeepSeek 与 GLM 的输出上限分别为 2,048 和 4,096 个 token，尽管请求关闭思考，GLM 仍报告 93,622 个推理 token。这些资源分别计入各读取器的成本账目。"
+          }
+        },
+        {
+          "id": "table-6",
+          "kind": "table",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "Table 6: Revision on six four-project workspaces, three repeated trajectories each. Loss is measured after the second event; valid counts are out of 18 trajectories. One-pass references use the first candidates at both events. The other policies have the same maximum allowance of one then two calls."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 6：在六个各含四个项目的工作空间上进行修订，每个工作空间重复三条轨迹。损失在第二次事件后测量，有效轨迹数的分母为 18。单次处理参照在两次事件中均使用第一个候选。其他策略受到相同的调用上限约束，第一次最多一次，第二次最多两次。"
+          },
+          "header_groups": [
+            [
+              "",
+              2
+            ],
+            [
+              "DeepSeek Flash",
+              2
+            ],
+            [
+              "GLM Flash",
+              2
+            ]
+          ],
+          "headers_en": [
+            "Scope",
+            "Revision policy",
+            "Loss",
+            "Valid",
+            "Loss",
+            "Valid"
+          ],
+          "rows_en": [
+            [
+              "Full",
+              "One pass",
+              "0.128",
+              "11",
+              "0.000",
+              "18"
+            ],
+            [
+              "Full",
+              "Self-review",
+              "0.188",
+              "9",
+              "0.000",
+              "18"
+            ],
+            [
+              "Full",
+              "Feedback",
+              "0.114",
+              "11",
+              "0.000",
+              "18"
+            ],
+            [
+              "Full",
+              "Feedback + carryover",
+              "0.142",
+              "11",
+              "0.000",
+              "18"
+            ],
+            [
+              "Dependency",
+              "One pass",
+              "0.056",
+              "15",
+              "0.028",
+              "15"
+            ],
+            [
+              "Dependency",
+              "Self-review",
+              "0.056",
+              "15",
+              "0.028",
+              "15"
+            ],
+            [
+              "Dependency",
+              "Feedback",
+              "0.056",
+              "15",
+              "0.000",
+              "18"
+            ],
+            [
+              "Dependency",
+              "Feedback + carryover",
+              "0.083",
+              "15",
+              "0.000",
+              "18"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "全上下文",
+              "单次处理"
+            ],
+            [
+              "全上下文",
+              "自审"
+            ],
+            [
+              "全上下文",
+              "反馈"
+            ],
+            [
+              "全上下文",
+              "反馈＋保留失败项"
+            ],
+            [
+              "按依赖限定",
+              "单次处理"
+            ],
+            [
+              "按依赖限定",
+              "自审"
+            ],
+            [
+              "按依赖限定",
+              "反馈"
+            ],
+            [
+              "按依赖限定",
+              "反馈＋保留失败项"
+            ]
+          ],
+          "number": 6
+        },
+        {
+          "id": "sec7-5-p04",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "The workspaces separate the roles of scope, feedback and execution (Table 6). For DeepSeek, dependency-scoped self-review has 0.133 lower final loss than full-context self-review; the paired bootstrap interval is [−0.266, −0.028]. Full-context checker feedback reduces loss by 0.075 relative to self-review, with interval [−0.166, 0.000]. The one-pass reference also outperforms unassisted full-context self-review: extra computation can damage an already correct artifact. Including index construction, dependency self-review uses 85,020 input and 8,828 output tokens, compared with 83,537 and 7,631 for full-context self-review. Its lower loss is accompanied by higher total token use."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这些工作空间区分了编辑范围、反馈和执行的作用（表 6）。对于 DeepSeek，按依赖限定范围的自审比全上下文自审的最终损失低 0.133，配对 bootstrap 区间为 [−0.266, −0.028]。全上下文条件下，相对于自审，加入检查器反馈使损失降低 0.075，区间为 [−0.166, 0.000]。单次处理参照也优于没有辅助的全上下文自审，因为额外计算可能破坏原本正确的工件。计入索引构建，按依赖限定的自审使用 85,020 个输入 token 和 8,828 个输出 token，全上下文自审分别使用 83,537 和 7,631 个。前者降低了损失，但使用的 token 总量更多。"
+          }
+        },
+        {
+          "id": "sec7-5-p05",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "Index completeness localizes one source of lost value. The learned indices recover 414 of 426 required edge occurrences. Five workspaces have complete indices in every repeat; all dependency policies finish valid in all fifteen of their trajectories for both readers. In the build workspace, every repeat omits the same four source dependencies, leaving two stale items outside the first edit scope and imposing a minimum of two incorrect items out of twelve. GLM’s first scoped proposals incur exactly those two errors, while DeepSeek’s incur two additional errors inside the scope. DeepSeek’s full-context first proposals, with all items editable, still contain two, seven and four errors across repeats. The missing entries thus explain a forced loss of repair access, with the remaining failures arising during execution. Dependency information directs edits across project boundaries while limiting exposure to further edits; Appendix B.5 reports the complete-index and build strata separately."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "索引完整性定位了价值损失的一项来源。学习得到的索引恢复了 426 次必需依赖边中的 414 次。五个工作空间在每次重复中都获得了完整索引。对两个读取器而言，在这五个空间的十五条轨迹中，所有依赖策略最终都得到有效状态。在 build 工作空间中，每次重复都遗漏相同的四项来源依赖，使两个过时条目处在首次编辑范围之外，因而十二个条目中至少有两个错误。GLM 的首批限定范围提案恰好出现这两个错误，而 DeepSeek 在范围之内又多出两个错误。即使在所有条目均可编辑的全上下文首批提案中，DeepSeek 在三次重复中仍分别出现两个、七个和四个错误。因此，遗漏的索引项解释了修订权限中不可避免的缺失，其余失败发生在执行过程中。依赖信息可跨项目界限指引编辑，同时限制暴露给后续编辑的范围。附录 B.5 分开报告索引完整的工作空间与 build 工作空间。"
+          }
+        },
+        {
+          "id": "sec7-5-p06",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "Carrying failed IDs changes when repair occurs and how the reader uses the opportunity. For GLM’s dependency policy, carryover repairs the three build trajectories in the second event’s first call. Without carryover, those trajectories require the feedback call. Both reach zero final loss; carryover uses 36 instead of 39 revision calls and 474 instead of 510 local checks. Reader input falls while output rises, with index construction shared. This changes the correction-cost profile even when final value is equal."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "保留失败条目的 ID 会改变修复发生的时机，以及读取器如何利用修复机会。对 GLM 的依赖策略而言，保留失败项使三条 build 轨迹在第二次事件的第一次调用中就修复完毕。如果不保留，这些轨迹需要再进行一次反馈调用。两种做法的最终损失均为零。保留失败项使修订调用从 39 次降至 36 次，局部检查从 510 次降至 474 次。在共用索引构建成本的情况下，读取器输入减少，输出增加。即使最终价值相同，纠正成本曲线也会因此改变。"
+          }
+        },
+        {
+          "id": "sec7-5-p07",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "DeepSeek’s dependency carryover branch instead increases final mean loss from 0.056 to 0.083. In the build workspace, an unsuccessful repair reduces failed local checks from three to two while increasing globally incorrect items from four to six: downstream packaging is made consistent with an incorrect upstream product. Retaining the obligation preserves a repair opportunity; the reader’s update determines whether that opportunity restores value or damages another use. This distinction motivates checking the support of a proposed update before committing it."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "DeepSeek 的依赖范围加保留失败项分支则使最终平均损失从 0.056 增至 0.083。在 build 工作空间中，一次失败的修复使未通过的局部检查从三项降至两项，却使全局错误条目从四项增至六项，因为下游打包与一个错误的上游产物变得一致。保留修复义务会保留一次修复机会，读取器的更新决定利用这次机会能否恢复价值，或是否会损害另一项用途。这一区分说明，在提交更新之前有必要检查提案的支撑依据。"
+          }
+        },
+        {
+          "id": "sec7-6",
+          "kind": "heading",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "7.6 Preservation and the price of validation"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "7.6 保全与验证的代价"
+          }
+        },
+        {
+          "id": "sec7-6-p01",
+          "kind": "paragraph",
+          "pdf_page": "14–15",
+          "source": {
+            "language": "en",
+            "text": "Revision trades the value of useful new content against damage to existing uses and the cost of checking. Validating supporting information before writing an update provides a concrete instance of this trade-off. Consider a current requirement \\(x=0\\) and a dependent value \\(y=1-x\\). A memory \\((x,y)=(1,1)\\) has one incorrect item. The proposal \\((1,0)\\) makes the dependent equation locally consistent with the wrong \\(x\\), increasing task error to two items. Rejecting the failed \\(x\\) update while accepting the locally valid \\(y\\) update leaves this damage in place. Requiring valid ancestors blocks it."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "修订需要权衡有用新内容的价值、对现有用途的损害，以及检查成本。在写入更新前验证支撑信息，是这一权衡的具体例子。设当前要求为 \\(x=0\\)，依赖值为 \\(y=1-x\\)。记忆 \\((x,y)=(1,1)\\) 有一个错误条目。提案 \\((1,0)\\) 使依赖方程在局部上与错误的 \\(x\\) 一致，将任务中的错误条目增至两个。若拒绝未通过检查的 \\(x\\) 更新，却接受局部有效的 \\(y\\) 更新，这一损害仍会发生。要求祖先节点均有效，则可以防止这种情况。"
+          }
+        },
+        {
+          "id": "sec7-6-p02",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "We compare four commit policies after a common proposal and local validation: accept all; atomic acceptance, which requires every check to pass; sequential local acceptance, which rechecks each item against already committed parents; and ancestral acceptance, which requires both its candidate check and all artifact ancestors to pass. All use the same complete dependency schema. Ancestral acceptance can retain valid partial progress when atomic acceptance rejects an entire proposal. For deterministic maintenance rules on an acyclic graph, both atomic and ancestral acceptance preserve every already correct item at a fixed source snapshot. Proposition 7 derives the resulting correction value for any nonnegative item weighting; Equation (13) bounds the expected new damage from false acceptance along an item’s ancestry."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在使用同一提案并完成局部验证后，我们比较四种提交策略：全部接受；要求所有检查均通过的原子接受；根据已提交父节点重新检查每个条目的顺序局部接受；以及要求候选条目自身和所有祖先工件均通过检查的祖先约束接受。四种策略均使用同一套完整的依赖结构。当原子接受拒绝整个提案时，祖先约束接受仍可能保留有效的部分进展。对于无环图上的确定性维护规则，在给定来源快照下，原子接受和祖先约束接受都能保全每个已经正确的条目。命题 7 推导了任意非负条目权重下的纠正价值，式 (13) 则给出了沿条目祖先关系发生误接受时，期望新增损害的上界。"
+          }
+        },
+        {
+          "id": "sec7-6-p03",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "Holding the proposed revisions fixed. We replay all 244 distinct reader proposals from Section 7.5, each from its recorded pre-call state. Of DeepSeek’s 130 proposals, accepting all introduces new incorrect items in 13 cases; sequential local acceptance does so in five. Atomic and ancestral acceptance produce none. Ancestral acceptance improves the starting loss on 67 proposals, compared with 48 for atomic acceptance. GLM’s 114 proposals introduce no new damage under any policy; ancestral acceptance blocks some correct updates whose support remains uncertified, increasing mean committed loss from 0.013 to 0.018. Validation preserves existing value at the cost of sometimes delaying useful new content."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "固定修订提案。我们回放第 7.5 节的全部 244 个不同读取器提案，每个提案均从其记录的调用前状态开始。DeepSeek 的 130 个提案中，全部接受在 13 种情况下引入新的错误条目，顺序局部接受在五种情况下引入错误。原子接受和祖先约束接受均未引入新的错误条目。祖先约束接受改善了 67 个提案对应的初始状态损失，原子接受改善了 48 个。GLM 的 114 个提案在所有策略下均未造成新的损害。祖先约束接受会阻止部分支撑依据尚未获得认证的正确更新，使提交后的平均损失从 0.013 增至 0.018。验证保全了现有价值，但有时会延迟纳入有用的新内容。"
+          }
+        },
+        {
+          "id": "sec7-6-p04",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "Rechecking retained values against the committed parents extends the available certificates when old support remains valid (Corollary 2). This opportunity improves 2,024 of the 20,168 Boolean configurations with zero new damage. On the 244 saved model proposals, however, the additional checks leave committed states unchanged while costing DeepSeek 64 predicate evaluations. In particular, GLM’s blocked updates depend on upstream values that are invalid in both the old and proposed states, so rechecking cannot supply the missing support. The benefit of retained certificates depends on which valid support survives, together with the cost of finding it."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "当旧的支撑依据仍然有效时，可以用已提交的父节点重新检查保留值，扩充可用的有效性证明（推论 2）。在 20,168 个布尔配置中，这一做法改善了 2,024 个，且未造成新损害。但在保存的 244 个模型提案上，附加检查没有改变任何已提交状态，DeepSeek 却多进行了 64 次谓词检查。具体而言，GLM 被阻止的更新依赖的上游值在旧状态和提案状态中都无效，因此重新检查不能提供缺失的支撑。保留有效性证明的收益取决于哪些支撑仍然有效，以及找到这些支撑的成本。"
+          }
+        },
+        {
+          "id": "sec7-6-p05",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "Closed-loop comparison. A separate set of six four-project workspaces supplies two source changes and two repeated trajectories per workspace for both readers. All policies receive the same sources, maintenance notes, dependency lists and failed-check feedback, with at most two proposals per event. Only the commit rule changes. The complete checker schema is supplied by the environment in this experiment. The deterministic rules give an exact task target, allowing commit effects to be compared without ambiguity in the labels. Identical messages within a model, workspace, repeat and phase share one generated proposal; subsequent requests show the state actually committed."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "闭环比较。我们另用六个各含四个项目的工作空间。对每个读取器，每个工作空间提供两次来源变更和两条重复轨迹。所有策略都接收相同的来源、维护说明、依赖列表和检查失败反馈，每次事件最多产生两个提案。实验只改变提交规则。环境提供完整的检查器结构，确定性规则规定了精确的任务目标，因此可以在标签无歧义的条件下比较提交效果。在相同模型、工作空间、重复和阶段内，完全相同的消息共享一次生成的提案，后续请求会呈现实际提交的状态。"
+          }
+        },
+        {
+          "id": "table-7",
+          "kind": "table",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "Table 7: DeepSeek commit policies on six additional four-project workspaces, two repeated trajectories each. Loss and valid counts concern the final state; damage counts commits that turn at least one correct item into an incorrect one under fixed sources. Predicate and edge checks are totals over both events."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 7：DeepSeek 在另六个各含四个项目的工作空间上的提交策略，每个空间重复两条轨迹。损失与有效计数针对最终状态。损害计数统计在固定来源下使至少一个正确条目变成错误条目的提交。谓词检查和边检查的次数对两次事件求和。"
+          },
+          "headers_en": [
+            "Commit rule",
+            "Loss",
+            "Valid /12",
+            "Damage",
+            "Predicates",
+            "Edges"
+          ],
+          "rows_en": [
+            [
+              "Accept all",
+              "0.048",
+              "8",
+              "3",
+              "776",
+              "0"
+            ],
+            [
+              "Atomic",
+              "0.190",
+              "8",
+              "0",
+              "790",
+              "0"
+            ],
+            [
+              "Sequential local",
+              "0.024",
+              "10",
+              "0",
+              "1,332",
+              "0"
+            ],
+            [
+              "Ancestral",
+              "0.024",
+              "10",
+              "0",
+              "902",
+              "381"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "全部接受"
+            ],
+            [
+              "原子接受"
+            ],
+            [
+              "顺序局部接受"
+            ],
+            [
+              "祖先约束接受"
+            ]
+          ],
+          "number": 7
+        },
+        {
+          "id": "sec7-6-p06",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "Ancestral and sequential local acceptance reach the same final loss on these trajectories, using different validation resources (Table 7). Ancestral acceptance uses 430 fewer predicate evaluations and 381 additional Boolean parent checks. Relative to accepting all, it avoids 0.024 final mean loss; the paired bootstrap interval is [−0.119, 0.036]. The correction path also uses additional tokens and checks, whose separate prices enter the value–cost calculation in Appendix B.7. Atomic rejection preserves correct items but leaves substantially more work unresolved."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在这些轨迹上，祖先约束接受与顺序局部接受达到相同的最终损失，但使用的验证资源不同（表 7）。祖先约束接受少做 430 次谓词检查，多做 381 次布尔父节点检查。相较于全部接受，它避免了 0.024 的最终平均损失，配对 bootstrap 区间为 [−0.119, 0.036]。这一纠正路径还使用了额外的 token 与检查，这些资源各自的价格进入附录 B.7 的价值与成本计算。原子拒绝保全正确条目，但遗留的未解决工作明显更多。"
+          }
+        },
+        {
+          "id": "sec7-6-p07",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "GLM’s first proposals are valid throughout this experiment, and all four policies reach zero final loss. Ancestral acceptance then adds 262 parent checks; sequential local acceptance adds 304 predicate evaluations. GLM uses the same 4,096-token cap and reports 16,835 reasoning tokens in this study. These outcomes locate validation within the risk–cost account: its realized benefit depends on the errors a reader makes, the useful updates it withholds and the price of checking."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在这项实验中，GLM 的首个提案始终有效，四种策略的最终损失均为零。祖先约束接受因此额外进行 262 次父节点检查，顺序局部接受额外进行 304 次谓词检查。GLM 仍使用 4,096 个 token 的上限，并在本研究中报告了 16,835 个推理 token。这些结果把验证放进了风险与成本账目中。实际收益取决于读取器犯下的错误、验证暂缓的有用更新，以及检查的价格。"
+          }
+        },
+        {
+          "id": "sec7-6-p08",
+          "kind": "paragraph",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "The executable-rule reference reaches zero loss in 332 rule evaluations with no model calls. Its stored expressions directly generate valid states, whereas model policies receive prose rules and a candidate-checking interface. This makes the cost of directly executable knowledge visible alongside generated revision. Moving to the citation and plan cases in Section 7.4 adds a semantic decision: whether contextual evidence justifies a proposed edit. Extending the controlled comparison to those checks would connect their false acceptances, rejections and resource use to correction value. Appendix A.7 gives the task-relative soundness condition and Appendix B.7 the resource account."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "可执行规则参照通过 332 次规则求值达到零损失，没有调用模型。它存储的表达式直接生成有效状态，而模型策略接收到的是自然语言规则和用于检查候选的接口。这让直接可执行的知识与生成式修订的成本可以并列观察。如果转向第 7.4 节的引用和计划案例，还需要作出语义判断，即上下文证据是否足以支持拟议编辑。将受控比较扩展到这些检查，可把误接受、误拒绝和资源用量同纠正价值联系起来。附录 A.7 给出相对于任务的可靠性条件，附录 B.7 则给出资源账目。"
+          }
+        }
+      ]
+    }
+  ]
+}

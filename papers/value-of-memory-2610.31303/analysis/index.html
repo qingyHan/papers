@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Value of Memory in Language Agents（arXiv:2610.31303v4）深度解读">
+<title>The Value of Memory · 深度解读</title>
+
+<!-- 统一引入公共学术排版与导航控制样式表 -->
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<link rel="stylesheet" href="../../../_shared/css/analysis-page.css?v=20261119-4">
+
+<!-- 数学公式与语法高亮支持（如论文无公式可精简，有公式时建议保留） -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<!-- 局部边界与响应式补丁 -->
+<style id="paper-library-standard">
+@media (max-width: 640px) {
+  .paper-delivery-status { gap: 6px; margin: 10px 0 16px; }
+  .paper-status-pill { font-size: 11px; padding: 5px 9px; }
+}
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css?v=20261119-2">
+</head>
+<body>
+
+<div class="wrap" id="reader-layout">
+  <!-- 桌面端固定侧边栏目录（由 report-navigation.js 自动依据正文 h2/h3 构建并跟踪高亮） -->
+  <aside class="sidebar" id="sidebar-toc" aria-label="章节目录">
+    <div class="sidebar-head">
+      <p class="side-title">章节目录</p>
+    </div>
+    <nav class="sidebar-nav" aria-label="章节目录">
+      <ul id="toc"></ul>
+    </nav>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main id="report">
+<header class="cover" id="top">
+  <div class="kicker">Agent Memory Paper Lab · 深度解读</div>
+  <h1>The Value of Memory in Language Agents</h1>
+  <p class="cn-title">语言智能体中记忆的价值</p>
+  <p class="authors">Zehao Lin、Erenkai Zhu、Helan Hu、Xixuan Hao、Chunyu Li、Linyun Liu、Kai Chen、Chenxu Du、Feiyu Xiong<br>MemTensor · Shanghai Jiaotong University · The Hong Kong University of Science and Technology (Guangzhou)</p>
+  <div class="cover-grid">
+    <div class="cover-meta"><b>ARXIV ID</b><span>2610.31303v4</span></div>
+    <div class="cover-meta"><b>版本日期</b><span>2026-11-10</span></div>
+    <div class="cover-meta"><b>原文页数</b><span>35 页</span></div>
+    <div class="cover-meta"><b>文献来源</b><span>arXiv 2026</span></div>
+  </div>
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+     <a href="../source/original.pdf">原始 PDF</a>
+     <a href="../translation/index.html">双语翻译</a>
+     <a href="../analysis/index.html">深度解读</a>
+     <a href="../translation/QA_REPORT.md">质量审查报告</a>
+     <a href="../../../index.html?topic=memory-complementarity-cost">返回论文库</a>
+  </nav>
+</header>
+<div class="paper-delivery-status" data-paper-id="value-of-memory-2610.31303" data-block-count="401" role="group" aria-label="统一交付状态">
+  <span class="paper-status-pill"><strong>原文身份与版本</strong>：PDF 及 arXiv v4 版本已核对（35 页）</span>
+  <span class="paper-status-pill"><strong>深度解读</strong>：完成并已对照原文核验</span>
+  <span class="paper-status-pill"><strong>双语翻译</strong>：全文完成并已对照核验（35 页，401/401 块）</span>
+  <span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span>
+  <span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：桌面与窄屏通过（2026-12-20）</span>
+</div>
+<section class="section" id="identity">
+  <h2>1. 论文档案与官方资源</h2>
+  <p>本报告依据 arXiv 2610.31303v4 的锁定 PDF，共 35 页，版本日期为 2026-11-10。论文由 MemTensor、上海交通大学与香港科技大学（广州）的九位作者撰写。</p>
+  <h3>官方资源与复现入口</h3>
+  <div class="table-wrap"><table>
+  <thead><tr><th>资源</th><th>来源与版本</th><th>核验与复现</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://arxiv.org/abs/2610.31303v4">arXiv v4</a> · <a href="../source/original.pdf">锁定 PDF</a></td><td>作者上传的 v4。含原文、附录、实验协议与成本账目。</td><td>2026-12-19 核对作者、版本、日期和本地页数。</td></tr>
+    <tr><td><a href="https://github.com/snap-research/locomo/blob/main/data/locomo10.json">LoCoMo</a></td><td>Snap Research 发布的 <code>data/locomo10.json</code>。论文 §7.1、附录 B.3 采用该文件中的完整划分。</td><td>核对仓库文件和协议，未运行数据与评分脚本。</td></tr>
+    <tr><td><a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/main/longmemeval_s_cleaned.json">LongMemEval-S</a></td><td>基准作者发布的清理后 S 划分。组装会话与评分所需的基准代码见 <a href="https://github.com/xiaowu0162/LongMemEval">LongMemEval 仓库</a>。</td><td>核对清理版文件名与基准仓库，未执行评测。</td></tr>
+    <tr><td><a href="https://huggingface.co/datasets/bowen-upenn/PersonaMem-v1/blob/main/README.md">PersonaMem-v1</a></td><td>数据作者发布的 32k 划分，含 <code>questions_32k.csv</code> 与 <code>shared_contexts_32k.jsonl</code>。</td><td>核对数据卡。按问题的消息截止索引组装历史前缀，未执行评测。</td></tr>
+    <tr><td><a href="https://github.com/MemTensor/MemOps">MemTensor/MemOps</a></td><td>论文 p.35 脚注指定的基准仓库，用于附录 C 的标准答案回放与配对审查。</td><td>核对 README 与数据入口。论文未给出审查所用的提交哈希，本地未运行。</td></tr>
+    <tr><td>本文主实验实现</td><td>版本页和锁定 PDF 未提供可确认的独立仓库。附录 A、B 给出有限对照和模型实验的操作条件。</td><td>现有外部入口是基准资料。主实验的脚本、冻结输入与完整运行证据仍需另行确认。</td></tr>
+  </tbody></table></div>
+</section>
+<section class="section" id="summary">
+  <h2>2. 执行摘要</h2>
+  <p class="fact"><strong>论文事实（§§1、3、7）</strong> 论文用任务损失衡量历史、持久状态与实际读取策略的价值，将恢复、修订及其成本纳入同一个评价框架。作者在三个公开基准上比较空记忆、已写入的台账、档案恢复、二者结合及完整历史。</p>
+  <p class="interpret"><strong>研究者解读</strong> 可以沿一条具体链路追问：写入时是否保留了决策所需的区别，读取器是否能利用它，缺少的信息能否在预算内找回，更新后哪些既有用途仍然成立。四个问题对应不同的干预与成本。</p>
+</section>
+<section class="section" id="gap">
+  <h2>3. 研究背景与问题缺口</h2>
+  <p>§2 从 Blackwell 的统计试验比较、预测 V-information、付费获取旁信息与查询感知压缩切入，另讨论智能体记忆系统、真值维护与依赖验证。论文将这些工作放到统一的比较条件下，强调未来任务何时揭示和有哪些访问权限会影响结论。</p>
+  <p class="interpret">对选题最直接的连接在于，相关性打分只能描述记录与请求的匹配。要解释少一次工具调用来自哪里，需要观测联合证据、读取器实际行为和付费恢复路径。论文的风险与成本分账可以容纳这种问题。</p>
+</section>
+<section class="section" id="formulation">
+  <h2>4. 任务形式化与三个价值量</h2>
+  <p>§3.1 令历史为 \(H\)、写入结果为 \(M=f(H)\)、未来需求为 \(Q\)、合法旁信息为 \(S\)。在指定策略族 \(\Pi\) 内，先对各策略的期望任务损失取下确界，得到 \(R^*(M)\)。任务分布、损失和权限均是这一量的条件。</p>
+  <div class="formula">\[ V^{*}(M)=R^{*}(\varnothing)-R^{*}(M),\qquad D^{*}(M)=R^{*}(M)-R^{*}(H). \]</div>
+  <p class="formula-source">PDF p.4，式 (2)–(3)。由保留价值和写入阶段的风险差，可还原 \(V^*(H)\)。</p>
+  <p>实际读取器的效果用 \(V_\pi(M)=R(\pi,\varnothing)-R(\pi,M)\) 表示。式 (4) 的两项实现遗憾分别来自有记忆和空记忆状态。只减去有记忆状态的实现遗憾，会漏掉读取器在空基线上的失误。完整历史输入给固定 LLM 得到的是该读取器的实际风险 \(R(\pi,H)\)。</p>
+</section>
+<section class="section" id="contributions">
+  <h2>5. 贡献与证据层次</h2>
+  <p>§5 的成本感知模拟给出了风险排序的充分条件。新契约中的模拟策略须以因果方式复现原策略的外部相关轨迹分布，在每个允许环境中都满足额外成本界。附录针对该条件给出推导，§7 提供不同比较契约下的实证观察。</p>
+  <p class="interpret">论文的理论贡献是把性能排序依赖的条件写清。实验层面的证据来自指定写入器、读取器、检索和评分协议。若要把结论迁移到原生 Mem0、A-Mem 或其他实现，需要单独控制这些组件及其交互。</p>
+</section>
+<section class="section" id="mechanisms">
+  <h2>6. 机制、反例与计划续接</h2>
+  <figure class="figure"><img src="../assets/figures/figure-1.png" alt="图 1，历史到持久状态、读取和恢复修订的价值链条"><figcaption>图 1（PDF p.2）。从历史写入状态，读取器根据后续需求和旁信息产生行动，档案恢复可提供更多证据，修订可写回新状态。测量过程根据损失和标签评估轨迹。</figcaption></figure>
+  <h3>从 Quince、Rue 和 Verbena 推出风险</h3>
+  <p>§3.2 设 \(A,B\) 分别表示实现完成、审计回执有效。二者独立且取值等概率，联合发布需要 \(AB=1\)。预测三个谓词的损失权重分别为 \(1/4,1/4,1/2\)。无历史时前两项各贡献 \(1/8\)，暂缓发布还贡献 \(1/8\)，最小风险共 \(3/8\)。存入 \(A\) 消除第一项错误，其余最优风险共 \(1/4\)。</p>
+  <p>读取器若认定任何证据不足就整份回退到 \((0,0,0)\)，有 \(A\) 时仍产生 \(3/8\) 的风险。这就出现 \(1/8\) 保留价值而实际收益为零。再取回 \(B\) 后，按作者设定的规则，读取器可正确得到 \((A,B,AB)\)。这一恢复需要一次归档读取（表 1）。</p>
+  <h3>修订后的保全条件</h3>
+  <p>§4 将同一个例子推进到源材料变化之后。归档中的回执仍是历史证据，但新通知令当前 \(B^\dagger=0\)。更新回执并保留 \(A\) 时，目标计划正确，Quince 已完成的实现也能复用。全量重置虽可纠正审计与联合发布，却增加 \(1/8\) 的组合损失（PDF p.6）。</p>
+  <p class="interpret">式 (6) 分别约束修订后的目标风险、其他用途的风险增量及资源向量。先确定可以承受的风险和保全要求，再比较满足这些要求的方案。有不同类成本时，档案读取、token、延迟与用户投入可逐项保留。只有在明确价格或偏好之后，才把它们换算为同一数值。</p>
+  <h3>五个结构条件</h3>
+  <ol>
+    <li>查询时机。要支持事后任意坐标查询，事前需保存全部 \(n\) 个独立比特。获知坐标后再编码则只需对应的一位（§5.1）。</li>
+    <li>访问成本。四地址例中，指针与答案比特的互信息为零，但一次读取就能定位答案。无指针时精确搜索平均需要 \(5/2\) 次读取（§5.2）。</li>
+    <li>组件交互。存储答案和具备使用该答案的读取能力共同将风险由 \(1/2\) 降到零。分配各组件的功劳依赖归因约定（§5.3）。</li>
+    <li>交互反馈。同一份强制回放输入下，两套策略各有 \(1/2\) 风险。当行动改变后续任务分布时，环境可以让两套策略出现相反排序（§5.4）。</li>
+    <li>未知需求。若取 \(A\) 的概率只知在 \([0.2,0.8]\)，保存 \(A\) 与 \(B\) 的相对价值横跨正负两侧（§5.5）。</li>
+  </ol>
+</section>
+<section class="section" id="engineering">
+  <h2>7. 实现与运行数据流</h2>
+  <p>§7.1 中，查询盲的 DeepSeek Flash 写入器为每份历史构建至多 4,096 UTF-8 字节的台账。独立的 BM25 恢复随问题运行，返回预算内的完整轮次及邻近上下文。相同的台账和恢复包交给 DeepSeek Flash 与 GPT-4.1-mini，完整历史组保留未截断的历史。</p>
+  <p>附录 B.3 给出实现所需的几处固定条件。台账取首份可见输出，并在词或行边界截断。BM25 使用小写字母数字 token，参数为 \(k_1=1.5,b=0.75\)，预算内的完整轮次及邻居按时间重排。检索仅使用问题文本，台账写入不使用题目，答案标签、证据标注与发布的摘要在三段流程中均排除。两个读取器各以温度 0.2、450 个输出 token 的上限发出新请求，无法交付或不符合结构要求的输出计零（PDF pp.29–30）。</p>
+  <p>§7.5 的更新流程使用冻结的依赖索引选取可能受影响的工件。校验器按当前来源与候选父节点值检查维护谓词，再把失败工件 ID 返回给更新策略。部分策略可将未解决的 ID 传递到下次更新。该实验还分开计入索引构建、读取器调用和各模型报告的 token。</p>
+</section>
+<section class="section" id="design">
+  <h2>8. 实验设计与证据采集</h2>
+  <p>§7.1 报告 LoCoMo 十段对话的 1,986 道问题、LongMemEval-S 清理后的 500 个 episode，以及 PersonaMem-v1 32k 分片中 20 个 persona 的 589 道问题，共 3,075 题。每单元一次采样，共 50,610 个读出。LoCoMo 使用发布的词面 QA 评分，LongMemEval 使用语义答案检查，PersonaMem 使用选项准确率。</p>
+  <p>§6.2 给出了另一项测量要求。符合相同证据权限与预算的一组读取器，只能以其中最好的已观测风险为最优风险提供上界（式 (7)）。如果两段历史让所有策略看见相同的合规观测，却需要不同动作，则可用无法区分的实例构造风险下界。用同一方式约束有记忆与空基线，才能按式 (8) 给出保留价值的区间。</p>
+  <p>作者在数据集内做配对比较。均值按题加权，区间以整段对话、episode 或 persona 为重采样单位保留成对条件。固定历史、台账和检索包，可以测量输入条件变化带来的实际得分差。</p>
+  <p>附录 B.3 的 10,000 次重采样维持题内配对，并按对话、episode、persona 构造簇。附录 A.9 的界则针对独立抽取的目标分布单位。若以历史均值使用该界，估计对象是对历史等权，历史内再对问题平均；该口径和表 4 的按题加权均值可能不同。对工作流，附录 B.6–B.7 的 20,000 次 bootstrap 将两次事件和共享的策略分支一起保留。</p>
+</section>
+<section class="section" id="results">
+  <h2>9. 核心结果及其成本口径</h2>
+  <div class="table-wrap"><table>
+    <caption>PDF p.11，表 4。指标沿用各数据集，各行比较仅在该数据集和读取器内成立。</caption>
+    <thead><tr><th>数据集</th><th>读取器</th><th>空</th><th>台账</th><th>恢复</th><th>台账＋恢复</th><th>完整历史</th></tr></thead>
+    <tbody><tr><td>LoCoMo</td><td>DeepSeek</td><td>0.167</td><td>0.397</td><td>0.524</td><td>0.552</td><td>0.535</td></tr>
+    <tr><td>LoCoMo</td><td>GPT-4.1-mini</td><td>0.225</td><td>0.446</td><td>0.556</td><td>0.590</td><td>0.538</td></tr>
+    <tr><td>LongMemEval-S</td><td>DeepSeek</td><td>0.080</td><td>0.388</td><td>0.410</td><td>0.598</td><td>0.668</td></tr>
+    <tr><td>LongMemEval-S</td><td>GPT-4.1-mini</td><td>0.098</td><td>0.450</td><td>0.418</td><td>0.642</td><td>0.662</td></tr>
+    <tr><td>PersonaMem 32k</td><td>DeepSeek</td><td>0.457</td><td>0.581</td><td>0.569</td><td>0.596</td><td>0.626</td></tr>
+    <tr><td>PersonaMem 32k</td><td>GPT-4.1-mini</td><td>0.365</td><td>0.559</td><td>0.503</td><td>0.598</td><td>0.593</td></tr></tbody>
+  </table></div>
+  <p>LongMemEval-S 上，给台账追加相同的 BM25 恢复包分别增加 0.210 和 0.192。反过来，从只有恢复包到加入台账也分别提升 0.188 和 0.224。这两种正的条件边际增益说明两种支持在该协议中都发挥作用。若以四组均值计算严格的超加性交互，DeepSeek 是 \(0.598-0.388-0.410+0.080=-0.120\)。两种增益同时为正与交互项为负可以并存。</p>
+  <p>LoCoMo 的 DeepSeek 每次读取从完整历史的 32,040 输入 token 降到组合方案的 2,167。给 1,986 道题摊销十份台账的写入后，论文报告组合约 2,326 token，约为完整历史的 7.3%。LongMemEval-S 每份历史只用于一题，计入写入后的组合约 115,743 token，完整历史约 113,708 token。两个结果显示复用次数怎样改变账目。</p>
+  <figure class="figure"><img src="../assets/figures/figure-3.png" alt="三个基准上 DeepSeek 的实现价值与输入 token"><figcaption>图 3（PDF p.12）。横轴为按题摊销写入和读取的输入 token，采用对数尺度。纵轴为相对空条件减少的任务损失。每个子图使用各自数据集的终点评分。</figcaption></figure>
+</section>
+<section class="section" id="ablations">
+  <h2>10. 接口对照、修订与局部验证</h2>
+  <p>表 5 固定 LoCoMo 的证据，比较短答案与结构化答案加来源两套指令。DeepSeek 的“完整历史减仅恢复”从 −0.090 变为 +0.011。交互为 0.101，95% 区间 [0.078, 0.129]。GPT-4.1-mini 的交互区间含零。指令同时改变了问题位置、输出形式和弃答权限，因而无法从该实验分离每项影响。</p>
+  <p>在 Cedar/Birch 对照中，对同一组输出采用严格操作字段时通过 17/28，采用完成工作是否重新进入待办队列的条件时通过 22/28。五处变化都来自对 <code>hold</code> 和 <code>reuse</code> 的判定。该差异可以归因于评分规则，因为输出和任务条件固定（§7.3、图 4）。</p>
+  <p>§7.4 的三个纵向案例分别定位了不同故障。恢复此前删除的报告段落后，状态仍在 8 KiB 限额内，说明这次覆盖可以避免。缺少证据的完成声明即使碰巧答对应了历史标签，也无法支持接续行动。找回正确的报告标识符后，还需定位具体引用位置及其理由，才能避免替换本来有效的引用（PDF p.13）。</p>
+  <p>表 6 中，DeepSeek 的依赖限定自审将最终损失从 0.188 降至 0.056，计算资源却因索引与输出增加。漏掉依赖边会让过期工件处在首次编辑范围外。表 7 的祖先约束提交和顺序局部提交均得到 0.024 的最终平均损失，分别需要 902 次谓词检查加 381 次边检查与 1,332 次谓词检查。资源比较取决于两类检查各自的价格。</p>
+  <h3>修复机会、读取器执行与提交规则</h3>
+  <p>在 §7.5 中，冻结索引覆盖 426 次必需依赖边中的 414 次。build 工作空间在三次重复都漏掉同样四条边，两个过时工件由此不可编辑。这给出了范围本身造成的错误下界。GLM 第一次限定编辑的错误恰好等于该下界。DeepSeek 在该范围内又出现额外错误，表明执行也贡献了损失。</p>
+  <p>保留失败 ID 后，GLM 用 36 次调用、474 次局部检查完成修复，普通反馈分支用 39 次调用、510 次检查，最终损失同为零。DeepSeek 的相应变更使平均损失由 0.056 升至 0.083。它曾将打包工件改到与错误的上游产物一致，导致局部检查失败变少、全局错误反而增多（PDF p.14，表 6）。</p>
+  <p>§7.6 采用两个对照。离线回放固定 244 份提案和各自的调用前状态。DeepSeek 的 130 份提案中，全部接受有 13 次引入新错误，顺序局部接受有五次，原子与祖先约束均为零。闭环实验另用六个工作空间，每空间两条轨迹，让模型看到实际提交的状态。祖先约束相对于全部接受的损失差区间为 [−0.119, 0.036]，其中包含零（PDF p.15，表 7）。两个对照分别回答同一提案如何提交，以及提交规则如何改变后续轨迹。</p>
+  <h3>MemOps 的独立测量诊断</h3>
+  <p>附录 C 将 80 个 Forget 样例中的 400 对问题放入标准答案回放。表 16 报告两类标记：24 对涉及过度遗忘检测，11 对涉及披露规则。D22 中替换一句等义措辞可消除标记，对应评分误判。披露标记中则有标准答案本身重述删除细节的情形，说明任务和规则的口径需要统一。作者还用构造例说明跨读取器配对会把模型差异混进时间跨度差异（PDF p.35）。</p>
+</section>
+<section class="section" id="limits">
+  <h2>11. 证据边界</h2>
+  <p class="warn">固定输出的回放只能估计指定后续请求上的能力。要解释自然交互中的澄清轮数或工具调用，需记录早期行动怎样改变后续请求。作者的问答实验使用每单元一次采样，bootstrap 区间反映对所声明重采样单位的抽样不确定性。</p>
+  <p>不同数据集使用不同评分端点。LoCoMo 的组合优势受包括对抗问题在内的题型组成影响。多项目更新采用作者构造的工作空间，并由规则或校验器给出正确性依据，迁移到真实项目时还需要验证依赖索引、源版本和校验器。</p>
+</section>
+<section class="section" id="reproduction">
+  <h2>12. 复现拆解</h2>
+  <p>复现受控问答时，先固定数据分片、问题与原始历史，再保存台账和每题 BM25 包。公开五组输入的构成、输出及逐题分值。按数据集重建表 4 和配对区间，并将写入、读取、恢复、缓存用量及延迟分别汇总。复现修订实验时，另固定源变更事件、共用候选提案、依赖图与校验谓词，记录每次提交之后的状态。</p>
+  <p>可直接从附录 A 构造无需模型调用的有理数检验，重算表 1 的四种状态、A.13 的恢复路径阈值、A.7 的祖先规则。对经验结果，先从 B.3 还原分片、BM25 与评分参数，再从 B.5–B.7 还原调用共享和检查计费口径。若拿不到原始工作空间、提案和冻结依赖索引，应把替代实验报告为独立重建，并注明在哪些配置上与作者实验不同。</p>
+  <p class="warn">当前只完成档案阅读与证据定位。作者基准、模型调用和成本计量尚未在本仓库运行。</p>
+</section>
+<section class="section" id="research">
+  <h2>13. 对记忆互补性与执行成本的启发</h2>
+  <p class="interpret">可将双证据问题做成 \(2\times2\) 因子实验，分别控制证据 A 与 B 是否存在，并固定写入、读取器、工具权限与预算。保留每组准确率、恢复调用、输入输出 token、端到端延迟及失败轨迹。用两类差值分开度量加入 B 的条件收益，以及 A 存在时该收益是否更大。</p>
+  <p>当研究问题是“部分记忆是否比空记忆更贵”，可以固定等长无关填充控制输入长度，同时记录是否因为缺证据触发重新搜索、重试或澄清。应同时看答案正确和端到端成本，避免把提前停止带来的低调用当成效率收益。</p>
+  <h3>用三条决策准则设计可检验的对照</h3>
+  <ol>
+    <li><strong>何时采用更复杂的分配策略。</strong> 若相对频率分配可得到的最优改进为 \(\Delta_F\)，式 (10) 要求它超过两倍的统一估计误差、优化误差及额外选择开销之和。一个公平的试验应把选择策略的额外模型调用计入，在开发历史估计后冻结策略，再在独立历史上改变错误后果或访问可靠性（§8.1，PDF pp.16–17）。</li>
+    <li><strong>何时存定位器以及何时读档。</strong> 式 (11) 对每次需求比较可避免的损失 \(G(W)\) 与读取成本 \(c(W)\)。先逐个需求保留正差值，取期望后再扣除预付路径成本 \(c_0\)。计划案例只在 Quince 已完成时读回执，含预付成本的目标值为 \(7/32\)，对照的每次读为 \(9/32\)，无路径为 \(1/4\)（§8.2，PDF p.17）。</li>
+    <li><strong>修订哪些工件。</strong> §8.3 将变更来源和未解决检查纳入后代闭包，依赖图必须覆盖真实的影响路径。范围决定哪些工件可修，提交规则再决定哪些更新有足够依据。两层可分别干预，并记录漏边导致的不可修复状态、模型提案和验证成本（PDF p.18）。</li>
+  </ol>
+</section>
+<section class="section" id="terms">
+  <h2>14. 术语与原文定位</h2>
+  <div class="table-wrap"><table><thead><tr><th>术语</th><th>译法</th><th>原文</th></tr></thead><tbody>
+  <tr><td>retained / realized value</td><td>保留价值 / 实现价值</td><td>§3.1，PDF p.4</td></tr>
+  <tr><td>implementation regret</td><td>实现遗憾</td><td>§3.1，式 (4)</td></tr>
+  <tr><td>recovery / revision</td><td>恢复 / 修订</td><td>§4，PDF p.6</td></tr>
+  <tr><td>cost-aware simulation</td><td>成本感知模拟</td><td>§5，命题 1</td></tr>
+  <tr><td>correction-cost frontier</td><td>纠正成本前沿</td><td>§4，式 (6)</td></tr>
+  <tr><td>comparison contract</td><td>比较契约</td><td>§3.4，表 2</td></tr></tbody></table></div>
+</section>
+<footer class="footer"><p>arXiv 2610.31303v4 · 深度解读</p></footer>
+</main>
+</div>
+<!-- 移动端左上角悬浮 FAB 目录按钮与展开抽屉 -->
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel">
+  <span aria-hidden="true">☷</span><span>目录</span>
+</button>
+<aside id="floating-toc-panel" class="floating-toc-panel" aria-label="浮动章节目录" hidden>
+  <div class="floating-toc-head">
+    <strong>页面目录</strong>
+    <button id="toc-close" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <nav aria-label="浮动章节目录"><ul id="floating-toc"></ul></nav>
+</aside>
+
+<!-- 右下角 SVG 环形阅读进度条与平滑回顶按钮 -->
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部">
+  <svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true">
+    <circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle>
+    <circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle>
+  </svg>
+  <span id="progress-label" class="progress-label">↑</span>
+</button>
+
+<!-- 统一引入公共交互驱动脚本 -->
+<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/report-navigation.js"></script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+</body>
+</html>

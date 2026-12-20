@@ -19,6 +19,7 @@
 3. 原始 PDF 保存为 `papers/<paper-id>/source/original.pdf`，不覆盖用户原件；`papers_pdf_original/` 只读保留。
 4. 填写 `templates/INTAKE.md` 的接入记录（可放在 `drafts/`），创建 `metadata.json` 与论文 `README.md`。
 5. 记录用户要求与范围边界；未要求的工作不擅自扩展。
+6. 填写 `topic_id` 与本主题阅读顺序；用户要求先复制时，只完成建档阶段。翻译与解读保持 `not_started`，首页只开放已存在的入口，不继承历史论文状态。
 
 产物：锁定 PDF、metadata、档案 README、接入记录。
 

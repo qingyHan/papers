@@ -1,0 +1,790 @@
+{
+  "sections": [
+    {
+      "id": "frontmatter",
+      "title_en": "Front matter",
+      "title_zh": "论文信息与摘要",
+      "pdf_pages": 1,
+      "blocks": [
+        {
+          "id": "title",
+          "kind": "title",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "The Value of Memory in Language Agents"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "语言智能体中记忆的价值"
+          }
+        },
+        {
+          "id": "authors",
+          "kind": "author",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Zehao Lin¹, Erenkai Zhu², Helan Hu¹, Xixuan Hao¹˒³, Chunyu Li¹, Linyun Liu¹, Kai Chen¹, Chenxu Du¹, Feiyu Xiong¹. ¹ MemTensor. ² Shanghai Jiaotong University. ³ The Hong Kong University of Science and Technology (Guangzhou)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Zehao Lin¹、Erenkai Zhu²、Helan Hu¹、Xixuan Hao¹˒³、Chunyu Li¹、Linyun Liu¹、Kai Chen¹、Chenxu Du¹、Feiyu Xiong¹。¹ MemTensor。² 上海交通大学。³ 香港科技大学（广州）。"
+          }
+        },
+        {
+          "id": "correspondence",
+          "kind": "code",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Zehao Lin <linzh@memtensor.cn>; Erenkai Zhu <erz21@sjtu.edu.cn>; Helan Hu <huhl@memtensor.cn>; Xixuan Hao <xhao390@connect.hkust-gz.edu.cn>; Chunyu Li <licy@memtensor.cn>; Linyun Liu <liuly@memtensor.cn>; Kai Chen <chenk@memtensor.cn>; Chenxu Du <ducx@memtensor.cn>; Feiyu Xiong <xiongfy@memtensor.cn>."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "作者与电子邮箱对应关系见左栏，地址保留原样。"
+          }
+        },
+        {
+          "id": "publication-note",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Preprint. arXiv:2610.31303v4 [cs.AI] 10 Nov 2026"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "预印本。arXiv:2610.31303v4 [cs.AI]，2026 年 11 月 10 日。"
+          }
+        },
+        {
+          "id": "abstract",
+          "kind": "heading",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Abstract"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "摘要"
+          }
+        },
+        {
+          "id": "abstract-body",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Language agents carry information from past experience into future tasks whose demands may be unknown or change over time. We develop a decision-theoretic account of the capability available in history, retained in storage and realized through use, together with the costs of recovery and revision. Drawing on comparison of statistical experiments, information acquisition and the value of computation, we express these values in units of avoided task loss. Recovery and revision define attainable risk–cost profiles and preservation across uses. A cost-aware simulation condition and five minimal counterexamples establish how information timing, access, computation, feedback and demand shape these comparisons; a pointer with zero answer mutual information can reduce the cost of exact recovery. Allocation and recovery criteria identify when gains pay for estimation, selection and evidence access. Complete-split studies on LoCoMo, LongMemEval-S and PersonaMem cover 3,075 questions and two readers. They show complementary value from saved state and recovered evidence, task-dependent performance orderings, and the role of reuse in amortizing construction costs. Multi-project workflows connect correction to preservation and validation costs. Together, the theory and studies support decisions about what to retain, which recovery options to preserve, and how to adapt memory as evidence and objectives evolve."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "语言智能体将过往经验中的信息带入未来任务。这些任务的需求可能事先未知，也可能随时间变化。我们用决策理论刻画历史中可获得的能力、存储后保留下来的能力、实际使用中实现的能力，以及恢复和修订的成本。借鉴统计试验的比较、信息获取与计算价值的研究，我们统一以避免的任务损失来度量这些价值。恢复和修订刻画了可达到的风险与成本组合，以及不同用途能保留到什么程度。一个考虑成本的模拟条件和五个最小反例表明，信息揭示时机、访问、计算、反馈和需求会怎样影响这些比较。与答案的互信息为零的指针，仍可降低精确恢复的成本。分配和恢复准则说明，何时收益足以抵偿估计、选择和证据访问的成本。LoCoMo、LongMemEval-S 和 PersonaMem 的完整划分实验覆盖 3,075 道问题及两个读取器。实验显示，已保存的状态与恢复出的证据可以提供互补价值，性能排序依任务而变，重复使用则能摊薄构建成本。多项目工作流把纠正问题同保全其他用途和验证成本联系起来。理论和实验共同为这些决策提供依据：保留什么，留下哪些恢复选项，以及证据和目标变化时如何调整记忆。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-1",
+      "title_en": "1 Memory as a resource for future decisions",
+      "title_zh": "1 作为未来决策资源的记忆",
+      "pdf_pages": "1–2",
+      "blocks": [
+        {
+          "id": "sec1-p01",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Language agents operate across conversations, projects and changing objectives. Their memory carries decisions, plans, evidence and constraints from earlier work into requests that may not yet be known. Consider three linked projects: a completed implementation in Quince, an audit receipt in Rue and a joint release in Verbena. A new acceptance requirement may call for another audit while the implementation remains reusable. Continuing the work requires the agent to preserve those distinctions, recover their support when needed, and revise the affected plan. What matters is the future work that the history makes possible."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "语言智能体跨对话、跨项目工作，并面对变化中的目标。它们的记忆把早期工作的决策、计划、证据和约束带入未来可能尚不明确的请求。考虑三个关联项目：Quince 中已完成的实现、Rue 中的一份审计回执，以及 Verbena 中的联合发布。一项新的验收要求可能需要再做一次审计，但已完成的实现仍可复用。要继续工作，智能体需要保留这些区别，根据需要恢复支撑证据，并修订受影响的计划。重要的是，历史使哪些未来工作成为可能。"
+          }
+        },
+        {
+          "id": "sec1-p02",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "This raises a valuation problem. How much decision value was available in the original history? How much survives in the stored state, and how much can a bounded agent actually use? When future demands change, what additional value can be recovered or created through revision, at what cost, and with what effects on other uses? These questions connect memory capacity, retrieval, continual updating and evaluation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这提出了一个价值度量问题。原始历史能提供多少决策价值？其中有多少留在存储状态里，受限的智能体又实际能用到多少？未来需求变化时，能够通过恢复或修订得到多少额外价值，需要付出什么成本，又会如何影响其他用途？这些问题把记忆容量、检索、持续更新与评估联系起来。"
+          }
+        },
+        {
+          "id": "sec1-p03",
+          "kind": "paragraph",
+          "pdf_page": "1–2",
+          "source": {
+            "language": "en",
+            "text": "Our thesis is that the value of memory lies in its contribution to future decisions, jointly with the cost of preserving, accessing and revising that contribution. A stored state can carry relevant information that its reader fails to use. An address can accelerate recovery while carrying no direct information about the answer. A revision can improve one task and damage another. A useful account of memory value must describe these possibilities together."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们的主张是，记忆的价值在于它对未来决策的贡献，同时也取决于保留、访问和修订这种贡献的成本。存储状态可能含有相关信息，而读取器未能利用。一个地址可能不携带关于答案的直接信息，却能加快恢复。一次修订可能改善一项任务，却损害另一项任务。对记忆价值的有效刻画必须能同时说明这些情况。"
+          }
+        },
+        {
+          "id": "fig-1",
+          "kind": "figure",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Figure 1: Memory value across information, operation and measurement. The operational system \\(\\Sigma\\) includes writing, storage, recovery, revision and reading. Its actions affect the environment and later demands; \\(\\mathcal{J}\\) measures the resulting trajectories under a task loss and reference labels. The outer boundary records comparison conditions. The dashed query input denotes the query-aware alternative. The lower strip compares potential risks under matched assumptions; \\(O\\) denotes new revision evidence."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 1：信息、运行与测量三个层面的记忆价值。运行系统 \\(\\Sigma\\) 包含写入、存储、恢复、修订与读取。系统的行动影响环境和后续需求。测量过程 \\(\\mathcal{J}\\) 依据任务损失与参照标签测量由此产生的轨迹。外边界记录比较条件。虚线查询输入表示查询感知的备选方案。底部横条比较在相同假设下的潜在风险。\\(O\\) 表示修订时得到的新证据。"
+          },
+          "number": 1,
+          "asset_url": "../assets/figures/figure-1.png"
+        },
+        {
+          "id": "sec1-p04",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "We develop a decision-theoretic framework that connects memory’s value across storage, use, recovery and revision (Figure 1). This connection makes compression, retrieval and updating analyzable as ways of allocating decision capability across time and uses. Our contribution has three parts. First, we express original, retained and realized value in a common unit of avoided task loss, and relate the gap between retained and realized value to the reader’s implementation regret at both memory and baseline states. Second, we connect these values to resource use through recovery and revision frontiers, cost-aware simulation and explicit models of unknown demand and interactive feedback. Third, we derive decision criteria for design and measurement: allocation regret connects estimated value to selection cost, a recovery-option identity prices access to later evidence, and preservation conditions guide revision of dependent plans. Operational risk bounds connect these decisions to what can be measured."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们建立了一个决策理论框架，将记忆在存储、使用、恢复、修订各阶段的价值联系起来（图 1）。在这一联系下，压缩、检索和更新都可以作为跨时间、跨用途分配决策能力的方式来分析。我们的贡献有三部分。第一，统一用避免的任务损失来表达原始价值、保留价值与实现价值，并将保留价值与实现价值之间的差距同读取器在记忆状态和基线状态上的实现遗憾关联起来。第二，通过恢复与修订前沿、考虑成本的模拟，以及对未知需求和交互反馈的显式建模，把这些价值同资源使用联系起来。第三，推导用于设计与测量的决策准则。分配遗憾把估计价值同选择成本联系起来，恢复选项恒等式为后续证据访问定价，保全条件指导有关联依赖的计划修订。运行风险界则把这些决策同能够测量的量联系起来。"
+          }
+        },
+        {
+          "id": "sec1-p05",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Five minimal counterexamples establish why information timing, access, component interaction, feedback and demand can change value comparisons. The behavioral studies follow these distinctions into operation. Complete splits of LoCoMo, LongMemEval-S and PersonaMem connect stored evidence to realized answers and paid recovery across 3,075 questions and two readers. Multi-project workflows expose the value restored by revision, the effects on other uses and the resources consumed along the way. Measurement controls distinguish changes in these outcomes from changes in their assessment. Together, the studies make the value account concrete across retention, use, recovery and adaptation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "五个最小反例说明了信息揭示时机、访问方式、组件交互、反馈和需求为何会改变价值比较。行为研究把这些区分带到实际运行中。LoCoMo、LongMemEval-S 和 PersonaMem 的完整划分包含 3,075 道问题与两个读取器，实验把存储证据与实际得到的回答和付费恢复联系起来。多项目工作流揭示修订恢复的价值、对其他用途的影响及其所消耗的资源。测量对照区分这些结果的变化与评估方式的变化。这些研究共同具体呈现了保留、使用、恢复与适应各阶段的价值。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-2",
+      "title_en": "2 Foundations of memory value",
+      "title_zh": "2 记忆价值的理论与研究基础",
+      "pdf_pages": "2–3",
+      "blocks": [
+        {
+          "id": "sec2-p01",
+          "kind": "paragraph",
+          "pdf_page": "2–3",
+          "source": {
+            "language": "en",
+            "text": "Classical comparison of statistical experiments provides the starting point: information has value relative to a decision problem and the actions it enables (Blackwell, 1951). Simulation explains why a decision maker with access to richer information can preserve the performance of a less informed one. For an implemented memory system, the relevant question is whether that simulation respects its information timing, computational constraints and access costs."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "经典的统计试验比较给出了起点：信息的价值取决于决策问题及信息所支持的行动（Blackwell, 1951）。模拟解释了为何能接触更丰富信息的决策者可以维持信息更少的决策者所取得的性能。对于实际实现的记忆系统，相关问题是，这种模拟能否满足系统的信息揭示时机、计算约束与访问成本条件。"
+          }
+        },
+        {
+          "id": "sec2-p02",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Several established lines of work make these restrictions explicit. Predictive V-information measures information through an allowed prediction family and optimized log loss (Xu et al., 2020). Action-dependent side information connects information acquisition to its cost (Permuter and Weissman, 2011). Prompt-compression theory distinguishes query-aware and query-agnostic encoders (Nagle et al., 2024). These foundations motivate separate accounting for stored content, feasible computation and paid access."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "若干已有研究明确刻画了这些限制。预测 V-information 通过允许的预测函数族与优化后的对数损失来衡量信息（Xu et al., 2020）。依赖行动的旁信息把信息获取同其成本联系起来（Permuter and Weissman, 2011）。提示压缩理论区分查询感知编码器与查询无关编码器（Nagle et al., 2024）。这些基础促使我们对存储内容、可行计算和付费访问分别核算。"
+          }
+        },
+        {
+          "id": "sec2-p03",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Memory architectures make these choices concrete. Memory3 formulates memory-format choice as writing cost plus expected reuse-weighted reading cost, and implements explicit memory as sparse key-values (Yang et al., 2024). Metis and MemT-1.0 maintain native memory states that evolve within model computation (Zhang et al., 2026; MemTensor Team, 2026). MemOS organizes plaintext, activation and parameter memories through lifecycle operations and MemCubes carrying provenance and version metadata (Li et al., 2025)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "记忆架构把这些选择具体化。Memory3 将记忆格式选择表述为写入成本加上按照预期复用加权的读取成本，并用稀疏键值实现显式记忆（Yang et al., 2024）。Metis 和 MemT-1.0 维护在模型计算内部演化的原生记忆状态（Zhang et al., 2026; MemTensor Team, 2026）。MemOS 通过生命周期操作以及携带来源和版本元数据的 MemCubes，组织明文记忆、激活记忆与参数记忆（Li et al., 2025）。"
+          }
+        },
+        {
+          "id": "sec2-p04",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "At the agent level, Generative Agents connects recorded experience and reflection to planning (Park et al., 2023); MemGPT manages transfers across memory tiers (Packer et al., 2023); A-Mem evolves linked notes (Xu et al., 2025); and Mem0 extracts, consolidates and retrieves conversational memories (Chhikara et al., 2025). CoALA organizes memory modules, internal and external actions, and a recurring decision process (Sumers et al., 2024). These are architectural precedents for the components whose retained and realized decision value we study under explicit information and resource conditions."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在智能体层面，Generative Agents 将记录下来的经验和反思用于规划（Park et al., 2023），MemGPT 管理记忆层级之间的传输（Packer et al., 2023），A-Mem 对相互链接的笔记进行演化（Xu et al., 2025），Mem0 提取、整合并检索对话记忆（Chhikara et al., 2025）。CoALA 组织记忆模块、内部和外部行动，以及周而复始的决策流程（Sumers et al., 2024）。这些工作为相关组件提供了架构先例。我们在明确的信息与资源条件下研究这些组件保留和实现的决策价值。"
+          }
+        },
+        {
+          "id": "sec2-p05",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Recent memory research gives concrete evaluation models for these questions. DeMem formulates decision distortion and an implementation-error bound with a query-aware encoder (Zou et al., 2026). MEMAUDIT defines a finite package optimum under representation, evidence and cost choices (Bhargava and Barrento, 2026). VitaBench evaluates lifecycle decisions over a horizon and separately studies a rollback extension (Yu and Hu, 2026); MemOps represents lifecycle operations, target binding and state transitions (Hao et al., 2026). Update-sufficiency auditing distinguishes content, delivery and scoring conventions (Zhang, 2026). These studies specify particular stages or uses of memory. Transferring conclusions between their settings requires the comparison conditions in Section 3.4."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "近期的记忆研究为这些问题提供了具体的评估模型。DeMem 使用查询感知编码器，形式化了决策失真及实现误差界（Zou et al., 2026）。MEMAUDIT 在可选的表示、证据和成本条件下定义了有限候选方案中的最优方案（Bhargava and Barrento, 2026）。VitaBench 在一段时间范围内评估生命周期决策，并独立研究回滚扩展（Yu and Hu, 2026）。MemOps 表示生命周期操作、目标绑定与状态转移（Hao et al., 2026）。更新充分性审计区分内容、交付与评分约定（Zhang, 2026）。这些研究明确指定了记忆的特定阶段或用途。要在这些设定之间迁移结论，需要满足第 3.4 节给出的比较条件。"
+          }
+        },
+        {
+          "id": "sec2-p06",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "A cross-layer compaction perspective connects KV caches, prompts, bounded states and agent stores through rate–distortion trade-offs (Colaco and Lahjouji, 2026). Session-handover theory uses statistical sufficiency and comparison of experiments to distinguish capacity, writer and continuation effects, including the cost of committing before a future query is known (Kato and Kato, 2026). These results provide direct foundations for following value through storage, use and later information acquisition."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "跨层压缩的视角通过率失真权衡把 KV 缓存、提示、受限状态和智能体存储联系起来（Colaco and Lahjouji, 2026）。会话交接理论利用统计充分性和试验比较来区分容量、写入器与后续执行的影响，其中包括在未来查询尚未知晓之前确定存储内容的代价（Kato and Kato, 2026）。这些结果为追踪价值如何贯穿存储、使用和后续信息获取提供了直接基础。"
+          }
+        },
+        {
+          "id": "sec2-p07",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Preservation and validity also have direct precedents. WISE evaluates unrelated behavior after edits (Wang et al., 2024). A consolidation study finds that its proposed memory-quality score fails to establish prediction of external transfer performance (Annapureddy and Thamatani, 2026). Partial identification formalizes values left undetermined by evidence (Manski, 2025), while performative prediction models decisions that change the future evaluation distribution (Perdomo et al., 2020). These perspectives bring preservation, uncertainty and feedback into the same value account."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "保全与有效性也有直接先例。WISE 评估编辑后的无关行为（Wang et al., 2024）。一项关于记忆整合的研究发现，未能确立其提出的记忆质量分数可以预测外部迁移表现（Annapureddy and Thamatani, 2026）。部分识别形式化了证据无法确定的量（Manski, 2025），而施为预测则对会改变未来评估分布的决策建模（Perdomo et al., 2020）。这些视角将保全、不确定性与反馈纳入同一个价值框架。"
+          }
+        },
+        {
+          "id": "sec2-p08",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "The design questions concern which computations and future options to support. Rational metareasoning supplies a decision-theoretic account of paid computation (Hay et al., 2012), and irreversible-decision theory values options retained until later information arrives (Arrow and Fisher, 1974). For revision and reuse, truth maintenance and reliable build models connect valid results to their justifications and dependency records (Doyle, 1979; Coetzee et al., 2012). Translation validation complements dependency tracking by checking each compiler output against its source specification (Pnueli et al., 1998). Together, these foundations guide the constructive directions in Section 8."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "设计问题涉及应支持哪些计算、保留哪些未来选项。理性元推理用决策理论刻画付费计算（Hay et al., 2012），不可逆决策理论则对保留到后续信息到达时的选项进行估值（Arrow and Fisher, 1974）。在修订与复用方面，真值维护和可靠构建模型将有效结果同其论据和依赖记录联系起来（Doyle, 1979; Coetzee et al., 2012）。编译转换验证逐个对照源规范检查编译器输出，从而补充依赖跟踪（Pnueli et al., 1998）。这些基础共同指导第 8 节的建设性方向。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-3",
+      "title_en": "3 From history to retained and realized value",
+      "title_zh": "3 从历史到保留价值与实现价值",
+      "pdf_pages": "4–5",
+      "blocks": [
+        {
+          "id": "sec3-1",
+          "kind": "heading",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "3.1 Potential, retained and realized value"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "3.1 潜在价值、保留价值与实现价值"
+          }
+        },
+        {
+          "id": "sec3-p01",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Let \\(H\\) be the writer’s history, \\(M=f(H)\\) the persistent state, \\(Q\\) a later demand, \\(Y\\) the task-relevant world state, and \\(S\\) the reader’s lawful side information. For demand law \\(P\\), loss \\(\\ell\\), and policy class \\(\\Pi\\), define"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "令 \\(H\\) 为写入器看到的历史，\\(M=f(H)\\) 为持久状态，\\(Q\\) 为后续需求，\\(Y\\) 为与任务相关的世界状态，\\(S\\) 为读取器有权使用的旁信息。给定需求分布 \\(P\\)、损失 \\(\\ell\\) 与策略类 \\(\\Pi\\)，定义"
+          }
+        },
+        {
+          "id": "eq-1",
+          "kind": "equation",
+          "pdf_page": 4,
+          "math_latex": "R^{*}(M;P,\\ell,\\Pi)=\\inf_{\\pi\\in\\Pi}\\mathbb{E}_{P}[\\ell(Y,Q,\\pi(M,S,Q))].\\tag{1}"
+        },
+        {
+          "id": "sec3-p02",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "The policy class specifies whose decisions the representation can support. An unrestricted class gives a potential-information reference; a constrained class gives a notion of usable information. A particular deployed reader has its own risk \\(R(\\pi,M)\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "策略类规定了该表示能支持哪些决策者。不受限制的策略类给出潜在信息的参照，受约束的策略类则刻画可用信息。某个实际部署的读取器有自身的风险 \\(R(\\pi,M)\\)。"
+          }
+        },
+        {
+          "id": "sec3-p03",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Under common side information and policy permissions, incremental value relative to an empty memory is"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在旁信息和策略权限相同的条件下，相对于空记忆的增量价值为"
+          }
+        },
+        {
+          "id": "eq-2",
+          "kind": "equation",
+          "pdf_page": 4,
+          "math_latex": "V^{*}(M)=R^{*}(\\varnothing)-R^{*}(M).\\tag{2}"
+        },
+        {
+          "id": "sec3-p04",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "The same baseline defines original information value \\(V^{*}(H)\\). The value lost between history and stored state is their decision-risk difference:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "用同一个基线定义原始信息价值 \\(V^{*}(H)\\)。从历史到存储状态损失的价值等于二者的决策风险之差："
+          }
+        },
+        {
+          "id": "eq-3",
+          "kind": "equation",
+          "pdf_page": 4,
+          "math_latex": "\\begin{aligned}D^{*}(M)&=R^{*}(M)-R^{*}(H),\\\\ V^{*}(H)&=V^{*}(M)+D^{*}(M).\\end{aligned}\\tag{3}"
+        },
+        {
+          "id": "sec3-p05",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "All three quantities use the common loss unit. Under the simulation and optional-ignorance conditions in Appendix A.2, original value is at least retained value, and both are nonnegative. These conditions specify when the history can reproduce memory-based decisions within the allowed resources."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这三个量都使用同一个损失单位。在附录 A.2 给出的模拟条件和可以选择忽略信息的条件下，原始价值至少等于保留价值，二者均为非负。上述条件规定了何时能在所允许的资源内仅凭历史重现基于记忆的决策。"
+          }
+        },
+        {
+          "id": "sec3-p06",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "An implemented reader realizes a further, distinct comparison:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "实际实现的读取器给出了另一项不同的比较："
+          }
+        },
+        {
+          "id": "eq-realized",
+          "kind": "equation",
+          "pdf_page": 4,
+          "math_latex": "V_{\\pi}(M)=R(\\pi,\\varnothing)-R(\\pi,M)."
+        },
+        {
+          "id": "sec3-p07",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "This effect can be positive, zero or negative because the fixed reader may use the state imperfectly. Thus potential value, actual performance and resource use provide complementary design information. A full-history LLM measures \\(R(\\pi,H)\\); a selected evidence packet tests use with that support supplied; a package optimum ranges over its declared candidates."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "由于固定的读取器可能无法充分利用状态，这个效应可以为正、为零或为负。潜在价值、实际性能与资源用量因此分别提供互补的设计信息。把完整历史交给 LLM，测得的是 \\(R(\\pi,H)\\)。给定一包选定的证据，可以检验读取器在这种支持下如何使用信息。候选方案的最优值则取自已声明的候选范围。"
+          }
+        },
+        {
+          "id": "sec3-p08",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "For an admissible reader, define its implementation regret as \\(G_{\\pi}(M)=R(\\pi,M)-R^{*}(M)\\geq 0\\). The incremental-value difference also depends on how well that reader uses the empty baseline:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对一个符合条件的读取器，定义其实现遗憾为 \\(G_{\\pi}(M)=R(\\pi,M)-R^{*}(M)\\geq 0\\)。两个增量价值之差也取决于该读取器在空基线上的表现："
+          }
+        },
+        {
+          "id": "eq-4",
+          "kind": "equation",
+          "pdf_page": 4,
+          "math_latex": "V^{*}(M)-V_{\\pi}(M)=G_{\\pi}(M)-G_{\\pi}(\\varnothing).\\tag{4}"
+        },
+        {
+          "id": "sec3-p09",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Thus \\(G_{\\pi}(M)\\) measures the unrealized capability at \\(M\\), while the value difference compares two implementation gaps. Appendix A.9 gives an explicit case in which that difference is negative."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "因此，\\(G_{\\pi}(M)\\) 度量状态 \\(M\\) 中尚未实现的能力，而两个价值之差是在比较两处实现差距。附录 A.9 给出了该差值为负的一个明确案例。"
+          }
+        },
+        {
+          "id": "sec3-2",
+          "kind": "heading",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "3.2 An exact plan-continuation example"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "3.2 一个可精确计算的计划续接示例"
+          }
+        },
+        {
+          "id": "sec3-p10",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Consider three linked projects from the plan-maintenance rule family used in Section 7.6. Quince may reuse a completed implementation; Rue may reuse an audit only when its receipt is current; Verbena can release their joint result when both requirements hold. A finite instance makes the value account explicit. Let \\(A\\) indicate Quince’s completion and \\(B\\) indicate Rue’s valid receipt, independently and equally likely to be zero or one. The other release requirements are satisfied. A continuation plan predicts \\((A,B,AB)\\), with loss"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "考虑第 7.6 节所用计划维护规则族中的三个关联项目。Quince 可以复用已完成的实现，Rue 只有在审计回执仍然有效时才可复用审计，Verbena 则可在两项要求均满足时发布联合成果。用一个有限实例可以明确计算各项价值。令 \\(A\\) 表示 Quince 已完成，\\(B\\) 表示 Rue 的回执有效，二者相互独立，取零或一的概率各半。其余发布条件均已满足。续接计划预测 \\((A,B,AB)\\)，损失为"
+          }
+        },
+        {
+          "id": "eq-plan-loss",
+          "kind": "equation",
+          "pdf_page": 4,
+          "math_latex": "\\ell((A,B),a)=\\tfrac{1}{4}1\\{a_Q\\ne A\\}+\\tfrac{1}{4}1\\{a_R\\ne B\\}+\\tfrac{1}{2}1\\{a_V\\ne AB\\}."
+        },
+        {
+          "id": "sec3-p11",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "An incorrect joint release decision receives half the total weight. All readers know these rules, weights and the four-history law; evidence access distinguishes their states."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "错误的联合发布决策占总权重的一半。所有读取器都知道这些规则、权重以及四种历史情形的分布，它们的状态由能够访问的证据区分。"
+          }
+        },
+        {
+          "id": "sec3-p12",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "The original history supplies both predicates. A writer retains \\(M=A\\), omitting the audit receipt. Without history, the smallest risk is \\(3/8\\): each project predicate has error \\(1/2\\), while holding the joint release has error \\(1/4\\). With \\(M=A\\), Quince’s action is determined and the smallest risk is \\(1/4\\). Thus the history carries \\(3/8\\) value, the memory retains \\(1/8\\), and the writing deficit is \\(1/4\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "原始历史提供了两个谓词。写入器保留 \\(M=A\\)，省略审计回执。在没有历史时，最小风险是 \\(3/8\\)：两个项目谓词各有 \\(1/2\\) 的错误概率，而暂缓联合发布的错误概率为 \\(1/4\\)。有了 \\(M=A\\)，Quince 的行动就确定了，最小风险降到 \\(1/4\\)。因此，历史携带 \\(3/8\\) 的价值，记忆保留 \\(1/8\\)，写入造成的损失为 \\(1/4\\)。"
+          }
+        },
+        {
+          "id": "sec3-p13",
+          "kind": "paragraph",
+          "pdf_page": "4–5",
+          "source": {
+            "language": "en",
+            "text": "To expose realization separately, specify a reader that applies the release rules when both predicates are available, but emits the default plan \\((0,0,0)\\) when either is missing. Its risk remains \\(3/8\\) with \\(M=A\\), although that state contains enough information to choose Quince’s action correctly. Its implementation regret at \\(M\\) is \\(1/8\\), while its incremental realized value is zero (Table 1)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "为单独刻画价值实现，设定一个读取器：两个谓词都可用时应用发布规则，只要缺少其一便输出默认计划 \\((0,0,0)\\)。在 \\(M=A\\) 时，虽然该状态已含有足够的信息来正确选择 Quince 的行动，读取器的风险仍为 \\(3/8\\)。它在 \\(M\\) 上的实现遗憾为 \\(1/8\\)，而增量实现价值为零（表 1）。"
+          }
+        },
+        {
+          "id": "table-1",
+          "kind": "table",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Table 1: One plan’s value across information states, under the declared finite law and reader. Risks concern decisions made from the supplied state. Producing \\(M^{+}\\) requires an archive read."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 1：在所声明的有限分布与读取器下，一个计划在不同信息状态下的价值。这里的风险是根据给定状态决策的风险。得到 \\(M^{+}\\) 需要读取一次档案。"
+          },
+          "number": 1,
+          "headers_en": [
+            "Supplied state",
+            "\\(R^{*}\\)",
+            "\\(R_{\\pi}\\)",
+            "\\(V^{*}\\)",
+            "\\(V_{\\pi}\\)"
+          ],
+          "rows_en": [
+            [
+              "Empty",
+              "3/8",
+              "3/8",
+              "0",
+              "0"
+            ],
+            [
+              "Original history \\(H=(A,B)\\)",
+              "0",
+              "0",
+              "3/8",
+              "3/8"
+            ],
+            [
+              "Saved memory \\(M=A\\)",
+              "1/4",
+              "3/8",
+              "1/8",
+              "0"
+            ],
+            [
+              "After receipt recovery \\(M^{+}=(A,B)\\)",
+              "0",
+              "0",
+              "3/8",
+              "3/8"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "空记忆"
+            ],
+            [
+              "原始历史"
+            ],
+            [
+              "已保存的记忆"
+            ],
+            [
+              "恢复回执后"
+            ]
+          ]
+        },
+        {
+          "id": "sec3-p14",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Reading Rue’s archived receipt restores the missing predicate. A state that stores both predicates again supports the complete plan, and the specified reader also uses it correctly. This same example will distinguish recovery from later source revision in Section 4, and value from the price of exercising that recovery option in Section 8.2. Appendix A.13 gives the enumeration and the per-use preservation calculation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "读取 Rue 的归档回执可以恢复缺失的谓词。再次存有两个谓词的状态可以支持完整计划，指定的读取器也能正确使用这一状态。第 4 节将用同一个示例区分恢复与后续来源修订，第 8.2 节将区分价值与实际执行该恢复选项的代价。附录 A.13 给出枚举和逐用途保全计算。"
+          }
+        },
+        {
+          "id": "sec3-3",
+          "kind": "heading",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "3.3 The system that uses the representation"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "3.3 使用该表示的系统"
+          }
+        },
+        {
+          "id": "sec3-p15",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "The operational system \\(\\Sigma\\) includes writing, storage, indexing, recovery, revision, reading and failure handling. In a finite-horizon environment \\(E\\), it induces a trajectory \\(\\tau\\), risk and cost:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "运行系统 \\(\\Sigma\\) 包含写入、存储、索引、恢复、修订、读取和故障处理。在有限时域的环境 \\(E\\) 中，它诱导出一条轨迹 \\(\\tau\\)，以及风险和成本："
+          }
+        },
+        {
+          "id": "eq-5",
+          "kind": "equation",
+          "pdf_page": 5,
+          "math_latex": "R(\\Sigma;E)=\\mathbb{E}_{P_{\\Sigma,E}}[L(\\tau)],\\quad C(\\tau)\\in\\mathbb{R}_{+}^{d}.\\tag{5}"
+        },
+        {
+          "id": "sec3-p16",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "The trajectory includes user clarifications, failed calls, retries and delivered actions. Its distribution can depend on the system: an omitted constraint may cause a follow-up request, and a larger context may increase latency or delivery failure."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "轨迹包含用户澄清、调用失败、重试及实际交付的行动。轨迹分布可能取决于系统：遗漏约束可能引发后续请求，较大的上下文可能增加延迟或交付失败。"
+          }
+        },
+        {
+          "id": "sec3-p17",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "A marginal memory comparison specifies the intervention, for example \\(\\Sigma(M_1,K)\\) versus \\(\\Sigma(M_0,K)\\), with a common reader, access policy and environment rule \\(K\\). This supports a conditional effect claim. Attribution to storage, retrieval or reading requires additional controls because these components can interact."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "边际记忆比较明确指定干预，例如在读取器、访问策略和环境规则 \\(K\\) 相同的条件下比较 \\(\\Sigma(M_1,K)\\) 与 \\(\\Sigma(M_0,K)\\)。由此可以提出依赖这些条件的效应结论。若要具体归因于存储、检索或读取，还需设置额外对照，因为这些组件之间可能存在交互。"
+          }
+        },
+        {
+          "id": "sec3-4",
+          "kind": "heading",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "3.4 Comparison conditions"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "3.4 比较条件"
+          }
+        },
+        {
+          "id": "sec3-p18",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Table 2 states the elements that fix the meaning of a comparison. The contract records both what is held common and what is deliberately changed. A study can isolate one element while retaining a clear account of the remaining operational conditions."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 2 列出确定比较含义的要素。比较契约同时记录保持一致的条件与有意改变的条件。研究可以单独隔离某个要素，同时清楚交代其余运行条件。"
+          }
+        },
+        {
+          "id": "table-2",
+          "kind": "table",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Table 2: A comparison contract connects an evaluation result to its interpretation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 2：比较契约将评估结果与其解释联系起来。"
+          },
+          "number": 2,
+          "headers_en": [
+            "Component",
+            "Question resolved"
+          ],
+          "rows_en": [
+            [
+              "Information and revelation order",
+              "What can the writer know before committing to memory?"
+            ],
+            [
+              "Persistent state and side information",
+              "Which stored or externally supplied resource supports the answer?"
+            ],
+            [
+              "Recovery and update interfaces",
+              "What can be reread, refreshed, written back or asked of the user?"
+            ],
+            [
+              "Policies and computation",
+              "Which decisions are feasible under the available reader and tools?"
+            ],
+            [
+              "Demand and environment",
+              "Which future uses and feedback processes enter the evaluation?"
+            ],
+            [
+              "Consequences and loss",
+              "What makes an answer, action, delay or failed delivery costly?"
+            ],
+            [
+              "Resource accounting",
+              "What is charged, at which stage, and in which units?"
+            ],
+            [
+              "Measurement",
+              "Which labels are verified, ambiguous or unresolved?"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "信息与揭示顺序",
+              "写入器在确定记忆内容前能知道什么？"
+            ],
+            [
+              "持久状态与旁信息",
+              "哪些已存储或外部提供的资源能够支持回答？"
+            ],
+            [
+              "恢复与更新接口",
+              "哪些信息可以重读、刷新、写回或向用户询问？"
+            ],
+            [
+              "策略与计算",
+              "在给定读取器与工具的条件下，哪些决策可行？"
+            ],
+            [
+              "需求与环境",
+              "哪些未来用途和反馈过程纳入评估？"
+            ],
+            [
+              "后果与损失",
+              "什么因素让回答、行动、延迟或交付失败产生代价？"
+            ],
+            [
+              "资源核算",
+              "对哪些资源计费，在哪个阶段计费，以什么为单位？"
+            ],
+            [
+              "测量",
+              "哪些标签已经验证，哪些存在歧义或尚无定论？"
+            ]
+          ]
+        },
+        {
+          "id": "sec3-p19",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "These conditions keep historical evidence, stored state, reading policy and recovery resources visible in the same value account. They define the feasible simulations in Section 5 and the observed comparisons in Section 7."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这些条件让历史证据、存储状态、读取策略与恢复资源都在同一个价值框架中明确可见。它们规定了第 5 节中的可行模拟，以及第 7 节中的观测比较。"
+          }
+        }
+      ]
+    }
+  ]
+}

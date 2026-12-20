@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Retrieval as Traversal: Value-Indexed Memory for Stateful Long-Context Agents（arXiv:2610.40545v1）双语逐段翻译，覆盖 PDF 第 1–7 页">
+<title>Retrieval as Traversal · 双语对照翻译</title>
+
+<!-- MathJax 数学公式配置与异步加载 -->
+<script>
+window.MathJax = {
+  tex: {
+    packages: {'[+]': ['ams']},
+    tags: 'ams',
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  chtml: { scale: 1.02 }
+};
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+
+<!-- 公共统一阅读器与翻译规范样式 -->
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<link rel="stylesheet" href="../../../_shared/css/translation-page.css?v=20261119-6">
+<style>
+@media (max-width: 1050px) { main { min-width: 0; } }
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css">
+<script src="../../../_shared/js/inline-notation.js?v=20261119-4"></script>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="eyebrow">Agent Memory Paper Library · Bilingual Translation</div>
+  <h1>Retrieval as Traversal: Value-Indexed Memory for Stateful Long-Context Agents</h1>
+  <p class="subtitle">检索即遍历：面向有状态长上下文智能体的价值索引记忆</p>
+
+  <div class="meta">
+    Daniel Strauß、Zhenshan Bing、Alois Knoll<br>
+    Technical University of Munich · Nanjing University · NeurIPS 2026 Workshop · arXiv 2610.40545v1 · 7 页
+  </div>
+
+  <p class="subtitle">覆盖 PDF 第 1–7 页，共 107 个内容块。宽屏左英文、右中文。窄屏先英文、后中文。</p>
+  <!-- 机器可读状态契约：在双语翻译阅读页面默认由 translation-page.css 隐藏 -->
+  <div class="paper-delivery-status" data-paper-id="retrieval-as-traversal-2610.40545" data-block-count="107" role="group" aria-label="统一交付状态">
+  <span class="paper-status-pill"><strong>原文身份与版本</strong>：PDF 及 arXiv v1 版本已核对（7 页）</span>
+  <span class="paper-status-pill"><strong>深度解读</strong>：完成并已对照原文核验</span>
+  <span class="paper-status-pill"><strong>双语翻译</strong>：全文完成并已对照核验（7 页，107/107 块）</span>
+  <span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span>
+  <span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：桌面与窄屏通过（2026-12-20）</span>
+</div>
+
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+    <a href="../source/original.pdf">原始 PDF</a>
+    <a href="../translation/index.html">双语翻译</a>
+    <a href="../analysis/index.html">深度解读</a>
+    <a href="QA_REPORT.md">质量审查报告</a>
+    <a href="../../../index.html?topic=memory-complementarity-cost">返回论文库</a>
+  </nav>
+
+  <div class="paper-external-links" aria-label="外部资源链接">
+    <a href="https://arxiv.org/abs/2610.40545v1" target="_blank" rel="noopener noreferrer">arXiv 摘要</a>
+  </div>
+</header>
+
+<div class="wrap" id="reader-layout">
+  <!-- 桌面端左侧目录侧边栏 -->
+  <aside class="sidebar" aria-label="章节目录">
+    <div class="sidebar-head">
+      <span class="side-title">章节目录</span>
+    </div>
+    <nav class="sidebar-nav"><ul id="toc"></ul></nav>
+  </aside>
+
+  <!-- 主体翻译渲染区 -->
+  <main id="paper-main">
+    <div id="content">
+      <div class="loading">正在加载逐段双语内容……</div>
+    </div>
+    <footer><p>arXiv 2610.40545v1 · 全文双语翻译 · PDF 第 1–7 页</p></footer>
+  </main>
+</div>
+
+<!-- 缩屏与移动端左上角悬浮目录 FAB 与展开抽屉 -->
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel"><span aria-hidden="true">☷</span><span>目录</span></button>
+<aside id="floating-toc-panel" class="floating-toc-panel" hidden aria-label="浮动章节目录">
+  <div class="floating-toc-head">
+    <strong>页面目录</strong>
+    <button id="toc-close" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <nav><ul id="floating-toc"></ul></nav>
+</aside>
+
+<!-- 右下角高质感环形阅读进度条与返回顶部组件 -->
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部"><svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle><circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle></svg><span id="progress-label" class="progress-label">↑</span></button>
+
+<script>
+(function() {
+  "use strict";
+
+  // 1. 数据源文件清单（位于当前目录的 blocks/ 下）
+  var files = ["blocks/01-full-text.json"];
+  var root = document.getElementById("content");
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function createCell(content, extraClass) {
+    var d = el("div", "cell" + (extraClass ? " " + extraClass : ""));
+    if (content instanceof Node) {
+      d.appendChild(content);
+    } else {
+      d.appendChild(el("p", "", window.formatInlineNotation(String(content))));
+    }
+    return d;
+  }
+
+  // 普通双栏对照段落：纯净无冗余 meta 空白条
+  function pairBlock(b, s) {
+    var isRef = (b.kind === "reference" || (b.id && b.id.indexOf("ref-") === 0));
+    var isCode = (b.kind === "code" || b.kind === "prompt");
+    var d = el("div", "pair" + (isRef ? " reference" : "") + (isCode ? " code-pair" : ""));
+    d.dataset.blockId = b.id;
+    d.id = b.id;
+
+    var srcText = b.en || (b.source && b.source.text) || "";
+    var trnText = b.zh || (b.translation && b.translation.text) || "";
+
+    if (isCode) {
+      d.appendChild(createCell(el("pre", "", srcText), "source"));
+      d.appendChild(createCell(el("pre", "", trnText), "translation"));
+    } else {
+      d.appendChild(createCell(srcText, "source"));
+      d.appendChild(createCell(trnText, "translation"));
+    }
+    return d;
+  }
+
+  // 小节标题：左英右中，并在左侧带精准轻量页码定位
+  function headingBlock(b) {
+    var d = el("h3", "heading-pair");
+    d.id = b.id;
+    d.dataset.blockId = b.id;
+
+    var enText = b.en || (b.source && b.source.text) || "";
+    var zhText = b.zh || (b.translation && b.translation.text) || "";
+    d.setAttribute("aria-label", enText + " / " + zhText);
+
+    var left = el("div", "heading-en");
+    left.appendChild(document.createTextNode(enText));
+    if (b.pdf_page) {
+      left.appendChild(el("span", "heading-page-ref", "PDF p. " + b.pdf_page));
+    }
+
+    var right = el("div", "heading-zh", zhText);
+
+    d.appendChild(left);
+    d.appendChild(right);
+    return d;
+  }
+
+  // 数学公式：完整居中舒展，禁止横向滚动条
+  function equationBlock(b) {
+    var d = el("div", "equation-block");
+    d.dataset.blockId = b.id;
+    d.id = b.id;
+
+    var latex = b.latex || b.math_latex;
+    if (!latex) {
+      d.appendChild(el("p", "error", "公式缺少已核对的 LaTeX，需回到原始 PDF 检查。"));
+      return d;
+    }
+    var m = el("div", "math-display");
+    m.textContent = "\\[" + latex + "\\]";
+    m.dataset.latex = latex;
+    d.appendChild(m);
+
+    return d;
+  }
+
+  // 图注展示：原图 + 双语 Caption（左英右中，带页码）
+  function figureBlock(b) {
+    var d = el("figure", "figure-block");
+    d.dataset.blockId = b.id;
+    d.id = b.id;
+
+    var img = el("img");
+    img.src = b.src || b.asset_url || b.image;
+    img.alt = "Figure " + (b.number || "") + " from paper";
+    img.loading = "lazy";
+    img.onerror = function() {
+      img.style.display = "none";
+      var fallback = el("div", "figure-fallback", "原图暂未能加载；可查看原论文 PDF 对应图示。");
+      d.insertBefore(fallback, d.children[1] || null);
+    };
+    d.appendChild(img);
+
+    var caps = el("div", "figure-captions");
+    var left = el("div");
+    var labelEn = "FIGURE " + (b.number || "") + " · ORIGINAL CAPTION";
+    if (b.pdf_page) labelEn += " (PDF p. " + b.pdf_page + ")";
+    left.appendChild(el("div", "figure-label", labelEn));
+    left.appendChild(el("p", "", b.caption_en || b.en || (b.source && b.source.text) || ""));
+
+    var right = el("div");
+    right.appendChild(el("div", "figure-label", "图 " + (b.number || "") + " · 中文图注"));
+    right.appendChild(el("p", "", b.caption_zh || b.zh || (b.translation && b.translation.text) || ""));
+
+    caps.appendChild(left);
+    caps.appendChild(right);
+    d.appendChild(caps);
+
+    return d;
+  }
+
+  // 表格展示：双语 Caption + 单表居中舒展，横向溢出平滑滚动，杜绝双胞胎表格
+  function tableBlock(b) {
+    var d = el("div", "table-block");
+    d.dataset.blockId = b.id;
+    d.id = b.id;
+
+    var caps = el("div", "table-captions");
+    var capEn = el("div");
+    var labelEn = "TABLE " + (b.number || "") + " · ORIGINAL";
+    if (b.pdf_page) labelEn += " (PDF p. " + b.pdf_page + ")";
+    capEn.appendChild(el("div", "figure-label", labelEn));
+    capEn.appendChild(el("p", "", b.title_en || b.en || (b.source && b.source.text) || ""));
+
+    var capZh = el("div");
+    capZh.appendChild(el("div", "figure-label", "表 " + (b.number || "") + " · 中文标题"));
+    capZh.appendChild(el("p", "", b.title_zh || b.zh || (b.translation && b.translation.text) || ""));
+
+    caps.appendChild(capEn);
+    caps.appendChild(capZh);
+    d.appendChild(caps);
+
+    (b.panels || [b]).forEach(function(panel) {
+      d.appendChild(tableData(panel));
+    });
+    return d;
+  }
+
+  function tableData(b) {
+    var wrap = el("div", "table-single-display");
+    var sc = el("div", "table-scroll");
+    var t = el("table");
+    var thead = el("thead");
+    if (b.header_groups) {
+      var groupRow = el("tr");
+      b.header_groups.forEach(function(group) {
+        var groupCell = el("th", "", group[0]);
+        groupCell.colSpan = group[1];
+        groupCell.scope = "colgroup";
+        groupRow.appendChild(groupCell);
+      });
+      thead.appendChild(groupRow);
+    }
+    var tr = el("tr");
+
+    var headersEn = b.headers_en || (b.table && b.table.headers_source) || [];
+
+
+    headersEn.forEach(function(h) { tr.appendChild(el("th", "", h)); });
+    thead.appendChild(tr);
+    t.appendChild(thead);
+
+    var tb = el("tbody");
+    var rows = b.rows_en || b.rows || (b.table && b.table.rows) || [];
+    rows.forEach(function(row, rowIndex) {
+      var group = b.row_groups && b.row_groups[rowIndex];
+      if (group) {
+        if (tb.children.length) {
+          t.appendChild(tb);
+          tb = el("tbody");
+        }
+        var groupRow = el("tr");
+        var groupLabel = el("th", "", group);
+        groupLabel.colSpan = headersEn.length;
+        groupLabel.scope = "rowgroup";
+        groupRow.appendChild(groupLabel);
+        tb.appendChild(groupRow);
+      }
+      var r = el("tr");
+      if (Array.isArray(row)) {
+        row.forEach(function(v, columnIndex) {
+          var cell = el("td", "", String(v));
+          if (rowIndex === 2 && columnIndex === 0 && b.number === 1) {
+            cell.textContent = "";
+            cell.appendChild(el("strong", "", String(v)));
+          }
+          var translated = b.rows_zh && b.rows_zh[rowIndex] && b.rows_zh[rowIndex][columnIndex];
+          if (translated) {
+            cell.appendChild(el("br"));
+            cell.appendChild(el("small", "", translated));
+          }
+          r.appendChild(cell);
+        });
+      }
+      tb.appendChild(r);
+    });
+    t.appendChild(tb);
+    sc.appendChild(t);
+    wrap.appendChild(sc);
+    return wrap;
+  }
+
+  function render(sections) {
+    root.innerHTML = "";
+    sections.forEach(function(s) {
+      var sec = el("section", "paper-section");
+      sec.id = s.id;
+
+      var h = el("h2", "");
+      h.appendChild(el("span", "sec-en", s.title_en || ""));
+      if (s.title_zh) {
+        h.appendChild(el("span", "sec-zh", " / " + s.title_zh));
+      }
+      if (s.pdf_pages) {
+        h.appendChild(el("span", "sec-page-badge", "PDF p. " + s.pdf_pages));
+      }
+      sec.appendChild(h);
+
+      (s.blocks || []).forEach(function(b) {
+        if (b.kind === "heading") {
+          sec.appendChild(headingBlock(b));
+        } else if (b.kind === "figure" || b.kind === "fig") {
+          sec.appendChild(figureBlock(b));
+        } else if (b.kind === "table") {
+          sec.appendChild(tableBlock(b));
+        } else if (b.kind === "equation" || b.kind === "formula" || b.kind === "eq") {
+          sec.appendChild(equationBlock(b));
+        } else {
+          sec.appendChild(pairBlock(b, s));
+        }
+      });
+
+      root.appendChild(sec);
+    });
+
+
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      window.MathJax.startup.promise.then(function() { return window.MathJax.typesetPromise([root]); }).catch(function(e) {
+        console.warn("MathJax typeset error:", e);
+      });
+    }
+  }
+
+  // 加载数据并渲染
+  Promise.all(files.map(function(f) {
+    return fetch(f).then(function(r) {
+      if (!r.ok) throw new Error("Cannot load " + f);
+      return r.json();
+    });
+  })).then(function(data) {
+    render(data.reduce(function(a, d) {
+      return a.concat(d.sections || []);
+    }, []));
+  }).catch(function(err) {
+    root.innerHTML = "";
+    root.appendChild(el("div", "error", "翻译内容加载失败：" + err.message + "。请通过本地 HTTP 服务访问页面，并检查 blocks/ 下的 JSON 文件。"));
+  });
+})();
+</script>
+<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/report-navigation.js"></script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+<script defer src="../../../_shared/js/citation-links.js"></script>
+</body>
+</html>
