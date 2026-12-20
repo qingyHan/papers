@@ -387,11 +387,11 @@ def validate_blocks(
     stats = {"block_files": 0, "blocks": 0, "legacy_tags": 0}
     blocks_dir = paper_dir / "translation" / "blocks"
     translation_meta = workflow.get("translation", {})
-    is_complete = translation_meta.get("completion") == "complete"
+    has_translation = translation_meta.get("completion") in {"in_progress", "complete"}
 
     if not blocks_dir.is_dir():
-        if is_complete:
-            errors.append("translation.completion is 'complete' but translation/blocks/ is missing")
+        if has_translation:
+            errors.append("active translation is missing translation/blocks/")
         return stats
 
     md_files = sorted(blocks_dir.glob("*.md"))
@@ -402,7 +402,7 @@ def validate_blocks(
 
     json_files = sorted(blocks_dir.glob("*.json"))
     stats["block_files"] = len(json_files)
-    if is_complete and not json_files:
+    if has_translation and not json_files:
         errors.append("translation/blocks/ contains no .json files")
         return stats
 
@@ -459,7 +459,7 @@ def validate_blocks(
 
     stats["blocks"] = total_blocks
     expected_total = translation_meta.get("total_blocks")
-    if is_complete and isinstance(expected_total, int) and total_blocks != expected_total:
+    if has_translation and isinstance(expected_total, int) and total_blocks != expected_total:
         errors.append(
             f"block count mismatch: metadata workflow_status.translation.total_blocks={expected_total}, "
             f"actual={total_blocks}"
@@ -519,18 +519,18 @@ def validate_paper(
     block_stats = validate_blocks(paper_dir, workflow, repo_root, errors, warnings)
 
     html_links_checked = 0
-    analysis_complete = workflow.get("analysis", {}).get("completion") == "complete"
-    translation_complete = workflow.get("translation", {}).get("completion") == "complete"
+    analysis_active = workflow.get("analysis", {}).get("completion") in {"in_progress", "complete"}
+    translation_active = workflow.get("translation", {}).get("completion") in {"in_progress", "complete"}
 
     analysis_html = paper_dir / "analysis" / "index.html"
-    if analysis_complete and not analysis_html.is_file():
-        errors.append("analysis.completion is 'complete' but analysis/index.html is missing")
+    if analysis_active and not analysis_html.is_file():
+        errors.append("active analysis is missing analysis/index.html")
     elif analysis_html.is_file():
         html_links_checked += check_html_links(analysis_html, repo_root, errors)
 
     translation_html = paper_dir / "translation" / "index.html"
-    if translation_complete and not translation_html.is_file():
-        errors.append("translation.completion is 'complete' but translation/index.html is missing")
+    if translation_active and not translation_html.is_file():
+        errors.append("active translation is missing translation/index.html")
     elif translation_html.is_file():
         html_links_checked += check_html_links(translation_html, repo_root, errors)
 

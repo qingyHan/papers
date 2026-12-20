@@ -36,8 +36,20 @@ papers/<paper-id>/
 - 原始 PDF 相对路径（及可选的哈希／页数／大小）。
 - 翻译与解读的真实状态与相对路径。
 - 资源目录、版本说明与审校说明。
+- `topic_id`：首页研究主题标识；未设置的历史档案归入 `agent-memory-systems`。新档案必须显式填写并与索引卡片 `data-topic`、主题按钮 `data-topic-filter` 一致。
+- `reading_order`：可选，记录本主题内的阅读优先序。
 
 状态字段必须与真实文件和审校结果一致；不得把未审校初译标为最终版。
+
+### 2.1 分主题与仅建档阶段
+
+- 首页默认展示本轮“记忆互补性与执行成本”（`memory-complementarity-cost`），历史系统类论文放在“Agent Memory 系统与综述”（`agent-memory-systems`），也可选择全部文献。
+- 主题切换与关键词搜索取交集；搜索与统计均限定在所选主题。使用 `?topic=<topic_id>` 可以直接打开对应主题。
+- 仅复制 PDF 时，可创建 metadata、论文 README、接入记录和建档 QA；翻译与解读保持 `not_started`，内容块计数为 0。
+- 此阶段不创建伪翻译页、伪解读页或空 block；卡片只链接实际存在的 PDF 与建档 QA，质量记录必须明确当前核验范围。
+- 首页筛选的工程验收不等于论文内容页的浏览器验收，不升级论文的 `browser_acceptance`。
+- 卡片右上角显示来源与年份，例如 `arXiv 2026` 或 `NeurIPS 2026 Workshop`。版本与页数保留在论文档案、翻译页和解读页。会议或 Workshop 标签应有版本页或会议信息支持。
+- 分批交付使用 `in_progress`，卡片为黄色，页面注明当前范围。首页将带 `data-draft` 的翻译与解读入口计入进行中数量。
 
 ## 3. 状态契约（schema v2）
 
@@ -47,9 +59,9 @@ papers/<paper-id>/
 |---|---|---|
 | `schema_version` | 固定 `2` | 状态规范版本 |
 | `source_identity.state` | `verified` / `pending_identity` | 原始 PDF 标题、作者、版本、页数与文件身份是否核实 |
-| `analysis.completion` | `not_started` / `complete` | 深度解读是否完成 |
+| `analysis.completion` | `not_started` / `in_progress` / `complete` | 深度解读进度 |
 | `analysis.evidence_review` | `not_started` / `not_recorded` / `cross_checked` / `human_reviewed` | 解读证据复核等级 |
-| `translation.completion` | `not_started` / `complete` | 双语全文翻译是否完成 |
+| `translation.completion` | `not_started` / `in_progress` / `complete` | 双语全文翻译进度 |
 | `translation.total_blocks` | 非负整数 | 全文结构化 block 总数 |
 | `translation.reviewed_blocks` | 非负整数 | 已声明审校等级覆盖的 block 数 |
 | `translation.review_level` | `not_started` / `translated_draft` / `cross_checked` / `human_reviewed` | 翻译审校等级 |

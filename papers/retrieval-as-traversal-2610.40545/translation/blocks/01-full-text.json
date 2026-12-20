@@ -1,0 +1,1355 @@
+{
+  "sections": [
+    {
+      "id": "frontmatter",
+      "title_en": "Front matter",
+      "title_zh": "论文信息与摘要",
+      "pdf_pages": 1,
+      "blocks": [
+        {
+          "id": "traversal-title",
+          "kind": "title",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Retrieval as Traversal: Value-Indexed Memory for Stateful Long-Context Agents"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "检索即遍历：面向有状态长上下文智能体的价值索引记忆"
+          }
+        },
+        {
+          "id": "traversal-authors",
+          "kind": "author",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Daniel Strauß — Technical University of Munich. Zhenshan Bing — Nanjing University. Alois Knoll — Technical University of Munich."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Daniel Strauß，慕尼黑工业大学。Zhenshan Bing，南京大学。Alois Knoll，慕尼黑工业大学。"
+          }
+        },
+        {
+          "id": "traversal-venue",
+          "kind": "footnote",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "40th Conference on Neural Information Processing Systems (NeurIPS 2026). Workshop: Long-Context Foundation Models. arXiv:2610.40545v1 [cs.AI] 29 Oct 2026"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "第 40 届神经信息处理系统会议（NeurIPS 2026）。研讨会：长上下文基础模型（Long-Context Foundation Models）。arXiv:2610.40545v1 [cs.AI]，2026 年 10 月 29 日。"
+          }
+        },
+        {
+          "id": "traversal-abstract",
+          "kind": "heading",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Abstract"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "摘要"
+          }
+        },
+        {
+          "id": "abstract-body",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Long-context models repeatedly solve closely related retrieval problems. Attention or global retrieval can retain large stores, but each forward pass again searches for what matters. Recurrent compression avoids this search only by deciding earlier what information to preserve. Neither mechanism directly exploits that useful memories at neighbouring retrieval steps may substantially overlap. We propose an alternative in which retrieval is a persistent local traversal through an address space. We separate a memory’s content from its address. Utility is defined by the information revealed by retrieving the content, while geometry determines only how cheaply that information can be reached. This leads to a cost-regularised indexing objective that preserves information value inside local neighbourhoods while charging for every memory made locally accessible. Its marginal-value form gives both attractive and exclusion pressures. Thus, complementary memories should be co-retrievable when the additional value exceeds retrieval cost, whereas redundant memories should not occupy the same retrieval set solely because they are individually useful. As a proof of principle, we test only the simplest fixed-geometry instance on MiniGrid Memory. A persistent local traversal head reaches 0.95 mean return after 0.59M training steps with a five-token context, compared with 0.94M for Gaussian absolute addressing and more than 2M for categorical absolute addressing. The experiment does not test learned geometry or repeated retrieval. Instead, it motivates the hypothesis that stateful retrieval may be easier to learn than stateless. To test the full proposed method further experimentation is necessary."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "长上下文模型反复求解彼此密切相关的检索问题。注意力或全局检索可以保留大量存储内容，但每次前向传播都要重新搜索哪些内容有用。循环压缩只能通过提前决定保留什么信息来避免这一搜索。这两种机制都没有直接利用这样一个事实：相邻检索步骤中的有用记忆可能大量重叠。我们提出另一种做法，把检索视为在地址空间中持续进行的局部遍历。我们将记忆内容与其地址分开。效用由检索内容所揭示的信息定义，几何结构只决定以多低的成本能够取得这些信息。由此得到一个带成本正则项的索引目标，该目标在局部邻域内保留信息价值，同时对每条可在局部访问的记忆计入成本。其边际价值形式同时产生吸引与排斥压力。因此，当新增价值超过检索成本时，互补记忆应能被共同检索；冗余记忆则不应仅仅因为各自有用，就同时占据同一个检索集合。作为原理验证，我们只在 MiniGrid Memory 上测试最简单的固定几何实例。在上下文仅有五个 token 时，持久局部遍历头经过 59 万训练步达到 0.95 的平均回报，而高斯绝对寻址需要 94 万步，类别式绝对寻址需要超过 200 万步。实验没有测试学习得到的几何结构或重复检索。实验为“有状态检索可能比无状态检索更容易学习”这一假设提供了动机。完整方法仍需要后续实验检验。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-introduction",
+      "title_en": "1 Introduction",
+      "title_zh": "1 引言",
+      "pdf_pages": "1–2",
+      "blocks": [
+        {
+          "id": "intro-p01",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Long-context models face a basic trade-off. Keeping a large history available preserves information, but attention or retrieval must repeatedly determine which parts of that history matter. Compressing the past into a bounded recurrent state avoids the scan, but the compression is performed before all future information needs are known. Sparse attention, approximate nearest-neighbour search, and external retrieval reduce the cost of a query, but typically still treat successive queries as fresh matching problems [5, 7, 9, 6]."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "长上下文模型面临一项基本权衡。让大量历史保持可用可以保留信息，但注意力或检索必须反复判断历史中的哪些部分有用。将过去压缩进一个有界的循环状态可以避免扫描，但压缩发生在所有未来信息需求都明确之前。稀疏注意力、近似最近邻搜索和外部检索降低了单次查询的代价，但通常仍将连续查询各自视为新的匹配问题 [5, 7, 9, 6]。"
+          }
+        },
+        {
+          "id": "intro-p02",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "This misses repetition, a third source of cost. The memories useful at two nearby inference steps need not be independent sets. In order to avoid this cost information about value of the to be retrieved memories has to be known before retrieving them. We investigate this idea as retrieval by traversal. Memories and the current context and retrieval heads are placed in an address space. The positions of the current context and the retrieval heads aim to hold the information about the current expected value of the to be retrieved memories, as all memories in \\(\\epsilon\\) distance will be retrieved."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这忽略了第三种成本来源，即重复。相近的两个推理步骤所用到的记忆集合不一定相互独立。要避免这种成本，需要在检索前掌握待检索记忆的价值信息。我们以遍历式检索来研究这一设想。记忆、当前上下文和检索头均置于地址空间中。当前上下文和检索头的位置旨在承载待检索记忆在当前条件下的期望价值信息，因为距离不超过 \\(\\epsilon\\) 的全部记忆都会被检索。"
+          }
+        },
+        {
+          "id": "intro-p03",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Our proposal differs from semantic retrieval in one important respect: addresses should be shaped by the decision value of retrieving memory contents, rather than by similarity between the contents themselves. This distinction matters because two semantically similar memories may be redundant, whereas two dissimilar memories may only be useful together."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "相对于语义检索，我们的方案有一项重要区别：地址应由检索记忆内容带来的决策价值塑造，而非由内容本身之间的相似度决定。这一区别很重要，因为语义相似的两条记忆可能相互冗余，而两条不相似的记忆可能只有一起出现时才有用。"
+          }
+        },
+        {
+          "id": "intro-p04",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "This paper makes two deliberately limited contributions. First, we give a decision-theoretic objective for learning such a geometry and derive how redundancy and complementarity affect local co-retrieval. Second, we report a small proof-of-principle experiment in which the geometry is fixed and only the persistent retrieval mechanism is learned. We do not claim that the learned value-index proposed here has yet been experimentally validated."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本文将贡献限定为两项。首先，给出用于学习这种几何结构的决策理论目标，并推导冗余与互补如何影响局部共同检索。其次，报告一项小规模原理验证实验。实验固定几何结构，只学习持久检索机制。我们并不声称本文提出的学习式价值索引已得到实验验证。"
+          }
+        },
+        {
+          "id": "intro-related",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Related work. External differentiable memories have long separated computation from stored state. Neural Turing Machines combine content and location addressing [3]. Differentiable Neural Computers add dynamic allocation and temporal links [4]. Lie-access Neural Turing Machines are particularly close in mechanism. Here, memories occupy a continuous address manifold and read heads move by relative transformations [12]. Neural Map instead uses physical position as an external memory index [8]. Modern sparse-attention and retrieval systems use hashing, learned routing, nearest-neighbor search, or retrieval indices to avoid attending to every stored item [5, 9, 11, 6]. We ask instead whether the address space itself can be organized by the expected utility of future retrieval and then traversed persistently across related queries."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "相关工作。外部可微记忆长期采用计算与存储状态相分离的设计。Neural Turing Machines 将基于内容和基于位置的寻址结合起来 [3]。Differentiable Neural Computers 新增了动态分配和时间链接 [4]。Lie-access Neural Turing Machines 的机制尤其接近本文。在该方法中，记忆位于连续的地址流形上，读取头通过相对变换移动 [12]。Neural Map 则以物理位置作为外部记忆的索引 [8]。现代稀疏注意力与检索系统使用哈希、学习式路由、最近邻搜索或检索索引，以免对每个已储存条目都施加注意力 [5, 9, 11, 6]。我们考察的是，能否依据未来检索的期望效用组织地址空间本身，并跨相关查询持续遍历这一空间。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-value-index",
+      "title_en": "2 Value-indexed memory",
+      "title_zh": "2 价值索引记忆",
+      "pdf_pages": "2–4",
+      "blocks": [
+        {
+          "id": "content-context-address",
+          "kind": "heading",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "2.1 Content, context, and address"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "2.1 内容、上下文与地址"
+          }
+        },
+        {
+          "id": "sec21-p01",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "The content of a memory must be distinguished from the location at which it is stored. Let"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "必须区分记忆的内容与其存储位置。令"
+          }
+        },
+        {
+          "id": "eq-memory-index",
+          "kind": "equation",
+          "pdf_page": 2,
+          "math_latex": "\\Omega_t=\\{1,\\ldots,n_t\\}"
+        },
+        {
+          "id": "sec21-p01-tail",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "index the external memories available at time \\(t\\). Memory \\(j\\) contains a random variable"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "作为时刻 \\(t\\) 可用的外部记忆的索引集合。记忆 \\(j\\) 包含随机变量"
+          }
+        },
+        {
+          "id": "eq-memory-variable",
+          "kind": "equation",
+          "pdf_page": 2,
+          "math_latex": "M_j\\in\\mathcal M."
+        },
+        {
+          "id": "sec21-p02",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Before retrieval, \\(M_j\\) is unobserved from the model’s current information state and retrieving the memory reveals a realized content \\(m_j\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在检索之前，从模型的当前信息状态无法观察到 \\(M_j\\)；检索这条记忆后，才会揭示其实现内容 \\(m_j\\)。"
+          }
+        },
+        {
+          "id": "sec21-p03",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Let \\(C^w_j\\) denote the context in which memory \\(j\\) was written. Its address is"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "令 \\(C^w_j\\) 表示写入记忆 \\(j\\) 时的上下文。其地址为"
+          }
+        },
+        {
+          "id": "eq-1",
+          "kind": "equation",
+          "pdf_page": 2,
+          "math_latex": "z_j=\\Phi(C_j^w)\\in\\mathbb R^R.\\tag{1}"
+        },
+        {
+          "id": "sec21-p04",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Conditional on a realized memory store, \\(z_j\\) is a fixed location. Retrieving \\(j\\) inserts \\(m_j\\), not \\(C^w_j\\), into the model’s working context."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "给定一个已经实现的记忆库，\\(z_j\\) 是固定位置。检索 \\(j\\) 时，插入模型工作上下文的是 \\(m_j\\)，而非 \\(C^w_j\\)。"
+          }
+        },
+        {
+          "id": "sec21-p05",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "The current context \\(C_t\\), consisting of recent observations together with recently retrieved memory, contains the sequence of information currently available to the predictor. The position of the retrieval head is maintained separately and is not part of \\(C_t\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "当前上下文 \\(C_t\\) 由最近的观测和近期检索到的记忆构成，包含预测器目前可用的信息序列。检索头的位置单独维护，不属于 \\(C_t\\)。"
+          }
+        },
+        {
+          "id": "sec21-p06",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "For a realized current context \\(c\\) and a set \\(S\\subseteq\\Omega_t\\), let \\(M_S\\) denote the corresponding memory contents in a fixed canonical order. We define their pre-query information value by"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "给定当前上下文的实现值 \\(c\\) 和集合 \\(S\\subseteq\\Omega_t\\)，以 \\(M_S\\) 表示按固定规范顺序排列的相应记忆内容。我们将它们在查询前的信息价值定义为"
+          }
+        },
+        {
+          "id": "eq-2",
+          "kind": "equation",
+          "pdf_page": 2,
+          "math_latex": "V(S;c)=\\mathbb E\\!\\left[U(c\\oplus M_S)-U(c)\\mid C_t=c\\right],\\tag{2}"
+        },
+        {
+          "id": "sec21-p07",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "where \\(U\\) is task utility, such as expected return or negative predictive loss, and \\(\\oplus\\) denotes incorporation into the working context. \\(V\\) may also be learned from the next token predictor, through counterfactual training."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(U\\) 是任务效用，例如期望回报或预测损失的负值；\\(\\oplus\\) 表示将信息纳入工作上下文。也可以通过反事实训练，从下一个 token 的预测器中学习 \\(V\\)。"
+          }
+        },
+        {
+          "id": "sec21-p08",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Importantly, \\(V\\) is defined from memory contents and no address appears in (2). Geometry affects which contents are cheaply retrievable, but not what those contents are worth."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "需要指出的是，\\(V\\) 由记忆内容定义，式 (2) 中没有出现地址。几何结构影响哪些内容能以较低成本检索到，但并不改变这些内容的价值。"
+          }
+        },
+        {
+          "id": "sec21-p09",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "For the theoretical discussion we assume free disposal, which is that additional information can not reduce the expected utility. Hence"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "理论讨论采用可自由弃用信息的假设，即额外信息不会降低期望效用。因此"
+          }
+        },
+        {
+          "id": "eq-3",
+          "kind": "equation",
+          "pdf_page": 2,
+          "math_latex": "S\\subseteq T\\quad\\Longrightarrow\\quad V(S;c)\\leq V(T;c).\\tag{3}"
+        },
+        {
+          "id": "cost-regularised-index",
+          "kind": "heading",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "2.2 A cost-regularised local index"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "2.2 带成本正则项的局部索引"
+          }
+        },
+        {
+          "id": "sec22-p01",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Let"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "令"
+          }
+        },
+        {
+          "id": "eq-neighborhood",
+          "kind": "equation",
+          "pdf_page": 3,
+          "math_latex": "B_\\epsilon(x)=\\{j\\in\\Omega_t:\\|z_j-x\\|\\leq\\epsilon\\}"
+        },
+        {
+          "id": "sec22-p02",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "denote the memories locally accessible from address \\(x\\). A context \\(c\\) is mapped to a query position \\(\\Phi(c)\\), giving"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表示从地址 \\(x\\) 可在局部访问的记忆。将上下文 \\(c\\) 映射到查询位置 \\(\\Phi(c)\\)，得到"
+          }
+        },
+        {
+          "id": "eq-4",
+          "kind": "equation",
+          "pdf_page": 3,
+          "math_latex": "N_c(\\Phi)=B_\\epsilon(\\Phi(c)).\\tag{4}"
+        },
+        {
+          "id": "sec22-p03",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "A naive objective would minimise only the information missing from this neighbourhood,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "一种直接的目标是只最小化这一邻域缺失的信息，"
+          }
+        },
+        {
+          "id": "eq-missing-value",
+          "kind": "equation",
+          "pdf_page": 3,
+          "math_latex": "V(\\Omega_t;c)-V(N_c(\\Phi);c)."
+        },
+        {
+          "id": "sec22-p04",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Under (3), however, this objective has a trivial solution: mapping every context and memory to the same point puts all of \\(\\Omega_t\\) inside every ball and gives zero information loss."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "然而，在式 (3) 的条件下，这个目标存在平凡解：将所有上下文和记忆映射到同一点，使整个 \\(\\Omega_t\\) 处于每个球内，得到零信息损失。"
+          }
+        },
+        {
+          "id": "sec22-p05",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "We therefore charge a retrieval cost \\(\\lambda>0\\) per accessible memory:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "因此，我们对每条可访问的记忆计入检索成本 \\(\\lambda>0\\)："
+          }
+        },
+        {
+          "id": "eq-5",
+          "kind": "equation",
+          "pdf_page": 3,
+          "math_latex": "\\boxed{L_\\lambda(\\Phi)=\\mathbb E\\!\\left[V(\\Omega_t;C_t)-V(N_{C_t}(\\Phi);C_t)+\\lambda|N_{C_t}(\\Phi)|\\right].}\\tag{5}"
+        },
+        {
+          "id": "sec22-p06",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "The outer expectation ranges over contexts and realised memory stores. The constant embedding now pays \\(\\lambda|\\Omega_t|\\) at every query and is no longer universally optimal."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "外层期望对上下文以及记忆库的实现取值。此时，常量嵌入在每次查询时都须付出 \\(\\lambda|\\Omega_t|\\)，因而不再总是最优。"
+          }
+        },
+        {
+          "id": "sec22-p07",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "For a fixed context, minimising (5) is equivalent to selecting a locally accessible set with large"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对给定上下文，最小化式 (5) 等价于选择一个使下式较大的局部可访问集合："
+          }
+        },
+        {
+          "id": "eq-6",
+          "kind": "equation",
+          "pdf_page": 3,
+          "math_latex": "J_\\lambda(S;c)=V(S;c)-\\lambda|S|.\\tag{6}"
+        },
+        {
+          "id": "sec22-p08",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Thus \\(\\lambda\\) replaces an arbitrary top-\\(k\\) budget by a value threshold: another memory is worth making accessible precisely when the information it adds justifies its retrieval cost."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "因而，\\(\\lambda\\) 用价值阈值取代任意设定的 top-\\(k\\) 预算。只有当新增的信息足以抵偿检索成本时，才值得使更多一条记忆可访问。"
+          }
+        },
+        {
+          "id": "complementarity-redundancy",
+          "kind": "heading",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "2.3 Complementarity and redundancy induce opposite pressures"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "2.3 互补与冗余产生相反的压力"
+          }
+        },
+        {
+          "id": "sec23-p01",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Define the marginal value of memory \\(j\\) after already having access to \\(S\\) as"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "将已访问 \\(S\\) 后记忆 \\(j\\) 的边际价值定义为"
+          }
+        },
+        {
+          "id": "eq-7",
+          "kind": "equation",
+          "pdf_page": 3,
+          "math_latex": "\\Delta_j(S;c)=V(S\\cup\\{j\\};c)-V(S;c).\\tag{7}"
+        },
+        {
+          "id": "sec23-p02",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "For two memories \\(i,j\\notin S\\), define their conditional interaction"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对两条记忆 \\(i,j\\notin S\\)，将它们的条件交互定义为"
+          }
+        },
+        {
+          "id": "eq-8",
+          "kind": "equation",
+          "pdf_page": 3,
+          "math_latex": "\\begin{aligned}s_{ij}(S;c)&=V(S\\cup\\{i,j\\};c)-V(S\\cup\\{i\\};c)\\\\&\\quad-V(S\\cup\\{j\\};c)+V(S;c)\\\\&=\\Delta_j(S\\cup\\{i\\};c)-\\Delta_j(S;c).\\end{aligned}\\tag{8}"
+        },
+        {
+          "id": "sec23-p03",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Positive \\(s_{ij}\\) is complementarity, meaning that observing \\(i\\) increases the marginal value of \\(j\\). Negative \\(s_{ij}\\) is redundancy."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "\\(s_{ij}\\) 为正表示互补，即观察到 \\(i\\) 后，\\(j\\) 的边际价值增加。\\(s_{ij}\\) 为负表示冗余。"
+          }
+        },
+        {
+          "id": "sec23-observation",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Observation 1 (Cost-adjusted co-retrieval). For any context \\(c\\), background set \\(S\\), and \\(i,j\\notin S\\),"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "观察 1（经成本调整的共同检索）。对于任意上下文 \\(c\\)、背景集合 \\(S\\) 与 \\(i,j\\notin S\\)，"
+          }
+        },
+        {
+          "id": "eq-9",
+          "kind": "equation",
+          "pdf_page": 3,
+          "math_latex": "\\begin{aligned}J_\\lambda(S\\cup\\{i,j\\};c)-J_\\lambda(S\\cup\\{i\\};c)\\\\=\\Delta_j(S\\cup\\{i\\};c)-\\lambda.\\end{aligned}\\tag{9}"
+        },
+        {
+          "id": "sec23-observation-followup",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Hence joint retrieval is preferred to retrieving \\(i\\) alone exactly when \\(\\Delta_j(S\\cup\\{i\\};c)>\\lambda\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "因此，当且仅当 \\(\\Delta_j(S\\cup\\{i\\};c)>\\lambda\\) 时，共同检索严格优于只检索 \\(i\\)。"
+          }
+        },
+        {
+          "id": "sec23-proof",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Proof. Substitute (6) and cancel common terms."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "证明。代入式 (6)，并约去相同项。"
+          }
+        },
+        {
+          "id": "sec23-p04",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "The observation gives the geometry both an attractive and an exclusion criterion. If \\(i\\) makes \\(j\\) sufficiently valuable that"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这个观察同时给几何结构提供吸引准则和排斥准则。如果 \\(i\\) 使 \\(j\\) 的价值足够高，以至于"
+          }
+        },
+        {
+          "id": "eq-attraction",
+          "kind": "equation",
+          "pdf_page": 3,
+          "math_latex": "\\Delta_j(S\\cup\\{i\\};c)>\\lambda,"
+        },
+        {
+          "id": "sec23-p05",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "then a local neighbourhood benefits from making the pair jointly accessible. Positive interaction \\(s_{ij}\\) increases the contexts in which this occurs."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "那么，让两条记忆在局部邻域中可共同访问就有收益。正的交互 \\(s_{ij}\\) 会增加出现这种情况的上下文。"
+          }
+        },
+        {
+          "id": "sec23-p06",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Conversely, suppose \\(j\\) is redundant once \\(i\\) is known. In the exact case,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "反过来，假设一旦知道 \\(i\\)，\\(j\\) 就是冗余的。在完全冗余的情形下，"
+          }
+        },
+        {
+          "id": "eq-exact-redundancy",
+          "kind": "equation",
+          "pdf_page": 3,
+          "math_latex": "V(S\\cup\\{i,j\\};c)=V(S\\cup\\{i\\};c),"
+        },
+        {
+          "id": "sec23-p07",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "so \\(\\Delta_j(S\\cup\\{i\\};c)=0\\) and retrieving both loses exactly \\(\\lambda\\) relative to retrieving only \\(i\\). The index therefore has no incentive to place both in every query neighborhood based on their high singleton values alone. Due to this exclusion pressure, a learned geometry should make redundant alternatives separately reachable when possible. In particular, \\(\\|z_i-z_j\\|>2\\epsilon\\) is sufficient to ensure that no single \\(\\epsilon\\)-ball contains both, although the objective does not require this specific geometric solution."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "所以，\\(\\Delta_j(S\\cup\\{i\\};c)=0\\)，相较于只检索 \\(i\\)，同时检索两条记忆恰好损失 \\(\\lambda\\)。因此，即使两条记忆各自价值都很高，索引也没有动力仅凭这一点把两者放进每个查询邻域。由于这种排斥压力，学习得到的几何结构应在可能时让冗余备选项分别可达。具体来说，\\(\\|z_i-z_j\\|>2\\epsilon\\) 足以保证没有同一个 \\(\\epsilon\\) 球包含两者，不过目标函数并不要求采用这一特定的几何解。"
+          }
+        },
+        {
+          "id": "sec23-p08",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "This argument concerns decision-theoretic redundancy, instead of raw statistical correlation between \\(M_i\\) and \\(M_j\\). Covariance of hidden representations is representation-dependent and need not indicate whether two memories provide the same information for the downstream decision."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这一论证讨论的是决策理论意义下的冗余，而非 \\(M_i\\) 与 \\(M_j\\) 之间原始的统计相关性。隐表示的协方差依赖于表示方式，不一定能说明两条记忆为下游决策提供的信息是否相同。"
+          }
+        },
+        {
+          "id": "sec23-substitutes",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Substitutes compete for the same coalitions. The interaction structure also formalises a stronger notion of redundancy. Call memories \\(i\\) and \\(j\\) value-equivalent substitutes if, for every context \\(c\\) and every background set \\(S\\) not containing them,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "替代项争夺相同的记忆组合。交互结构还形式化了一种更强的冗余概念。如果对每个上下文 \\(c\\) 以及每个不包含 \\(i,j\\) 的背景集合 \\(S\\)，都有"
+          }
+        },
+        {
+          "id": "eq-10",
+          "kind": "equation",
+          "pdf_page": 4,
+          "math_latex": "V(S\\cup\\{i\\};c)=V(S\\cup\\{j\\};c)=V(S\\cup\\{i,j\\};c),\\tag{10}"
+        },
+        {
+          "id": "sec23-substitutes-followup",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Then"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "就称记忆 \\(i,j\\) 为价值等价的替代项。此时，下式"
+          }
+        },
+        {
+          "id": "eq-substitutes-marginal",
+          "kind": "equation",
+          "pdf_page": 4,
+          "math_latex": "\\Delta_i(S;c)=\\Delta_j(S;c)"
+        },
+        {
+          "id": "sec23-substitutes-scope",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "for every \\(S,c\\). For another coalition \\(A\\), define the change in \\(i\\)’s marginal value caused by \\(A\\),"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对每个 \\(S,c\\) 都成立。对于另一个记忆组合 \\(A\\)，定义 \\(A\\) 引起的 \\(i\\) 边际价值变化："
+          }
+        },
+        {
+          "id": "eq-11",
+          "kind": "equation",
+          "pdf_page": 4,
+          "math_latex": "\\eta_i(A\\mid S,c)=\\Delta_i(S\\cup A;c)-\\Delta_i(S;c).\\tag{11}"
+        },
+        {
+          "id": "sec23-p09",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Equation (10) immediately implies"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "式 (10) 立即推出"
+          }
+        },
+        {
+          "id": "eq-12",
+          "kind": "equation",
+          "pdf_page": 4,
+          "math_latex": "\\boxed{\\eta_i(A\\mid S,c)=\\eta_j(A\\mid S,c)}\\qquad\\text{for all }A,S,c.\\tag{12}"
+        },
+        {
+          "id": "sec23-p10",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Thus exact substitutes have the same individual value and additionally share same interaction profile with every other coalition. In this sense, redundant memories compete for the same synergistic sets. This suggests that the learned address geometry should be driven by value and interaction profiles, rather than by similarity of the raw memory contents."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "因此，完全可替代的条目具有相同的个体价值，而且与每个其他记忆组合的交互模式也相同。在这一意义上，冗余记忆争夺同一批可产生协同作用的集合。这提示，学习地址的几何结构应依据价值和交互模式，而非依据原始记忆内容相似度。"
+          }
+        },
+        {
+          "id": "persistent-traversal",
+          "kind": "heading",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "2.4 Persistent retrieval as traversal"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "2.4 将持久检索视作遍历"
+          }
+        },
+        {
+          "id": "sec24-p01",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Once a useful geometry exists, retrieval need not restart globally at every step. Let \\(i_t\\in\\mathbb R^R\\) be a persistent retrieval-head position and define"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "一旦具有可用的几何结构，检索就无须在每一步都重新开始全局搜索。令 \\(i_t\\in\\mathbb R^R\\) 为持久检索头的位置，并定义"
+          }
+        },
+        {
+          "id": "eq-13",
+          "kind": "equation",
+          "pdf_page": 4,
+          "math_latex": "M_t=B_\\epsilon(\\Phi(c_t))\\cup B_\\epsilon(i_t),\\qquad W_t=\\bigcup_{\\tau=t-H+1}^{t}M_\\tau.\\tag{13}"
+        },
+        {
+          "id": "sec24-p02",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "The working window therefore retains recently traversed memories, while the head continues to move locally. The movement rule is left modular. It may be learned from RL as in our experiment, moving to the memory of highest value in the last forwards pass, or by extending the existing key, value estimators. It is future work to find the movement rule which is most canonical given the construction of \\(\\Phi\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "因此，工作窗口保留近期遍历到的记忆，而检索头继续进行局部移动。移动规则保持为可替换模块。可以像本文实验一样通过强化学习学习移动，也可采用移向上一次前向传播中价值最高的记忆，或扩展现有键和值估计器的做法。给定 \\(\\Phi\\) 的构造，如何找到最自然的移动规则，有待未来研究。"
+          }
+        },
+        {
+          "id": "sec24-p03",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "The regime in which persistence can help can be described without choosing a fixed \\(k\\). Define the cost-optimal retrieval set"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "无须选定固定的 \\(k\\)，就可描述持久性可能有帮助的情形。定义成本最优检索集合"
+          }
+        },
+        {
+          "id": "eq-14",
+          "kind": "equation",
+          "pdf_page": 4,
+          "math_latex": "S_t^\\star\\in\\arg\\max_{S\\subseteq\\Omega_t}[V(S;c_t)-\\lambda|S|]\\tag{14}"
+        },
+        {
+          "id": "sec24-p04",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "and its one-step addition drift"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "及其单步新增漂移"
+          }
+        },
+        {
+          "id": "eq-15",
+          "kind": "equation",
+          "pdf_page": 4,
+          "math_latex": "D_t=|S_t^\\star\\setminus S_{t-1}^\\star|.\\tag{15}"
+        },
+        {
+          "id": "sec24-p05",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "When \\(D_t\\) is small relative to \\(|S_t^\\star|\\), most useful information persists between consecutive retrievals. A persistent mechanism can in principle reuse the previous retrieval state instead of rediscovering the full set."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "当 \\(D_t\\) 相对于 \\(|S_t^\\star|\\) 较小时，大部分有用信息会在连续两次检索之间保留。从原理上说，持久机制可以复用先前的检索状态，免于重新找出整个集合。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-experiment",
+      "title_en": "3 A highly crude fixed-Φ proof of principle",
+      "title_zh": "3 一项高度简化的固定 Φ 原理验证",
+      "pdf_pages": "4–5",
+      "blocks": [
+        {
+          "id": "sec3-p01",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Learning \\(\\Phi\\) is the central unresolved part of the proposal. We therefore test a deliberately weaker question. Given that the correct address space is supplied by the environment, is then relative and persistent retrieval easier to learn than selecting absolute memory locations?"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "学习 \\(\\Phi\\) 是该方案尚未解决的核心问题。因此，我们特意检验一个较弱的问题：如果环境已经提供了正确的地址空间，那么，相对且持久的检索，是否比选择绝对记忆位置更容易学习？"
+          }
+        },
+        {
+          "id": "sec3-p02",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "A deliberately crude approximation to \\(\\Phi\\). The theoretical model learns \\(z_j=\\Phi(C_j^w)\\) from value relations. The present experiment does not. Instead, it replaces \\(\\Phi\\) by a hand-designed map derived from the spatiotemporal state at which the memory was created, schematically"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "刻意简化的 \\(\\Phi\\) 近似。理论模型依据价值关系学习 \\(z_j=\\Phi(C_j^w)\\)。本实验没有进行这种学习，而是使用一个手工设计的映射来替代 \\(\\Phi\\)。该映射来自记忆创建时的时空状态，示意表达为"
+          }
+        },
+        {
+          "id": "eq-16",
+          "kind": "equation",
+          "pdf_page": 4,
+          "math_latex": "\\Phi_0(C_j^w)=(x_j,y_j,t_j).\\tag{16}"
+        },
+        {
+          "id": "sec3-p03",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Thus the experiment assumes that physical proximity and temporal proximity are useful indexing features."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "因此，实验假设物理接近与时间接近是有用的索引特征。"
+          }
+        },
+        {
+          "id": "sec3-p04",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Task and architecture. We use MiniGrid Memory [1]. The agent observes a cue, traverses a corridor, and later chooses the corresponding object at a T-junction. The policy uses a Transformer-XL backbone [2] and PPO [10]. At each step the action is"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "任务与架构。我们使用 MiniGrid Memory [1]。智能体观察一个线索，经过走廊，之后在 T 形路口选择与线索相对应的物体。策略使用 Transformer-XL 主干 [2] 和 PPO [10]。每一步的行动为"
+          }
+        },
+        {
+          "id": "eq-composite-action",
+          "kind": "equation",
+          "pdf_page": 5,
+          "math_latex": "a_t=(a_t^{\\mathrm{ext}},a_t^{\\mathrm{mem}}),"
+        },
+        {
+          "id": "sec3-p05",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "where the first component acts in the environment and the second moves the retrieval head. The memory address space is fixed to the environment’s spatial and temporal coordinates. In this early stage experiment no value-indexed embedding is learned. Retrieved observations and current observations enter a shared FIFO context window. Models are first pretrained without a retrieval head on the fixed-size task with context length 64, then fine-tuned on the randomised variant with context length 5. In the randomised task, the relevant cue lies between 7 and 17 environment steps before the decision."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中，第一个分量在环境中采取行动，第二个分量移动检索头。记忆的地址空间固定为环境的空间坐标和时间坐标。这项早期实验没有学习价值索引嵌入。检索到的观测与当前观测进入同一个先进先出（FIFO）上下文窗口。模型先在固定尺寸任务上用长度为 64 的上下文预训练，此时没有检索头。随后在随机变体上用长度为 5 的上下文微调。在随机任务中，相关线索出现在作出决策前 7 至 17 个环境步。"
+          }
+        },
+        {
+          "id": "sec3-p06",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "We compare relative head movement with two heads that select an absolute memory position, parameterised respectively by a Gaussian and by a categorical distribution. Six seeds are used for each retrieval-head condition and three for the reduced-context no-head baseline."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们将相对检索头移动与两种选择绝对记忆位置的检索头进行比较。后两者分别用高斯分布和类别分布参数化。每个带检索头的条件使用六个种子，缩短上下文且无检索头的基线使用三个种子。"
+          }
+        },
+        {
+          "id": "sec3-results",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Results. The primary learning-time statistic is the training step at which the mean learning curve across seeds first exceeds 0.95 return. We did not choose the mean of per-seed threshold-crossing times, since some individual runs never cross the threshold within the training budget."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "结果。主要的学习时间统计量为：跨随机种子的平均学习曲线首次超过 0.95 回报时的训练步数。我们没有对每个种子越过阈值的时间取平均，因为部分单独运行在训练预算内始终没有超过该阈值。"
+          }
+        },
+        {
+          "id": "table-1",
+          "kind": "table",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Table 1: Comparison of retrieval heads on MiniGrid-Memory-S17Random (6 seeds each). Models were pretrained on MiniGrid-Memory-S9 without a retrieval head using a context size of 64. \"Steps to 0.95\" is the first training step at which the mean (min–max) return reaches 0.95. \"> 2.0\" indicates that the value was not determined after 2,048,000 steps. The entry No retrieval head (baseline) was tested with only 3 seeds."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 1：MiniGrid-Memory-S17Random 上的检索头比较（各用 6 个种子）。模型在 MiniGrid-Memory-S9 上以大小为 64 的上下文预训练，预训练时没有检索头。“Steps to 0.95” 是平均（最小至最大）回报首次达到 0.95 时的训练步数。“> 2.0” 表示经过 2,048,000 步后仍未确定该值。No retrieval head (baseline) 条目只使用 3 个种子测试。"
+          },
+          "number": 1,
+          "headers_en": [
+            "Method",
+            "Steps to 0.95 (M)",
+            "Avg. Excess Steps",
+            "Context"
+          ],
+          "rows_en": [
+            [
+              "No retrieval head (as pretrained)",
+              "0.14 (0.12–0.16)",
+              "5.08 (4.80 – 6.23)",
+              "64"
+            ],
+            [
+              "No retrieval head (baseline)",
+              "1.38 (1.29 – 1.43)",
+              "15.0 (9.16 – 20.73)",
+              "5"
+            ],
+            [
+              "Memory Navigation",
+              "0.59 (0.52 – 0.65)",
+              "6.18 (5.95 – 6.33)",
+              "5"
+            ],
+            [
+              "Absolute Position – Gaussian",
+              "0.94 (0.82 – >2.0)",
+              "6.32 (6.09 – 6.58)",
+              "5"
+            ],
+            [
+              "Absolute Position – Categorical",
+              ">2.0 (0.63 – >2.0)",
+              "7.42 (5.81 – 9.40)",
+              "5"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "无检索头（预训练状态）"
+            ],
+            [
+              "无检索头（基线）"
+            ],
+            [
+              "记忆导航"
+            ],
+            [
+              "绝对位置（高斯）"
+            ],
+            [
+              "绝对位置（类别式）"
+            ]
+          ]
+        },
+        {
+          "id": "sec3-p07",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Relative movement reaches the 0.95 threshold after 0.59M steps, compared with 0.94M for Gaussian absolute addressing and more than 2.0M for categorical absolute addressing. It also produces trajectories close to the full-context reference despite receiving only five context tokens."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "相对移动经过 59 万步达到 0.95 阈值，相比之下，高斯绝对寻址需要 94 万步，类别式绝对寻址需要超过 200 万步。尽管只收到五个上下文 token，它生成的轨迹仍接近使用完整上下文的参照。"
+          }
+        },
+        {
+          "id": "sec3-p08",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "This result supports only the preliminary claim, that incremental relative addressing is easier to learn than the tested absolute-addressing alternatives in this single-retrieval task. It does not test the learned indexing objective (5), interaction-driven geometry, or the low-drift hypothesis."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这一结果只支持一个初步结论：在这个只需一次检索的任务中，增量式相对寻址比所测试的绝对寻址备选方案更容易学习。实验没有检验学习式索引目标 (5)、交互驱动的几何结构，或低漂移假设。"
+          }
+        },
+        {
+          "id": "sec3-negative",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "A revealing negative control. The reduced-context baseline is stronger than expected. With a short window, the agent can encode the cue indirectly into its own behaviour. With temporal encoding available, it waits for a cue-dependent number of steps and later reads the resulting clock state. When temporal and spatial encodings are removed and the window is shortened further, it can instead repeatedly turn in the corridor and encode the cue in its recent trajectory. These are legitimate solutions. They prevent us from claiming a capability gap and make the current experiment evidence only for learning and behavioural efficiency."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "一个有启发性的负对照。缩短上下文的基线比预期更强。在短窗口下，智能体可以把线索间接编码进自身行为。当时间编码可用时，它等待由线索决定的步数，随后读取由此产生的时钟状态。移除时间与空间编码并进一步缩短窗口时，它可以转而在走廊中反复转向，把线索编码进近期轨迹。这些都是合法的解法。因此，我们无法据此声称存在能力差距。当前实验只能为学习效率与行为效率提供证据。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-limits",
+      "title_en": "4 Limitations",
+      "title_zh": "4 局限",
+      "pdf_pages": "5–6",
+      "blocks": [
+        {
+          "id": "sec4-p01",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "The strongest claims of the framework remain untested. The experiment uses an environment-provided geometry rather than learning \\(\\Phi\\) from (5). Additionally, the experiment requires the retrieval of only one piece of information and therefore does not test whether the proposed method helps with sequentially accessing memories when they become useful."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "该框架中最强的几项主张仍未得到检验。实验使用环境提供的几何结构，没有根据式 (5) 学习 \\(\\Phi\\)。另外，实验只要求检索一项信息，因此没有检验该方法是否有助于在各条记忆变得有用时依次访问它们。"
+          }
+        },
+        {
+          "id": "sec4-p02",
+          "kind": "paragraph",
+          "pdf_page": "5–6",
+          "source": {
+            "language": "en",
+            "text": "It has also not yet been explored how well a fixed-dimensional geometry can represent the retrieval sets favored by \\(L_\\lambda(\\Phi)\\). If two memories \\(M_i\\) and \\(M_j\\) are quite similar, they may be redundant in many contexts, i.e. \\(s_{ij}(c)<0\\), while at the same time being complementary in many other contexts, i.e. \\(s_{ij}(c)>0\\). Can the optimal \\(\\Phi\\) position \\(z_i\\) and \\(z_j\\) such that they are contained in the same \\(\\epsilon\\)-ball primarily in contexts in which they are complementary, or is such a spatial arrangement impossible?"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "固定维度的几何结构在多大程度上可表示 \\(L_\\lambda(\\Phi)\\) 偏好的检索集合，也尚未得到研究。如果两条记忆 \\(M_i\\) 与 \\(M_j\\) 相当相似，它们可能在许多上下文中冗余，即 \\(s_{ij}(c)<0\\)，同时又在许多其他上下文中互补，即 \\(s_{ij}(c)>0\\)。最优的 \\(\\Phi\\) 能否安排 \\(z_i,z_j\\) 的位置，使两者主要在互补的上下文中落入同一个 \\(\\epsilon\\) 球，还是说这样的空间布局不可能实现？"
+          }
+        },
+        {
+          "id": "sec4-p03",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Additionally, the retrieval rule is left modular rather than canonical. A slight modification to the proposed method is needed so that the movement of the retrieval head and the construction of \\(\\Phi\\) arise from the same underlying principle."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "此外，检索规则留作可替换模块，尚没有自然确定的形式。需要对所提方法略作修改，使检索头移动与 \\(\\Phi\\) 的构造都来自同一基本原则。"
+          }
+        },
+        {
+          "id": "sec4-p04",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Finally, whilst the loss term is given, it is not described how \\(\\Phi\\) should be trained in clear detail. Exploring the behavior of \\(s_{ij}\\) with respect to \\(\\Phi\\) may result in a class of additional constraints such that the loss can be decomposed into multiple terms that are easier to train. The training procedure itself is also not discussed."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "最后，虽然给出了损失项，但没有清楚说明应如何训练 \\(\\Phi\\)。研究 \\(s_{ij}\\) 随 \\(\\Phi\\) 的变化，可能得到一类额外约束，使损失可分解成多个更容易训练的项。本文也未讨论训练流程本身。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sec-conclusion",
+      "title_en": "5 Conclusion",
+      "title_zh": "5 结论",
+      "pdf_pages": 6,
+      "blocks": [
+        {
+          "id": "sec5-p01",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "We propose treating long-context retrieval as persistent traversal through an address space learned from retrieval utility. Separating memory content from memory address yields a simple organizing principle. Geometry should make valuable combinations locally accessible while charging for unnecessary co-retrieval. The resulting objective naturally distinguishes complementarity from redundancy and shows that exact substitutes share the same interaction profile with other memory coalitions. Our current MiniGrid experiment tests only the traversal mechanism under fixed geometry. The next empirical tests would be learning the value-indexed space and evaluating repeated low-drift retrieval."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们提出将长上下文检索视为在由检索效用学习得到的地址空间中持续遍历。将记忆内容与记忆地址分离，得到一个简单的组织原则：几何结构应使有价值的组合在局部可访问，同时对不必要的共同检索计入成本。所得目标自然区分了互补与冗余，并表明完全可替代的条目与其他记忆组合具有相同的交互模式。当前的 MiniGrid 实验只检验固定几何结构下的遍历机制。后续实验将学习价值索引空间，并评估重复发生的低漂移检索。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title_en": "References",
+      "title_zh": "参考文献",
+      "pdf_pages": "6–7",
+      "blocks": [
+        {
+          "id": "ref-01",
+          "kind": "reference",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "[1] Maxime Chevalier-Boisvert, Bolun Dai, Mark Towers, Rodrigo Perez-Vicente, Lucas Willems, Salem Lahlou, Suman Pal, Pablo Samuel Castro, and J K Terry. Minigrid & miniworld: Modular & customizable reinforcement learning environments for goal-oriented tasks. Advances in neural information processing systems, 36:73383–73394, 2023."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "[1] 题名译文：MiniGrid 与 MiniWorld：面向目标导向任务的模块化、可定制强化学习环境。"
+          }
+        },
+        {
+          "id": "ref-02",
+          "kind": "reference",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "[2] Zihang Dai, Zhilin Yang, Yiming Yang, Jaime G Carbonell, Quoc Le, and Ruslan Salakhutdinov. Transformer-xl: Attentive language models beyond a fixed-length context. In Proceedings of the 57th annual meeting of the association for computational linguistics, pages 2978–2988, 2019."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "[2] 题名译文：Transformer-XL：突破固定长度上下文的注意力语言模型。"
+          }
+        },
+        {
+          "id": "ref-03",
+          "kind": "reference",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "[3] Alex Graves, Greg Wayne, and Ivo Danihelka. Neural turing machines, 2014. URL https://arxiv.org/abs/1410.5401."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "[3] 题名译文：神经图灵机。"
+          }
+        },
+        {
+          "id": "ref-04",
+          "kind": "reference",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "[4] Alex Graves, Greg Wayne, Malcolm Reynolds, Tim Harley, Ivo Danihelka, Agnieszka Grabska-Barwińska, Sergio Gómez Colmenarejo, Edward Grefenstette, Tiago Ramalho, John Agapiou, et al. Hybrid computing using a neural network with dynamic external memory. Nature, 538(7626):471–476, 2016."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "[4] 题名译文：使用带动态外部记忆的神经网络进行混合计算。"
+          }
+        },
+        {
+          "id": "ref-05",
+          "kind": "reference",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "[5] Nikita Kitaev, Łukasz Kaiser, and Anselm Levskaya. Reformer: The efficient transformer. arXiv preprint arXiv:2001.04451, 2020."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "[5] 题名译文：Reformer：高效的 Transformer。"
+          }
+        },
+        {
+          "id": "ref-06",
+          "kind": "reference",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "[6] Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, et al. Retrieval-augmented generation for knowledge-intensive nlp tasks. Advances in neural information processing systems, 33:9459–9474, 2020."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "[6] 题名译文：面向知识密集型自然语言处理任务的检索增强生成。"
+          }
+        },
+        {
+          "id": "ref-07",
+          "kind": "reference",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "[7] Yu A Malkov and Dmitry A Yashunin. Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs. IEEE transactions on pattern analysis and machine intelligence, 42(4):824–836, 2018."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "[7] 题名译文：基于分层可导航小世界图的高效稳健近似最近邻搜索。"
+          }
+        },
+        {
+          "id": "ref-08",
+          "kind": "reference",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "[8] Emilio Parisotto and Ruslan Salakhutdinov. Neural map: Structured memory for deep reinforcement learning. arXiv preprint arXiv:1702.08360, 2017."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "[8] 题名译文：Neural Map：面向深度强化学习的结构化记忆。"
+          }
+        },
+        {
+          "id": "ref-09",
+          "kind": "reference",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "[9] Aurko Roy, Mohammad Saffar, Ashish Vaswani, and David Grangier. Efficient content-based sparse attention with routing transformers. Transactions of the Association for Computational Linguistics, 9:53–68, 2021."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "[9] 题名译文：使用 Routing Transformer 实现高效的基于内容的稀疏注意力。"
+          }
+        },
+        {
+          "id": "ref-10",
+          "kind": "reference",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "[10] John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov. Proximal policy optimization algorithms. arXiv preprint arXiv:1707.06347, 2017."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "[10] 题名译文：近端策略优化算法。"
+          }
+        },
+        {
+          "id": "ref-11",
+          "kind": "reference",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "[11] Yuhuai Wu, Markus N Rabe, DeLesley Hutchins, and Christian Szegedy. Memorizing transformers. arXiv preprint arXiv:2203.08913, 2022."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "[11] 题名译文：具备记忆能力的 Transformer。"
+          }
+        },
+        {
+          "id": "ref-12",
+          "kind": "reference",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "[12] Greg Yang and Alexander M. Rush. Lie-access neural turing machines. CoRR, abs/1611.02854, 2016. URL http://arxiv.org/abs/1611.02854."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "[12] 题名译文：李群访问神经图灵机。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "appendix-a",
+      "title_en": "A Open access to data and code",
+      "title_zh": "A 数据与代码的开放访问",
+      "pdf_pages": 7,
+      "blocks": [
+        {
+          "id": "app-a-p01",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "The experimental code is available at https://anonymous.4open.science/r/Retrieval-as-Traversal-008D. A script for reproducing the results reported in this paper is included. The experiments require less than 3 GB of VRAM, and a single training run takes about three hours on a consumer-grade desktop computer."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "实验代码可从 https://anonymous.4open.science/r/Retrieval-as-Traversal-008D 获取。代码附带用于复现论文报告结果的脚本。实验所需显存低于 3 GB，在一台消费级台式电脑上单次训练约需三小时。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "appendix-b",
+      "title_en": "B Declaration of LLM Usage",
+      "title_zh": "B 大语言模型使用声明",
+      "pdf_pages": 7,
+      "blocks": [
+        {
+          "id": "app-b-p01",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "General-purpose LLMs, such as ChatGPT and Claude, were used to assist the development of the experimental code. They were also used as interactive research assistants during the development of the theoretical formulation, including to critique mathematical constructions, find counterexamples and suggest possible refinements. Additionally, they assisted writing and editing. All resulting definitions, arguments, derivations, and claims included in the paper were reviewed and verified by the authors, who take full responsibility for the content."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "ChatGPT 和 Claude 等通用大语言模型用于协助开发实验代码。在形成理论表述的过程中，它们也作为交互式研究助手，用于评议数学构造、寻找反例并建议可能的改进。此外，它们还协助写作与编辑。论文中由此形成的所有定义、论证、推导及主张均由作者审查和验证，作者对文中内容承担全部责任。"
+          }
+        }
+      ]
+    }
+  ]
+}

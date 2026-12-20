@@ -11,6 +11,7 @@
 - 新页面复用 `_shared/` 与 `templates/`：宽屏侧栏可收起且不显示悬浮目录；≤1050px 隐藏侧栏并启用悬浮目录；半屏与窄屏双语堆叠；长文本、代码、链接不得重叠。
 - 状态以 `workflow_status` 为唯一来源，展示五项并区分机器核验、人工审校、浏览器验收与实验复现；禁止夸大 `cross_checked` 或 `human_reviewed`。
 - 不链接不存在的交付物；不覆盖无关文件；资料与原图不散落在仓库根目录。
+- 新选题用 `metadata.topic_id` 分主题建档，与索引 `data-topic` 同步。仅复制 PDF 时，翻译、解读、内容页验收保持未开展；首页工程测试不升级论文内容状态。
 
 ## 文档维护
 
@@ -28,6 +29,7 @@
 ```bash
 python tools/validate_paper_status.py
 python tools/validate_docs.py
+python tests/catalog_topics.py
 python tests/reader_regression.py
 python tests/analysis_layout_regression.py
 python tests/translation_boundaries.py

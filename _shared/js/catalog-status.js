@@ -1,7 +1,6 @@
 (function () {
   "use strict";
   var cards = Array.from(document.querySelectorAll(".paper-card[data-paper-id]"));
-  var counters = { papers: "篇论文档案", translation: "份双语翻译", analysis: "份深度解读报告", qa: "份质量审查报告" };
   var LEVEL = { completed: "pill-completed", "in-progress": "pill-in-progress", "not-started": "pill-not-started" };
 
   // 由机器状态推导三色等级，避免颜色与 metadata 脱节。
@@ -10,11 +9,13 @@
     if (key === "source") return workflow.source_identity.state === "verified" ? "completed" : "not-started";
     if (key === "analysis") {
       var analysis = workflow.analysis || {};
+      if (analysis.completion === "in_progress") return "in-progress";
       if (analysis.completion !== "complete") return "not-started";
       return ["cross_checked", "human_reviewed"].indexOf(analysis.evidence_review) >= 0 ? "completed" : "in-progress";
     }
     if (key === "translation") {
       var translation = workflow.translation || {};
+      if (translation.completion === "in_progress") return "in-progress";
       if (translation.completion !== "complete") return "not-started";
       return ["cross_checked", "human_reviewed"].indexOf(translation.review_level) >= 0 ? "completed" : "in-progress";
     }
@@ -30,16 +31,6 @@
     }
     return "not-started";
   }
-
-  Object.keys(counters).forEach(function (key) {
-    var element = document.querySelector('[data-count="' + key + '"]');
-    if (!element) return;
-    var count = key === "papers" ? cards.length : cards.filter(function (card) {
-      var selector = key === "qa" ? 'a[href$="/qa.html"], a[href$="/QA_REPORT.md"]' : 'a[href$="/' + key + '/index.html"]';
-      return !!card.querySelector(selector);
-    }).length;
-    element.textContent = count + " " + counters[key];
-  });
 
   var LABELS = { analysis: "深度解读", translation: "双语翻译", review: "审查检验" };
 

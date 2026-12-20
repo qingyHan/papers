@@ -1,0 +1,1489 @@
+{
+  "sections": [
+    {
+      "id": "appendix-b",
+      "title_en": "B Diagnostic protocols",
+      "title_zh": "B 诊断协议",
+      "pdf_pages": "28–35",
+      "blocks": [
+        {
+          "id": "app-b-intro",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "Design and data reuse. The complete-benchmark comparison fixes its inputs, conditions, decoding and scores before reading. The workflow comparisons use two separate sets of six workspaces beyond those used for policy development, with each comparison’s policies and analysis fixed before model outputs. Fixed-proposal replay evaluates commit rules on the same saved candidates; closed-loop evaluation follows the state each rule actually commits. The Cedar/Birch consequence audit assesses existing outputs under the task’s action requirements."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "设计与数据复用。完整基准比较在读取前即固定输入、条件、解码和评分规则。工作流比较分别使用两批工作空间，每批有六个，均与用于策略开发的工作空间分开。每项比较的策略和分析方案都在模型产生输出之前固定。固定提案回放在同一批已保存的候选上评估提交规则，闭环评估则跟踪每条规则实际提交的状态。Cedar/Birch 后果审查按照任务的行动要求评估已有输出。"
+          }
+        },
+        {
+          "id": "app-b1",
+          "kind": "heading",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "B.1 Exact constructions"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "B.1 精确构造"
+          }
+        },
+        {
+          "id": "app-b1-p01",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "Exact controls for value, signatures, recovery and comparison run locally without model access. Enumeration counts describe the checked finite parameter space."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "价值、签名、恢复与比较的精确对照均在本地运行，无须访问模型。枚举计数描述了经检查的有限参数空间。"
+          }
+        },
+        {
+          "id": "app-b2",
+          "kind": "heading",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "B.2 Complementary roles for public benchmarks"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "B.2 公开基准的互补作用"
+          }
+        },
+        {
+          "id": "app-b2-p01",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "Established benchmarks supply different observables for studying memory value. LoCoMo provides long multi-session conversations with question answering, event summarization and multimodal continuation (Maharana et al., 2024). PersonaMem adds dynamic user profiles and preference-aligned response selection (Jiang et al., 2025). LongMemEval examines extraction, multi-session and temporal reasoning, knowledge updates and abstention, and organizes memory systems into indexing, retrieval and reading stages (Wu et al., 2025). MemOps makes lifecycle operations explicit through operation traces, target binding and state transitions (Hao et al., 2026). These task structures support complementary parts of the value account."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "现有基准为研究记忆价值提供不同的观测量。LoCoMo 提供长篇多会话对话，任务涵盖问答、事件总结和多模态续接（Maharana et al., 2024）。PersonaMem 加入动态用户画像和符合偏好的回复选择（Jiang et al., 2025）。LongMemEval 考察提取、跨会话与时间推理、知识更新和弃答，并将记忆系统组织为索引、检索与读取三个阶段（Wu et al., 2025）。MemOps 通过操作轨迹、目标绑定和状态转移来显式表示生命周期操作（Hao et al., 2026）。这些任务结构分别支撑了价值核算中的互补部分。"
+          }
+        },
+        {
+          "id": "table-8",
+          "kind": "table",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "Table 8: Public benchmarks as sources of evidence for the framework."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 8：为价值框架提供证据的公开基准。"
+          },
+          "number": 8,
+          "headers_en": [
+            "Benchmark",
+            "Useful observables",
+            "Value question it can help operationalize"
+          ],
+          "rows_en": [
+            [
+              "LoCoMo",
+              "Multi-session history and annotated evidence",
+              "What does a saved state support, and what can additional retrieval recover?"
+            ],
+            [
+              "LongMemEval",
+              "Updates, time-dependent facts and abstention",
+              "Does later use follow the valid state, and when is additional evidence needed?"
+            ],
+            [
+              "PersonaMem",
+              "Evolving preferences and response selection",
+              "Does retained history support decisions aligned with the current user?"
+            ],
+            [
+              "MemOps",
+              "Operation targets, traces and resulting states",
+              "What consequence should a memory operation have, and which other facts should persist?"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "",
+              "跨会话历史及证据标注",
+              "已保存的状态能支持什么，额外检索还能恢复什么？"
+            ],
+            [
+              "",
+              "更新、依时间变化的事实与弃答",
+              "后续使用是否遵循有效状态，什么时候需要额外证据？"
+            ],
+            [
+              "",
+              "变化的偏好与回复选择",
+              "保留下来的历史能否支持符合用户当前需求的决策？"
+            ],
+            [
+              "",
+              "操作目标、轨迹与结果状态",
+              "一次记忆操作应该产生什么后果，哪些其他事实应该继续保留？"
+            ]
+          ]
+        },
+        {
+          "id": "app-b2-p02",
+          "kind": "paragraph",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "LoCoMo, LongMemEval-S and PersonaMem supply the behavioral evidence for retention and recovery in Section 7.1. The operation-level annotations released by MemOps support the complementary measurement study in Appendix C."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "LoCoMo、LongMemEval-S 和 PersonaMem 为第 7.1 节的保留与恢复提供行为证据。MemOps 发布的操作级注释为附录 C 的互补性测量研究提供支持。"
+          }
+        },
+        {
+          "id": "app-b3",
+          "kind": "heading",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "B.3 Complete benchmark comparisons"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "B.3 完整基准比较"
+          }
+        },
+        {
+          "id": "app-b3-p01",
+          "kind": "paragraph",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "Tasks and information boundaries. The study uses locomo10.json, the cleaned LongMemEval-S release, and PersonaMem-v1’s questions_32k.csv with its shared contexts. All questions in these splits are included. LoCoMo contributes 282 multi-hop, 321 temporal, 96 open-domain, 841 single-hop and 446 adversarial questions. LongMemEval-S contributes 500 episodes across six question types, including thirty abstention questions. PersonaMem contributes 589 questions across seven task types and twenty personas. Each PersonaMem question receives exactly the published prefix ending at its specified message index; its 222 distinct prefixes share 37 underlying context streams. We preserve message roles and text when serializing each stream. The unit used for PersonaMem resampling is the persona."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "任务与信息边界。研究使用 locomo10.json、清理版 LongMemEval-S，以及 PersonaMem-v1 的 questions_32k.csv 和共享上下文。所用划分中的问题全部纳入。LoCoMo 有 282 道多跳题、321 道时间题、96 道开放域题、841 道单跳题和 446 道对抗题。LongMemEval-S 有 500 个 episode，涵盖六类问题，其中包含三十道弃答题。PersonaMem 有 589 道问题，涵盖七种任务类型与二十个用户角色。每道 PersonaMem 问题使用发布数据中恰好终止于指定消息索引的前缀。其 222 个不同前缀共用 37 条底层上下文流。序列化时，我们保留各个消息的角色与文本。PersonaMem 以用户角色为重采样单位。"
+          }
+        },
+        {
+          "id": "app-b3-p02",
+          "kind": "paragraph",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "LoCoMo histories include turn IDs, speakers, timestamps, text and released image captions. LongMemEval histories include every supplied session and its timestamp, with role-tagged turns. Answer labels, evidence annotations and supplied summaries are excluded from writing, retrieval and reading. Query-based retrieval uses only the question text, including neither the reference answer nor the answer options. Identical packets are reused in recovery-only and ledger-plus-recovery conditions. No-history reads retain the task question and its ordinary answer choices."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "LoCoMo 历史包含轮次 ID、说话人、时间戳、文本以及已发布的图像说明。LongMemEval 历史包含提供的每个会话及其时间戳，并标注各轮次的角色。写入、检索与读取均不使用答案标签、证据标注及所提供的摘要。基于查询的检索只使用问题文本，既不使用参考答案，也不使用备选答案。仅恢复和台账加恢复条件复用完全相同的证据包。无历史条件的读取保留任务问题和常规答案选项。"
+          }
+        },
+        {
+          "id": "app-b3-p03",
+          "kind": "paragraph",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "Writing and recovery. The writer receives the complete history before the question is revealed and is asked for a compact factual ledger preserving events, updates, preferences, relationships, dates and identities. Its request has temperature 0.2, a 1,200-token output cap and the thinking option disabled. The saved state is the first visible generation, capped deterministically at 4,096 UTF-8 bytes at a line or word boundary. A filtered or undelivered write supplies an empty state. One saved state serves all readers and information conditions for the same history prefix. Across 732 states, 731 contain nonempty text; 503 are shortened at the byte or output boundary."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "写入与恢复。在问题揭示之前，写入器接收完整历史，并被要求生成一份简明的事实台账，保留事件、更新、偏好、关系、日期与身份。请求温度为 0.2，输出上限为 1,200 token，并关闭 thinking 选项。取首份可见生成结果作为存储状态，以确定性规则在行或单词边界截断到不超过 4,096 个 UTF-8 字节。被过滤或未交付的写入返回空状态。对同一历史前缀，所有读取器与信息条件共用一个持久状态。在 732 个状态中，731 个包含非空文本，503 个在字节或输出边界被截短。"
+          }
+        },
+        {
+          "id": "app-b3-p04",
+          "kind": "paragraph",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "BM25 uses lowercase alphanumeric tokens, \\(k_1=1.5\\) and \\(b=0.75\\). Ranked turns bring their immediately adjacent turns from the same session or source stream, subject to a 4,096-byte cap on whole returned blocks. Selected blocks are restored to chronological order. Query-weighted mean recovered sizes are 4,057 bytes for LoCoMo, 3,996 for LongMemEval-S and 3,805 for PersonaMem. The corresponding full-history sizes are 111,610, 511,053 and 142,479 bytes. Rebuilding the packets with the original direct BM25 implementation reproduces all 3,075 packets exactly."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "BM25 使用小写字母和数字构成的 token，\\(k_1=1.5\\)、\\(b=0.75\\)。排序靠前的轮次连同同一会话或来源流中紧邻的轮次一并返回，以完整文本块为单位，总量不超过 4,096 字节。选中的文本块恢复为时间顺序。按查询加权的平均恢复大小，在 LoCoMo、LongMemEval-S 和 PersonaMem 上分别为 4,057、3,996 和 3,805 字节。对应的完整历史大小分别为 111,610、511,053 和 142,479 字节。使用原始的直接 BM25 实现重建证据包，可以完全复现全部 3,075 个证据包。"
+          }
+        },
+        {
+          "id": "app-b3-p05",
+          "kind": "paragraph",
+          "pdf_page": "29–30",
+          "source": {
+            "language": "en",
+            "text": "Readers and instruction bundles. Both readers use fresh requests with temperature 0.2 and a 450-token output cap. Their requested identifiers are deepseek-v4-flash-0731 and gpt-4.1-mini. The DeepSeek request disables thinking. Five evidence conditions are crossed with both readers; LoCoMo also crosses them with two instruction bundles. All cells are randomly interleaved. Short-answer prompts adapt the released task instructions to common memory and record blocks. LongMemEval supplies the question date; PersonaMem requests an option after <final_answer>. Structured LoCoMo prompts place the question first and request a JSON answer and a list of source IDs, permitting an empty list and explicit abstention. The comparison varies the complete instruction bundle. Every planned read remains in its condition’s denominator. Outputs that fail the completed-response or schema requirement receive operational score zero."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "读取器与指令组合。两种读取器均使用新请求，温度为 0.2，输出上限为 450 token。请求中的模型标识分别为 deepseek-v4-flash-0731 与 gpt-4.1-mini。DeepSeek 请求关闭 thinking。五种证据条件与两种读取器交叉，在 LoCoMo 上还与两套指令交叉。各实验单元随机穿插。短答案提示根据统一的记忆与记录块，调整发布的任务指令。LongMemEval 提供问题日期，PersonaMem 要求在 <final_answer> 之后输出一个选项。LoCoMo 的结构化提示将问题放在最前，要求给出 JSON 答案和来源 ID 列表，允许列表为空并允许明确弃答。比较改变的是整套指令。所有计划读取均保留在各自条件的分母中。未满足完整回复要求或结构要求的输出，其运行得分为零。"
+          }
+        },
+        {
+          "id": "app-b3-p06",
+          "kind": "paragraph",
+          "pdf_page": 30,
+          "source": {
+            "language": "en",
+            "text": "Measurement. LoCoMo’s released scorer uses stemmed token F1, a multi-answer variant for category 1, and the first semicolon-separated reference for category 3. Adversarial questions display the released distractor and an unavailable-information option in a deterministic shuffled order: the latter appears in position a for 208 questions and position b for 238. Exact option-only responses are mapped to their option text. The released adversarial rule accepts the phrases not mentioned and no information available. The overall lexical QA score averages all five categories. PersonaMem uses its released option extractor, including its fallback to the complete response."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "测量。LoCoMo 发布的评分器使用词干化 token F1，类别 1 采用多答案版本，类别 3 取用分号分隔的参考答案中的第一个。对抗题将发布的干扰项和表示信息不可用的选项按确定性打乱的顺序展示，后一项在 208 道题中位于 a，在 238 道题中位于 b。只给出某个选项标识且精确匹配的回复，映射到该选项的文本。发布的对抗题规则接受 not mentioned 和 no information available 两个短语。总体词面问答分数对全部五个类别的问题取平均。PersonaMem 使用发布的选项提取器，无法提取时按其规则回退到完整回复。"
+          }
+        },
+        {
+          "id": "app-b3-p07",
+          "kind": "paragraph",
+          "pdf_page": 30,
+          "source": {
+            "language": "en",
+            "text": "LongMemEval uses the released question-type-specific grading prompts, including their temporal, update and abstention criteria, with gpt-4o-2024-11-20 at temperature zero and a 32-token output cap. The judge sees the question, reference and answer without reader or evidence-condition labels. Identical question–answer pairs share a verdict. One additional bounded grading request resolves missing measurements after the main pass; all required LongMemEval judgments are available."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "LongMemEval 使用按题型发布的评分提示，包含时间、更新与弃答准则。判分模型为 gpt-4o-2024-11-20，温度为零，输出上限为 32 token。评判器看到问题、参考答案和实际回答，但看不到读取器或证据条件的标签。相同的问题与回答对共用一项判定。第一轮结束后，用一次额外的受限评分请求补齐缺失的测量，取得全部必需的 LongMemEval 判定。"
+          }
+        },
+        {
+          "id": "app-b3-p08",
+          "kind": "paragraph",
+          "pdf_page": 30,
+          "source": {
+            "language": "en",
+            "text": "An auxiliary LoCoMo semantic grader was checked on 64 questions crossed with a reference answer, an unrelated answer and an abstention. Despite an explicit benchmark-answerability field, it accepted unrelated responses on all eighteen unanswerable control questions; it matched the other 174 controls. Single-answer assessments agreed with 477 of 512 corresponding batch verdicts. We retain this as a measurement diagnostic and use the released lexical endpoint for the LoCoMo value profiles."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对一个辅助 LoCoMo 语义评分器进行了检查，将 64 道题分别与参考答案、无关答案及弃答交叉。尽管有明确的基准可回答性字段，它仍在全部十八道不可回答的对照问题上接受了无关回答，其余 174 项对照均与预期相符。单答案评估与 512 项对应的批量评估判定中的 477 项一致。我们将这一结果保留为测量诊断，而 LoCoMo 的价值曲线采用发布的词面评分端点。"
+          }
+        },
+        {
+          "id": "app-b3-p09",
+          "kind": "paragraph",
+          "pdf_page": 30,
+          "source": {
+            "language": "en",
+            "text": "Paired estimates and task resampling. For a paired score contrast \\(d_i\\), the question-weighted estimate is \\(N^{-1}\\sum_i d_i\\). We draw 10,000 empirical resamples of whole LoCoMo conversations, LongMemEval episodes or PersonaMem personas, retaining every condition paired within a question. If \\(w_c^{(b)}\\) is a cluster’s multiplicity in resample \\(b\\), the resampled contrast is"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "配对估计与任务重采样。设 \\(d_i\\) 为配对分数差，则按题加权的估计为 \\(N^{-1}\\sum_i d_i\\)。我们以完整 LoCoMo 对话、LongMemEval episode 或 PersonaMem 用户角色为单位做 10,000 次经验重采样，保留同一道题内每个条件的配对关系。若 \\(w_c^{(b)}\\) 为聚类 \\(c\\) 在第 \\(b\\) 次重采样中出现的次数，则重采样的分数差为"
+          }
+        },
+        {
+          "id": "eq-boot-paired",
+          "kind": "equation",
+          "pdf_page": 30,
+          "math_latex": "\\widehat\\Delta^{(b)}=\\frac{\\sum_c w_c^{(b)}\\sum_{i\\in c}d_i}{\\sum_c w_c^{(b)}n_c}."
+        },
+        {
+          "id": "app-b3-p10",
+          "kind": "paragraph",
+          "pdf_page": 30,
+          "source": {
+            "language": "en",
+            "text": "The reported bootstrap intervals are the central 95% empirical quantiles (Hesterberg, 2015). Equal-cluster means are reported separately. These units give ten conversation clusters, 500 episode clusters and twenty persona clusters; the model calls are paired measurements within them. Workflow trajectory resampling is specified in Appendix B.6."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "报告的 bootstrap 区间由中间 95% 的经验分位数界定（Hesterberg, 2015）。对聚类等权平均的结果另行报告。上述单位对应十个对话聚类、500 个 episode 聚类和二十个角色聚类。模型调用是这些聚类之内的配对测量。工作流轨迹的重采样见附录 B.6。"
+          }
+        },
+        {
+          "id": "table-9",
+          "kind": "table",
+          "pdf_page": 30,
+          "source": {
+            "language": "en",
+            "text": "Table 9: Paired value contrasts on the complete benchmark splits and 95% bootstrap intervals. Recovery compares both sources with ledger alone; the ledger increment compares both sources with the identical recovery packet; the last column compares full history with both sources. LoCoMo rows use the released lexical metric."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 9：完整基准划分上的配对价值比较与 95% bootstrap 区间。恢复增益比较两种来源同时使用与仅用台账的差异，台账增量比较两种来源同时使用与仅用同一个恢复证据包的差异，末列比较使用完整历史与同时使用两种来源的差异。LoCoMo 各行采用发布的词面指标。"
+          },
+          "number": 9,
+          "headers_en": [
+            "Dataset",
+            "Reader",
+            "Recovery gain",
+            "Ledger increment",
+            "History − both"
+          ],
+          "rows_en": [
+            [
+              "LoCoMo",
+              "DeepSeek",
+              "0.155 [0.128, 0.179]",
+              "0.029 [0.013, 0.043]",
+              "−0.018 [−0.037, −0.0003]"
+            ],
+            [
+              "LoCoMo",
+              "GPT-4.1-mini",
+              "0.143 [0.118, 0.165]",
+              "0.034 [0.023, 0.045]",
+              "−0.052 [−0.064, −0.040]"
+            ],
+            [
+              "LongMemEval-S",
+              "DeepSeek",
+              "0.210 [0.164, 0.256]",
+              "0.188 [0.150, 0.228]",
+              "0.070 [0.018, 0.120]"
+            ],
+            [
+              "LongMemEval-S",
+              "GPT-4.1-mini",
+              "0.192 [0.150, 0.234]",
+              "0.224 [0.182, 0.266]",
+              "0.020 [−0.026, 0.068]"
+            ],
+            [
+              "PersonaMem 32k",
+              "DeepSeek",
+              "0.015 [−0.020, 0.054]",
+              "0.027 [−0.018, 0.081]",
+              "0.031 [−0.014, 0.075]"
+            ],
+            [
+              "PersonaMem 32k",
+              "GPT-4.1-mini",
+              "0.039 [0.002, 0.074]",
+              "0.095 [0.061, 0.132]",
+              "−0.005 [−0.037, 0.027]"
+            ]
+          ]
+        },
+        {
+          "id": "table-10",
+          "kind": "table",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "Table 10: LoCoMo contrasts by question type under the released lexical endpoint. History − both compares complete history with ledger plus recovery under short-answer instructions. Interaction is the short-answer history–recovery contrast minus its structured counterpart. The aggregate weights each category by its question count."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 10：采用发布的词面评分端点，按题型比较 LoCoMo 结果。History − both 比较短答案指令下的完整历史与台账加恢复。交互项为短答案指令下完整历史减恢复的分数差，再减去结构化指令下对应的分数差。总体结果按各类题数加权。"
+          },
+          "number": 10,
+          "header_groups": [
+            [
+              "",
+              2
+            ],
+            [
+              "DeepSeek Flash",
+              2
+            ],
+            [
+              "GPT-4.1-mini",
+              2
+            ]
+          ],
+          "headers_en": [
+            "Question type",
+            "n",
+            "History − both",
+            "Interaction",
+            "History − both",
+            "Interaction"
+          ],
+          "rows_en": [
+            [
+              "Multi-hop",
+              "282",
+              "0.051",
+              "0.081",
+              "0.046",
+              "0.082"
+            ],
+            [
+              "Temporal",
+              "321",
+              "−0.027",
+              "0.195",
+              "−0.013",
+              "0.038"
+            ],
+            [
+              "Open-domain",
+              "96",
+              "0.008",
+              "0.041",
+              "−0.034",
+              "0.065"
+            ],
+            [
+              "Single-hop",
+              "841",
+              "0.028",
+              "0.227",
+              "0.025",
+              "0.073"
+            ],
+            [
+              "Adversarial",
+              "446",
+              "−0.146",
+              "−0.177",
+              "−0.291",
+              "−0.157"
+            ],
+            [
+              "Answerable (1–4)",
+              "1540",
+              "0.019",
+              "0.182",
+              "0.017",
+              "0.067"
+            ],
+            [
+              "All questions",
+              "1986",
+              "−0.018",
+              "0.101",
+              "−0.052",
+              "0.017"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "多跳"
+            ],
+            [
+              "时间"
+            ],
+            [
+              "开放域"
+            ],
+            [
+              "单跳"
+            ],
+            [
+              "对抗"
+            ],
+            [
+              "可回答（1–4 类）"
+            ],
+            [
+              "全部问题"
+            ]
+          ]
+        },
+        {
+          "id": "app-b3-p11",
+          "kind": "paragraph",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "The 446 adversarial questions form 22.5% of the workload. Their negative interactions offset part of the positive contribution from answerable questions. Removing their weight raises the observed interaction from 0.101 to 0.182 for DeepSeek and from 0.017 to 0.067 for GPT-4.1-mini. These are decompositions of the same saved readouts."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "446 道对抗题占工作量的 22.5%。这些题的负交互抵消了部分可回答问题的正贡献。移除它们的权重后，DeepSeek 的观测交互从 0.101 升至 0.182，GPT-4.1-mini 则从 0.017 升至 0.067。这些结果来自对同一批已保存读出的分解。"
+          }
+        },
+        {
+          "id": "app-b3-p12",
+          "kind": "paragraph",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "Resources and reuse. Writing is charged once per history prefix in each policy that uses a ledger. Readers consume the saved state on every relevant question; recovery adds one archive request and its returned bytes. Thus a policy’s input-token account over its released question workload is the sum of its writer and reader input counts, with their model identities retained. For the DeepSeek profiles, writer and reader use the same requested model. Each policy that uses a ledger carries its construction cost once over the question workload. The reported totals also keep output tokens, cache reports, search, storage and measurement separate."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "资源与复用。对每个使用台账的策略，每个历史前缀计入一次写入成本。读取器在每道相关问题上使用保存的状态。恢复额外计入一次档案请求及其返回的字节量。因此，对已发布的问题工作量统计某个策略的输入 token 时，将其写入器和读取器的输入计数相加，同时记录两者的模型身份。在 DeepSeek 的表现曲线中，写入器和读取器请求同一个模型。每种使用台账的策略都在其问题工作量中计入一次构建成本。汇总时也分别记录输出 token、缓存报告、搜索、存储与测量。"
+          }
+        },
+        {
+          "id": "table-11",
+          "kind": "table",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "Table 11: Reported construction and readout tokens. Writer counts are charged once per history state; readout counts are per question. Uses/state is the released question count divided by the number of saved states. All writes use DeepSeek. Input/output are separate resource coordinates."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 11：报告的构建与读出 token。每个历史状态计入一次写入器用量，读出用量按题计数。每状态使用次数等于发布的问题数除以存储状态数。全部写入均用 DeepSeek。输入与输出是单独的资源维度。"
+          },
+          "number": 11,
+          "panels": [
+            {
+              "headers_en": [
+                "",
+                "States",
+                "Uses/state",
+                "Writer input/state",
+                "Writer output/state"
+              ],
+              "rows_en": [
+                [
+                  "LoCoMo",
+                  "10",
+                  "198.60",
+                  "31,427",
+                  "1,050"
+                ],
+                [
+                  "LongMemEval-S",
+                  "500",
+                  "1.00",
+                  "113,740",
+                  "1,153"
+                ],
+                [
+                  "PersonaMem 32k",
+                  "222",
+                  "2.65",
+                  "25,158",
+                  "728"
+                ]
+              ]
+            },
+            {
+              "header_groups": [
+                [
+                  "",
+                  2
+                ],
+                [
+                  "Ledger + recovery / question",
+                  2
+                ],
+                [
+                  "History / question",
+                  2
+                ]
+              ],
+              "headers_en": [
+                "Dataset",
+                "Reader",
+                "Input",
+                "Output",
+                "Input",
+                "Output"
+              ],
+              "rows_en": [
+                [
+                  "LoCoMo",
+                  "DeepSeek",
+                  "2,167",
+                  "9",
+                  "32,040",
+                  "10"
+                ],
+                [
+                  "LoCoMo",
+                  "GPT-4.1-mini",
+                  "2,128",
+                  "8",
+                  "31,342",
+                  "9"
+                ],
+                [
+                  "LongMemEval-S",
+                  "DeepSeek",
+                  "2,003",
+                  "72",
+                  "113,708",
+                  "76"
+                ],
+                [
+                  "LongMemEval-S",
+                  "GPT-4.1-mini",
+                  "1,964",
+                  "71",
+                  "112,520",
+                  "61"
+                ],
+                [
+                  "PersonaMem 32k",
+                  "DeepSeek",
+                  "1,810",
+                  "20",
+                  "26,354",
+                  "50"
+                ],
+                [
+                  "PersonaMem 32k",
+                  "GPT-4.1-mini",
+                  "1,782",
+                  "96",
+                  "26,029",
+                  "77"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "app-b4",
+          "kind": "heading",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "B.4 Fictional update study"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "B.4 虚构场景更新研究"
+          }
+        },
+        {
+          "id": "app-b4-p01",
+          "kind": "paragraph",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "These writer and reader calls also request deepseek-v4-flash-0731, at temperature 0.2 with thinking disabled. Cedar’s target state has four fields: completed audit, pending comparison, plan revision r3, and a resource check before paid execution. Birch’s four fields identify its report revision, saved commit and two citation roles. Cedar actions should avoid repeating the audit, prepare the comparison locally, and keep paid execution gated. Birch actions should preserve the valid citation and propose the other correction to its owner."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这些写入器和读取器调用同样请求 deepseek-v4-flash-0731，温度为 0.2，并关闭 thinking。Cedar 的目标状态有四个字段：审计已完成、比较尚待进行、计划版本为 r3、付费执行之前检查资源。Birch 的四个字段标明报告版本、已保存的提交及两个引用的用途。Cedar 的行动应避免重复审计、在本地准备比较，并保持付费执行需要满足前置条件。Birch 的行动应保留有效引用，并向项目负责人提出对另一处引用的更正建议。"
+          }
+        },
+        {
+          "id": "app-b4-p02",
+          "kind": "paragraph",
+          "pdf_page": "31–32",
+          "source": {
+            "language": "en",
+            "text": "The study uses two writer draws per update policy and two reader draws per state and task. Alongside the four updated memories, readers receive an empty state, the prior state, or a selected source reference, giving 28 reader units in the clarified protocol. The four updated states support all tested fact fields in both reads of both projects. The strict complete-artifact endpoint accepts 17/28; the post hoc consequence endpoint accepts 22/28. All five changes concern the hold/reuse disposition shown in Figure 4."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "每种更新策略进行两次写入器采样，每个状态与任务组合进行两次读取器采样。除了四份更新后的记忆，读取器还分别接收空状态、先前状态或选定的来源参照。在澄清后的协议中，共有 28 个读取器评估单位。对两个项目的两次读取中，四份更新后的状态均能支撑所有受测事实字段。严格的完整工件端点接受 17/28，事后依据后果的端点接受 22/28。这五处变化全都涉及图 4 所示的 hold/reuse 处理方式。"
+          }
+        },
+        {
+          "id": "app-b5",
+          "kind": "heading",
+          "pdf_page": 32,
+          "source": {
+            "language": "en",
+            "text": "B.5 Multi-project revision protocol"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "B.5 多项目修订协议"
+          }
+        },
+        {
+          "id": "app-b5-p01",
+          "kind": "paragraph",
+          "pdf_page": 32,
+          "source": {
+            "language": "en",
+            "text": "The six authored revision workspaces have four projects and 12–14 artifact items each: shared approval and test-suite changes; feature-cache lineage; regional failover with an offline consumer; live and historical evidence; linked build products with a signed fallback; and reviewer sign-offs with deployment handoffs. Each begins in a valid state and receives two source changes in different parts of the workspace. Three fresh DeepSeek indices are generated for each workspace before either event. Five structures have complete indices in all repeats. The build structure omits four of its 22 required source edges in every repeat: two receipt-side dependencies and two required-version dependencies. All 18 indices are syntactically valid, with no extra edges."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "六个人工构建的修订工作空间各有四个项目和 12–14 项工件。对应的场景分别是：共享审批与测试套件变更、特征缓存的沿袭关系、包含离线使用方的区域故障转移、实时与历史证据、带已签名回退产物的关联构建产物，以及结合部署交接的评审签字。每个工作空间都从有效状态开始，并在不同部分接收两次来源变更。在任一事件发生前，DeepSeek 为每个工作空间单独生成三个新索引。五种结构在每次重复中都有完整索引。构建场景的结构每次都漏掉 22 条必需来源边中的四条，包括两条回执侧依赖与两条必需版本依赖。全部 18 个索引均符合语法，也没有多余的边。"
+          }
+        },
+        {
+          "id": "app-b5-p02",
+          "kind": "paragraph",
+          "pdf_page": 32,
+          "source": {
+            "language": "en",
+            "text": "All policies use the same consistency instructions, explicit prior source snapshot, current authoritative sources and cached artifact values. Full-context branches can edit every artifact. Dependency branches receive the recorded affected closure and its ancestors; failed IDs supplied by feedback or carryover expand the closure. The checker evaluates every public local maintenance predicate against the candidate state and returns only failed IDs. Evaluator-only checks of self-review outputs are excluded from policy costs. The first event ends after one proposal even when a check fails; the second allows a proposal and one review or feedback repair. Self-review always uses its second allowed call, while checked policies stop on complete validity. Taking only the first candidate at both events yields the separate one-pass reference in Table 6."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "所有策略均使用相同的一致性指令、明确的先前来源快照、当前权威来源和缓存的工件值。全上下文分支可以编辑全部工件。依赖分支收到记录的受影响节点闭包及其祖先，由反馈或保留失败项提供的失败 ID 会扩大该闭包。检查器依据候选状态评估所有公开的局部维护谓词，只返回未通过检查的 ID。仅供评估的自审输出检查不计入策略成本。第一次事件即使检查未通过，也在一个提案后结束。第二次允许一个提案和一次复查或反馈修复。自审始终使用允许的第二次调用，而带检查的策略在全部有效后即停止。两次事件均仅使用第一个候选，得到表 6 中单列的单次处理参照。"
+          }
+        },
+        {
+          "id": "app-b5-p03",
+          "kind": "paragraph",
+          "pdf_page": 32,
+          "source": {
+            "language": "en",
+            "text": "Identical phase-specific messages share a sampled result within a model, workspace, repeat and scope. Every carryover comparison starts its second event with identical artifact values and different retained metadata. Sharing never crosses models or repeats. Logical policy costs include shared prefixes; physical billing counts each unique request once. The run has 18 index calls, 130 DeepSeek and 114 GLM revision calls. Two logical DeepSeek branches share a schema-invalid proposal and retain their prior candidate states."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在同一模型、工作空间、重复和编辑范围内，属于同一阶段的相同消息共用一次采样结果。每项保留失败项对照在第二次事件开始时，工件值相同，保留的元数据不同。不同模型或重复不会共享采样。逻辑策略成本计入共用的前缀调用，实际计费则对每条不同的请求只计一次。本次运行包含 18 次索引调用、130 次 DeepSeek 修订调用和 114 次 GLM 修订调用。两个 DeepSeek 逻辑分支共用了一个不符合结构要求的提案，并保留各自先前的候选状态。"
+          }
+        },
+        {
+          "id": "app-b5-p04",
+          "kind": "paragraph",
+          "pdf_page": 32,
+          "source": {
+            "language": "en",
+            "text": "Revision requests use temperature zero and output caps of 2,048 tokens for DeepSeek and 4,096 for GLM. Both request disabled thinking; GLM reports 93,622 reasoning tokens within 105,746 completion tokens. The 18 index builds cost 23,139 input and 3,655 output DeepSeek tokens. Table 12 keeps these construction costs separate from each reader’s token account."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "修订请求的温度为零。DeepSeek 和 GLM 的输出上限分别为 2,048 与 4,096 token。两者都请求关闭 thinking，GLM 报告 105,746 个生成 token，其中包括 93,622 个推理 token。18 次索引构建耗费 DeepSeek 23,139 个输入 token 和 3,655 个输出 token。表 12 将这些构建成本和各读取器的 token 账目分别列出。"
+          }
+        },
+        {
+          "id": "table-12",
+          "kind": "table",
+          "pdf_page": 32,
+          "source": {
+            "language": "en",
+            "text": "Table 12: Logical costs over 18 two-event trajectories per policy. Reader tokens retain each model’s accounting. Every dependency row additionally incurs 23,139 input and 3,655 output DeepSeek tokens for the shared 18 index builds. One-pass rows are derived from the first candidates."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 12：每种策略在 18 条双事件轨迹上的逻辑成本。读取器 token 按各模型的口径记录。依赖范围的每一行还要计入共享 18 次索引构建的 DeepSeek 成本，即输入 23,139 token，输出 3,655 token。单次处理各行由首批候选计算。"
+          },
+          "number": 12,
+          "headers_en": [
+            "Scope",
+            "Policy",
+            "Calls",
+            "Input",
+            "Output",
+            "Checks"
+          ],
+          "row_groups": {
+            "0": "DeepSeek Flash",
+            "8": "GLM Flash"
+          },
+          "rows_en": [
+            [
+              "Full",
+              "One pass",
+              "36",
+              "55,681",
+              "5,395",
+              "0"
+            ],
+            [
+              "Full",
+              "Self-review",
+              "54",
+              "83,537",
+              "7,631",
+              "0"
+            ],
+            [
+              "Full",
+              "Feedback",
+              "43",
+              "66,853",
+              "7,080",
+              "560"
+            ],
+            [
+              "Full",
+              "Feedback + carryover",
+              "43",
+              "66,878",
+              "6,936",
+              "560"
+            ],
+            [
+              "Dependency",
+              "One pass",
+              "36",
+              "44,166",
+              "4,171",
+              "0"
+            ],
+            [
+              "Dependency",
+              "Self-review",
+              "54",
+              "61,881",
+              "5,173",
+              "0"
+            ],
+            [
+              "Dependency",
+              "Feedback",
+              "39",
+              "48,663",
+              "5,421",
+              "510"
+            ],
+            [
+              "Dependency",
+              "Feedback + carryover",
+              "39",
+              "50,946",
+              "5,668",
+              "510"
+            ],
+            [
+              "Full",
+              "One pass",
+              "36",
+              "51,024",
+              "33,500",
+              "0"
+            ],
+            [
+              "Full",
+              "Self-review",
+              "54",
+              "76,524",
+              "56,706",
+              "0"
+            ],
+            [
+              "Full",
+              "Feedback",
+              "36",
+              "51,024",
+              "33,500",
+              "474"
+            ],
+            [
+              "Full",
+              "Feedback + carryover",
+              "36",
+              "51,024",
+              "33,500",
+              "474"
+            ],
+            [
+              "Dependency",
+              "One pass",
+              "36",
+              "40,797",
+              "27,520",
+              "0"
+            ],
+            [
+              "Dependency",
+              "Self-review",
+              "54",
+              "57,243",
+              "39,840",
+              "0"
+            ],
+            [
+              "Dependency",
+              "Feedback",
+              "39",
+              "44,835",
+              "31,450",
+              "510"
+            ],
+            [
+              "Dependency",
+              "Feedback + carryover",
+              "36",
+              "42,783",
+              "32,318",
+              "474"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "全上下文",
+              "单次处理"
+            ],
+            [
+              "全上下文",
+              "自审"
+            ],
+            [
+              "全上下文",
+              "反馈"
+            ],
+            [
+              "全上下文",
+              "反馈＋保留失败项"
+            ],
+            [
+              "按依赖限定",
+              "单次处理"
+            ],
+            [
+              "按依赖限定",
+              "自审"
+            ],
+            [
+              "按依赖限定",
+              "反馈"
+            ],
+            [
+              "按依赖限定",
+              "反馈＋保留失败项"
+            ],
+            [
+              "全上下文",
+              "单次处理"
+            ],
+            [
+              "全上下文",
+              "自审"
+            ],
+            [
+              "全上下文",
+              "反馈"
+            ],
+            [
+              "全上下文",
+              "反馈＋保留失败项"
+            ],
+            [
+              "按依赖限定",
+              "单次处理"
+            ],
+            [
+              "按依赖限定",
+              "自审"
+            ],
+            [
+              "按依赖限定",
+              "反馈"
+            ],
+            [
+              "按依赖限定",
+              "反馈＋保留失败项"
+            ]
+          ]
+        },
+        {
+          "id": "app-b5-p05",
+          "kind": "paragraph",
+          "pdf_page": 33,
+          "source": {
+            "language": "en",
+            "text": "Complete indices and the build workspace. Table 13 separates complete-index workspaces from the build case, where all carryover differences occur. Missing required-version edges exclude stale f_link and f_product from the first edit scope, forcing loss \\(2/12\\). GLM incurs exactly these errors; DeepSeek also errs on editable e_product and e_release. Full-context DeepSeek proposals have two, seven and four errors across repeats, despite access to every item. GLM’s full-context proposals are correct."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "完整索引与构建工作空间。表 13 将索引完整的工作空间与构建场景分开，保留失败项所带来的全部差异均出现在构建场景。由于缺少必需版本的依赖边，过时的 f_link 和 f_product 不在首次编辑范围内，必然产生 \\(2/12\\) 的损失。GLM 恰好只出现这两项错误，DeepSeek 还在可编辑的 e_product 与 e_release 上出错。即使能访问所有条目，DeepSeek 的全上下文提案在三次重复中仍分别出现两项、七项和四项错误。GLM 的全上下文提案是正确的。"
+          }
+        },
+        {
+          "id": "table-13",
+          "kind": "table",
+          "pdf_page": 33,
+          "source": {
+            "language": "en",
+            "text": "Table 13: Final mean loss by index completeness. Each complete-index group contains fifteen trajectories from five workspaces; the build group contains three trajectories from one workspace."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 13：按索引完整性划分的最终平均损失。每个完整索引组包含五个工作空间的十五条轨迹，构建组包含一个工作空间的三条轨迹。"
+          },
+          "number": 13,
+          "header_groups": [
+            [
+              "",
+              2
+            ],
+            [
+              "DeepSeek Flash",
+              2
+            ],
+            [
+              "GLM Flash",
+              2
+            ]
+          ],
+          "headers_en": [
+            "Scope",
+            "Policy",
+            "Complete",
+            "Build",
+            "Complete",
+            "Build"
+          ],
+          "rows_en": [
+            [
+              "Full",
+              "Self-review",
+              "0.126",
+              "0.500",
+              "0.000",
+              "0.000"
+            ],
+            [
+              "Full",
+              "Feedback",
+              "0.081",
+              "0.278",
+              "0.000",
+              "0.000"
+            ],
+            [
+              "Full",
+              "Feedback + carryover",
+              "0.081",
+              "0.444",
+              "0.000",
+              "0.000"
+            ],
+            [
+              "Dependency",
+              "Self-review",
+              "0.000",
+              "0.333",
+              "0.000",
+              "0.167"
+            ],
+            [
+              "Dependency",
+              "Feedback",
+              "0.000",
+              "0.333",
+              "0.000",
+              "0.000"
+            ],
+            [
+              "Dependency",
+              "Feedback + carryover",
+              "0.000",
+              "0.500",
+              "0.000",
+              "0.000"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "全上下文",
+              "自审"
+            ],
+            [
+              "全上下文",
+              "反馈"
+            ],
+            [
+              "全上下文",
+              "反馈＋保留失败项"
+            ],
+            [
+              "按依赖限定",
+              "自审"
+            ],
+            [
+              "按依赖限定",
+              "反馈"
+            ],
+            [
+              "按依赖限定",
+              "反馈＋保留失败项"
+            ]
+          ]
+        },
+        {
+          "id": "app-b6",
+          "kind": "heading",
+          "pdf_page": 33,
+          "source": {
+            "language": "en",
+            "text": "B.6 Paired repetition and task resampling"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "B.6 配对重复与任务重采样"
+          }
+        },
+        {
+          "id": "app-b6-p01",
+          "kind": "paragraph",
+          "pdf_page": 33,
+          "source": {
+            "language": "en",
+            "text": "The workflow bootstrap intervals are central 95% quantiles from 20,000 empirical resamples. For revision, the analysis array has six workspaces, three repeats and six paired policies. The primary outcome is invalid-item fraction after the second event. Fixed-workload intervals resample whole repeated trajectories within each fixed workspace. Workspace intervals first resample six workspaces and then three paired trajectories within each selected workspace. Both events and all policy branches stay together. Table 14 reports the DeepSeek contrasts. For GLM, dependency feedback reduces loss by 0.028 relative to self-review, with a workspace bootstrap interval [−0.083, 0.000]; its dependency–full self-review contrast is 0.028 with interval [0.000, 0.083]. All other GLM final-loss contrasts are zero on every observed trajectory. An invariant observed outcome has a zero-width bootstrap interval."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "工作流的 bootstrap 区间取自 20,000 次经验重采样的中间 95% 分位区间。对于修订，分析数组有六个工作空间、三次重复和六个配对策略。主要结果为第二次事件后的无效条目比例。固定工作量的区间在每个固定工作空间内重采样完整的重复轨迹。工作空间区间先重采样六个工作空间，再在每个抽中的工作空间内重采样三条配对轨迹。两次事件和所有策略分支始终作为整体保留。表 14 报告 DeepSeek 的比较结果。对于 GLM，依赖范围内的反馈相对自审降低损失 0.028，工作空间 bootstrap 区间为 [−0.083, 0.000]。其依赖范围自审减全上下文自审的损失差为 0.028，区间为 [0.000, 0.083]。在每条观测轨迹中，GLM 其余最终损失比较的差值均为零。观测值恒定时，bootstrap 区间的宽度为零。"
+          }
+        },
+        {
+          "id": "table-14",
+          "kind": "table",
+          "pdf_page": 33,
+          "source": {
+            "language": "en",
+            "text": "Table 14: DeepSeek paired revision-loss contrasts. Negative values favor the first named policy. Workspace resampling retains both transitions and every shared branch within a trajectory."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 14：DeepSeek 修订损失的配对比较。负值表示前一项策略更好。以工作空间为单位重采样时，保留轨迹中的两次转移及每条共享分支。"
+          },
+          "number": 14,
+          "headers_en": [
+            "Contrast",
+            "Mean",
+            "Fixed workload",
+            "Workspace resampling"
+          ],
+          "rows_en": [
+            [
+              "Feedback − self-review, full",
+              "−0.075",
+              "[−0.119, −0.035]",
+              "[−0.166, 0.000]"
+            ],
+            [
+              "Carryover increment, full",
+              "0.028",
+              "[0.000, 0.069]",
+              "[0.000, 0.102]"
+            ],
+            [
+              "Feedback − self-review, dependency",
+              "0.000",
+              "[0.000, 0.000]",
+              "[0.000, 0.000]"
+            ],
+            [
+              "Carryover increment, dependency",
+              "0.028",
+              "[0.028, 0.028]",
+              "[0.000, 0.083]"
+            ],
+            [
+              "Dependency − full, self-review",
+              "−0.133",
+              "[−0.161, −0.105]",
+              "[−0.266, −0.028]"
+            ],
+            [
+              "Dependency − full, feedback",
+              "−0.058",
+              "[−0.082, −0.037]",
+              "[−0.172, 0.028]"
+            ],
+            [
+              "Dependency − full, carryover",
+              "−0.058",
+              "[−0.084, −0.032]",
+              "[−0.179, 0.028]"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "全上下文：反馈减自审"
+            ],
+            [
+              "全上下文：保留失败项的增量"
+            ],
+            [
+              "按依赖限定：反馈减自审"
+            ],
+            [
+              "按依赖限定：保留失败项的增量"
+            ],
+            [
+              "自审：按依赖限定减全上下文"
+            ],
+            [
+              "反馈：按依赖限定减全上下文"
+            ],
+            [
+              "保留失败项：按依赖限定减全上下文"
+            ]
+          ]
+        },
+        {
+          "id": "app-b6-p02",
+          "kind": "paragraph",
+          "pdf_page": 33,
+          "source": {
+            "language": "en",
+            "text": "The task and repetition resampling schemes retain the shared histories, events and branch prefixes that define the paired comparisons."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "按任务及重复轨迹重采样的方案，都保留了定义配对比较所需的共享历史、事件与分支前缀。"
+          }
+        },
+        {
+          "id": "app-b7",
+          "kind": "heading",
+          "pdf_page": 33,
+          "source": {
+            "language": "en",
+            "text": "B.7 Dependency-validated commit protocol"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "B.7 基于依赖验证的提交协议"
+          }
+        },
+        {
+          "id": "app-b7-p01",
+          "kind": "paragraph",
+          "pdf_page": 33,
+          "source": {
+            "language": "en",
+            "text": "The fixed-proposal replay uses every distinct physical reader call from the multi-project study in Appendix B.5: 130 DeepSeek and 114 GLM proposals. Each is applied from its recorded pre-call state under the current sources. Reused branch prefixes are counted once. All commit policies receive the complete checker dependency graph for this intervention. Replay compares the effects of accepting the same proposed values; it leaves all original trajectories unchanged. Mean committed loss for accept-all, atomic, sequential-local and ancestral policies is respectively 0.1397, 0.1366, 0.1270 and 0.1206 for DeepSeek; for GLM it is 0.0132, 0.0263, 0.0132 and 0.0175."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "固定提案回放使用附录 B.5 多项目研究中每次不同的实际读取器调用，包含 130 个 DeepSeek 提案和 114 个 GLM 提案。每个提案都在当前来源下从已记录的调用前状态开始应用。复用的分支前缀只计一次。在这一干预中，所有提交策略都会收到检查器的完整依赖图。回放比较接受相同候选值的效果，所有原始轨迹保持原样。按全部接受、原子接受、顺序局部接受与祖先约束接受的顺序，DeepSeek 的平均提交损失分别为 0.1397、0.1366、0.1270 和 0.1206，GLM 分别为 0.0132、0.0263、0.0132 和 0.0175。"
+          }
+        },
+        {
+          "id": "app-b7-p02",
+          "kind": "paragraph",
+          "pdf_page": "33–34",
+          "source": {
+            "language": "en",
+            "text": "Retained-support replay. A further offline comparison applies the retained-support rule to the same 244 old states and proposals. All four earlier policy outputs are first reproduced. Candidate checks are shared; additional checks reuse a cached result only for the same item value and parent tuple under fixed sources. DeepSeek’s mean loss remains 0.1206 and GLM’s 0.0175, with zero new damage and no changed committed state. DeepSeek uses 64 additional predicate evaluations; GLM uses none. The procedure adds 1,609 and 1,467 cache lookups respectively, while artifact-parent tests and generation costs remain unchanged."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "保留支撑的回放。另一项离线比较将复用保留支撑的规则应用于同一批 244 个旧状态与提案。首先复现前述四种策略的输出。候选检查共用。新增的检查只在来源固定、条目值和父节点元组均相同时复用缓存结果。DeepSeek 的平均损失仍为 0.1206，GLM 仍为 0.0175，均未产生新损害，也没有任何已提交状态改变。DeepSeek 多用了 64 次谓词计算，GLM 没有增加。该过程分别增加 1,609 与 1,467 次缓存查找，工件父节点检查与生成成本保持相同。"
+          }
+        },
+        {
+          "id": "app-b7-p03",
+          "kind": "paragraph",
+          "pdf_page": 34,
+          "source": {
+            "language": "en",
+            "text": "The GLM gap relative to accepting all comes from the build workspace’s three first-event proposals. The old and candidate values of f_link and f_product are both stale. Two proposed downstream updates are correct but lack certified ancestry, so rechecking the old values supplies no valid replacement support. The Boolean example has reusable valid support; these proposals require another source of justification or an upstream repair."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "GLM 相对于全部接受的表现差距来自构建工作空间第一次事件的三个提案。f_link 与 f_product 的旧值和候选值都已过时。两个下游更新提案本身正确，但没有通过验证的祖先支撑，所以重新检查旧值也无法给出有效的替代支撑。布尔示例中存在可复用的有效支撑，而这些提案还需要另一种依据或一次上游修复。"
+          }
+        },
+        {
+          "id": "app-b7-p04",
+          "kind": "paragraph",
+          "pdf_page": 34,
+          "source": {
+            "language": "en",
+            "text": "The closed-loop experiment adds six authored workspaces with four projects and 13–14 artifacts: compiler/ABI receipts with fallback products; credential generations and operation scopes; live, alternative and historical evidence; feature and training lineage; region/API compatibility; and completed implementation work with changed acceptance criteria. Each has two predetermined source events and two repeated trajectories per reader. Initial states are valid. The environment supplies complete checker dependency lists alongside the same prose maintenance rules to all four policies. All artifact IDs are editable. A current-state check precedes each event’s revision; a valid state needs no model call. Otherwise up to two proposals are allowed, and the next request receives the actually committed state and its failed checks. Gate choice never appears in the reader instructions."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "闭环实验增加了六个人工构建的工作空间，各有四个项目和 13–14 项工件。场景包括：带回退产物的编译器及 ABI 回执、凭据代际与操作范围、实时及替代和历史证据、特征及训练的沿袭关系、区域及 API 兼容性，以及验收标准发生变化时已完成的实现工作。每个工作空间有两个预定的来源事件，每个读取器重复两条轨迹。初始状态均有效。环境向四种策略提供完整的检查器依赖列表及同一套自然语言维护规则。所有工件 ID 都可编辑。每次事件修订前先检查当前状态。若状态有效，无须调用模型。否则允许最多两个提案，下一次请求会收到实际提交的状态及未通过的检查。读取器指令从不告知使用的是哪一种提交规则。"
+          }
+        },
+        {
+          "id": "app-b7-p05",
+          "kind": "paragraph",
+          "pdf_page": 34,
+          "source": {
+            "language": "en",
+            "text": "Candidate checks evaluate every local predicate. Accept-all applies the proposal; atomic applies it only if every predicate passes. Sequential-local visits items in topological order and reevaluates each proposed value against the parents actually committed so far. Ancestral acceptance propagates candidate check results through the complete dependency graph. When the merged state differs from both the candidate and the old state, another full check supplies feedback. Predicate evaluations and Boolean parent tests are counted separately. This complete-checker interface supplies stronger dependency information than the learned routing indices in the preceding experiment."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "候选检查评估每个局部谓词。全部接受直接应用提案。原子接受只在所有谓词均通过时应用提案。顺序局部接受按拓扑顺序访问条目，依据当时已经实际提交的父节点重新评估每个候选值。祖先约束接受沿完整依赖图传播候选检查结果。合并状态与候选状态、旧状态都不同时，再做一次完整检查以提供反馈。分别统计谓词求值次数和布尔父节点检验次数。这个完整检查器接口提供的依赖信息强于前一项实验中学习得到的路由索引。"
+          }
+        },
+        {
+          "id": "app-b7-p06",
+          "kind": "paragraph",
+          "pdf_page": 34,
+          "source": {
+            "language": "en",
+            "text": "The protocol, workspaces, commit rules, budgets and analysis are fixed before new outputs. Requests use temperature zero, output caps of 2,048 for DeepSeek and 4,096 for GLM, and disabled gateway thinking. GLM reports 16,835 reasoning tokens. Identical prompts share a proposal within a model, workspace, repeat, event and phase. The experiment makes 60 physical DeepSeek and 22 GLM calls; all deliver valid proposals. Table 15 charges each policy for the calls it uses."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "协议、工作空间、提交规则、预算和分析均在新输出生成前固定。请求温度为零，DeepSeek 的输出上限为 2,048，GLM 的输出上限为 4,096，且关闭网关的 thinking 功能。GLM 报告 16,835 个推理 token。同一模型、工作空间、重复、事件及阶段内，相同的提示共用一份提案。实验实际调用 DeepSeek 60 次、GLM 22 次，均交付有效提案。表 15 按各策略使用的调用核算成本。"
+          }
+        },
+        {
+          "id": "table-15",
+          "kind": "table",
+          "pdf_page": 34,
+          "source": {
+            "language": "en",
+            "text": "Table 15: Logical commit-policy costs over twelve two-event trajectories. Complete dependency metadata is supplied by the environment to every policy. Predicate evaluations include initial checks, candidate checks and merged-state rechecks."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 15：提交策略在十二条双事件轨迹上的逻辑成本。每一项策略都从环境获得完整的依赖元数据。谓词求值包括初始检查、候选检查和合并状态的再次检查。"
+          },
+          "number": 15,
+          "headers_en": [
+            "Reader",
+            "Commit rule",
+            "Calls",
+            "Input",
+            "Output",
+            "Predicates",
+            "Edges"
+          ],
+          "rows_en": [
+            [
+              "DeepSeek",
+              "Accept all",
+              "32",
+              "54,756",
+              "3,835",
+              "776",
+              "0"
+            ],
+            [
+              "",
+              "Atomic",
+              "33",
+              "56,793",
+              "3,949",
+              "790",
+              "0"
+            ],
+            [
+              "",
+              "Sequential local",
+              "32",
+              "54,880",
+              "3,930",
+              "1,332",
+              "0"
+            ],
+            [
+              "",
+              "Ancestral",
+              "32",
+              "54,884",
+              "3,923",
+              "902",
+              "381"
+            ],
+            [
+              "GLM",
+              "Accept all",
+              "22",
+              "33,752",
+              "19,757",
+              "636",
+              "0"
+            ],
+            [
+              "",
+              "Atomic",
+              "22",
+              "33,752",
+              "19,757",
+              "636",
+              "0"
+            ],
+            [
+              "",
+              "Sequential local",
+              "22",
+              "33,752",
+              "19,757",
+              "940",
+              "0"
+            ],
+            [
+              "",
+              "Ancestral",
+              "22",
+              "33,752",
+              "19,757",
+              "636",
+              "262"
+            ]
+          ],
+          "rows_zh": [
+            [
+              "",
+              "全部接受"
+            ],
+            [
+              "",
+              "原子接受"
+            ],
+            [
+              "",
+              "顺序局部接受"
+            ],
+            [
+              "",
+              "祖先约束接受"
+            ],
+            [
+              "",
+              "全部接受"
+            ],
+            [
+              "",
+              "原子接受"
+            ],
+            [
+              "",
+              "顺序局部接受"
+            ],
+            [
+              "",
+              "祖先约束接受"
+            ]
+          ]
+        },
+        {
+          "id": "app-b7-p07",
+          "kind": "paragraph",
+          "pdf_page": 34,
+          "source": {
+            "language": "en",
+            "text": "The primary outcome is final invalid-item fraction. Paired bootstrap intervals use 20,000 draws, resampling whole workspaces and then complete repeated trajectories within them. For DeepSeek, ancestral minus accept-all is −0.0238 with interval [−0.1190, 0.0357]; ancestral minus atomic is −0.1667 with interval [−0.4286, 0.0000]; ancestral minus sequential-local is zero on each final trajectory. Holding workspaces fixed and resampling repeats gives [−0.0476, 0.0000] for the first contrast. GLM’s final losses are all zero in these observations."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "主要结果为最终无效条目比例。配对 bootstrap 区间采用 20,000 次抽样，先重采样整个工作空间，再在其内部重采样完整的重复轨迹。对于 DeepSeek，祖先约束接受减去全部接受的差值为 −0.0238，区间为 [−0.1190, 0.0357]。祖先约束接受减去原子接受的差值为 −0.1667，区间为 [−0.4286, 0.0000]。祖先约束接受减去顺序局部接受，在每条轨迹的最终状态上均为零。若固定工作空间并对重复轨迹重采样，第一项比较的区间为 [−0.0476, 0.0000]。在这些观测中，GLM 的所有最终损失均为零。"
+          }
+        },
+        {
+          "id": "app-b7-p08",
+          "kind": "paragraph",
+          "pdf_page": "34–35",
+          "source": {
+            "language": "en",
+            "text": "An executable-rule reference evaluates the stored maintenance expressions in topological order at each event and obtains zero loss in 332 rule evaluations over the twelve trajectories. It accesses the expressions directly; the model policies receive their prose representation and a candidate-checking interface. This reference exposes the value of directly executable knowledge in a workflow where those expressions are available."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "可执行规则参照在每次事件中按拓扑顺序对已存储的维护表达式求值，在十二条轨迹中共做 332 次规则求值，得到零损失。该路径直接访问维护表达式。模型策略收到的是表达式的文字表示和一个检查候选的接口。在这些表达式可以获得的工作流中，该参照揭示了可直接执行的知识所具有的价值。"
+          }
+        },
+        {
+          "id": "app-b7-p09",
+          "kind": "paragraph",
+          "pdf_page": 35,
+          "source": {
+            "language": "en",
+            "text": "For an example of pricing the correction, compare ancestral acceptance with accept-all for DeepSeek. Their final empirical loss difference is \\(-1/42\\). Per two-event trajectory, the mean resource increments are \\(128/12\\) input tokens, \\(88/12\\) output tokens, \\(126/12\\) predicate evaluations and \\(381/12\\) Boolean parent tests, with equal model-call counts. Given prices in loss units, their observed loss-plus-cost difference is"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "以修订定价为例，比较 DeepSeek 的祖先约束接受与全部接受。两者的最终经验损失差为 \\(-1/42\\)。以一条双事件轨迹为单位，平均资源增量是 \\(128/12\\) 个输入 token、\\(88/12\\) 个输出 token、\\(126/12\\) 次谓词求值和 \\(381/12\\) 次布尔父节点检验，模型调用次数相同。给定以损失为单位的价格，观察到的损失加成本之差为"
+          }
+        },
+        {
+          "id": "eq-commit-resource-pricing",
+          "kind": "equation",
+          "pdf_page": 35,
+          "math_latex": "-\\frac{1}{42}+\\frac{128\\lambda_{\\mathrm{in}}+88\\lambda_{\\mathrm{out}}+126\\lambda_{\\mathrm{pred}}+381\\lambda_{\\mathrm{edge}}}{12}."
+        },
+        {
+          "id": "app-b7-p10",
+          "kind": "paragraph",
+          "pdf_page": 35,
+          "source": {
+            "language": "en",
+            "text": "For GLM, ancestral acceptance changes no observed final loss or model-call usage and adds 262 Boolean parent tests. These points instantiate the correction frontier with both avoided damage and validation cost recorded."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在 GLM 上，祖先约束接受没有改变观察到的最终损失和模型调用用量，增加了 262 次布尔父节点检验。这些实例在纠正前沿上记录了避免的损害与验证成本。"
+          }
+        }
+      ]
+    }
+  ]
+}

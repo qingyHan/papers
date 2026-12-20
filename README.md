@@ -1,6 +1,6 @@
 # Agent Memory Paper Lab
 
-面向中文研究者的学术论文**双语翻译、深度解读与可追溯档案**工作流。输入用户提供的论文 PDF，产出可逐段核对的双语翻译、基于证据的深度解读、质量记录与统一状态。当前收录 Agent Memory 方向八篇论文，流程本身不绑定主题或篇数。
+面向中文研究者的学术论文**双语翻译、深度解读与可追溯档案**工作流。输入用户提供的论文 PDF，产出可逐段核对的双语翻译、基于证据的深度解读、质量记录与统一状态。当前有 11 篇档案，“记忆互补性与执行成本”主题收录 2 篇，原有“Agent Memory 系统与综述”主题收录 9 篇。
 
 ## 快速开始
 
@@ -15,6 +15,8 @@ python tools/validate_docs.py
 
 浏览入口：[`index.html`](index.html)。公式由 MathJax CDN 渲染，离线时公式可能降级。
 
+首页默认展示“记忆互补性与执行成本”主题，可切换主题或跨主题检索。主题直链使用 `index.html?topic=memory-complementarity-cost`、`index.html?topic=agent-memory-systems` 或 `index.html?topic=all`。统计随所选主题更新，搜索只匹配当前主题；尚未生成的翻译、解读页面不提供链接。
+
 ## 文档地图
 
 项目只有一套文档体系：入口在根目录，规范在 `docs/`，模板在 `templates/`，脚本说明在 `tools/`。新增文档前先查此表；已有文件能承载同一主题时扩写，不新建。
@@ -23,7 +25,7 @@ python tools/validate_docs.py
 |---|---|---|---|
 | [`README.md`](README.md) | 项目入口、文档地图、目录结构 | 所有读者 | 结构或入口变化 |
 | [`AGENTS.md`](AGENTS.md) | 接手顺序、红线、验证命令 | 协作者与 AI | 规范或校验变化 |
-| [`PROJECT_STATUS.md`](PROJECT_STATUS.md) | 八篇论文的五项状态与已知问题快照 | 维护者 | 状态或证据变化 |
+| [`PROJECT_STATUS.md`](PROJECT_STATUS.md) | 各主题论文的五项状态与已知问题快照 | 维护者 | 状态或证据变化 |
 | [`docs/WORKFLOW.md`](docs/WORKFLOW.md) | 七阶段流程、任务裁剪、模板与工具用法 | 执行者 | 流程变化 |
 | [`docs/TRANSLATION.md`](docs/TRANSLATION.md) | 翻译内容规范与翻译页出版规范 | 译者 | 翻译规则变化 |
 | [`docs/ANALYSIS.md`](docs/ANALYSIS.md) | 解读内容规范与解读页出版规范 | 解读者 | 解读规则变化 |
@@ -59,8 +61,10 @@ python tools/validate_docs.py
 
 ## 当前状态
 
-八篇论文的双语翻译与深度解读均已完成交叉核验。前六篇的统一 Chromium 验收记录于 2026-11-19；`storage-to-experience-acl.2069` 于 2026-11-20、`jitmem-2609.27334` 于 2026-11-27 在 1440×1000 与 375×812 通过本地 Playwright 检查。独立人工学术审校与实验复现尚未完成。逐篇状态见 [`PROJECT_STATUS.md`](PROJECT_STATUS.md)。
+本批两篇 PDF 已锁定。The Value of Memory（35 页，v4）和 Retrieval as Traversal（7 页，v1）已完成全文双语翻译、深度解读、原文核验与桌面和窄屏读页验收。
+
+既有九篇的 metadata 声明翻译与解读完成，历史核验范围和已知忠实性问题应结合逐篇记录判断。八篇记录浏览器验收通过，Memory-R1 为 `not_run`；MemGPT 仅翻译记录了人工审校，其余独立学术签字仍待进行。全部实验复现为 `not_run`。逐篇状态见 [`PROJECT_STATUS.md`](PROJECT_STATUS.md)。
 
 ---
 
-文档最后审查：2026-11-19。文档地图与链接由 `python tools/validate_docs.py` 持续校验；变更范围记录在 Git 提交中。
+文档最后更新：2026-12-19。文档地图与链接由 `python tools/validate_docs.py` 持续校验；未要求时不自动提交或推送。

@@ -1,0 +1,42 @@
+{
+  "paper_id": "retrieval-as-traversal-2610.40545",
+  "source_pdf_sha256": "fbb67cef2f9614305f34d842c86e9cd5edbd6b0fb0f3f299157ea108b24dde73",
+  "method": "PyMuPDF get_text; machine inventory only, not reviewed reading order",
+  "pages": [
+    {
+      "pdf_page": 1,
+      "extracted_characters": 3215,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 2,
+      "extracted_characters": 3303,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 3,
+      "extracted_characters": 2993,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 4,
+      "extracted_characters": 2709,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 5,
+      "extracted_characters": 4015,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 6,
+      "extracted_characters": 3646,
+      "extracted_image_objects": 0
+    },
+    {
+      "pdf_page": 7,
+      "extracted_characters": 1363,
+      "extracted_image_objects": 0
+    }
+  ]
+}

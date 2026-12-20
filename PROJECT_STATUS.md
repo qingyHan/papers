@@ -2,6 +2,22 @@
 
 此文件是当前独立仓库的状态快照，长期规范见 `README.md` 与 [`docs/DELIVERY.md`](docs/DELIVERY.md)。状态值取自各论文 metadata；其历史审校声明尚需结合具体证据核验。
 
+## 记忆互补性与执行成本（本轮）
+
+2026-12-19 依用户指示先复制原件并独立建档。源文件保留在 `E:/desktop/agent-memory/Research-Record/PDF/no_read/`，未移动、未修改；本批两份复制件分别核对 SHA-256 一致，共 42 页。首页默认显示本主题，不继承旧论文内容与完成状态。
+
+| 阅读顺序 | Paper ID | 页数／版本 | 原文身份与版本 | 深度解读 | 双语翻译 | 独立人工学术审校 | 论文内容页 Chromium 验收 | 实验复现 |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `value-of-memory-2610.31303` | 35／v4 | PDF 与 arXiv v4 已核对 | 完成，原文核验 | 35 页，401/401 块核验 | 待独立签字 | 通过 | not_run |
+| 2 | `retrieval-as-traversal-2610.40545` | 7／v1 | PDF 与 arXiv v1 已核对 | 完成，原文核验 | 7 页，107/107 块核验 | 待独立签字 | 通过 | not_run |
+
+- 前两篇的全文翻译与解读已接入本地索引。逐篇证据与复现状态见 [Value of Memory 审查](papers/value-of-memory-2610.31303/translation/QA_REPORT.md) 和 [Retrieval as Traversal 审查](papers/retrieval-as-traversal-2610.40545/translation/QA_REPORT.md)。
+- 第二篇作者在附录 A 提供复现脚本入口。复核期间返回 HTTP 401，训练结果仅引用论文报告。
+- 首页支持主题筛选、主题内搜索、按主题统计、主题直链与列表切换。首页工程检查与论文内容页验收分开记录。
+- 本轮实际验证：`validate_paper_status.py`（11 项）、`validate_docs.py`、`validate_delivery.py --all`（11/11）、`inline_notation_test.js`、`catalog_topics.py`、`reader_regression.py`、`translation_boundaries.py` 与 `analysis_layout_regression.py` 均通过。新首页在 1440／900／375／320px 验证，已目视检查 1440px 与 375px 截图。解读布局测试首次在 MemGPT 页面导航时发生 30 秒超时，独立重跑后八篇全部通过；未据此更改论文原有质量状态，未运行远程 CI。
+
+## Agent Memory 系统与综述（既有档案）
+
 | Paper ID | 原文身份与版本 | 深度解读 | 双语翻译 | 独立人工学术审校 | Chromium 桌面／窄屏验收 | 实验复现 |
 |---|---|---|---|---|---|---|
 | `a-mem-2502.12110` | 已核验 | 全文报告完成（cross_checked） | 227/227 内容块原文核验完成（cross_checked） | 待独立学术签字 | 已通过（2026-11-19） | not_run |
@@ -18,7 +34,7 @@
 
 - 近期发现各论文公式、图像裁切、图注和页码存在历史错误，已按各论文 translation/README 记录部分修复。**全库正文行内公式、图注中英对应和逐页忠实性复核尚未完成**；历史 cross_checked 声明不能替代对这些问题的复核。
 - 翻译页的目录列表已统一由 `_shared/js/toc-tree.js` 生成（中文标签、两级缩进），但悬浮按钮、折叠与进度环仍保留各页内联逻辑，尚未整体迁移到 `_shared/js/report-navigation.js`；修改导航时必须检查重复事件及键盘行为。
-- 原始 PDF 副本保存在 `papers_pdf_original/`；新增文件不自动进入索引。前六篇的统一 Chromium 验收已于 2026-11-19 在本地执行（1440×1000 / 375×812，24 个页面组合）。`storage-to-experience-acl.2069` 于 2026-11-20、`jitmem-2609.27334` 于 2026-11-27 用同一对视口检查了索引、翻译、解读与质量记录。独立仓库仍未配置 CI。
+- 既有原始 PDF 副本保存在 `papers_pdf_original/`；新增文件不自动进入索引。前六篇的统一 Chromium 验收已于 2026-11-19 在本地执行（1440×1000 / 375×812，24 个页面组合）。`storage-to-experience-acl.2069` 于 2026-11-20、`jitmem-2609.27334` 于 2026-11-27 用同一对视口检查了索引、翻译、解读与质量记录。仓库已有 `.github/workflows/ci.yml`；配置文件存在不代表本次远程 CI 已执行。
 - 独立人工学术审校与实验复现范围以论文 metadata 和审查记录为准，不以机器检查或本文件代替。
 
 ## 文档体系（2026-11-19 重构）

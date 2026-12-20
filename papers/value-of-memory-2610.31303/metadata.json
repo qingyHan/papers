@@ -1,0 +1,87 @@
+{
+  "paper_id": "value-of-memory-2610.31303",
+  "topic_id": "memory-complementarity-cost",
+  "reading_order": 1,
+  "short_title": "The Value of Memory",
+  "title": "The Value of Memory in Language Agents",
+  "title_zh": "语言智能体中记忆的价值",
+  "authors": [
+    "Zehao Lin",
+    "Erenkai Zhu",
+    "Helan Hu",
+    "Xixuan Hao",
+    "Chunyu Li",
+    "Linyun Liu",
+    "Kai Chen",
+    "Chenxu Du",
+    "Feiyu Xiong"
+  ],
+  "affiliations": [
+    "MemTensor",
+    "Shanghai Jiaotong University",
+    "The Hong Kong University of Science and Technology (Guangzhou)"
+  ],
+  "source": {
+    "type": "arXiv",
+    "id": "2610.31303",
+    "version": "v4",
+    "date": "2026-11-10",
+    "url": "https://arxiv.org/abs/2610.31303v4",
+    "venue_note": "Preprint；以 PDF 边栏标注的 v4 与日期为准。",
+    "verification": "已对照本地 PDF 首页与 arXiv v4 版本页。"
+  },
+  "source_pdf": {
+    "path": "source/original.pdf",
+    "original_filename": "The-Value-of-Memory-2610.31303v4.pdf",
+    "pages": 35,
+    "size_bytes": 684404,
+    "sha256": "39f27b58bc3056ac21ca5643bd35ce20969fc3c0eaeee166391bd500e22528bc",
+    "preservation": "从用户原件逐字节复制，原件保留且未修改。"
+  },
+  "provenance": {
+    "provided_from": "E:/desktop/agent-memory/Research-Record/PDF/no_read/The-Value-of-Memory-2610.31303v4.pdf",
+    "copied_on": "2026-12-19",
+    "copy_verified_sha256": "39f27b58bc3056ac21ca5643bd35ce20969fc3c0eaeee166391bd500e22528bc"
+  },
+  "deliverables": {
+    "source_pdf": "source/original.pdf",
+    "translation_qa": "translation/QA_REPORT.md",
+    "intake": "drafts/00-intake.md",
+    "translation": "translation/index.html",
+    "translation_blocks": "translation/blocks/",
+    "analysis": "analysis/index.html",
+    "figures": "assets/figures/"
+  },
+  "workflow_status": {
+    "schema_version": 2,
+    "source_identity": {
+      "state": "verified"
+    },
+    "analysis": {
+      "completion": "complete",
+      "evidence_review": "cross_checked"
+    },
+    "translation": {
+      "completion": "complete",
+      "total_blocks": 401,
+      "reviewed_blocks": 401,
+      "review_level": "cross_checked"
+    },
+    "human_academic_review": {
+      "state": "pending_independent_signoff",
+      "scope": "已对照锁定 PDF 复核双语翻译与深度解读，待独立人工学术签字。"
+    },
+    "browser_acceptance": {
+      "state": "passed",
+      "workflow": "tests/topic_readers.py (Chromium 1440/900/375/320px)"
+    },
+    "benchmark_reproduction": "not_run",
+    "display": {
+      "source": "PDF 及 arXiv v4 版本已核对（35 页）",
+      "analysis": "完成并已对照原文核验",
+      "translation": "全文完成并已对照核验（35 页，401/401 块）",
+      "human_review": "待独立学术签字",
+      "browser": "桌面与窄屏通过（2026-12-20）"
+    }
+  }
+}

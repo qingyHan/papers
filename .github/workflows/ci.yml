@@ -64,6 +64,12 @@ jobs:
       - name: Run reader regression tests
         run: python tests/reader_regression.py
 
+      - name: Run catalog topic regression tests
+        run: python tests/catalog_topics.py
+
+      - name: Run topic paper reader acceptance
+        run: python tests/topic_readers.py
+
       - name: Run analysis layout regression tests
         run: python tests/analysis_layout_regression.py
 

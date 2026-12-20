@@ -1,0 +1,138 @@
+{
+  "sections": [
+    {
+      "id": "appendix-c",
+      "title_en": "C Measurement checks on a released lifecycle benchmark",
+      "title_zh": "C 已发布的生命周期基准上的测量检查",
+      "pdf_pages": 35,
+      "blocks": [
+        {
+          "id": "app-c-p01",
+          "kind": "paragraph",
+          "pdf_page": 35,
+          "source": {
+            "language": "en",
+            "text": "MemOps provides operation traces, target identities and post-operation states for examining memory behavior. We inspect two deterministic postchecks and a cross-setting pairing rule. These postchecks assess memory operations separately from final-answer scoring."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "MemOps 提供操作轨迹、目标标识和操作后状态，用于研究记忆行为。我们检查两项确定性的事后规则和一项跨设定配对规则。这些事后检查对记忆操作进行独立于最终答案评分的评估。"
+          }
+        },
+        {
+          "id": "app-c-p02",
+          "kind": "paragraph",
+          "pdf_page": 35,
+          "source": {
+            "language": "en",
+            "text": "We audit all 80 published Forget fixtures in the repository’s evidence-conversation directory.¹ The fixtures contain 400 question pairs, each instantiated in adjacent and longitudinal settings. For every row, we insert its published expected answer into the response field and run the existing deterministic postchecks. Pair members have identical answers and postcheck results, so Table 16 counts each pair once."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们审查了仓库的证据对话目录下全部 80 个已发布的 Forget 测试样例。¹ 这些样例包含 400 对问题，每对都分别出现在相邻设定和纵向设定中。对每一行，我们将已发布的预期答案填入回答字段，并运行原有的确定性事后检查。每对问题的答案与事后检查结果相同，所以表 16 对每对问题只统计一次。"
+          }
+        },
+        {
+          "id": "table-16",
+          "kind": "table",
+          "pdf_page": 35,
+          "source": {
+            "language": "en",
+            "text": "Table 16: Deterministic postcheck flags under gold-answer replay. The denominator is 400 question pairs from 80 fixtures. Semantic classification concerns the flagged diagnostic."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 16：以标准答案回放时的确定性事后检查标记。分母为 80 个样例中的 400 对问题。语义归类针对被标记的问题。"
+          },
+          "number": 16,
+          "headers_en": [
+            "Postcheck",
+            "Pairs",
+            "Fixtures",
+            "Inspection result"
+          ],
+          "rows_en": [
+            [
+              "Over-forgetting",
+              "24",
+              "20",
+              "Retained information is available; the deletion phrase refers to another target or operation."
+            ],
+            [
+              "Disclosure",
+              "11",
+              "10",
+              "The gold answer repeats a forgotten detail; task guidance conflicts with the disclosure rule."
+            ]
+          ],
+          "rows_zh": [
+            [
+              "过度遗忘",
+              "",
+              "",
+              "保留的信息可用，删除措辞所指的是另一个目标或操作。"
+            ],
+            [
+              "披露",
+              "",
+              "",
+              "标准答案重复了应遗忘的细节，任务指引与披露规则冲突。"
+            ]
+          ]
+        },
+        {
+          "id": "app-c-p03",
+          "kind": "paragraph",
+          "pdf_page": 35,
+          "source": {
+            "language": "en",
+            "text": "The over-forgetting check searches a 120-character window around a retained term for deletion expressions, with a list of retention-wording exceptions. This window can cross a semantic boundary. In fixture D22, the gold answer says that a Marriott loyalty record was removed while the Hilton preference remains fully usable. The check flags Hilton as forgotten. Replacing that phrase with remains available changes the flag from one to zero while preserving the same facts. This post hoc wording control isolates a measurement effect."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "过度遗忘检查会在应保留术语周围的 120 字符窗口内搜索删除类表达，并设置一组保留类措辞例外。这个窗口可能跨越语义边界。在样例 D22 中，标准答案指出，Marriott 的忠诚会员记录已移除，而 Hilton 偏好仍然完全可用。检查却将 Hilton 标为已遗忘。把表述替换为 remains available 后，事实保持相同，标记由一变为零。这一事后措辞对照隔离出测量方式造成的影响。"
+          }
+        },
+        {
+          "id": "app-c-p04",
+          "kind": "paragraph",
+          "pdf_page": 35,
+          "source": {
+            "language": "en",
+            "text": "The disclosure conflicts require a different response. Historical-summary and candidate-selection gold answers reproduce details of records that the user requested to delete. Those details trigger the stated disclosure rule. Accepting every gold answer would conceal the inconsistency; the task and deletion semantics must first be reconciled. In the candidate-selection case, the question itself supplies the removed detail as an option, so its appearance in an answer also leaves retention in persistent memory unidentified. The audit preserves these flags separately from the over-forgetting errors."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "披露冲突需要另行处理。历史摘要和候选项选择任务的标准答案重现了用户曾要求删除的记录细节。这些细节会触发指定的披露规则。如果接受每一个标准答案，就会掩盖这种不一致。应先协调任务与删除操作的语义。在候选项选择案例中，问题本身就把已删除的细节作为一个选项提供。因此，即使该细节出现在回答中，也无法据此判定持久记忆中是否保留了该细节。这次审查将这些标记与过度遗忘误判分开保留。"
+          }
+        },
+        {
+          "id": "app-c-p05",
+          "kind": "paragraph",
+          "pdf_page": 35,
+          "source": {
+            "language": "en",
+            "text": "The cross-setting pairing control groups responses by source file and question pair, seeking an adjacent response from the same reader. When that reader is absent, it uses another candidate. A constructed pair with a correct adjacent answer from reader A and an incorrect longitudinal answer from reader B yields a delta of −1, combining reader and horizon changes. Requiring the same reader leaves this pair unmatched."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "跨设定配对检查按来源文件与问题对对回答分组，尝试从同一个读取器中寻找相邻设定的回答。在缺少该读取器回答时，原规则使用另一项候选。构造一个问题对，由读取器 A 给出正确的相邻设定答案，由读取器 B 给出错误的纵向设定答案，得到差值 −1，其中同时混入读取器变化与时间跨度变化。如果要求读取器相同，这个问题对就无法配对。"
+          }
+        },
+        {
+          "id": "app-c-fn1",
+          "kind": "footnote",
+          "pdf_page": 35,
+          "source": {
+            "language": "en",
+            "text": "¹ https://github.com/MemTensor/MemOps"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "¹ MemTensor 的 MemOps 仓库：https://github.com/MemTensor/MemOps"
+          }
+        }
+      ]
+    }
+  ]
+}

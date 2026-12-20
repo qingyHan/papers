@@ -1,0 +1,1372 @@
+{
+  "sections": [
+    {
+      "id": "appendix-a",
+      "title_en": "A Assumptions, proofs and exact controls",
+      "title_zh": "A 假设、证明与精确对照",
+      "pdf_pages": "21–28",
+      "blocks": [
+        {
+          "id": "app-a-intro",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "This appendix specifies the finite decision problems underlying the main-text counterexamples. Encoders, decoders, interfaces and losses are shared parts of each construction. The stated quantities are evaluated with exact arithmetic."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本附录具体说明正文反例所依据的有限决策问题。在每项构造中，编码器、解码器、接口与损失都是共享设定。文中各量以精确算术计算。"
+          }
+        },
+        {
+          "id": "app-a1",
+          "kind": "heading",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "A.1 Decision signatures before a query is revealed"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.1 查询揭示之前的决策签名"
+          }
+        },
+        {
+          "id": "app-a1-prop4-a",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Proposition 4 (Zero-error signature bound). Let \\(\\mathcal H\\) and \\(Q\\) be finite, and let query \\(q\\) require the deterministic answer \\(t_q(h)\\). A deterministic writer stores \\(f(h)\\) before \\(q\\) is revealed; the reader observes only \\(f(h)\\) and \\(q\\), with no recovery access. Define"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "命题 4（零错误签名界）。设 \\(\\mathcal H\\) 与 \\(Q\\) 为有限集合，查询 \\(q\\) 要求确定答案 \\(t_q(h)\\)。一个确定性写入器在 \\(q\\) 揭示前存储 \\(f(h)\\)。读取器只观察到 \\(f(h)\\) 与 \\(q\\)，并且没有恢复访问权限。定义"
+          }
+        },
+        {
+          "id": "eq-decision-signature",
+          "kind": "equation",
+          "pdf_page": 21,
+          "math_latex": "T(h)=(t_q(h))_{q\\in Q},\\qquad K=|\\{T(h):h\\in\\mathcal H\\}|."
+        },
+        {
+          "id": "app-a1-prop4-b",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Exact correctness for every \\((h,q)\\) requires at least \\(K\\) memory states and is achievable with \\(K\\) states. A fixed-length representation needs \\(\\lceil\\log_2 K\\rceil\\) bits."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "要在每个 \\((h,q)\\) 上都精确答对，至少需要 \\(K\\) 个记忆状态，而且 \\(K\\) 个状态就足够。固定长度的表示需要 \\(\\lceil\\log_2 K\\rceil\\) 个比特。"
+          }
+        },
+        {
+          "id": "app-a1-proof",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Proof. If \\(T(h)\\ne T(h')\\), some query has distinct target answers. Merging these histories gives the reader the same input for that query, preventing correctness on both. Every distinct signature therefore needs a separate state. Conversely, an index of the signature and a shared lookup rule suffice."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "证明。若 \\(T(h)\\ne T(h')\\)，则存在某个查询在两段历史上的目标答案不同。如果合并这两段历史，读取器对该查询将收到相同输入，因而无法在两种情形下都答对。所以，每个不同的签名都需要一个独立状态。反过来，保存签名的索引，并使用共享的查找规则，就已足够。"
+          }
+        },
+        {
+          "id": "app-a1-p01",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "The specification and decoder are shared and free in this construction. For an \\(n\\)-bit history and arbitrary coordinate queries, \\(K=2^n\\). A writer that instead sees \\(q\\) and can reread the history stores only the requested bit. In both cases the reader receives the query \\(q\\) for free; the difference is its revelation to the writer."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在这一构造中，规格说明和解码器共享且无需成本。对于 \\(n\\) 比特的历史与任意坐标查询，有 \\(K=2^n\\)。若写入器能看到 \\(q\\) 并能重读历史，则只需存储被请求的那个比特。在两种情形下，读取器都能无成本地收到查询 \\(q\\)，差别在于查询是否揭示给写入器。"
+          }
+        },
+        {
+          "id": "app-a2",
+          "kind": "heading",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "A.2 Information order and actual-reader limits"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.2 信息揭示顺序与实际读取器的局限"
+          }
+        },
+        {
+          "id": "app-a2-prop5",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Proposition 5 (Simulation and optional ignorance). Let \\(M=f(H)\\), with common side information \\(S\\), demand law and bounded loss. Suppose the raw-history policy class can compute \\(f\\) and simulate every memory policy within its constraints, and the memory policy class can simulate every no-memory policy by ignoring \\(M\\). Then"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "命题 5（模拟和可选择忽略信息）。令 \\(M=f(H)\\)，并使用共同的旁信息 \\(S\\)、需求分布及有界损失。假设原始历史策略类能在各自的约束下计算 \\(f\\) 并模拟每个记忆策略，且记忆策略类可以通过忽略 \\(M\\) 来模拟每个无记忆策略。则"
+          }
+        },
+        {
+          "id": "eq-info-order",
+          "kind": "equation",
+          "pdf_page": 21,
+          "math_latex": "R^*(H)\\leq R^*(M)\\leq R^*(\\varnothing)."
+        },
+        {
+          "id": "app-a2-proof",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Proof. Compose any memory policy with \\(f\\) to obtain a raw-history policy with the same actions. Execute any no-memory policy by ignoring \\(M\\). Taking infima over the respective policy classes gives the two inequalities."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "证明。将任意记忆策略与 \\(f\\) 复合，可得到执行相同行动的原始历史策略。忽略 \\(M\\) 即可执行任意无记忆策略。分别在对应的策略类上取下确界，得到两个不等式。"
+          }
+        },
+        {
+          "id": "app-a2-p01",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Under these conditions, the decomposition in Equation (3) has a nonnegative residual \\(D^*(M)\\). Its components share the unit of the common loss, and their ordering depends on simulation closure within the allowed resources."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在这些条件下，式 (3) 的分解具有非负余项 \\(D^*(M)\\)。各组成项使用同一损失单位，其大小关系取决于在允许的资源范围内，策略类是否对模拟封闭。"
+          }
+        },
+        {
+          "id": "app-a2-p02",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "A fixed reader can conceal this potential-value difference. For a fair answer bit \\(Y\\), a constant-zero reader has error \\(1/2\\) with either \\(M=Y\\) or \\(M=\\varnothing\\). Its output law is identical in both conditions although an unrestricted reader has incremental values \\(1/2\\) and \\(0\\). Inspecting the representation or changing the reader can add the information needed to distinguish these explanations."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "固定的读取器可能掩盖潜在价值的差异。对于等概率取零或一的答案比特 \\(Y\\)，无论 \\(M=Y\\) 还是 \\(M=\\varnothing\\)，始终输出零的读取器错误率都是 \\(1/2\\)。它在两个条件下的输出分布完全相同，而不受约束的读取器在这两个条件下的增量价值分别为 \\(1/2\\) 和 \\(0\\)。检查记忆表示或更换读取器，可以为区分这些解释提供额外信息。"
+          }
+        },
+        {
+          "id": "app-a3",
+          "kind": "heading",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "A.3 The pointer’s risk–cost profile"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.3 指针的风险与成本曲线"
+          }
+        },
+        {
+          "id": "app-a3-p01",
+          "kind": "paragraph",
+          "pdf_page": 21,
+          "source": {
+            "language": "en",
+            "text": "Let \\(J\\) be uniform on \\(N\\) opaque addresses, independently of fair bits \\(B_1,\\ldots,B_N\\). A read at \\(i\\) returns \\((B_i,1\\{i=J\\})\\). The only route to an unobserved bit or its target status is this read interface. The answer is \\(Y=B_J\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "令 \\(J\\) 在 \\(N\\) 个不透露内容的地址上均匀分布，并独立于等概率取零或一的比特 \\(B_1,\\ldots,B_N\\)。读取地址 \\(i\\) 返回 \\((B_i,1\\{i=J\\})\\)。要获取未观测的比特，或判断其地址是否为目标，只能使用这个读取接口。答案为 \\(Y=B_J\\)。"
+          }
+        },
+        {
+          "id": "app-a3-p02",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "After any sequence of misses, unread addresses remain exchangeable and the target bit remains fair. With at most \\(k\\leq N\\) distinct reads, a policy hits the target with probability at most \\(k/N\\). Reading distinct addresses and stopping at the first hit attains"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "无论此前有多少次未命中，未读取的地址仍然可交换，目标比特取零或一的概率仍然相等。最多读取 \\(k\\leq N\\) 个不同地址时，任一策略命中目标的概率至多为 \\(k/N\\)。依次读取不同地址，并在首次命中后停止，可达到"
+          }
+        },
+        {
+          "id": "eq-pointer-profile",
+          "kind": "equation",
+          "pdf_page": 22,
+          "math_latex": "R_k^*=\\frac{1-k/N}{2},\\qquad \\mathbb E[C_k]=\\sum_{i=1}^k\\left(1-\\frac{i-1}{N}\\right)=k-\\frac{k(k-1)}{2N}."
+        },
+        {
+          "id": "app-a3-p03",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "The observed non-target bits provide no information about the unread target bit. In particular, zero error requires hitting the target, and the expected read count is \\((N+1)/2\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "观测到的非目标比特不提供关于尚未读到的目标比特的信息。特别地，零错误要求命中目标，期望读取次数为 \\((N+1)/2\\)。"
+          }
+        },
+        {
+          "id": "app-a3-p04",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "For \\(M=J\\), \\(\\Pr(Y=1\\mid J=j)=1/2\\) for every \\(j\\), so \\(I(M;Y)=0\\). The pointer directs one read to the target and attains zero error. Here addresses are opaque and a free locator is unavailable. If this single fixed answer were the writer’s only future objective, storing the answer bit directly would use less space than a multi-bit pointer. The example isolates access value; alternative future queries, semantic filenames and index construction define other contracts."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在 \\(M=J\\) 时，对每个 \\(j\\) 都有 \\(\\Pr(Y=1\\mid J=j)=1/2\\)，所以 \\(I(M;Y)=0\\)。指针把一次读取引向目标，从而做到零错误。这里的地址不透露内容，也没有可免费获得的定位器。如果这一固定答案是写入器唯一的未来目标，直接保存答案比特会比保存一个多比特指针更省空间。此例专门用于考察访问价值。其他未来查询、带语义的文件名和索引构建，会定义不同的比较契约。"
+          }
+        },
+        {
+          "id": "app-a4",
+          "kind": "heading",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "A.4 The cost-aware simulation condition"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.4 成本感知模拟条件"
+          }
+        },
+        {
+          "id": "app-a4-p01",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "Fix a finite horizon, an environment family \\(\\mathcal E\\), and a bounded loss \\(L\\) on external interaction consequences \\(Z\\). Write \\(\\Pi_i(b)\\) for policies under contract \\(i\\) whose nonnegative cost vector is componentwise at most \\(b\\), almost surely in every \\(E\\in\\mathcal E\\). For a nonnegative overhead vector \\(\\delta\\), the condition is"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "固定有限时域、环境族 \\(\\mathcal E\\)，以及定义在外部交互后果 \\(Z\\) 上的有界损失 \\(L\\)。以 \\(\\Pi_i(b)\\) 表示契约 \\(i\\) 下满足下列条件的策略：在每个 \\(E\\in\\mathcal E\\) 中，其非负成本向量的各分量几乎必然不超过 \\(b\\)。给定非负的额外开销向量 \\(\\delta\\)，条件为"
+          }
+        },
+        {
+          "id": "eq-app-simulation-quantifiers",
+          "kind": "equation",
+          "pdf_page": 22,
+          "math_latex": "\\begin{gathered}\\forall\\pi_0\\in\\Pi_0(b)\\quad\\exists\\pi_1\\in\\Pi_1(b+\\delta)\\quad\\forall E\\in\\mathcal E,\\\\ Z_1\\stackrel{d}{=}Z_0,\\quad C_1\\leq C_0+\\delta\\end{gathered}"
+        },
+        {
+          "id": "app-a4-p02",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "under a coupling."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中成本比较在某种耦合下成立。"
+          }
+        },
+        {
+          "id": "app-a4-p03",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "The simulator is one causal policy across the family; its observations and actions respect the information order of contract 1. An environment-specific choice made using unavailable knowledge would change the quantifier order. Matching externally consequential histories preserves any declared loss measurable on those histories, including the consequences of earlier actions for later observations."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "模拟器是适用于整个环境族的同一个因果策略。它的观测与行动遵循契约 1 的信息揭示顺序。如果使用不可获得的知识按环境选择策略，就会改变上述量词顺序。匹配对外部产生后果的历史，可以保全在这些历史上可测的任意声明损失，其中包括早期行动对后续观测产生的后果。"
+          }
+        },
+        {
+          "id": "app-a4-p04",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "The exact control uses two worlds, two output actions and costs in archive reads and conversion steps. It checks five priors, \\(3^4=81\\) loss matrices and four hard budgets, yielding 1,620 exact risk comparisons. A read costs \\((1,0)\\) in the original interface and \\((1,1)\\) in the simulated one. At budget \\((1,0)\\), their optimal errors are \\(0\\) and \\(1/2\\); adding the declared conversion allowance gives zero error for both. This illustrates the role of \\(\\delta\\) in Proposition 1."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "精确对照使用两个世界、两种输出行动，并以档案读取次数与转换步骤计量成本。它检查五种先验、\\(3^4=81\\) 个损失矩阵和四种硬预算，共得到 1,620 项精确风险比较。一次读取在原始接口中的成本为 \\((1,0)\\)，在模拟接口中的成本为 \\((1,1)\\)。预算为 \\((1,0)\\) 时，二者的最优错误率分别为 \\(0\\) 与 \\(1/2\\)。加入声明的转换额度后，两者的错误率都为零。这体现了 \\(\\delta\\) 在命题 1 中的作用。"
+          }
+        },
+        {
+          "id": "app-a5",
+          "kind": "heading",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "A.5 Interaction and feedback calculations"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.5 交互与反馈的计算"
+          }
+        },
+        {
+          "id": "app-a5-p01",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "The risk table in Section 5.3 has \\(R(0,0)=R(1,0)=R(0,1)=1/2\\) and \\(R(1,1)=0\\). Allocating successive reductions in memory-first order assigns \\((0,1/2)\\) to memory and reader; reader-first order assigns \\((1/2,0)\\) to the same components. The cross-difference is \\(-1/2\\), exposing their interaction."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "第 5.3 节的风险表给出 \\(R(0,0)=R(1,0)=R(0,1)=1/2\\)，且 \\(R(1,1)=0\\)。按先记忆后读取器的顺序分配依次获得的风险降幅，记忆分得 \\(0\\)，读取器分得 \\(1/2\\)。若先改进读取器，则记忆分得 \\(1/2\\)，读取器分得 \\(0\\)。交叉差分为 \\(-1/2\\)，揭示了两者的交互。"
+          }
+        },
+        {
+          "id": "app-a5-p02",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "For the feedback construction, policy \\(i\\) answers \\(i\\), so its risk is \\(p_0\\) for policy 0 and \\(1-p_1\\) for policy 1. The two feedback kernels in Table 3 give risk pairs \\((0,3/4)\\) and \\((3/4,0)\\). Their mixtures yield a relative-value set spanning \\([-3/4,3/4]\\). Forced uniform replay identifies conditional response behavior while leaving that mixture unspecified."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在反馈构造中，策略 \\(i\\) 的答案为 \\(i\\)，所以策略 0 的风险为 \\(p_0\\)，策略 1 的风险为 \\(1-p_1\\)。表 3 的两个反馈核分别给出风险对 \\((0,3/4)\\) 与 \\((3/4,0)\\)。其混合给出的相对价值集合覆盖 \\([-3/4,3/4]\\)。强制均匀回放可识别条件响应行为，但不确定这一混合分布。"
+          }
+        },
+        {
+          "id": "app-a6",
+          "kind": "heading",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "A.6 Persistent revision and feasible costs"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.6 持久修订与可行成本"
+          }
+        },
+        {
+          "id": "app-a6-p01",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "A finite example separates a true capacity trade-off from avoidable overwriting. Let independent fair bits \\(A,B\\) be the history. Initially a two-state memory stores \\(A\\). A revision must decode \\(B\\) exactly for all four histories while retaining at most two states and having no recovery access. Histories with \\(B=0\\) and \\(B=1\\) must occupy disjoint nonempty state sets. Each set therefore has one state, leaving no distinction about \\(A\\); its Bayes error is \\(1/2\\). Four states suffice for exact support of both bits."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "一个有限示例区分真正由容量导致的权衡和可以避免的覆盖。设两枚相互独立、等概率取零或一的比特 \\(A,B\\) 构成历史。初始时，一个只有两个状态的记忆存储 \\(A\\)。修订后，必须对全部四种历史精确解码 \\(B\\)，仍只能保留至多两个状态，而且不能通过接口恢复历史。\\(B=0\\) 与 \\(B=1\\) 的历史必须使用互不相交且非空的状态集合。这样每个集合只有一个状态，无法保留关于 \\(A\\) 的任何区别，故其贝叶斯错误率为 \\(1/2\\)。使用四个状态就足以精确支持两个比特。"
+          }
+        },
+        {
+          "id": "app-a6-p02",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "Equation (6) defines the feasible repair-cost set for a target-risk threshold and preservation tolerance. The two-bit construction gives an explicit infeasibility example under a fixed state budget and absent recovery access."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "式 (6) 针对目标风险阈值与保全容差定义了可行的修复成本集合。这个两比特构造给出了一个具体的不可行情形，条件是状态预算固定且没有恢复访问。"
+          }
+        },
+        {
+          "id": "app-a6-p03",
+          "kind": "paragraph",
+          "pdf_page": 22,
+          "source": {
+            "language": "en",
+            "text": "If a removed paragraph fits back into the same state budget and restores the tested behavior, that intervention exhibits a feasible alternative to the observed deletion. It addresses the proposed capacity explanation for that state. The two-bit construction above describes the complementary case in which the state budget genuinely prevents simultaneous support."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "如果删除的段落能够放回同一个状态预算内，并且放回后恢复了测试中的行为，这一干预就给出了删除之外的另一种可行做法，从而检验该状态的删除是否由容量所迫。前述两比特构造描述了另一种情形，即状态预算确实使两项能力无法同时得到支持。"
+          }
+        },
+        {
+          "id": "app-a7",
+          "kind": "heading",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "A.7 Revision scope and unresolved validity"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.7 修订范围与尚未解决的有效性问题"
+          }
+        },
+        {
+          "id": "app-a7-p01",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "Let a directed acyclic graph contain source nodes and artifact nodes. Each artifact \\(i\\) has a fixed local validity predicate \\(\\phi_i\\) depending only on its value and its recorded parents. Let \\(D\\) contain every artifact whose predicate fails before the new event, and let \\(C\\) be the source nodes changed by that event. Define"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "设有向无环图包含来源节点和工件节点。每个工件 \\(i\\) 有一个固定的局部有效性谓词 \\(\\phi_i\\)，仅依赖该工件的值和记录在案的父节点。令 \\(D\\) 包含新事件发生之前所有未通过谓词检查的工件，令 \\(C\\) 为该事件改变的来源节点集合。定义"
+          }
+        },
+        {
+          "id": "eq-app-scope",
+          "kind": "equation",
+          "pdf_page": 23,
+          "math_latex": "S=\\operatorname{Desc}^{*}(C\\cup D)\\cap V_{\\mathrm{artifact}}."
+        },
+        {
+          "id": "app-a7-p02",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "Here \\(\\operatorname{Desc}^{*}\\) includes the starting nodes. Additional dependency edges can enlarge \\(S\\); the graph must contain every actual dependency."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这里的 \\(\\operatorname{Desc}^{*}\\) 包含起始节点自身。额外的依赖边可能扩大 \\(S\\)。该图必须包含每一项实际依赖。"
+          }
+        },
+        {
+          "id": "app-a7-prop6",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "Proposition 6 (Preservation with unresolved obligations). If a revision changes artifact values only inside \\(S\\), every artifact outside \\(S\\) remains locally valid. If the predicates inside \\(S\\) also pass after revision, the entire state satisfies the maintenance constraints."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "命题 6（存在未解决义务时的保全）。如果一次修订只改变 \\(S\\) 内的工件值，那么 \\(S\\) 外的每个工件都会继续保持局部有效。如果修订后 \\(S\\) 内的所有谓词也通过检查，整个状态就满足维护约束。"
+          }
+        },
+        {
+          "id": "app-a7-proof6",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "Proof. An artifact outside \\(S\\) is outside \\(D\\), so its old predicate holds. None of its parents can be a changed source or a changed artifact in \\(S\\): an edge from such a parent would make it a descendant of \\(C\\cup D\\). Its value and all inputs to its predicate are therefore unchanged, so the predicate still holds. If the predicates inside \\(S\\) pass as well, every predicate holds."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "证明。\\(S\\) 外的工件也在 \\(D\\) 之外，所以它原来的谓词成立。其父节点不可能是发生变更的来源，也不可能是 \\(S\\) 中发生变更的工件，否则，从该父节点指向此工件的边会使其成为 \\(C\\cup D\\) 的后代。因此，该工件本身的值以及谓词的全部输入都未改变，谓词仍然成立。如果 \\(S\\) 内的谓词也通过检查，则每个谓词都成立。"
+          }
+        },
+        {
+          "id": "app-a7-p03",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "The changed-source closure is the special case \\(D=\\varnothing\\) with a previously valid state. Retaining failed checks allows the scope to cover unfinished earlier repairs. This use of dependency and validity metadata connects to truth maintenance and incremental computation, where dirty dependencies are retained until change propagation restores consistency (Doyle, 1979; Hammer et al., 2014)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "变更来源的后代闭包对应于先前状态有效、且 \\(D=\\varnothing\\) 的特例。保留检查失败项，可使修订范围覆盖过去未完成的修复。依赖和有效性元数据的这种用法与真值维护及增量计算相关。在那些方法中，系统保留受影响的依赖项，直到变更传播恢复一致性（Doyle, 1979; Hammer et al., 2014）。"
+          }
+        },
+        {
+          "id": "app-a7-p04",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "For \\(N\\) current values \\(z_i\\) and nonempty acceptance sets \\(A_i\\) grading each coordinate separately, an oracle allowed to edit \\(S\\) has minimum loss"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "给定 \\(N\\) 个当前值 \\(z_i\\)，以及逐个评定各坐标的非空可接受集合 \\(A_i\\)，允许编辑 \\(S\\) 的理想决策者所能达到的最小损失为"
+          }
+        },
+        {
+          "id": "eq-app-scope-oracle",
+          "kind": "equation",
+          "pdf_page": 23,
+          "math_latex": "L^*_{S,\\mathrm{oracle}}(z)=\\frac{1}{N}\\sum_{i\\notin S}1\\{z_i\\notin A_i\\}."
+        },
+        {
+          "id": "app-a7-p05",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "Every invalid value outside \\(S\\) must remain. Assigning an accepted value to each coordinate inside \\(S\\) attains the bound. This separates errors forced by the edit scope from the remaining realized loss; the latter also depends on available evidence and execution."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "\\(S\\) 外的任何无效值都必须保留。给 \\(S\\) 内的每个坐标分配一个可接受值，就能达到该界。这将编辑范围所迫的错误与其余实际损失区分开。后者还取决于可用证据和执行情况。"
+          }
+        },
+        {
+          "id": "app-a7-p06",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "What a validity check establishes. A predicate \\(\\phi_i(s,\\widehat z_i,\\widehat z_{P_i})\\) can test a proposed update without returning its replacement. To certify correctness relative to a declared coordinate target \\(z^*(s)\\), it must satisfy the following soundness condition:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "有效性检查能确立什么。谓词 \\(\\phi_i(s,\\widehat z_i,\\widehat z_{P_i})\\) 可以检验一个更新提案，而无须给出替代值。若要证明更新相对于声明的坐标目标 \\(z^*(s)\\) 正确，它就必须满足下列可靠性条件："
+          }
+        },
+        {
+          "id": "eq-app-soundness",
+          "kind": "equation",
+          "pdf_page": 23,
+          "math_latex": "\\bigl[\\widehat z_{P_i}=z^*_{P_i}(s)\\text{ and }\\phi_i(s,\\widehat z_i,\\widehat z_{P_i})=1\\bigr]\\Longrightarrow\\widehat z_i=z_i^*(s)."
+        },
+        {
+          "id": "app-a7-p07",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "Topological induction then certifies accepted values in the same way as the functional construction below. A weaker predicate establishes only the constraints it checks: for a one-node task with target zero, an integer-type check accepts a proposed one and permits an error. Citation, schema and semantic checks therefore need a task-relative account of soundness. The functional rule used in the controlled study gives an exact predicate and an executable reference for this account."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "随后，可以像下面的函数式构造一样，按拓扑顺序归纳证明所接受的值都正确。较弱的谓词只能保证它检查的约束。例如，一个单节点任务的目标值是零，但整数类型检查会接受候选值一，允许错误发生。因此，对引用、结构和语义的检查，都需要根据具体任务界定何谓可靠。受控研究中的函数式规则为此提供了精确谓词和可执行的参照。"
+          }
+        },
+        {
+          "id": "app-a7-p08",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "Certifying the values that are committed. Fix current source values \\(s\\) and a complete acyclic dependency graph. Let \\(P_i\\) be artifact \\(i\\)’s artifact parents. Each artifact has a deterministic total maintenance rule \\(z_i=g_i(s,z_{P_i})\\), giving a unique consistent state \\(z^*(s)\\) by topological evaluation. Let \\(z\\) be the current state and \\(\\widehat z\\) a proposed state. Its local check is"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "验证提交值。固定当前来源值 \\(s\\) 和一个完整的无环依赖图。令 \\(P_i\\) 为工件 \\(i\\) 的父节点中属于工件的节点集合。每个工件都有一条确定性且对所有输入均有定义的维护规则 \\(z_i=g_i(s,z_{P_i})\\)，按拓扑顺序计算可得到唯一的一致状态 \\(z^*(s)\\)。设 \\(z\\) 为当前状态，\\(\\widehat z\\) 为提议状态。其局部检查为"
+          }
+        },
+        {
+          "id": "eq-app-local-check",
+          "kind": "equation",
+          "pdf_page": 23,
+          "math_latex": "b_i=1\\{\\widehat z_i=g_i(s,\\widehat z_{P_i})\\}."
+        },
+        {
+          "id": "app-a7-p09",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "In topological order, define \\(\\kappa_i=b_i\\prod_{j\\in P_i}\\kappa_j\\), with an empty product equal to one. Commit \\(z'_i=\\widehat z_i\\) when \\(\\kappa_i=1\\), and retain \\(z_i\\) otherwise. The certificate concerns the fixed source snapshot; later source changes require revalidation of the affected dependencies."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "按拓扑顺序定义 \\(\\kappa_i=b_i\\prod_{j\\in P_i}\\kappa_j\\)，其中空乘积等于一。当 \\(\\kappa_i=1\\) 时提交 \\(z'_i=\\widehat z_i\\)，否则保留 \\(z_i\\)。该有效性证明针对固定的来源快照。如果来源随后发生变化，则需要重新验证受影响的依赖。"
+          }
+        },
+        {
+          "id": "app-a7-prop7",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "Proposition 7 (Value preserved by ancestral acceptance). For \\(w_i\\geq0\\) and \\(\\ell_w(z)=\\sum_i w_i1\\{z_i\\ne z_i^*(s)\\}\\),"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "命题 7（祖先约束接受所保全的价值）。对 \\(w_i\\geq0\\) 及 \\(\\ell_w(z)=\\sum_i w_i1\\{z_i\\ne z_i^*(s)\\}\\)，有"
+          }
+        },
+        {
+          "id": "eq-12",
+          "kind": "equation",
+          "pdf_page": 23,
+          "math_latex": "\\ell_w(z')-\\ell_w(z)=-\\sum_{i:\\kappa_i=1}w_i1\\{z_i\\ne z_i^*(s)\\}\\leq0.\\tag{12}"
+        },
+        {
+          "id": "app-a7-prop7-result",
+          "kind": "paragraph",
+          "pdf_page": 23,
+          "source": {
+            "language": "en",
+            "text": "Thus one accepted update preserves every already correct coordinate and improves all such loss profiles by the weight of the corrected items."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "所以，一次获接受的更新会保全每个原已正确的坐标，并使所有这类损失曲线降低修正项的权重之和。"
+          }
+        },
+        {
+          "id": "app-a7-proof7",
+          "kind": "paragraph",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "Proof. If \\(\\kappa_i=1\\), every artifact parent is certified. Induction in topological order gives \\(\\widehat z_j=z_j^*(s)\\) for those parents. Since \\(b_i=1\\), the deterministic rule gives \\(\\widehat z_i=z_i^*(s)\\). Every committed coordinate therefore takes its correct value; other coordinates retain their old values. Summing the coordinate differences proves Equation (12)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "证明。如果 \\(\\kappa_i=1\\)，那么 \\(i\\) 的每个工件父节点都已通过有效性验证。沿拓扑顺序归纳，可得这些父节点满足 \\(\\widehat z_j=z_j^*(s)\\)。因为 \\(b_i=1\\)，确定性规则给出 \\(\\widehat z_i=z_i^*(s)\\)。所以，每个提交坐标都取得正确值，其他坐标保留原值。把各坐标的损失差相加，即证明式 (12)。"
+          }
+        },
+        {
+          "id": "app-a7-p10",
+          "kind": "paragraph",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "Evaluating the predicates and propagating the certificate bits are separate cost coordinates: one predicate evaluation per item and at most one Boolean test per artifact edge. This connects validation of individual generated results (Pnueli et al., 1998) to dependency-based preservation (Coetzee et al., 2012; Hammer et al., 2014). Sequential local acceptance alone can propagate an incorrect parent: for \\(x^*=0\\) and \\(y=1-x\\), the old state \\((1,1)\\) and candidate \\((1,0)\\) satisfy the child’s local test while increasing the number of incorrect items. Atomic acceptance avoids this damage by rejecting the entire candidate; ancestral acceptance can additionally retain correct updates on independent branches."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "计算谓词和传播验证比特是两个不同的成本维度：每个条目计算一次谓词，每条工件边至多进行一次布尔检验。这将对单份生成结果的验证（Pnueli et al., 1998）同基于依赖关系的保全联系起来（Coetzee et al., 2012; Hammer et al., 2014）。仅使用顺序局部接受，可能传播父节点错误。例如，若 \\(x^*=0\\) 且 \\(y=1-x\\)，从旧状态 \\((1,1)\\) 出发，候选状态 \\((1,0)\\) 可以通过子节点的局部检查，却增加错误条目数。原子接受通过拒绝整个候选状态来避免损害。祖先约束接受还可以保留独立分支上的正确更新。"
+          }
+        },
+        {
+          "id": "app-a7-p11",
+          "kind": "paragraph",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "Fallible checks enter operational risk. Let a checker return \\(\\widehat b_j\\), with \\(\\Pr(\\widehat b_j=1,b_j=0)\\leq\\alpha_j\\). Form certificate bits from these returned values and commit by the same rule. For fixed nonnegative weights,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "可能出错的检查会影响运行风险。设检查器返回 \\(\\widehat b_j\\)，且 \\(\\Pr(\\widehat b_j=1,b_j=0)\\leq\\alpha_j\\)。由这些返回值构成验证比特，并采用相同规则提交。对固定的非负权重，有"
+          }
+        },
+        {
+          "id": "eq-13",
+          "kind": "equation",
+          "pdf_page": 24,
+          "math_latex": "\\mathbb E[(\\ell_w(z')-\\ell_w(z))_+]\\leq\\sum_i w_i\\min\\!\\left\\{1,\\sum_{j\\in\\operatorname{Anc}^{*}(i)}\\alpha_j\\right\\}.\\tag{13}"
+        },
+        {
+          "id": "app-a7-p12",
+          "kind": "paragraph",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "Here artifact ancestry includes the item itself. An incorrectly certified item has an incorrectly certified ancestor whose parents have correct values; that ancestor’s local check is false but reported as passing. A union bound over the ancestry, followed by the weighted sum over newly incorrect items, proves the inequality. No independence between checks is required. For adaptively chosen repeated checks, the corresponding bounds must hold conditional on the preceding execution. False rejections affect attainable correction and cost through withheld updates; false acceptances enter the damage bound."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这里的工件祖先集合包含条目自身。如果一个条目被错误地验证为有效，则它有一个同样被误判为有效的祖先，而该祖先的父节点值是正确的。这个祖先的局部检查本应失败，却报告为通过。对祖先集合应用并集界，再对新增的错误条目加权求和，可证明该不等式。检查之间无须独立。对于自适应选择的重复检查，相应的界必须在给定先前执行过程的条件下成立。误拒绝通过阻止更新影响可实现的纠正效果和成本，误接受则计入损害上界。"
+          }
+        },
+        {
+          "id": "app-a7-p13",
+          "kind": "paragraph",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "Certifying retained support. An old value can support a new update when it remains valid under the current sources. Visit items in topological order. If all committed parents are certified, test the candidate value against those parents: accept and certify it on success. Otherwise keep the old value, certifying it only if it passes against the same certified parents. When a parent is uncertified, retain the old item without certifying it. Certificates are tied to the current source snapshot and actual committed parent values. Write \\(z^R\\) for this result and \\(z^A\\) for candidate-only ancestral acceptance."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "验证保留的支撑值。如果旧值在当前来源下仍然有效，就可以支撑新的更新。按拓扑顺序访问条目。如果所有已提交父节点均通过有效性验证，就依据这些父节点检查候选值。检查通过时，接受候选值并将它标为有效。否则，保留旧值，并且仅当旧值相对同一组已验证父节点通过检查时，才把旧值标为有效。如果有任一父节点尚未获验证，则保留旧条目，不将其标为有效。有效性证明绑定到当前来源快照和实际提交的父节点值。记这一做法的结果为 \\(z^R\\)，仅验证候选值的祖先约束接受结果为 \\(z^A\\)。"
+          }
+        },
+        {
+          "id": "app-a7-corollary2",
+          "kind": "paragraph",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "Corollary 2 (Reuse of retained support). Under the functional assumptions of Proposition 7,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "推论 2（复用保留的支撑）。在命题 7 的函数式假设下，"
+          }
+        },
+        {
+          "id": "eq-retained-support",
+          "kind": "equation",
+          "pdf_page": 24,
+          "math_latex": "\\{i:z_i^A=z_i^*(s)\\}\\subseteq\\{i:z_i^R=z_i^*(s)\\},\\qquad \\ell_w(z^R)\\leq\\ell_w(z^A)\\leq\\ell_w(z)."
+        },
+        {
+          "id": "app-a7-proof2",
+          "kind": "paragraph",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "Proof. Topological induction certifies only correct values, whether proposed or retained; unaccepted items keep their old values. Now consider an item certified by candidate-only ancestry. Its candidate ancestors are correct. Inductively the retained-support procedure certifies these same ancestors, whose committed values equal their candidate values because the functional target is unique. The item’s candidate check therefore passes against those parents. It is accepted. Every correct coordinate of \\(z^A\\) is consequently correct in \\(z^R\\), giving the inequalities for nonnegative weights."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "证明。依据拓扑顺序归纳，只会将正确的值标为有效，无论该值是提案给出的还是从旧状态保留的。未被接受的条目继续使用其旧值。现在考虑一个在仅验证候选值的祖先约束方法下被验证为有效的条目。它的候选祖先都正确。归纳可知，复用保留支撑的过程会验证同样的祖先。由于函数式目标唯一，这些祖先的提交值等于其候选值。因此，依据这些父节点检查该条目的候选值会通过，候选由此获接受。所以，\\(z^A\\) 中的每个正确坐标在 \\(z^R\\) 中都仍然正确，对非负权重即得所列不等式。"
+          }
+        },
+        {
+          "id": "app-a7-p14",
+          "kind": "paragraph",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "For \\(x^*=0\\), \\(y=1-x\\), old state \\((0,0)\\) and proposal \\((1,1)\\), candidate-only ancestry rejects both updates. Certifying the retained \\(x=0\\) instead permits \\(y=1\\). In the exhaustive Boolean control, retained support improves 2,024 of 20,168 configurations and matches the rest, with no newly damaged coordinate. Checking retained values adds a resource cost; the corollary compares task loss for the same old state and proposal."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "给定 \\(x^*=0\\)、\\(y=1-x\\)、旧状态 \\((0,0)\\) 和提案 \\((1,1)\\)，仅验证候选值的祖先约束方法会拒绝两项更新。若先确认保留的 \\(x=0\\) 有效，则允许提交 \\(y=1\\)。在穷举的布尔对照中，复用保留支撑改善了 20,168 种配置中的 2,024 种，其余配置表现相同，且没有任何坐标遭到新的破坏。检查保留值会产生额外资源成本。该推论是在旧状态和提案都相同的条件下比较任务损失。"
+          }
+        },
+        {
+          "id": "app-a7-p15",
+          "kind": "paragraph",
+          "pdf_page": 24,
+          "source": {
+            "language": "en",
+            "text": "Exact controls enumerate all ordered Boolean DAGs with one to three nodes, all node truth tables and all current/candidate assignments: 20,168 configurations. Ancestral and atomic acceptance never increase error; sequential local acceptance does so in 996 configurations. Ancestral acceptance has lower error than atomic acceptance in 5,584 configurations. A second enumeration over candidate states and arbitrary reported check bits verifies the false-acceptance implication used in Equation (13) for 20,168 configurations. These constructions fix the source snapshot and use complete dependency records."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "精确对照枚举了由一至三个节点构成的所有有序布尔有向无环图、全部节点真值表，以及当前值与候选值的全部赋值，共 20,168 种配置。祖先约束接受和原子接受从不增加错误，顺序局部接受在 996 种配置中增加了错误。在 5,584 种配置中，祖先约束接受的错误率低于原子接受。第二次枚举覆盖候选状态与任意报告的检查比特，在 20,168 种配置中检验式 (13) 使用的误接受蕴含关系。这些构造固定来源快照，并采用完整的依赖记录。"
+          }
+        },
+        {
+          "id": "app-a8",
+          "kind": "heading",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "A.8 Failure and measurement uncertainty"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.8 失败与测量不确定性"
+          }
+        },
+        {
+          "id": "app-a8-p01",
+          "kind": "paragraph",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "With delivery-failure probability \\(p_F\\), conditional delivered risk \\(r\\), and failure loss \\(\\rho\\), total expectation gives \\(R=(1-p_F)r+p_F\\rho\\). A system’s memory-dependent failure probability can reverse an improvement conditional on successful delivery. Simulation monotonicity applies when the simulator also respects these operational consequences."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "给定交付失败的概率 \\(p_F\\)、成功交付时的条件风险 \\(r\\) 和失败损失 \\(\\rho\\)，由全期望公式得 \\(R=(1-p_F)r+p_F\\rho\\)。如果系统的失败概率取决于记忆，那么即使成功交付条件下有所改善，把失败计入后也可能反转。模拟单调性适用于模拟器也满足这些运行后果的设定。"
+          }
+        },
+        {
+          "id": "app-a8-p02",
+          "kind": "paragraph",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "For \\(n\\) fixed units with \\(w\\) known errors and \\(u\\) unresolved labels bounded in \\([0,1]\\), empirical loss lies in \\([w/n,(w+u)/n]\\). If baseline and memory-condition intervals are \\([l_0,u_0]\\) and \\([l_1,u_1]\\), their value difference lies in \\([l_0-u_1,u_0-l_1]\\). A delivery failure with a specified penalty, a deliberate abstention and an unresolved evaluator label enter this calculation according to their respective loss definitions."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对 \\(n\\) 个固定的样本单位，给定 \\(w\\) 个已知错误和 \\(u\\) 个未确定的标签，其对应损失限制在 \\([0,1]\\) 内，则经验损失属于 \\([w/n,(w+u)/n]\\)。若基线与记忆条件的区间分别为 \\([l_0,u_0]\\) 和 \\([l_1,u_1]\\)，则两者的价值差位于 \\([l_0-u_1,u_0-l_1]\\)。规定了惩罚的交付失败、主动弃答和未解决的评估标签，分别按各自的损失定义计入。"
+          }
+        },
+        {
+          "id": "app-a9",
+          "kind": "heading",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "A.9 Operational risk bounds and implementation regret"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.9 运行风险界与实现遗憾"
+          }
+        },
+        {
+          "id": "app-a9-p01",
+          "kind": "paragraph",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "For any \\(\\pi\\in\\Pi\\), the definition of an infimum gives \\(G_\\pi(M)=R(\\pi,M)-R^*(M)\\geq0\\). Expanding the two incremental values yields Equation (4). Its right side can be negative. For example, let the target always be zero and let memory store zero. The optimal risk is zero with either memory or no memory. A fixed reader that answers one without memory and zero with it has \\(V_\\pi(M)=1\\), \\(V^*(M)=0\\), and \\(G_\\pi(M)=0\\). The incremental-value difference is therefore \\(-1\\), despite zero implementation regret with memory."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对任意 \\(\\pi\\in\\Pi\\)，由下确界的定义可得 \\(G_\\pi(M)=R(\\pi,M)-R^*(M)\\geq0\\)。展开两个增量价值，得到式 (4)。它的右侧可以为负。例如，设目标始终为零，记忆也存储零。无论有无记忆，最优风险均为零。如果一个固定读取器在没有记忆时回答一、有记忆时回答零，则 \\(V_\\pi(M)=1\\)、\\(V^*(M)=0\\)、\\(G_\\pi(M)=0\\)。因此，尽管有记忆时的实现遗憾为零，两个增量价值之差仍是 \\(-1\\)。"
+          }
+        },
+        {
+          "id": "app-a9-p02",
+          "kind": "paragraph",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "Reader comparisons and representation analysis supply complementary evidence about optimal risk. For a fair bit \\(Y\\), a constant-zero reader has risk \\(1/2\\) both when \\(M=Y\\) and when \\(M\\) is constant, although the unrestricted optimal risks are zero and \\(1/2\\), respectively. A capable reader distinguishes the retained capability in these two states and lowers the upper bound in Equation (7). A lower bound follows from two equally likely histories with different binary answers whose lawful observations remain identical under every allowed recovery action: their zero–one risk is at least \\(1/2\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "比较读取器与分析表示为最优风险提供互补证据。对等概率取零或一的比特 \\(Y\\)，无论 \\(M=Y\\) 还是 \\(M\\) 为常量，始终输出零的读取器风险均为 \\(1/2\\)，而不受约束的最优风险分别为零和 \\(1/2\\)。有能力的读取器能区分两种状态保留的能力，并降低式 (7) 的上界。另一方面，考虑两段等概率历史，它们的二元答案不同，但在每个允许的恢复行动下都产生相同的合规观测。由此可得下界，其零一损失风险至少为 \\(1/2\\)。"
+          }
+        },
+        {
+          "id": "app-a9-p03",
+          "kind": "paragraph",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "For a sampling guarantee, fix \\(K\\geq1\\) admissible policies before evaluating \\(n\\geq1\\) independent episodes from the declared target law, with loss in \\([0,1]\\). Let \\(\\widehat R_\\pi(M)\\) be their empirical mean losses. Hoeffding’s inequality (Hoeffding, 1963) and a union bound imply, for \\(0<\\alpha<1\\), with probability at least \\(1-\\alpha\\),"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "为得到抽样保证，在评估从声明的目标分布中抽取的 \\(n\\geq1\\) 个独立 episode 之前，固定 \\(K\\geq1\\) 个允许的策略，损失取值在 \\([0,1]\\) 内。令 \\(\\widehat R_\\pi(M)\\) 为它们的经验平均损失。由 Hoeffding 不等式（Hoeffding, 1963）和并集界可知，对 \\(0<\\alpha<1\\)，下式以至少 \\(1-\\alpha\\) 的概率成立："
+          }
+        },
+        {
+          "id": "eq-panel-upper-bound",
+          "kind": "equation",
+          "pdf_page": 25,
+          "math_latex": "R^*(M)\\leq\\min\\!\\left\\{1,\\min_{\\pi\\in\\mathcal B}\\widehat R_\\pi(M)+\\sqrt{\\frac{\\log(K/\\alpha)}{2n}}\\right\\}."
+        },
+        {
+          "id": "app-a9-p04",
+          "kind": "paragraph",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "Each true policy risk is at most its empirical risk plus the displayed radius on the simultaneous event; taking minima and applying Equation (7) proves the claim. All policies can be evaluated on the same episodes. A panel selected or tuned on these outcomes is evaluated on fresh episodes or covered by a uniform bound for the selection procedure."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在这些界同时成立的事件上，每个策略的真实风险至多为其经验风险加上式中的半径。取最小值并应用式 (7)，即可证明该结论。所有策略可以在同一批 episode 上评估。如果依据这些结果选择或调校一个策略集合，则应在新的 episode 上对它进行评估，或采用覆盖该选择过程的一致界。"
+          }
+        },
+        {
+          "id": "app-a9-p05",
+          "kind": "paragraph",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "For studies with several queries per history, a history-level sampling design makes this guarantee directly usable. Draw \\(n\\) independent history episodes from the target law, each containing its queries and reader outcomes. For history \\(j\\) with \\(m_j\\geq1\\) queries, define"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对于每段历史包含多条查询的研究，以历史为单位的抽样设计能让这项保证直接适用。从目标分布中抽取 \\(n\\) 个相互独立的历史 episode，每个 episode 包含相应查询和读取结果。对于含有 \\(m_j\\geq1\\) 条查询的第 \\(j\\) 段历史，定义"
+          }
+        },
+        {
+          "id": "eq-history-means",
+          "kind": "equation",
+          "pdf_page": 25,
+          "math_latex": "\\overline{\\ell}_{\\pi j}=\\frac{1}{m_j}\\sum_{t=1}^{m_j}\\ell_{\\pi jt},\\qquad \\widehat R_\\pi=\\frac{1}{n}\\sum_{j=1}^n\\overline{\\ell}_{\\pi j}."
+        },
+        {
+          "id": "app-a9-p06",
+          "kind": "paragraph",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "The per-history means lie in \\([0,1]\\), so the same bound applies with \\(n\\) histories even when queries within a history are dependent. The target risk averages histories equally and then averages their queries. Thus shared histories determine the aggregation and sampling design used to estimate memory value."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "每段历史的均值都在 \\([0,1]\\) 内。因此，即使同一段历史中的查询相互依赖，同一个界仍适用于 \\(n\\) 段历史。目标风险对历史等权平均，并在每段历史内部对查询取平均。共享历史由此决定了估计记忆价值所用的聚合与抽样设计。"
+          }
+        },
+        {
+          "id": "app-a9-p07",
+          "kind": "paragraph",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "Subtracting simultaneously valid risk intervals gives Equation (8); optional ignorance further restricts the value interval to its nonnegative part. Reader measurements and representation arguments can therefore be combined to sharpen the same value comparison."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对同时有效的风险区间作差可得式 (8)。在允许忽略信息时，可将价值区间进一步限制到非负部分。因此，可以结合读取器测量与对表示的论证，收紧同一项价值比较的界。"
+          }
+        },
+        {
+          "id": "app-a10",
+          "kind": "heading",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "A.10 A priced allocation calculation"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.10 引入价格的分配计算"
+          }
+        },
+        {
+          "id": "app-a10-p01",
+          "kind": "paragraph",
+          "pdf_page": 25,
+          "source": {
+            "language": "en",
+            "text": "Let \\(D\\) denote demand, with \\(p=\\Pr(D)\\). Define \\(r_k=\\Pr(F_k\\mid D)\\) for incorrect retained-content use, \\(q=\\Pr(F_{\\mathrm{rec}}\\mid D)\\) for failed recovery, and \\(r_r=\\Pr(F_r\\mid D,F_{\\mathrm{rec}}^c)\\) for incorrect use after successful recovery. The recovery route’s conditional failure probability is \\(q+(1-q)r_r\\) by total probability; \\(r_r\\) is already conditional on recovery success. Parameters on zero-probability branches contribute zero."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "令 \\(D\\) 表示需求发生，且 \\(p=\\Pr(D)\\)。定义 \\(r_k=\\Pr(F_k\\mid D)\\) 为错误使用保留内容的概率，\\(q=\\Pr(F_{\\mathrm{rec}}\\mid D)\\) 为恢复失败的概率，\\(r_r=\\Pr(F_r\\mid D,F_{\\mathrm{rec}}^c)\\) 为成功恢复后使用错误的概率。根据全概率公式，恢复路径的条件失败概率为 \\(q+(1-q)r_r\\)。这里的 \\(r_r\\) 已以恢复成功为条件。发生概率为零的分支中，各参数的贡献为零。"
+          }
+        },
+        {
+          "id": "app-a10-p02",
+          "kind": "paragraph",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "The one-opportunity model assigns loss \\(L\\) to failed recovery or incorrect use and zero loss to correct use or no demand. Upfront costs are \\(c_{\\mathrm{keep}}\\) and \\(c_{\\mathrm{idx}}\\); \\(c_{\\mathrm{use}}\\) and \\(c_{\\mathrm{read}}\\) are expected runtime costs conditional on demand, covering each entire route, including failed attempts. Under declared resource prices \\(c=\\lambda^\\top C\\), the two expected objectives are"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在这个只有一次使用机会的模型中，恢复失败或使用错误的损失为 \\(L\\)，使用正确或没有需求时损失为零。预付成本分别为 \\(c_{\\mathrm{keep}}\\) 与 \\(c_{\\mathrm{idx}}\\)。\\(c_{\\mathrm{use}}\\) 和 \\(c_{\\mathrm{read}}\\) 是以需求发生为条件的期望运行成本，覆盖完整的对应路径，包括失败的尝试。在声明的资源定价 \\(c=\\lambda^\\top C\\) 下，两个期望目标为"
+          }
+        },
+        {
+          "id": "eq-app-allocation",
+          "kind": "equation",
+          "pdf_page": 26,
+          "math_latex": "\\begin{aligned}J_k&=c_{\\mathrm{keep}}+p(c_{\\mathrm{use}}+r_k L),\\\\ J_r&=c_{\\mathrm{idx}}+p\\bigl(c_{\\mathrm{read}}+[q+(1-q)r_r]L\\bigr).\\end{aligned}"
+        },
+        {
+          "id": "app-a10-p03",
+          "kind": "paragraph",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "Equation (9) is \\(J_k\\leq J_r\\); equality is a tie. For other losses or fallback actions, replace the failure terms by each route’s conditional expected task loss. A budget-constrained comparison can retain the resource vector instead of assigning scalar prices."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "式 (9) 即 \\(J_k\\leq J_r\\)，两者相等时不分优劣。对于其他损失或回退行动，可用各路径的条件期望任务损失替换失败项。带预算约束的比较可以保留资源向量，不必给定标量价格。"
+          }
+        },
+        {
+          "id": "app-a10-p04",
+          "kind": "paragraph",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "For a route \\(a\\in\\{k,r\\}\\) shared across \\(m\\) subsequent uses, let \\(c_a\\) be its upfront cost, \\(C_{a,t}\\) the priced runtime cost of use \\(t\\), and \\(\\ell_{a,t}\\) its task loss. With additive task loss,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "若路径 \\(a\\in\\{k,r\\}\\) 由后续 \\(m\\) 次使用共享，令 \\(c_a\\) 为预付成本，\\(C_{a,t}\\) 为第 \\(t\\) 次使用计价后的运行成本，\\(\\ell_{a,t}\\) 为对应的任务损失。在任务损失可加时，"
+          }
+        },
+        {
+          "id": "eq-app-amortized-loss",
+          "kind": "equation",
+          "pdf_page": 26,
+          "math_latex": "J^{(m)}_a=c_a+\\sum_{t=1}^m\\mathbb E[C_{a,t}+\\ell_{a,t}]."
+        },
+        {
+          "id": "app-a10-p05",
+          "kind": "paragraph",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "Dividing by \\(m\\) gives the upfront contribution \\(c_a/m\\). Linearity of expectation permits dependencies between uses. General task interactions are represented by replacing the sum of expected task losses with \\(\\mathbb E[L(\\tau)]\\), retaining the same resource account."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "除以 \\(m\\)，得到预付成本的平均贡献 \\(c_a/m\\)。期望的线性性允许不同用途之间存在依赖。对于更一般的任务交互，可将期望任务损失之和替换为 \\(\\mathbb E[L(\\tau)]\\)，并沿用同一套资源账目。"
+          }
+        },
+        {
+          "id": "app-a10-p06",
+          "kind": "paragraph",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "For the reliable-use case \\(r_k=r_r=c_{\\mathrm{use}}=0\\), let \\(c_{\\mathrm{keep}}=1\\), \\(c_{\\mathrm{idx}}=0.1\\), and \\(c_{\\mathrm{read}}=0.02\\). A frequent low-stakes use with \\((p,L,q)=(0.9,1,0)\\) favors the locator, whose total expected cost is \\(0.118\\). A rare high-stakes use with \\((p,L,q)=(0.01,1000,0.2)\\) favors retained content: the locator costs \\(2.1002\\). Discarding all support costs \\(pL\\), respectively \\(0.9\\) and \\(10\\). In the second case, changing only retained-use failure to \\(r_k=0.2\\) raises \\(J_k\\) from \\(1\\) to \\(3\\), reversing the preference while \\(J_r\\) remains \\(2.1002\\). These finite examples separate access frequency, consequences and actual use."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对于 \\(r_k=r_r=c_{\\mathrm{use}}=0\\) 的可靠使用情形，设 \\(c_{\\mathrm{keep}}=1\\)、\\(c_{\\mathrm{idx}}=0.1\\)、\\(c_{\\mathrm{read}}=0.02\\)。当 \\((p,L,q)=(0.9,1,0)\\)，即使用频繁但错误后果较轻时，优先保留定位器，其期望总成本为 \\(0.118\\)。当 \\((p,L,q)=(0.01,1000,0.2)\\)，即使用少见但错误后果严重时，优先保留内容，因为定位器的成本为 \\(2.1002\\)。若丢弃全部支撑，成本为 \\(pL\\)，在两种情况下分别为 \\(0.9\\) 与 \\(10\\)。在第二种情形下，仅把使用保留内容的错误概率改为 \\(r_k=0.2\\)，就会使 \\(J_k\\) 从 \\(1\\) 升至 \\(3\\)，而 \\(J_r\\) 仍为 \\(2.1002\\)，因而偏好反转。这些有限示例区分了访问频率、决策后果和实际使用。"
+          }
+        },
+        {
+          "id": "app-a11",
+          "kind": "heading",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "A.11 Allocation with estimated consequences"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.11 依据估计后果进行分配"
+          }
+        },
+        {
+          "id": "app-a11-proof",
+          "kind": "paragraph",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "Proof of Proposition 2. Choose \\(a^*\\in\\arg\\min_{a\\in\\mathcal A}J(a)\\). Uniform objective error and approximate optimization imply"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "命题 2 的证明。选取 \\(a^*\\in\\arg\\min_{a\\in\\mathcal A}J(a)\\)。由一致的目标值估计误差界与近似优化可得"
+          }
+        },
+        {
+          "id": "eq-app-approx-allocation",
+          "kind": "equation",
+          "pdf_page": 26,
+          "math_latex": "J(\\widehat a)\\leq\\widehat J(\\widehat a)+\\epsilon\\leq\\widehat J(a^*)+\\zeta+\\epsilon\\leq J(a^*)+2\\epsilon+\\zeta."
+        },
+        {
+          "id": "app-a11-p01",
+          "kind": "paragraph",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "Subtract \\(J(a_F)\\) and add \\(c_H-c_F\\). The definition of \\(\\Delta_F\\) gives Equation (10)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "减去 \\(J(a_F)\\)，再加上 \\(c_H-c_F\\)。由 \\(\\Delta_F\\) 的定义即得式 (10)。"
+          }
+        },
+        {
+          "id": "app-a11-p02",
+          "kind": "paragraph",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "The bound concerns decision-relevant objective error. Marginal calibration alone can leave costly items ordered incorrectly. For a fixed finite family, \\(0<\\alpha<1\\) and empirical objectives formed from \\(N\\geq1\\) independent workspace observations in \\([0,L_{\\max}]\\), a two-sided Hoeffding union bound gives"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "该界所关心的是会影响决策的目标值误差。只对边际量校准，仍可能把代价高的条目排错。给定一个固定的有限策略族、\\(0<\\alpha<1\\)，以及由 \\(N\\geq1\\) 个取值在 \\([0,L_{\\max}]\\) 内的独立工作空间观测得到的经验目标值，应用双侧 Hoeffding 界与并集界可得"
+          }
+        },
+        {
+          "id": "eq-app-uniform-objective",
+          "kind": "equation",
+          "pdf_page": 26,
+          "math_latex": "\\sup_{a\\in\\mathcal A}|\\widehat J(a)-J(a)|\\leq L_{\\max}\\sqrt{\\frac{\\log(2|\\mathcal A|/\\alpha)}{2N}}"
+        },
+        {
+          "id": "app-a11-p03",
+          "kind": "paragraph",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "with probability at least \\(1-\\alpha\\). The same workspaces can be shared across allocations. Policy construction and tuning require independent evaluation workspaces or a uniform bound covering their selection. For uncertain demand, the proof also applies to \\(J(a)=\\sup_{P\\in\\mathcal P}J_P(a)\\) when its estimates meet the stated uniform tolerance; the conclusion then concerns the declared worst-case objective."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "该式以至少 \\(1-\\alpha\\) 的概率成立。不同分配方案可以共用同一批工作空间。构建和调整策略时，需要使用独立的工作空间进行评估，或采用覆盖选择过程的一致界。需求不确定时，如果估计满足上述一致容差，证明也适用于 \\(J(a)=\\sup_{P\\in\\mathcal P}J_P(a)\\)。此时，结论针对声明的最坏情形目标。"
+          }
+        },
+        {
+          "id": "app-a11-p04",
+          "kind": "paragraph",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "For separable items, the one-use objectives in Appendix A.10 give the net saving \\(b_i=J_{r,i}-J_{k,i}\\) from storing content instead of its locator. With equal incremental sizes, additive objectives and at most \\(k\\) content slots, keep up to \\(k\\) items with the largest positive \\(b_i\\). Replacing a chosen item \\(i\\) by an unchosen item \\(j\\) changes the objective by \\(b_i-b_j\\), proving the ordering rule. Unequal sizes yield a budgeted allocation problem; interactions between items remain in the joint objective \\(J(a)\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对于可分离条目，附录 A.10 的单次使用目标给出保存内容相对于保留定位器的净节省 \\(b_i=J_{r,i}-J_{k,i}\\)。如果各条目的增量大小相同、目标可加、内容槽位最多 \\(k\\) 个，就保留至多 \\(k\\) 个具有最大正值 \\(b_i\\) 的条目。用未选条目 \\(j\\) 替换已选条目 \\(i\\)，会使目标值变化 \\(b_i-b_j\\)，由此证明排序规则。占用大小不等时会形成预算受限的分配问题。条目之间的交互则仍由联合目标 \\(J(a)\\) 刻画。"
+          }
+        },
+        {
+          "id": "app-a11-p05",
+          "kind": "paragraph",
+          "pdf_page": 26,
+          "source": {
+            "language": "en",
+            "text": "An exact two-item example illustrates the opportunity gap. Let demand probabilities be \\(0.9\\) and \\(0.1\\), error losses be \\(1\\) and \\(100\\), and locator failure probability be \\(0.5\\). Content use is correct and route costs are equal. With one content slot, keeping the frequent item leaves expected loss \\(5\\); keeping the high-stakes item leaves \\(0.45\\). The available reduction is \\(4.55\\) loss units before estimation and selection costs. Finite rational controls additionally check Equation (10) in 1,674 configurations of true objectives, bounded estimation errors and approximate optimizer outputs."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "一个可精确计算的双条目例子说明可实现的改进空间。设两个条目的需求概率分别为 \\(0.9\\) 和 \\(0.1\\)，错误损失分别为 \\(1\\) 和 \\(100\\)，定位器的失败概率为 \\(0.5\\)。保留内容总是被正确使用，两条路径的成本相同。若只有一个内容槽位，保留频繁使用的条目剩余期望损失为 \\(5\\)，保留错误后果严重的条目则为 \\(0.45\\)。在计入估计和选择成本之前，可实现的降幅为 \\(4.55\\) 个损失单位。此外，使用有理数的有限对照验证了式 (10) 在 1,674 种真实目标、有界估计误差与近似优化输出的组合中均成立。"
+          }
+        },
+        {
+          "id": "app-a12",
+          "kind": "heading",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "A.12 Recovery-option value and lost distinctions"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.12 恢复选项的价值与丢失的区分"
+          }
+        },
+        {
+          "id": "app-a12-proof-a",
+          "kind": "paragraph",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "Proof of Proposition 3. Conditioned on \\(W=w\\), the best no-acquisition objective is \\(r_0(w)\\) and the best acquisition objective is \\(c(w)+r_Z(w)\\). Choosing between them gives"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "命题 3 的证明。给定 \\(W=w\\)，不获取证据时的最优目标值为 \\(r_0(w)\\)，获取证据时的最优目标值为 \\(c(w)+r_Z(w)\\)。在两者之间选择可得"
+          }
+        },
+        {
+          "id": "eq-option-objective",
+          "kind": "equation",
+          "pdf_page": 27,
+          "math_latex": "J_{\\mathrm{path}}=c_0+\\mathbb E\\min\\{r_0(W),c(W)+r_Z(W)\\}."
+        },
+        {
+          "id": "app-a12-proof-b",
+          "kind": "paragraph",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "Subtracting this expression from \\(\\mathbb E r_0(W)\\) and using \\(x-\\min(x,y)=(x-y)_+\\) proves Equation (11). The post-acquisition decision can reproduce the no-acquisition action for every signal, which gives \\(G(w)\\geq0\\) under the stated action permissions."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "从 \\(\\mathbb E r_0(W)\\) 中减去这个表达式，应用 \\(x-\\min(x,y)=(x-y)_+\\)，即得式 (11)。取得信号后，无论该信号为何，决策者仍可采取不获取时的行动。因此，在所述行动权限下有 \\(G(w)\\geq0\\)。"
+          }
+        },
+        {
+          "id": "app-a12-p01",
+          "kind": "paragraph",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "The expectation is taken at write time, before the later demand in \\(W\\) is revealed. The result holds for each admitted demand law separately. For a finite panel of implemented continuation policies, replace \\(r_0\\) and \\(r_Z\\) by the conditional objectives of the routes being compared. Their realized improvement can have either sign; the same positive-part identity characterizes the best gate between those routes. Estimating the gate incurs the objective errors and selection resources accounted for in Proposition 2. Exhaustive action selection over binary source-and-signal models checks the option identity in 1,875 rational configurations, including uninformative signals and positive upfront costs."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "期望在写入时求取，此时 \\(W\\) 中的后续需求尚未揭示。结论分别适用于每一种允许的需求分布。对于由实际实现的后续策略组成的有限集合，用被比较路径的条件目标值替代 \\(r_0\\) 和 \\(r_Z\\)。两条路径的实际改进可以是正值或负值，同一个正部恒等式刻画两条路径间的最优选择条件。估计这一选择条件会带来命题 2 所计入的目标误差与选择资源消耗。作者对二元来源与信号模型穷举行动选择，在 1,875 种有理数参数配置下检查该选项恒等式，其中包含无信息信号及正的预付成本。"
+          }
+        },
+        {
+          "id": "app-a12-p02",
+          "kind": "paragraph",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "Storage displaced by a recovery path. Suppose the path consumes space previously available to the base state, changing it from \\(M_0\\) to \\(M_1\\). Let \\(J_0(M)\\) be the best no-path objective from that state and define \\(d_B=J_0(M_1)-J_0(M_0)\\). Apply the option calculation to \\(M_1\\). The comparison against the original state is then"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "恢复路径挤占的存储空间。假设恢复路径占用了原先可用于基础状态的空间，使基础状态从 \\(M_0\\) 变为 \\(M_1\\)。令 \\(J_0(M)\\) 为从该状态出发且没有恢复路径时的最优目标值，并定义 \\(d_B=J_0(M_1)-J_0(M_0)\\)。对 \\(M_1\\) 应用选项价值计算，则相对于原始状态的比较结果为"
+          }
+        },
+        {
+          "id": "eq-option-displacement",
+          "kind": "equation",
+          "pdf_page": 27,
+          "math_latex": "V_{\\mathrm{path},B}=\\mathbb E[(G_1(W)-c(W))_+]-c_0-d_B."
+        },
+        {
+          "id": "app-a12-p03",
+          "kind": "paragraph",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "This follows by inserting \\(J_0(M_1)\\) between the two compared objectives. Both states obey the same storage budget; archive storage, maintenance and access have their declared prices."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "将 \\(J_0(M_1)\\) 插入所比较的两个目标值之间即可导出此式。两个状态遵守同一个存储预算，档案存储、维护和访问各自采用声明的价格。"
+          }
+        },
+        {
+          "id": "app-a12-p04",
+          "kind": "paragraph",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "A lost decision distinction. If two equally likely histories induce the same saved state and lawful observations but have different binary targets, any policy restricted to those observations has error \\(1/2\\). Writing \\(t\\) for its probability of choosing the second target, its risk is \\(t/2+(1-t)/2\\). Further computation or a rewrite from the same observations preserves this indistinguishability. A path that reveals the history on success and otherwise returns an independent failure symbol achieves error \\(q/2\\), where \\(q\\) is its failure probability. With error loss \\(L\\), any target \\(qL/2\\leq\\epsilon<L/2\\) is attainable through this path and unattainable for the restricted no-path family. User clarification or unindexed archive search, when available, enter that family’s acquisition choices at their own costs."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "丢失的决策区分。如果两段等概率的历史诱导出相同的存储状态与合规观测，却有不同的二元目标，那么仅限使用这些观测的任意策略的错误率都是 \\(1/2\\)。记策略选中第二个目标值的概率为 \\(t\\)，其风险为 \\(t/2+(1-t)/2\\)。基于相同观测继续计算或重写，仍无法区分这两种情形。如果一条路径在成功时揭示历史、失败时返回独立的失败符号，则可达到错误率 \\(q/2\\)，其中 \\(q\\) 为该路径的失败概率。若错误损失为 \\(L\\)，那么任何满足 \\(qL/2\\leq\\epsilon<L/2\\) 的目标风险，都可通过该路径达到，而仅限于无路径的策略族无法达到。如果可以向用户澄清或搜索无索引的档案，这些方式会按各自的成本计入该策略族的获取选项。"
+          }
+        },
+        {
+          "id": "app-a12-p05",
+          "kind": "paragraph",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "The argument also has a capacity form. Let \\(U_1,\\ldots,U_n\\) be independent fair bits, let \\(M\\) have at most \\(2^b\\) states with \\(b\\leq n\\), and reveal an independent uniform coordinate query \\(Q\\) after writing. For the smallest mean prediction error \\(e^*\\),"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这一论证也有容量形式。设 \\(U_1,\\ldots,U_n\\) 为相互独立且等概率取零或一的比特，记忆 \\(M\\) 的状态数至多为 \\(2^b\\)，其中 \\(b\\leq n\\)。写入后再揭示独立、均匀分布的坐标查询 \\(Q\\)。对最小平均预测错误率 \\(e^*\\)，有"
+          }
+        },
+        {
+          "id": "eq-14",
+          "kind": "equation",
+          "pdf_page": 27,
+          "math_latex": "e^*\\geq h_2^{-1}(1-b/n),\\tag{14}"
+        },
+        {
+          "id": "app-a12-p06",
+          "kind": "paragraph",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "where \\(h_2^{-1}\\) is the inverse binary entropy on \\([0,1/2]\\). Indeed,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(h_2^{-1}\\) 是二元熵函数在 \\([0,1/2]\\) 上的反函数。具体而言，"
+          }
+        },
+        {
+          "id": "eq-app-coordinate-entropy",
+          "kind": "equation",
+          "pdf_page": 27,
+          "math_latex": "H(U_Q\\mid M,Q)=\\frac{1}{n}\\sum_iH(U_i\\mid M)\\geq\\frac{1}{n}H(U\\mid M)\\geq1-b/n."
+        },
+        {
+          "id": "app-a12-p07",
+          "kind": "paragraph",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "For a deterministic optimal decoder, the binary error \\(E\\) determines \\(U_Q\\) given \\((M,Q)\\), so \\(H(U_Q\\mid M,Q)=H(E\\mid M,Q)\\leq h_2(e^*)\\). This proves the bound. A recovery interface supplies further information after writing and carries the additional storage and access coordinates used in its comparison."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对于确定性的最优解码器，给定 \\((M,Q)\\) 后，二元错误指示量 \\(E\\) 就能确定 \\(U_Q\\)。因此 \\(H(U_Q\\mid M,Q)=H(E\\mid M,Q)\\leq h_2(e^*)\\)，得证。恢复接口在写入后提供更多信息，也带来在比较时需要计入的额外存储和访问维度。"
+          }
+        },
+        {
+          "id": "app-a12-p08",
+          "kind": "paragraph",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "Recovery and preservation. A route can preserve old uses by retaining their state and routing them to the same policies and observations, while giving the changed target a separate recovered layer. Under a common exogenous environment, the old action distributions and risks then agree. More generally, if every no-path repair has a causal simulator with the same target and preservation risks and additional resource vector at most \\(d\\),"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "恢复与保全。一种路径可以通过保留旧用途的状态，将旧用途引导至同样的策略和观测，同时为变化后的目标提供单独的恢复层，来保全原用途。在共同的外生环境下，涉及旧用途的行动分布和风险因而相同。更一般地，如果每种没有恢复路径的修复都有一个因果模拟器，保持相同的目标与保全风险，且额外资源向量至多为 \\(d\\)，则"
+          }
+        },
+        {
+          "id": "eq-frontier-inclusion",
+          "kind": "equation",
+          "pdf_page": 27,
+          "math_latex": "\\mathcal K_0(\\epsilon,\\eta)+d\\subseteq\\mathcal K_1(\\epsilon,\\eta)."
+        },
+        {
+          "id": "app-a12-p09",
+          "kind": "paragraph",
+          "pdf_page": 27,
+          "source": {
+            "language": "en",
+            "text": "Apply the simulator to the repair witnessing each feasible point. A recovery point that achieves the required risks below the best feasible no-path cost gives a strict frontier improvement. These comparisons charge routing, stored support and validation as well as acquisition."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "把模拟器应用到证明各点可行的相应修复上。若某个恢复方案满足所要求的风险水平，成本又低于无恢复路径时可行的最优成本，就得到了严格的前沿改善。这些比较同时计入路由、存储支撑、验证以及获取的成本。"
+          }
+        },
+        {
+          "id": "app-a13",
+          "kind": "heading",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "A.13 The plan-continuation value calculation"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.13 计划续接的价值计算"
+          }
+        },
+        {
+          "id": "app-a13-p01",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "The example in Section 3.2 instantiates the completion, audit and joint-release dependencies of the plan workspace. Its four equiprobable histories, weighted loss, fallback reader and prices are specified for exact calculation. Enumerating all eight binary action vectors gives"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "第 3.2 节的例子具体呈现了计划工作空间中完成、审计与联合发布之间的依赖关系。该例明确指定四段等概率的历史、加权损失、回退读取器与价格，以便精确计算。枚举全部八个二元行动向量，可得"
+          }
+        },
+        {
+          "id": "eq-plan-optima",
+          "kind": "equation",
+          "pdf_page": 28,
+          "math_latex": "R^*(\\varnothing)=3/8,\\qquad R^*(H)=0,\\qquad R^*(A)=1/4."
+        },
+        {
+          "id": "app-a13-p02",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "Conditional risks from \\(M=A\\) are \\(r_0(0)=1/8\\) and \\(r_0(1)=3/8\\). An exact receipt read reduces either conditional risk to zero. The specified incomplete-state fallback has conditional risks \\(1/8\\) and \\(5/8\\), so \\(R_\\pi(A)=3/8\\) and \\(G_\\pi(A)=1/8\\). Its empty-state regret is zero. These values yield every entry of Table 1."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在 \\(M=A\\) 下，条件风险为 \\(r_0(0)=1/8\\) 与 \\(r_0(1)=3/8\\)。一次精确的回执读取可把任一条件风险降为零。指定的不完整状态回退策略的条件风险为 \\(1/8\\) 与 \\(5/8\\)，所以 \\(R_\\pi(A)=3/8\\)、\\(G_\\pi(A)=1/8\\)。它在空状态下的遗憾为零。这些数值给出表 1 的每一个条目。"
+          }
+        },
+        {
+          "id": "app-a13-p03",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "The common base-state construction cost cancels between the compared routes. At acquisition price \\(c=1/4\\) and additional upfront path price \\(c_0=1/32\\), the optimal-reader gate acquires only when \\(A=1\\). The resulting task risk is \\(1/16\\), expected acquisition cost is \\(1/8\\), and total objective is \\(7/32\\). The no-path objective is \\(1/4\\), so the net option value is \\(1/32\\). Reading on every continuation instead gives objective \\(9/32\\). The same selective gate lets the specified fallback reader achieve risk \\(1/16\\); against that reader’s \\(3/8\\) baseline its net improvement is \\(5/32\\), reflecting both recovered evidence and improved realization."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "比较各路径时，共同的基础状态构建成本相互抵消。在获取价格 \\(c=1/4\\)、恢复路径额外的预付价格 \\(c_0=1/32\\) 时，最优读取器的门控策略仅在 \\(A=1\\) 时获取证据。由此得到的任务风险为 \\(1/16\\)，期望获取成本为 \\(1/8\\)，总目标值为 \\(7/32\\)。无路径时的目标值为 \\(1/4\\)，所以选项净价值为 \\(1/32\\)。每次续接都读取，得到的目标值则为 \\(9/32\\)。同一个选择性门控策略使指定的回退读取器也达到 \\(1/16\\) 的风险。相对于该读取器 \\(3/8\\) 的基线，净改善为 \\(5/32\\)，反映了证据恢复和价值实现的共同改善。"
+          }
+        },
+        {
+          "id": "app-a13-p04",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "If a read fails independently with probability \\(q\\) and failure reveals no source information, its optimal-reader conditional gain is \\((1-q)r_0(A)\\). With the same prices, acquisition at \\(A=1\\) is worthwhile for \\(q<1/3\\), while retaining the path in advance has positive net value only for \\(q<1/6\\). In the latter region the net value is \\((1-6q)/32\\). Enumerating all four deterministic gates verifies these thresholds and the option formula across the declared price and reliability grid."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "如果读取以概率 \\(q\\) 独立失败，且失败不揭示有关来源的信息，那么最优读取器的条件收益为 \\((1-q)r_0(A)\\)。在相同价格下，当 \\(q<1/3\\) 时，\\(A=1\\) 时的获取值得执行，而提前保留路径只有在 \\(q<1/6\\) 时才具有正净价值。在后一范围内，净价值为 \\((1-6q)/32\\)。通过枚举全部四种确定性门控策略，可以在声明的价格与可靠性网格上验证这些阈值和选项公式。"
+          }
+        },
+        {
+          "id": "app-a13-p05",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "For revision, start from \\(M^+=(A,B)\\) and let a new source notice establish the current audit predicate \\(B^\\dagger=0\\). The target plan is now \\((A,0,0)\\). Grading the old stored plan against the new source gives expected loss \\(1/4\\). Updating only the audit predicate gives zero risk; resetting the implementation predicate as well gives risk \\(1/8\\). If the target use combines the audit and joint-release errors with weights \\(1/3\\) and \\(2/3\\), its risk falls from \\(1/3\\) to zero under either patch. Quince’s separate implementation risk remains zero under the scoped patch and rises to \\(1/2\\) under the reset. Thus only the scoped patch meets zero per-use preservation tolerance. The patch uses one field assignment; acquisition and verification retain their separate resource coordinates."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对于修订，从 \\(M^+=(A,B)\\) 出发，让一份新的来源通知确定当前审计谓词 \\(B^\\dagger=0\\)。目标计划现在为 \\((A,0,0)\\)。按新来源评估旧的存储计划，得到期望损失 \\(1/4\\)。只更新审计谓词，风险降为零；同时重置实现谓词，则风险为 \\(1/8\\)。如果目标用途以 \\(1/3\\) 和 \\(2/3\\) 的权重合并审计与联合发布的错误，那么两种修补都使目标风险从 \\(1/3\\) 降至零。对于 Quince 单独的实现风险，局部修补后仍为零，而重置后升至 \\(1/2\\)。因此，只有局部修补满足逐用途的零保全容差。修补使用一次字段赋值，获取与验证仍作为不同的资源维度计量。"
+          }
+        }
+      ]
+    }
+  ]
+}

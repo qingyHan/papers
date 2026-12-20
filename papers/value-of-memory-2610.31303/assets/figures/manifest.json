@@ -1,0 +1,66 @@
+{
+  "source_pdf": "../../source/original.pdf",
+  "source_pdf_sha256": "39f27b58bc3056ac21ca5643bd35ce20969fc3c0eaeee166391bd500e22528bc",
+  "figures": [
+    {
+      "number": 1,
+      "pdf_page": 2,
+      "filename": "figure-1.png",
+      "crop_rect_pt": [
+        107,
+        73,
+        506,
+        316.5
+      ],
+      "width": 998,
+      "height": 610,
+      "sha256": "de1b54d15351cd8f2bd9706af5eb6c2b855122782cd03778d2b2a248c05ee486",
+      "note": "PDF 图面与正式图注分开，保留图面标题及各模块标签。"
+    },
+    {
+      "number": 2,
+      "pdf_page": 9,
+      "filename": "figure-2.png",
+      "crop_rect_pt": [
+        107,
+        72,
+        505,
+        387
+      ],
+      "width": 996,
+      "height": 788,
+      "sha256": "af307ef20452b8a55cf7137e29f213bf50e29afbc014641c53ebb8dc4eba47d8",
+      "note": "保留 a–d 四个子图、各小标题、图例及坐标轴，排除编号正式图注。"
+    },
+    {
+      "number": 3,
+      "pdf_page": 12,
+      "filename": "figure-3.png",
+      "crop_rect_pt": [
+        107,
+        72,
+        507,
+        255
+      ],
+      "width": 1001,
+      "height": 458,
+      "sha256": "64da39ad6ae5b84d7d1b29c6d618cd53d86044dc5273e322ade3f92016630b0e",
+      "note": "仅图面，完整保留图中的标签、数据与说明，排除正式图注。"
+    },
+    {
+      "number": 4,
+      "pdf_page": 13,
+      "filename": "figure-4.png",
+      "crop_rect_pt": [
+        113,
+        70,
+        498,
+        244
+      ],
+      "width": 963,
+      "height": 435,
+      "sha256": "a536bc3b7bf895b1152e22d17ee7647bc6963d8f8d3b46a2a82f7f207177dd6f",
+      "note": "仅图面，完整保留图中的标签、数据与说明，排除正式图注。"
+    }
+  ]
+}

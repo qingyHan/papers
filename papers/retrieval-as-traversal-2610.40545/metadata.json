@@ -1,0 +1,80 @@
+{
+  "paper_id": "retrieval-as-traversal-2610.40545",
+  "topic_id": "memory-complementarity-cost",
+  "reading_order": 2,
+  "short_title": "Retrieval as Traversal",
+  "title": "Retrieval as Traversal: Value-Indexed Memory for Stateful Long-Context Agents",
+  "title_zh": "检索即遍历：面向有状态长上下文智能体的价值索引记忆",
+  "authors": [
+    "Daniel Strauß",
+    "Zhenshan Bing",
+    "Alois Knoll"
+  ],
+  "affiliations": [
+    "Technical University of Munich",
+    "Nanjing University"
+  ],
+  "source": {
+    "type": "arXiv",
+    "id": "2610.40545",
+    "version": "v1",
+    "date": "2026-10-29",
+    "url": "https://arxiv.org/abs/2610.40545v1",
+    "venue_note": "NeurIPS 2026 Workshop on Long-Context Foundation Models (LCFM)。",
+    "verification": "已对照本地 PDF 首页和 arXiv v1 版本页，版本页 Comments 明确注明 Workshop 录用。"
+  },
+  "source_pdf": {
+    "path": "source/original.pdf",
+    "original_filename": "Retrieval-as-Traversal-2610.40545v1.pdf",
+    "pages": 7,
+    "size_bytes": 215234,
+    "sha256": "fbb67cef2f9614305f34d842c86e9cd5edbd6b0fb0f3f299157ea108b24dde73",
+    "preservation": "从用户原件逐字节复制，原件保留且未修改。"
+  },
+  "provenance": {
+    "provided_from": "E:/desktop/agent-memory/Research-Record/PDF/no_read/Retrieval-as-Traversal-2610.40545v1.pdf",
+    "copied_on": "2026-12-19",
+    "copy_verified_sha256": "fbb67cef2f9614305f34d842c86e9cd5edbd6b0fb0f3f299157ea108b24dde73"
+  },
+  "deliverables": {
+    "source_pdf": "source/original.pdf",
+    "translation_qa": "translation/QA_REPORT.md",
+    "intake": "drafts/00-intake.md",
+    "translation": "translation/index.html",
+    "analysis": "analysis/index.html",
+    "translation_blocks": "translation/blocks/",
+    "analysis_source_note": "translation/QA_REPORT.md"
+  },
+  "workflow_status": {
+    "schema_version": 2,
+    "source_identity": {
+      "state": "verified"
+    },
+    "analysis": {
+      "completion": "complete",
+      "evidence_review": "cross_checked"
+    },
+    "translation": {
+      "completion": "complete",
+      "total_blocks": 107,
+      "reviewed_blocks": 107,
+      "review_level": "cross_checked"
+    },
+    "human_academic_review": {
+      "state": "pending_independent_signoff",
+      "scope": "已对照锁定 PDF 复核双语翻译与深度解读，待独立人工学术签字。"
+    },
+    "browser_acceptance": {
+      "state": "passed",
+      "workflow": "tests/topic_readers.py (Chromium 1440/900/375/320px)"
+    },
+    "benchmark_reproduction": "not_run",
+    "display": {
+      "source": "PDF 及 arXiv v1 版本已核对（7 页）",
+      "analysis": "完成并已对照原文核验",
+      "translation": "全文完成并已对照核验（7 页，107/107 块）",
+      "human_review": "待独立学术签字",
+      "browser": "桌面与窄屏通过（2026-12-20）"
+    }
+  }
+}
