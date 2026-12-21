@@ -13,7 +13,7 @@ python tools/validate_paper_status.py
 python tools/validate_docs.py
 ```
 
-浏览入口：[`index.html`](index.html)。公式由 MathJax CDN 渲染，离线时公式可能降级。
+浏览入口：[`index.html`](index.html)。xMemory、Forget to Improve、Zero-Mem 和 MemCon 使用仓库内的 MathJax 3.2.2，通过本地 HTTP 服务阅读时可离线排版。其他档案仍通过 CDN 加载 MathJax。[MathJax 许可证](_shared/vendor/mathjax-3.2.2/LICENSE)
 
 首页默认展示“记忆互补性与执行成本”主题，可切换主题或跨主题检索。主题直链使用 `index.html?topic=memory-complementarity-cost`、`index.html?topic=agent-memory-systems` 或 `index.html?topic=all`。统计随所选主题更新，搜索只匹配当前主题；尚未生成的翻译、解读页面不提供链接。
 

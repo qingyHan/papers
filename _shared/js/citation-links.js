@@ -54,6 +54,12 @@
       });
     });
   }
+  if (document.documentElement.hasAttribute("data-reader-math")) {
+    // MathJax holds references to the original text nodes while typesetting.
+    if (document.documentElement.dataset.mathState) annotate();
+    else document.addEventListener("reader-math-settled", annotate, { once: true });
+    return;
+  }
   function schedule() { if (!scheduled) { scheduled = true; setTimeout(annotate, 150); } }
   new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
   schedule();
