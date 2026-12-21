@@ -138,10 +138,13 @@ def check_paper(browser, base, slug, evidence):
                     expect(copy_button).to_have_text("已复制")
                     assert page.evaluate("navigator.clipboard.readText()").replace("\r\n", "\n") == tex
             expect(page.locator("mjx-merror")).to_have_count(0)
-            for figure in page.locator("main figure img").all():
-                figure.scroll_into_view_if_needed()
+            figures = page.locator("main figure img")
+            figures.evaluate_all("images => images.forEach(image => { image.loading = 'eager'; })")
+            for figure in figures.all():
+                source = figure.get_attribute("src")
+                expect(figure, f"Image failed to finish loading: {url} {source}").to_have_js_property("complete", True)
+                assert figure.evaluate("image => image.naturalWidth > 0"), (url, source)
                 figure.evaluate("image => image.decode()")
-                assert figure.evaluate("image => image.naturalWidth > 0")
 
             if mode == "translation":
                 expect(page.locator(".pair").first).to_be_visible()
