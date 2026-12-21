@@ -1,0 +1,264 @@
+{
+  "sections": [
+    {
+      "id": "frontmatter",
+      "title_en": "Front matter",
+      "title_zh": "论文信息与摘要",
+      "pdf_pages": 1,
+      "blocks": [
+        {
+          "id": "title",
+          "kind": "title",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Forget to Improve: On-Device LLM-Agent Continual Learning via Budget-Curated Memory"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "以忘促强：通过预算策展记忆实现端侧 LLM 智能体持续学习"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "authors",
+          "kind": "author",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Beining Wu¹, Zihao Ding¹, Jun Huang¹, and Yanxiao Zhao². ¹ Department of Electrical Engineering and Computer Science, South Dakota State University, Brookings, SD 57007, USA. ² Virginia Commonwealth University, Richmond, VA, USA."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Beining Wu¹、Zihao Ding¹、Jun Huang¹、Yanxiao Zhao²。¹ 南达科他州立大学电气工程与计算机科学系（美国布鲁金斯，SD 57007）。² 弗吉尼亚联邦大学（美国里士满）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "correspondence",
+          "kind": "code",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Wu.Beining@jacks.sdstate.edu, Zihao.Ding@jacks.sdstate.edu, Jun.Huang@sdstate.edu; yzhao7@vcu.edu"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "作者电子邮箱联系信息见左栏，地址保留原样。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "publication-note",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "arXiv:2606.25115v1 [cs.LG; cs.NI], 23 Jun 2026. DOI: https://doi.org/10.48550/arXiv.2606.25115"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "预印本。arXiv:2606.25115v1 [cs.LG; cs.NI]，2026 年 6 月 23 日。DOI: https://doi.org/10.48550/arXiv.2606.25115"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "abstract",
+          "kind": "heading",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Abstract"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "摘要"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "abstract-body",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "On-device language-model agents improve by accumulating experience in retrieved memory rather than by updating weights. This memory is hard-bounded and exposed: it consumes RAM and energy, reaches peers through a thin uplink, and becomes an attack surface because it is writable by what the agent reads. Existing systems each cover one part of this problem: agentic memories grow without a budget, on-device methods keep entries by success alone, and poisoning is studied mainly as an attack rather than as a memory-governance problem. We propose CURATOR, a single net-value-per-byte score that governs an agent's experience-memory lifecycle. The main idea is to let the budget act as the curator: each entry is scored as value minus harm, per byte, so one ruler decides what to keep, share, and trust. CURATOR makes three decisions: (1) KEEP evicts low-value bytes under the RAM and energy budget; (2) SHARE sends an insight only when its value exceeds its uplink cost; and (3) TRUST gates a peer entry by provenance. On language-model-agent task-drift benchmarks and a real heterogeneous Jetson testbed with two robot-arm nodes and a hub, CURATOR reduces memory by 2.7× and uplink by 2.4×, drives injection success from 0.75 to zero, and raises accuracy on cases corrupted by poison or stale memory. Curating by net value reduces footprint, energy, uplink, and injection success together without reducing accuracy. In this setting, forgetting by net value improves the agent rather than weakening it."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "端侧语言模型智能体通过在检索记忆中积累经验而非更新权重来实现改进。此类记忆存在硬边界且处于暴露状态：它消耗 RAM 与能耗，经由窄上行链路到达对等节点，并因智能体所读取内容可写入而成为攻击面。现有系统各自只覆盖了该问题的一部分：智能体记忆无预算增长，端侧方法仅按成功与否保留条目，而投毒主要被当作攻击而非记忆治理问题加以研究。我们提出 CURATOR，一个用于治理智能体经验记忆生命周期的单一每字节净值评分。其核心思想是让预算充当策展者：每条记忆按“每字节的价值减去危害”评分，从而以同一把标尺决定保留什么、共享什么和信任什么。CURATOR 做出三项决策：（1）KEEP 在 RAM 与能耗预算下驱逐低价值字节；（2）SHARE 仅在某条洞察的价值超过其上行成本时发送；（3）TRUST 按来源门控对等节点条目。在语言模型智能体任务漂移基准与由两台机械臂节点和一个中心节点构成的真实异构 Jetson 测试平台上，CURATOR 将内存占用降低 2.7×、上行链路降低 2.4×，将注入攻击成功率从 0.75 降至零，并提升了被投毒或过时记忆破坏的样本准确率。按净值策展可以在不降低准确率的前提下同时削减内存占用、能耗、上行与注入成功率。在这一设定下，按净值遗忘是在增强智能体，而非削弱它。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "index-terms",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Index Terms—On-device LLM agents, continual learning, experience memory, edge computing, memory governance, value-aware eviction, cross-agent memory sharing, memory poisoning."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "关键词——端侧 LLM 智能体、持续学习、经验记忆、边缘计算、记忆治理、价值感知驱逐、跨智能体记忆共享、记忆投毒。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "introduction",
+      "title_en": "I. Introduction",
+      "title_zh": "I. 引言",
+      "pdf_pages": "1–2",
+      "blocks": [
+        {
+          "id": "fig-1",
+          "kind": "figure",
+          "number": 1,
+          "pdf_page": 1,
+          "src": "../assets/figures/Fig1.png",
+          "caption_en": "Fig. 1: The on-device agent-memory design space: CURATOR uses one net-value-per-byte score to decide what to keep, what to share, and what to trust.",
+          "caption_zh": "图 1：端侧智能体记忆设计空间：CURATOR 使用单一的每字节净值评分来决定保留什么、共享什么以及信任什么。",
+          "source": {
+            "language": "en",
+            "text": "Fig. 1: The on-device agent-memory design space: CURATOR uses one net-value-per-byte score to decide what to keep, what to share, and what to trust."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 1：端侧智能体记忆设计空间：CURATOR 使用单一的每字节净值评分来决定保留什么、共享什么以及信任什么。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-p-001",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "On-device language agents are moving from cloud-only services to local hardware. Apple [1], Google [2], Microsoft [3], Meta [4], and Alibaba [5] now ship language models that run directly on phones, and similar agents are being deployed on robots and other edge devices [6, 7, 8, 9, 10]. They remain local to protect private data and to keep working when connectivity drops. After deployment, however, they are still expected to improve in the field without sending user data back for retraining. They do so by accumulating experience rather than updating weights: successful and failed task episodes are distilled into reusable insights, written to an external memory, and retrieved at inference time [11]. This shift does not remove the continual-learning problem; it moves the problem from parameter updates to memory access [11]. On a server, a growing memory is mostly a management cost; on the edge, it is a resource and a security constraint. An on-device agent runs under fixed RAM and energy limits, reaches peers through a thin and intermittent wireless link, and exposes a writable memory surface to whatever the agent reads."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "端侧语言智能体正从纯云端服务迁移到本地硬件。Apple [1]、Google [2]、Microsoft [3]、Meta [4] 和 Alibaba [5] 现已推出直接运行在手机上的语言模型，类似的智能体也正被部署到机器人及其他边缘设备上 [6, 7, 8, 9, 10]。它们留在本地是为了保护隐私数据，并在网络连接中断时继续工作。然而，在部署之后，这些智能体仍然需要在不将用户数据回传重训的情况下持续改进。它们通过积累经验而非更新权重来实现这一点：成功和失败的任务回合被蒸馏为可复用的洞察，写入外部记忆并在推理时被检索 [11]。这种方式避免了昂贵的权重更新，但也带来了一个新的治理问题：内存不断增长。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-p-002",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Three edge constraints force three decisions about the same memory. The RAM and energy budget forces KEEP: which accumulated experiences earn their bytes. Recency and replay-by-success, the usual signals, can retain over-specific and stale entries. Much raw experience even carries negative value, reducing accuracy on hard cases when it is kept verbatim rather than distilled [11]. This gives the first question (Q1): under a hard footprint budget, which experiences are worth keeping? Because the memory is writable by anything the agent reads, it also forces TRUST. A poisoned entry crafted to help on an attacker’s queries is exactly what a value-only filter keeps, and a handful of such entries can raise injection success to 90–99% [12, 13]. This gives the second question (Q2): how can the memory admit useful experience without admitting attacks? Finally, the thin uplink to a peer raises SHARE: which distilled insights are worth sending. Keeping an entry locally, sharing it over the uplink, and trusting a received entry are three forms of the same question: whether an experience is worth its footprint. This gives the third question (Q3): can a single score govern all three decisions together?"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在服务器上，增长的记忆主要带来管理成本；而在边缘端，它同时构成资源约束与安全约束。端侧智能体运行在固定的 RAM 和能耗限制下，通过带宽受限且间歇性的无线链路与对等节点通信，并将一个可写入的记忆表面暴露给智能体所读取的一切内容。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-p-003",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Existing work answers at most one of these questions (Figure 1). On-device replay adaptation ranks which successful episodes to keep, but it does so on one device, by success alone, with no treatment of energy, sharing, or trust [14]. Agentic-memory architectures such as A-MEM organize and grow memory but do not evict it under a budget [15, 16]. Budgeted text-memory scoring curates by value but does not model energy, cross-agent sharing, or poisoning [17, 18]. A recent framework for governing evolving agent memory remains conceptual, without an empirical mechanism [19]. Memory poisoning is studied mainly as an attack rather than as part of value-aware memory governance [12, 20]. None answers, with one mechanism, what to keep, what to send, and whom to trust under three physical budgets."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "三项边缘约束迫使系统针对同一份记忆做出三项决策。RAM 与能耗预算迫使系统做出保留决策（KEEP）：哪些积累的经验配得上其占用的字节。常见的近因性（recency）和按成功回放（replay-by-success）信号可能保留过于具体和过时的条目。许多原始经验甚至带有负价值，当原样保留而非蒸馏时，会降低困难样本上的准确率 [11]。这引出了第一个问题（Q1）：在有限的内存和能耗预算下，智能体应当保留哪些经验？"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-p-004",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "We propose CURATOR, a Continual, bUdget-cuRated Agent-memory neT-value scOreR. A single net-value-per-byte score answers Q1–Q3 by reading one quantity under three budgets. The score weighs an entry’s expected future value against a harm term that combines negative transfer and doubtful provenance into one currency. Under this rule, demoting a stale local entry and demoting a peer entry of suspect origin become the same operation. For Q1, CURATOR maintains the resident set by evicting the least valuable bytes under the RAM and energy budget. For Q2, the provenance term gates admission: a useful-looking but suspect entry (external, instruction-like, and unreinforced) receives a low score and is held at the door. For Q3, the same score prices a candidate insight against its uplink cost before sharing, so one ruler governs the memory lifecycle from local retention to cross-agent exchange. Our contributions are as follows."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "窄而昂贵的上行链路迫使系统做出共享决策（SHARE）：当多个智能体跨设备协作时，应当将哪些蒸馏后的洞察发送给对等节点？广播全部内容会浪费带宽，并在多节点间放大过时或错误的经验。这引出了第二个问题（Q2）：哪些经验值得其上行传输成本？"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-p-005",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "We formulate on-device experience-memory governance around a single principle: the budget is the curator. Net value per byte is the missing state variable in recency- and success-based policies. Eviction alone saves footprint and energy; only the net-value ruler also carries the uplink, safety, and accuracy-recovery axes."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "开放且可写的记忆迫使系统做出信任决策（TRUST）：记忆可能被智能体读取的观测、工具输出或对等节点洞察所污染，仅仅少数精心构造的注入条目就能劫持检索到的上下文 [12, 13]。这引出了第三个问题（Q3）：当一条对等经验进入时，应当准入还是拒绝？"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-p-006",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "We demonstrate that this single score covers the full memory lifecycle. A lifecycle-coverage grid places every prior method on at most one of keep, share, and trust; per-budget Pareto fronts show that accuracy holds to each budget’s knee; and a component ablation confirms that provenance is what drives injection success to zero."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "现有工作最多只回答了上述问题中的一个（图 1）。端侧回放适配对保留哪些成功回合进行排序，但它仅在单设备上依据成功与否决策，没有处理能耗、共享或信任问题 [14]。诸如 A-MEM 等智能体记忆架构组织并扩展记忆，但不在预算下进行驱逐 [15, 16]。基于预算的文本记忆评分按价值筛选，但未对能耗、跨智能体共享或投毒建模 [17, 18]。近期关于治理演化智能体记忆的框架仍停留在概念层面，缺乏实证机制 [19]。记忆投毒主要被当作攻击问题来研究，而非作为价值感知记忆治理的一部分 [12, 20]。尚无工作能以单一机制在三项物理预算下同时回答保留什么、发送什么和信任谁。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-p-007",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "We provide real on-device evidence with an explicit poison analysis. Across LLM-agent task-drift benchmarks and three backbones, CURATOR cuts peak memory by \\(2.7\\times\\) and per-round uplink by \\(2.4\\times\\), drives injection success from 0.75 to zero, and raises accuracy on the cases stale or poisoned memory had corrupted. The score reaches 97% of a full-memory oracle’s accuracy at 37% of its footprint. On a real heterogeneous Jetson testbed (two robot-arm nodes and a hub), the same governance rule holds: measured energy, memory, and uplink each fall to 0.38–0.64 of keep-all."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们提出 CURATOR（Continual, bUdget-cuRated Agent-memory neT-value scOreR，持续性预算策展智能体记忆净值评分器）。一个统一的每字节净值评分通过在不同预算下以三种方式读取同一物理量来回答 Q1–Q3。该评分将条目的预期未来价值与一个统一货币计量的危害项进行权衡，该危害项同时合并负迁移风险与存疑来源风险。在此规则下，降级过时的本地条目与降级来源可疑的对等条目成为同一项操作。对于 Q1，CURATOR 在内存预算下执行密度排序的贪心驱逐，并通过虚拟能耗队列调节时间平均的检索与重嵌入能耗；低密度条目在被驱逐前会先接受蒸馏。对于 Q2，仅当一条已蒸馏洞察在对等节点查询草图下的净值超过其上行传输成本时才将其发出。对于 Q3，接收端在本地重新计算危害项，使对等节点无法伪造自身的可信度。本文贡献如下：（1）我们围绕“预算即策展者”这一单一原则形式化端侧经验记忆治理，指出每字节净值是近因性与成功驱动策略所缺失的状态变量；（2）我们展示该单一评分覆盖完整记忆生命周期（Keep、Share、Trust），生命周期覆盖矩阵表明所有先前方法至多覆盖其中一项，各预算帕累托前沿显示准确率保持到各预算拐点，组件消融证实正是来源项将注入成功率压至零；（3）我们提供带有显式投毒分析的真实端侧证据：在 LLM 智能体任务漂移基准与三种骨干模型上，CURATOR 将峰值内存削减 2.7×、每轮上行削减 2.4×，将注入成功率从 0.75 降至零，并提升了被过时或投毒记忆破坏的样本准确率；该评分仅用全记忆神谕 37% 的占用即达到其 97% 的准确率；在真实的异构 Jetson 测试平台（两台机械臂节点与一个中心节点）上，同一治理规则同样成立：实测能耗、内存与上行各自降至全保留基线的 0.38–0.64 倍。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-p-008",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Contrary to the intuition that forgetting trades away capability, curating memory by net value moves four usually competing axes in the same beneficial direction: peak footprint, energy, and uplink fall; injection success falls; and task accuracy holds, rising precisely on the cases that stale or poisoned memory had corrupted. This holds for two reasons: a frozen agent resists forgetting, so shedding low-value bytes costs little [21], and much accumulated raw experience carries negative value, so removing it repairs rather than weakens the agent. On the edge, the budget does not damage the agent; it edits the agent’s memory. To our knowledge, CURATOR is the first system to govern an on-device agent’s experience memory, including cross-agent sharing and trust, with a single budgeted value score, and to validate it on a real heterogeneous Jetson testbed."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "与“遗忘会牺牲能力”的直觉相反，按净值策展记忆同时推动了四个通常相互竞争的指标朝有利方向移动：峰值内存占用、能耗和上行链路下降；注入攻击成功率下降；而任务准确率不仅得以保持，还在那些被过时或投毒记忆破坏的案例上精确上升。这源于两个原因：其一，冻结参数智能体具备抗遗忘性，丢弃低价值字节不会抹去模型权重中已习得的技能 [21]；其二，相当一部分积累的经验携带负价值，因为过时、过于具体或被投毒的条目会毒化检索结果。在这种设定下，按净值遗忘是在增强智能体，而非削弱它。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    }
+  ]
+}

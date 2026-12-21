@@ -1,0 +1,1138 @@
+{
+  "sections": [
+    {
+      "id": "related-work",
+      "title_en": "VI. Related Work",
+      "title_zh": "VI. 相关工作",
+      "pdf_pages": "9–10",
+      "blocks": [
+        {
+          "id": "sec-6-1-h",
+          "kind": "heading",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "VI-A. Agent Memory and Continual Learning"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "VI-A. 智能体记忆与持续学习"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-6-1-p-001",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "To improve without weight updates, on-device agents distill task experience into an external memory and retrieve it at inference time [11]. Xu et al. [15] propose A-MEM, which links and grows notes for long-horizon recall, while context-budget memory managers such as MemGPT and MemoryBank [58, 59, 60] move entries between the prompt and external storage to fit a context budget. MemoryAgentBench [55] evaluates such memories on test-time learning and selective forgetting. Gradient-free schemes [23] adapt the agent online, on-device methods [14, 61] personalize a frozen backbone, and classical continual learning [62, 63] updates model weights. These methods either structure memory or update parameters, but they leave an entry’s byte cost outside the policy. CURATOR is complementary to all of them: it governs which bytes survive under the footprint and energy budget."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "为在不更新权重的情况下持续改进，端侧智能体将任务经验蒸馏至外部记忆并在推理时检索 [11]。Xu 等人 [15] 提出 A-MEM，通过链接并扩展笔记以支持长程回忆；而 MemGPT 与 MemoryBank [58]–[60] 等上下文预算记忆管理器在提示词与外部存储间迁移条目以适配上下文预算。MemoryAgentBench [55] 在测试时学习与选择性遗忘上评估了此类记忆。无梯度方案 [23] 在线适配智能体，端侧方法 [14]、[61] 个性化冻结骨干模型，经典持续学习 [62]、[63] 则更新模型权重。这些方法要么组织记忆，要么更新参数，但都将条目的字节开销排除在策略之外。CURATOR 与上述所有工作互补：它治理在内存占用与能耗预算下哪些字节得以存活。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Audited all citations [11],[15],[58-60],[55],[23],[14],[61],[62],[63] against PDF p.9."
+        },
+        {
+          "id": "sec-6-2-h",
+          "kind": "heading",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "VI-B. Memory Poisoning and Trust"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "VI-B. 记忆投毒与信任"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-6-2-p-001",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Because an agent’s memory is writable by whatever it reads, the memory also becomes an attack surface. Zou et al. [12] show with PoisonedRAG that a few crafted entries can raise injection success to near certainty, AgentPoison [39] extends the attack to agent memories with optimized triggers, and persistent variants [13, 20, 64] can survive ordinary memory turnover. Existing defenses rely on separate post-hoc detectors [43, 65] that screen entries after admission, or weight retrieval by an estimated source reliability [66]. These defenses are compatible with CURATOR, which instead prices provenance into the same value score, so a poisoned entry is not worth keeping in the first place."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "由于智能体记忆可被其读取的任何内容写入，它也成为一个攻击面。Zou 等人 [12] 通过 PoisonedRAG 证明少数构造条目即可将注入成功率推至接近确定；AgentPoison [39] 以优化触发器将该攻击扩展至智能体记忆；持久化变体 [13]、[20]、[64] 甚至能存活于常规记忆轮转。现有防御依赖在准入后筛查条目的独立事后检测器 [43]、[65]，或按估计的来源可靠性对检索加权 [66]。这些防御与 CURATOR 兼容，而 CURATOR 选择将来源风险直接计入同一个价值评分，使投毒条目从一开始就不值得保留。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Audited all citations [12],[39],[13],[20],[64],[43],[65],[66] against PDF p.9."
+        },
+        {
+          "id": "sec-6-3-h",
+          "kind": "heading",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "VI-C. Budgeted Memory Governance"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "VI-C. 预算化记忆治理"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-6-3-p-001",
+          "kind": "paragraph",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "Closest to ours, a few systems curate memory by value rather than recency. Zhang et al. [57] propose A-MAC, which is similar to ours in scoring memory admission with multiple utility factors, but it assumes no physical budget, no sharing, and no trust. Other methods weigh text utility alone [17], frame governance only conceptually [19], or reduce the edge footprint through compression [35, 67]. CURATOR differs in its goal: one net-value-per-byte score governs keep, share, and trust together, so sharing becomes the same value question rather than a separate reconciliation of discrete skill bundles across agents."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "与本文最接近的少数系统按价值而非近因性策展记忆。Zhang 等人 [57] 提出的 A-MAC 与本文类似，采用多因子效用为记忆准入评分，但它未假设物理预算、跨节点共享与信任问题。其他方法仅衡量文本效用 [17]、仅在概念层面讨论治理框架 [19]，或通过压缩降低边缘占用 [35]、[67]。CURATOR 的目标有所不同：用一个单一的每字节净值评分同时治理保留、共享与信任，使共享成为同一个价值问题，而非跨智能体单独协调离散的技能包（discrete skill bundles）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Audited phrasing against PDF p.9 (including 'discrete skill bundles' contrast)."
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "title_en": "VII. Conclusion",
+      "title_zh": "VII. 结论",
+      "pdf_pages": 10,
+      "blocks": [
+        {
+          "id": "sec-7-p-001",
+          "kind": "paragraph",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "In this paper, we have proposed CURATOR, a governance layer that curates an on-device large language model (LLM) agent’s experience memory by net value per byte. The score charges each entry for the harm it can carry, so a harmful entry loses its place even when it looks useful. Because keeping, sharing, and trusting all ask whether an entry is worth its footprint, one score replaces the separate replay, communication, and security modules an edge deployment would otherwise tune by hand. On LLM-agent task-drift benchmarks, three backbones, and a two-generation Jetson testbed, curation cuts every physical cost to 0.38–0.64 of keep-all, drives injection success to zero, and recovers the accuracy that stale and poisoned memory had cost. The agent improves because it forgets."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本文提出了 CURATOR，一个按每字节净值策展端侧大型语言模型（LLM）智能体经验记忆的治理层。该评分对每个条目可能携带的危害计费，使有害条目即便看似有用也会失去常驻位置。由于保留、共享与信任询问的是同一个问题——一条经验是否配得上其占用空间——单一评分取代了原本独立的回放、通信与安全模块。在任务漂移基准与真实异构 Jetson 测试平台上，CURATOR 同时削减了峰值内存、实测能耗、上行带宽与注入攻击成功率，并在受损案例上恢复了准确率。在这一设定下，按净值遗忘是在增强智能体，而非削弱它。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title_en": "References",
+      "title_zh": "参考文献",
+      "pdf_pages": "10–11",
+      "blocks": [
+        {
+          "id": "ref-001",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[1] Apple (2025) Apple Intelligence Foundation Language Models: Tech Report 2025 . Note: arXiv preprint arXiv:2507.13575 External Links: Document Cited by: §I ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [1]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-002",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[2] Gemini Team, Google (2023) Gemini: A Family of Highly Capable Multimodal Models . Note: arXiv preprint arXiv:2312.11805 External Links: Document Cited by: §I ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [2]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-003",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[3] Microsoft (2024) Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone . Note: arXiv preprint arXiv:2404.14219 External Links: Document Cited by: §I ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [3]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-004",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[4] Llama Team, Meta AI (2024) The Llama 3 Herd of Models . Note: arXiv preprint arXiv:2407.21783 External Links: Document Cited by: §I ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [4]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-005",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[5] Qwen Team, Alibaba (2024) Qwen2.5 Technical Report . Note: arXiv preprint arXiv:2412.15115 External Links: Document Cited by: §I ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [5]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-006",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[6] X. Wang, Q. Li, and W. Jia (2025) Cognitive Edge Computing: A Comprehensive Survey on Optimizing Large Models and AI Agents for Pervasive Deployment . Note: arXiv preprint arXiv:2501.03265 External Links: Document Cited by: §I ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [6]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-007",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[7] J. Xu, Z. Li, W. Chen, Q. Wang, X. Gao, Q. Cai, and Z. Ling (2024) On-Device Language Models: A Comprehensive Review . Note: arXiv preprint arXiv:2409.00088 External Links: Document Cited by: §I ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [7]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-008",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[8] B. Wu, Z. Ding, L. Ostigaard, and J. Huang (2025) Reinforcement Learning-Based Energy-Aware Coverage Path Planning for Precision Agriculture . In 2025 ACM Research on Adaptive and Convergent Systems (RACS) , pp. 1–8 . Cited by: §I ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [8]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-009",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[9] Z. Fang, Z. Liu, J. Wang, S. Hu, Y. Guo, Y. Deng, and Y. Fang (2026) Task-Oriented Communications for Visual Navigation with Edge-Aerial Collaboration in Low Altitude Economy . In Proc. IEEE Global Communications Conference (GLOBECOM) , Cited by: §I ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [9]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-010",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[10] Z. Fang, J. Wang, Y. Ma, Y. Tao, Y. Deng, X. Chen, and Y. Fang (2025) R-ACP: Real-Time Adaptive Collaborative Perception Leveraging Robust Task-Oriented Communications . IEEE Journal on Selected Areas in Communications . Cited by: §I ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [10]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-011",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[11] Q. Hu, Q. Long, and W. Wang (2026) When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents . Note: arXiv preprint arXiv:2604.27003 External Links: Document Cited by: §I , §I , §II-A , §II-B , §III-B , §VI-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [11]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-012",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[12] W. Zou, R. Geng, B. Wang, and J. Jia (2025) PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models . In Proceedings of the USENIX Security Symposium , Cited by: §I , §I , §II-A , §V-A , §VI-B ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [12]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-013",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[13] S. S. Srivastava and H. He (2025) MemoryGraft: Persistent Compromise of LLM Agents via Poisoned Experience Retrieval . Note: arXiv preprint arXiv:2512.16962 External Links: Document Cited by: §I , §II-A , §V-A , §VI-B ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [13]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-014",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[14] S. Kim and J. Kim (2026) SPRInG: Continual LLM Personalization via Selective Parametric Adaptation and Retrieval-Interpolated Generation . Note: arXiv preprint arXiv:2601.09974 External Links: Document Cited by: §I , §VI-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [14]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-015",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[15] W. Xu, Z. Liang, K. Mei, H. Gao, J. Tan, and Y. Zhang (2025) A-MEM: Agentic Memory for LLM Agents . In Advances in Neural Information Processing Systems , Cited by: §I , §V-A , TABLE IV , TABLE V , §VI-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [15]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-016",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[16] Y. Yu, L. Yao, Y. Xie, Q. Tan, J. Feng, Y. Li, and L. Wu (2026) Agentic Memory: Learning Unified Long-Term and Short-Term Memory Management for Large Language Model Agents . Note: arXiv preprint arXiv:2601.01885 External Links: Document Cited by: §I , §V-A , TABLE IV , TABLE V ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [16]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-017",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[17] S. Alqithami (2025) Forgetful but Faithful: A Cognitive Memory Architecture and Benchmark for Privacy-Aware Generative Agents . Note: arXiv preprint arXiv:2512.12856 External Links: Document Cited by: §I , §V-A , TABLE IV , TABLE V , §VI-C ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [17]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-018",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[18] Z. Fang, S. F. Hu, Z. Chang, Y. Guo, Y. Tao, H. Liu, M. Ruan, J. Huang, and Y. Fang (2026) Inference-Time Budget Control for LLM Search Agents . Note: arXiv preprint arXiv:2605.05701 External Links: Document Cited by: §I ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [18]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-019",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[19] C. Lam, J. Li, L. Zhang, and K. Zhao (2026) Governing Evolving Memory in LLM Agents: Risks, Mechanisms, and the Stability and Safety Governed Memory (SSGM) Framework . Note: arXiv preprint arXiv:2603.11768 External Links: Document Cited by: §I , §VI-C ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [19]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-020",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[20] X. Yang, Y. He, S. Ji, B. Hooi, and J. S. Dong (2026) Zombie Agents: Persistent Control of Self-Evolving LLM Agents via Self-Reinforcing Injections . Note: arXiv preprint arXiv:2602.15654 External Links: Document Cited by: §I , §II-A , §III-B , §V-B1 , §VI-B ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [20]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-021",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[21] H. Liu, C. Kim, B. Liu, M. Liu, and Y. Zhu (2026) Pretrained Vision-Language-Action Models are Surprisingly Resistant to Forgetting in Continual Learning . Note: arXiv preprint arXiv:2603.03818 External Links: Document Cited by: §I , §II-B , §V-D2 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [21]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-022",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[22] J. S. Park, J. C. O’Brien, C. J. Cai, M. R. Morris, P. Liang, and M. S. Bernstein (2023) Generative Agents: Interactive Simulacra of Human Behavior . In Proceedings of the ACM Symposium on User Interface Software and Technology , Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [22]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-023",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[23] Y. He, J. Liu, Y. Liu, Y. Li, T. Cao, Z. Hu, X. Xu, and B. Hooi (2026) EvoTest: Evolutionary Test-Time Learning for Self-Improving Agentic Systems . In International Conference on Learning Representations , Cited by: §II-A , §VI-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [23]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-024",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[24] B. Wu, Z. Ding, and J. Huang (2026) A Review of Continual Learning in Edge AI . IEEE Transactions on Network Science and Engineering 13 , pp. 6571–6588 . External Links: Document Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [24]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-025",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[25] B. Wu and J. Huang (2026) Lifecycle-Aware Federated Continual Learning in Mobile Autonomous Systems . Note: arXiv preprint arXiv:2604.20745 External Links: Document Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [25]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-026",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[26] B. Wu, J. Huang, and Y. Zhao (2026) From Alpha to Omega: Lifecycle-Aware Forgetting Defense in Federated Continual Learning for Planetary Exploration . In Proceedings of the IEEE International Conference on Distributed Computing Systems (ICDCS) , Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [26]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-027",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[27] B. Wu, Z. Ding, and J. Huang (2026) PRISM: Exposing and Resolving Spurious Isolation in Federated Multimodal Continual Learning . Note: arXiv preprint arXiv:2605.01061 External Links: Document Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [27]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-028",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[28] Z. Yu, S. Liang, T. Ma, Y. Cai, Z. Nan, D. Huang, X. Song, Y. Hao, J. Zhang, T. Zhi, Y. Zhao, Z. Du, X. Hu, Q. Guo, and T. Chen (2024) Cambricon-LLM: A Chiplet-Based Hybrid Architecture for On-Device Inference of 70B LLM . In Proceedings of the IEEE/ACM International Symposium on Microarchitecture , pp. 1474–1488 . External Links: Document Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [28]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-029",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[29] R. Yi, L. Guo, S. Wei, A. Zhou, S. Wang, and M. Xu (2025) EdgeMoE: Empowering Sparse Large Language Models on Mobile Devices . IEEE Transactions on Mobile Computing 24 ( 8 ), pp. 7059–7073 . External Links: Document Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [29]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-030",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[30] B. Wu, Z. Ding, and J. Huang (2026) RELIEF: Turning Missing Modalities into Training Acceleration for Federated Learning on Heterogeneous IoT Edge . Note: arXiv preprint arXiv:2604.04243 External Links: Document Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [30]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-031",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[31] Z. Ding, B. Wu, J. Huang, and S. Mao (2026) Application-Aware Twin-in-the-Loop Planning for Federated Split Learning over Wireless Edge Networks . Note: arXiv preprint arXiv:2604.26105 External Links: Document Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [31]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-032",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[32] C. Xing, Z. Ding, and J. Huang (2026) A Stochastic Geometry-Based Analysis of SWIPT-Assisted Underlaid Device-to-Device Energy Harvesting . SIGAPP Appl. Comput. Rev. 25 ( 4 ), pp. 18–34 . External Links: Document Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [32]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-033",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[33] D. Pan, B. Wu, Y. Sun, and Y. Xu (2023) A Fault-Tolerant and Energy-Efficient Design of a Network Switch Based on a Quantum-Based Nano-Communication Technique . Sustainable Computing: Informatics and Systems 37 , pp. 100827 . Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [33]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-034",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[34] K. Alizadeh, S. I. Mirzadeh, D. Belenko, S. K. Khatamifard, M. Cho, C. C. Del Mundo, M. Rastegari, and M. Farajtabar (2024) LLM in a Flash: Efficient Large Language Model Inference with Limited Memory . In Proceedings of the Annual Meeting of the Association for Computational Linguistics , pp. 12562–12584 . External Links: Document Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [34]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-035",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[35] Y. P. Shkolnikov (2026) Agent Memory Below the Prompt: Persistent Q4 KV Cache for Multi-Agent LLM Inference on Edge Devices . Note: arXiv preprint arXiv:2603.04428 External Links: Document Cited by: §II-A , §VI-C ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [35]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-036",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[36] B. Wu, J. Huang, Q. Duan, L. Dong, and Z. Cai (2025) Enhancing Vehicular Platooning With Wireless Federated Learning: A Resource-Aware Control Framework . IEEE/ACM Transactions on Networking , pp. 1–1 . External Links: Document Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [36]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-037",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[37] J. Huang, B. Wu, Q. Duan, L. Dong, and S. Yu (2025) A Fast UAV Trajectory Planning Framework in RIS-Assisted Communication Systems With Accelerated Learning via Multithreading and Federating . IEEE Transactions on Mobile Computing , pp. 1–16 . External Links: Document Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [37]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-038",
+          "kind": "reference",
+          "pdf_page": 10,
+          "source": {
+            "language": "en",
+            "text": "[38] Z. Fang, S. Hu, J. Wang, Y. Deng, X. Chen, and Y. Fang (2025) Prioritized Information Bottleneck Theoretic Framework With Distributed Online Learning for Edge Video Analytics . IEEE Transactions on Networking , pp. 1–17 . External Links: Document Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [38]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-039",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[39] Z. Chen, Z. Xiang, C. Xiao, D. Song, and B. Li (2024) AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases . In Advances in Neural Information Processing Systems , Cited by: §II-A , §VI-B ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [39]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-040",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[40] Z. Ding, B. Wu, and J. Huang (2026) SCALE: Sensitivity-Aware Federated Unlearning with Information Freshness Optimization for Mobile Edge Computing . In Proceedings of the IEEE International Conference on Distributed Computing Systems (ICDCS) , Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [40]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-041",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[41] Z. Ding, B. Wu, and J. Huang (2026) EASE: Federated Multimodal Unlearning via Entanglement-Aware Anchor Closure . Note: arXiv preprint arXiv:2605.00733 External Links: Document Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [41]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-042",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[42] U. Pudasaini, Z. Ding, and J. Huang (2026) Securing Smart Agriculture with Communication-Efficient Federated Unlearning . In 2026 IEEE International Conference on High Performance Switching and Routing (HPSR) , pp. 1–8 . Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [42]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-043",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[43] S. B. Devarangadi, I. Sinha, P. Maheshwari, S. Todmal, S. Mallik, and S. M. Mishra (2026) Memory Poisoning Attack and Defense on Memory Based LLM-Agents . Note: arXiv preprint arXiv:2601.05504 External Links: Document Cited by: §II-A , §VI-B ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [43]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-044",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[44] Z. Ding, J. Huang, and J. Qi (2026) Learning to Defend: A Multi-Agent Reinforcement Learning Framework for Stackelberg Security Game in Mobile Edge Computing . In International Conference on Computing, Networking and Communications (ICNC) , Cited by: §II-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [44]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-045",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[45] B. Wu, J. Huang, and S. Yu (2026) “X of Information” Continuum: A Survey on AI-Driven Multi-Dimensional Metrics for Next-Generation Networked Systems . IEEE Communications Surveys & Tutorials 28 , pp. 5307–5344 . External Links: Document Cited by: §II-B ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [45]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-046",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[46] B. Wu, Z. Cai, W. Wu, and X. Yin (2023) AoI-Aware Resource Management for Smart Health via Deep Reinforcement Learning . IEEE Access . Cited by: §II-B ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [46]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-047",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[47] B. Wu, J. Huang, and Q. Duan (2026) Real-Time Intelligent Healthcare Enabled by Federated Digital Twins With AoI Optimization . IEEE Network 40 ( 2 ), pp. 184–191 . External Links: Document Cited by: §II-B ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [47]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-048",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[48] H. Kellerer, U. Pferschy, and D. Pisinger (2004) Knapsack Problems . Springer . External Links: Document Cited by: Proposition 1 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [48]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-049",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[49] M. J. Neely (2010) Stochastic Network Optimization with Application to Communication and Queueing Systems . Morgan & Claypool . Cited by: §III-C1 ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [49]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-050",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[50] B. Wu and W. Wu (2023) Model-Free Cooperative Optimal Output Regulation for Linear Discrete-Time Multi-Agent Systems Using Reinforcement Learning . Mathematical Problems in Engineering 2023 ( 1 ), pp. 6350647 . Cited by: §IV ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [50]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-051",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[51] B. Wu, J. Huang, and Q. Duan (2025) FedTD3: An Accelerated Learning Approach for UAV Trajectory Planning . In International Conference on Wireless Artificial Intelligent Computing Systems and Applications (WASA) , pp. 13–24 . Cited by: §IV ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [51]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-052",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[52] Z. Ding, J. Huang, Q. Duan, C. Zhang, Y. Zhao, and S. Gu (2025) A Dual-Level Game-Theoretic Approach for Collaborative Learning in UAV-Assisted Heterogeneous Vehicle Networks . In 2025 IEEE International Performance, Computing, and Communications Conference (IPCCC) , pp. 1–8 . Cited by: §IV ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [52]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-053",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[53] M. Shridhar, X. Yuan, M. Côté, Y. Bisk, A. Trischler, and M. Hausknecht (2021) ALFWorld: Aligning Text and Embodied Environments for Interactive Learning . In International Conference on Learning Representations , Cited by: §V-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [53]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-054",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[54] M. Chevalier-Boisvert, D. Bahdanau, S. Lahlou, L. Willems, C. Saharia, T. H. Nguyen, and Y. Bengio (2019) BabyAI: A Platform to Study the Sample Efficiency of Grounded Language Learning . In International Conference on Learning Representations , Cited by: §V-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [54]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-055",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[55] Y. Hu, Y. Wang, and J. McAuley (2026) Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions . In International Conference on Learning Representations , Cited by: §V-A , §VI-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [55]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-056",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[56] S. Dong, S. Xu, P. He, Y. Li, J. Tang, T. Liu, H. Liu, and Z. Xiang (2025) Memory Injection Attacks on LLM Agents via Query-Only Interaction . Note: arXiv preprint arXiv:2503.03704 External Links: Document Cited by: §V-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [56]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-057",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[57] G. Zhang, W. Jiang, X. Wang, A. Behr, K. Zhao, J. Friedman, X. Chu, and A. Anoun (2026) Adaptive Memory Admission Control for LLM Agents . Note: arXiv preprint arXiv:2603.04549 External Links: Document Cited by: TABLE IV , §VI-C ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [57]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-058",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[58] C. Packer, S. Wooders, K. Lin, V. Fang, S. G. Patil, I. Stoica, and J. E. Gonzalez (2023) MemGPT: Towards LLMs as Operating Systems . Note: arXiv preprint arXiv:2310.08560 External Links: Document Cited by: §VI-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [58]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-059",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[59] W. Zhong, L. Guo, Q. Gao, H. Ye, and Y. Wang (2024) MemoryBank: Enhancing Large Language Models with Long-Term Memory . In Proceedings of the AAAI Conference on Artificial Intelligence , pp. 19724–19731 . External Links: Document Cited by: §VI-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [59]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-060",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[60] Z. Fang, Y. Guo, J. Wang, Y. Zhang, H. An, Y. Wang, and Y. Fang (2025) Shared Spatial Memory Through Predictive Coding . Note: arXiv preprint arXiv:2511.04235 External Links: Document Cited by: §VI-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [60]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-061",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[61] J. Zeng, Y. Qi, H. Li, C. Li, Z. Lyu, L. Cui, and L. Bai (2026) RAIE: Region-Aware Incremental Preference Editing with LoRA for LLM-based Recommendation . In Proceedings of the ACM Web Conference , Cited by: §VI-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [61]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-062",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[62] J. Kirkpatrick, R. Pascanu, N. Rabinowitz, J. Veness, G. Desjardins, A. A. Rusu, K. Milan, J. Quan, T. Ramalho, A. Grabska-Barwinska, D. Hassabis, C. Clopath, D. Kumaran, and R. Hadsell (2017) Overcoming Catastrophic Forgetting in Neural Networks . Proceedings of the National Academy of Sciences 114 ( 13 ), pp. 3521–3526 . External Links: Document Cited by: §VI-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [62]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-063",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[63] L. Wang, J. Xie, X. Zhang, H. Su, and J. Zhu (2025) HiDe-PET: Continual Learning via Hierarchical Decomposition of Parameter-Efficient Tuning . IEEE Transactions on Pattern Analysis and Machine Intelligence 47 ( 8 ), pp. 6687–6702 . External Links: Document Cited by: §VI-A ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [63]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-064",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[64] G. Zhao, H. Wu, X. Zhang, and A. V. Vasilakos (2026) ShadowCoT: Cognitive Hijacking for Stealthy Reasoning Backdoors in LLMs . IEEE Transactions on Information Forensics and Security 21 , pp. 4625–4639 . External Links: Document Cited by: §VI-B ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [64]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-065",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[65] B. Zhang, H. Xin, M. Fang, Z. Liu, B. Yi, T. Li, and Z. Liu (2025) Traceback of Poisoning Attacks to Retrieval-Augmented Generation . In Proceedings of the ACM Web Conference , pp. 2085–2097 . External Links: Document Cited by: §VI-B ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [65]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-066",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[66] J. Hwang, J. Park, H. Park, D. Kim, S. Park, and J. Ok (2025) Retrieval-Augmented Generation with Estimation of Source Reliability . In Proceedings of the Conference on Empirical Methods in Natural Language Processing , pp. 34267–34291 . External Links: Document Cited by: §VI-B ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [66]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-067",
+          "kind": "reference",
+          "pdf_page": 11,
+          "source": {
+            "language": "en",
+            "text": "[67] C. A. Pham, P. Vepakomma, and S. Horváth (2026) Learning in the Null Space: Small Singular Values for Continual Learning . In Proceedings of the Conference on Parsimony and Learning , Cited by: §VI-C ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "文献 [67]（原始书目信息见左栏，保留作者、原题名、出版物与年份）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    }
+  ]
+}

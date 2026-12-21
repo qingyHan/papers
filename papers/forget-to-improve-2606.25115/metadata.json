@@ -1,0 +1,83 @@
+{
+  "paper_id": "forget-to-improve-2606.25115",
+  "topic_id": "memory-complementarity-cost",
+  "reading_order": 2,
+  "short_title": "Forget to Improve",
+  "title": "Forget to Improve: On-Device LLM-Agent Continual Learning via Budget-Curated Memory",
+  "title_zh": "以忘促强：通过预算策展记忆实现端侧 LLM 智能体持续学习",
+  "authors": [
+    "Beining Wu",
+    "Zihao Ding",
+    "Jun Huang",
+    "Yanxiao Zhao"
+  ],
+  "affiliations": [
+    "South Dakota State University",
+    "Virginia Commonwealth University"
+  ],
+  "source": {
+    "type": "arXiv",
+    "id": "2606.25115",
+    "version": "v1",
+    "date": "2026-06-23",
+    "url": "https://arxiv.org/abs/2606.25115",
+    "doi": "10.48550/arXiv.2606.25115",
+    "venue_note": "Preprint; cs.LG, cs.NI. 以本地下载的 arXiv 2606.25115v1 PDF 及 HTML 版本为准。",
+    "verification": "已对照 arXiv 2606.25115 摘要页、HTML (v1) 与锁定 PDF 首页。"
+  },
+  "source_pdf": {
+    "path": "source/original.pdf",
+    "original_filename": "2606.25115.pdf",
+    "pages": 11,
+    "size_bytes": 1648976,
+    "sha256": "df95a0d59628055bf15a6edf873c670f80de7d8ba9c1edf29aa9e41b3f21371f",
+    "preservation": "直接从 https://arxiv.org/pdf/2606.25115.pdf 下载并校验 %PDF-1.7 文件头、页数与 SHA-256。"
+  },
+  "provenance": {
+    "downloaded_from": "https://arxiv.org/pdf/2606.25115.pdf",
+    "html_source": "https://arxiv.org/html/2606.25115v1",
+    "fetched_on": "2026-12-21",
+    "verified_sha256": "df95a0d59628055bf15a6edf873c670f80de7d8ba9c1edf29aa9e41b3f21371f"
+  },
+  "deliverables": {
+    "source_pdf": "source/original.pdf",
+    "translation_qa": "translation/QA_REPORT.md",
+    "intake": "drafts/00-intake.md",
+    "translation": "translation/index.html",
+    "translation_blocks": "translation/blocks/",
+    "analysis": "analysis/index.html",
+    "figures": "assets/figures/"
+  },
+  "workflow_status": {
+    "schema_version": 2,
+    "source_identity": {
+      "state": "verified"
+    },
+    "analysis": {
+      "completion": "complete",
+      "evidence_review": "cross_checked"
+    },
+    "translation": {
+      "completion": "complete",
+      "total_blocks": 166,
+      "reviewed_blocks": 166,
+      "review_level": "cross_checked"
+    },
+    "human_academic_review": {
+      "state": "pending_independent_signoff",
+      "scope": "已完成 166 块严格精度复核、全部 9 张图表（含 6 张 300 DPI 裁切矢量图）归档与 14 章深度解读（含端侧成本记账透明度表），待独立人工学术签字。"
+    },
+    "browser_acceptance": {
+      "state": "not_run",
+      "workflow": "Playwright/Chromium 未在本次归档环境中运行"
+    },
+    "benchmark_reproduction": "not_run",
+    "display": {
+      "source": "PDF 及 arXiv v1 版本已核对（11 页，9/9 原图）",
+      "analysis": "完成并经严格核验（14 章，含成本记账与互补性专题）",
+      "translation": "全文完成并经严格核验（11 页，166/166 块，9/9 图）",
+      "human_review": "待独立学术签字",
+      "browser": "未运行（本环境未执行 Chromium 验收）"
+    }
+  }
+}

@@ -10,11 +10,15 @@
 |---|---|---|---|---|---|---|---|---|
 | 1 | `value-of-memory-2610.31303` | 35／v4 | PDF 与 arXiv v4 已核对 | 完成，原文核验 | 35 页，401/401 块核验 | 待独立签字 | 通过 | not_run |
 | 2 | `retrieval-as-traversal-2610.40545` | 7／v1 | PDF 与 arXiv v1 已核对 | 完成，原文核验 | 7 页，107/107 块核验 | 待独立签字 | 通过 | not_run |
+| 3 | `xmemory-2602.02007` | 26／v4 | PDF 与 arXiv v4 已核对 | 完成，原文核验 | 26 页，194/194 块核验（含附录 A–G 与图 1–7） | 待独立签字 | not_run | not_run |
+| 4 | `forget-to-improve-2606.25115` | 11／v1 | PDF 与 arXiv v1 已核对 | 完成，原文核验 | 11 页，166/166 块核验（含图 1–9） | 待独立签字 | not_run | not_run |
+| 5 | `zero-mem-2607.29377` | 9／v2 | PDF 与 arXiv v2 已核对 | 完成，原文核验 | 9 页，115/115 块核验（含图 1–4） | 待独立签字 | not_run | not_run |
+| 6 | `memcon-2607.13591` | 32／v4 | PDF 与 arXiv v4 已核对 | 完成，原文核验 | 32 页，242/242 块核验（含附录 A–F 与图 1–7） | 待独立签字 | not_run | not_run |
 
 - 前两篇的全文翻译与解读已接入本地索引。逐篇证据与复现状态见 [Value of Memory 审查](papers/value-of-memory-2610.31303/translation/QA_REPORT.md) 和 [Retrieval as Traversal 审查](papers/retrieval-as-traversal-2610.40545/translation/QA_REPORT.md)。
 - 第二篇作者在附录 A 提供复现脚本入口。复核期间返回 HTTP 401，训练结果仅引用论文报告。
 - 首页支持主题筛选、主题内搜索、按主题统计、主题直链与列表切换。首页工程检查与论文内容页验收分开记录。
-- 本轮实际验证：`validate_paper_status.py`（11 项）、`validate_docs.py`、`validate_delivery.py --all`（11/11）、`inline_notation_test.js`、`catalog_topics.py`、`reader_regression.py`、`translation_boundaries.py` 与 `analysis_layout_regression.py` 均通过。新首页在 1440／900／375／320px 验证，已目视检查 1440px 与 375px 截图。解读布局测试首次在 MemGPT 页面导航时发生 30 秒超时，独立重跑后八篇全部通过；未据此更改论文原有质量状态，未运行远程 CI。
+- 首批两篇交付时，全库 11 份档案、文档链接、行内公式单测和浏览器回归均通过。第二批四篇导入后的干净快照（`8682c4a`）通过 15/15 档案校验及文档链接校验，首页包含本主题 6 篇与既有主题 9 篇。
 
 ## Agent Memory 系统与综述（既有档案）
 

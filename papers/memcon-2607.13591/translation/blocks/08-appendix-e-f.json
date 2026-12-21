@@ -1,0 +1,662 @@
+{
+  "sections": [
+    {
+      "id": "appendix-e",
+      "title_en": "Appendix E Idealized Bandit Analysis and Its Scope",
+      "title_zh": "附录 E 理想化强盗分析及其适用范围",
+      "pdf_pages": "28–29",
+      "blocks": [
+        {
+          "id": "app-e-p-00",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "This appendix separates a stationary-bandit reference model from the implemented controller. The reference model explains why a compact state and action space can limit exploration cost. It does not provide a regret or convergence guarantee for MemCon in an evolving memory environment. In particular, the implementation uses a constant-step-size estimate and episode-end feedback, rather than the sample means and immediately available observations in the classical UCB1 analysis."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本附录将理想化的平稳强盗参照模型与实际部署的控制器区分开来。参照模型解释了为何紧凑的状态—动作空间具有探索优势，但不构成对演化记忆非平稳序贯控制的严格收敛证明。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-e-h-01",
+          "kind": "heading",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "Bounded episode returns."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "有界回合回报。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-e-p-02",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "With the reward constants in Table 9 , the terminal reward satisfies \\(r_{i}\\in[-0.5,1.3]\\) . A memory decision at index \\(j\\) in an episode containing \\(m_{i}\\) decisions receives"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在表 9 的奖励常数下，终止奖励满足 \\(r_i\\in[-0.5,1.3]\\)。回合内第 \\(j\\) 步决策的反向折扣回报为："
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "eq-9",
+          "kind": "equation",
+          "pdf_page": 28,
+          "latex": "G_{i,j}=\\gamma^{m_{i}-j-1}r_{i},\\qquad 0<\\gamma\\leq 1,\\quad 0\\leq j<m_{i}. \\tag{9}"
+        },
+        {
+          "id": "app-e-p-03",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "Multiplication by a number in \\([0,1]\\) moves a reward toward zero, so every such return remains in \\([-0.5,1.3]\\) . We therefore use the uniform range bound \\(W=1.8\\) ; reverse discounting does not increase this range."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "乘以 \\([0,1]\\) 中的系数只会将奖励向零收缩，因此所有此类回报仍落在区间 \\([-0.5,1.3]\\) 内，区间跨度 \\(W=1.8\\)。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-e-h-04",
+          "kind": "heading",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "A stationary reference model."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "平稳参照模型。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-e-p-05",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "Fix a finite set of state keys \\(\\Phi\\) and an action set \\(\\mathcal{A}\\) . For each pair \\((\\phi,a)\\) , assume that successive observed returns are independent draws from a fixed distribution supported on an interval of width at most \\(W\\) , with mean \\(\\mu(\\phi,a)\\) . Equivalently, one can associate an independent reward sequence with each pair and reveal its next entry when that pair is selected. Assume that previous returns are available before the next selection. Define"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "固定有限状态键集合 \\(\\Phi\\) 与动作集合 \\(\\mathcal{A}\\)。对每对 \\((\\phi,a)\\)，假设连续观测回报独立同分布且期望为 \\(\\mu(\\phi,a)\\)。定义最优期望回报与次优差距："
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "eq-e-gap",
+          "kind": "equation",
+          "pdf_page": 28,
+          "latex": "\\mu^{*}(\\phi)=\\max_{a\\in\\mathcal{A}}\\mu(\\phi,a),\\qquad\\Delta(\\phi,a)=\\mu^{*}(\\phi)-\\mu(\\phi,a)."
+        },
+        {
+          "id": "app-e-p-06",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "Here the comparator maximizes a stationary per-decision return at a fixed state. It is not the optimal policy of the original sequential memory management problem, where actions can change future states and rewards."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "此处的比较基准是在固定状态下最大化平稳单步期望回报，而非原始序贯记忆 MDP 的全局最优策略。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-e-p-07",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "Initialize each action once at a given state. At local decision \\(t\\) , let \\(N_{a}(t-1)\\) be its observed sample count and \\(\\widehat{\\mu}_{a}(t-1)\\) the arithmetic mean of those samples. The reference UCB1 rule is"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在给定状态下将每个动作各初始化一次。在局部决策步 \\(t\\)，令 \\(N_a(t-1)\\) 为已观测样本数、\\(\\widehat{\\mu}_a(t-1)\\) 为样本均值，考虑 UCB1 规则："
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "eq-10",
+          "kind": "equation",
+          "pdf_page": 28,
+          "latex": "a_{t}\\in\\arg\\max_{a\\in\\mathcal{A}}\\left\\{\\widehat{\\mu}_{a}(t-1)+W\\sqrt{\\frac{2\\ln t}{N_{a}(t-1)}}\\right\\}. \\tag{10}"
+        },
+        {
+          "id": "app-e-p-08",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "Rescaling bounded returns to \\([0,1]\\) and applying the standard UCB1 argument ( Auer et al., 2002 ; Lattimore and Szepesvári, 2020 ) gives, for a deterministic local horizon \\(n\\geq|\\mathcal{A}|\\) ,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "将有界回报线性缩放至 \\([0,1]\\) 并应用标准 UCB1 悔界论证（Auer et al., 2002；Lattimore and Szepesvári, 2020），可得期望累积悔值上界："
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "eq-11",
+          "kind": "equation",
+          "pdf_page": 28,
+          "latex": "\\mathbb{E}[\\mathcal{R}_{n}(\\phi)]\\leq\\sum_{a:\\Delta(\\phi,a)>0}\\left\\{\\frac{8W^{2}\\ln n}{\\Delta(\\phi,a)}+\\left(1+\\frac{\\pi^{2}}{3}\\right)\\Delta(\\phi,a)\\right\\}. \\tag{11}"
+        },
+        {
+          "id": "app-e-p-09",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "where \\(\\mathcal{R}_{n}(\\phi)=\\sum_{t=1}^{n}\\Delta(\\phi,a_{t})\\) . Briefly, after approximately \\(8W^{2}\\ln n/\\Delta^{2}\\) samples of a suboptimal action, selecting it requires a deviation of an empirical mean beyond its confidence radius. Hoeffding’s inequality and a union bound make the remaining expected number of such selections finite. The bound applies to the sample-mean rule above with the specified exploration coefficient. It does not automatically apply after replacing the sample mean by an exponentially weighted estimate or changing the coefficient."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "其中 \\(\\mathcal{R}_n(\\phi)=\\sum_{t=1}^{n}\\Delta(\\phi,a_t)\\)。对次优动作大约采样 \\(8W^2\\ln n/\\Delta^2\\) 次后，其探索上界降至最优均值以下。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-e-p-10",
+          "kind": "paragraph",
+          "pdf_page": 28,
+          "source": {
+            "language": "en",
+            "text": "Summing statewise exploration costs motivates a small number of contexts and actions. It does not determine an optimal discretization: coarsening can merge states whose useful actions differ, creating approximation error absent from the bound. Similarly, two action configurations that collapse to the same backend behavior have the same mean, but need not have zero gap. If that behavior is suboptimal, separate aliases can each incur exploration cost. Sharing their statistics would require an explicit identification of equivalent actions."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对各状态探索代价求和支持采用较小的上下文与动作集合；但该界并不能自动确定最优离散化粒度，过粗会导致状态混叠，过细则增加样本复杂度。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-e-h-11",
+          "kind": "heading",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "What the constant-step-size update estimates."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "常步长更新所估计的量。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-e-p-12",
+          "kind": "paragraph",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "Consider one fixed state–action pair in isolation, and index its updates by \\(k\\) . Under the additional idealization that its observed returns \\(G_{1},G_{2},\\ldots\\) are independent and identically distributed, with mean \\(\\mu\\) and variance \\(\\sigma^{2}\\leq W^{2}/4\\) , the update in Eq. ( 7 ) is"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "单独考虑某个固定状态—动作对，以其更新次数 \\(k\\) 标号。在独立平稳假设下，常步长更新为："
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "eq-12",
+          "kind": "equation",
+          "pdf_page": 29,
+          "latex": "Q_{k+1}=(1-\\alpha)Q_{k}+\\alpha G_{k+1},\\qquad 0<\\alpha<1. \\tag{12}"
+        },
+        {
+          "id": "app-e-p-13",
+          "kind": "paragraph",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "For a deterministic initialization \\(Q_{0}\\) , expanding this recursion yields"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对于确定性初始化 \\(Q_0\\)，展开递推可得期望偏差与方差："
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-e-p-14",
+          "kind": "paragraph",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "Consequently,"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "因此，"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "eq-13-14",
+          "kind": "equation",
+          "pdf_page": 29,
+          "latex": "\\begin{aligned} \\mathbb{E}[Q_{k}]-\\mu &= (1-\\alpha)^{k}(Q_{0}-\\mu), \\\\ \\operatorname{Var}(Q_{k}) &= \\frac{\\alpha\\sigma^{2}}{2-\\alpha}\\left[1-(1-\\alpha)^{2k}\\right]. \\end{aligned} \\tag{13–14}"
+        },
+        {
+          "id": "eq-15",
+          "kind": "equation",
+          "pdf_page": 29,
+          "latex": "\\mathbb{E}[(Q_{k}-\\mu)^{2}]\\leq(1-\\alpha)^{2k}(Q_{0}-\\mu)^{2}+\\frac{\\alpha W^{2}}{4(2-\\alpha)}. \\tag{15}"
+        },
+        {
+          "id": "app-e-p-15",
+          "kind": "paragraph",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "The mean forgets its initialization geometrically, while nonzero return variance leaves a nonzero estimation-variance floor. This is a tracking estimate, not almost-sure convergence to a fixed value at constant \\(\\alpha\\) . The warm-start values in the implementation are initial estimates; they are not Bayesian pseudo-counts. Their direct contribution after \\(k\\) updates is \\((1-\\alpha)^{k}Q_{0}\\) ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "均值以几何速率遗忘初始化偏差，而非零回报方差则留下一个非零的稳态估计方差下界。这体现了常步长更新在适应非平稳环境与渐近方差之间的经典权衡。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-e-p-16",
+          "kind": "paragraph",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "For comparison, an arithmetic sample mean corresponds to a local step size \\(\\alpha_{k}=1/k\\) and converges under independent stationary sampling when that pair is observed infinitely often. More general stochastic approximation results require suitable noise conditions and diminishing step sizes whose sum diverges and squared sum converges on each pair’s own update sequence . Conditions on a global clock alone do not ensure these properties on a sparsely visited subsequence. UCB can explore actions when a state recurs; it cannot ensure that the environment revisits every state indefinitely."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "作为对比，算术样本均值对应局部步长 \\(\\alpha_k=1/k\\)，在独立平稳采样下收敛到真实均值，但对记忆库演化造成的分布漂移响应迟缓。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-e-h-17",
+          "kind": "heading",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "Limits for sequential memory control."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "对序贯记忆控制的局限性。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-e-p-18",
+          "kind": "paragraph",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "Several aspects of deployment violate the reference assumptions. The memory store and downstream policy evolve, so the return distribution for the same coarse state–action key can change. Several decisions in one episode share the same terminal reward, creating dependent feedback, and that feedback is unavailable until the task ends. The compact key is not established to be a sufficient Markov state. These facts prevent the stationary UCB1 bound from certifying the implemented controller or implying convergence within any fixed number of tasks."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "实际部署违反了多项参照假设：底层记忆库与下游策略持续演化，回报分布非平稳；同一回合内的决策共享同一个终止奖励，存在相关性；包装器在部分后端上还会发生动作折叠。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-e-p-19",
+          "kind": "paragraph",
+          "pdf_page": 29,
+          "source": {
+            "language": "en",
+            "text": "Finally, Eq. ( 7 ) credits a maintenance action only with the current task’s reward. A benefit appearing in a later task is not propagated back to that action. Including the resulting memory size or plan availability in later states can help later decisions, but does not repair this missing cross-task credit. Long-term maintenance guarantees would require an explicit treatment of such delayed effects. The results above therefore provide conditional reference calculations and clarify the behavior of the estimator; empirical performance and long-term memory quality must be assessed separately."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "最后，式 (7) 仅使用当前任务的奖励为维护动作赋信。维护操作在后续任务中产生的收益不会被默认反向传播回早先的维护决策，除非显式引入跨任务信用分配机制（如附录 D.2）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        }
+      ]
+    },
+    {
+      "id": "appendix-f",
+      "title_en": "Appendix F Prompt Templates",
+      "title_zh": "附录 F Prompt 模板",
+      "pdf_pages": "30–32",
+      "blocks": [
+        {
+          "id": "app-f-p01",
+          "kind": "paragraph",
+          "pdf_page": 30,
+          "source": {
+            "language": "en",
+            "text": "This appendix lists representative solver, augmentation, and adapted baseline-module templates used by MemCon and its evaluation harness."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本附录列出 MemCon 及其评估框架使用的代表性求解器、增强操作和适配基线模块 Prompt 模板。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-1-h",
+          "kind": "heading",
+          "pdf_page": 30,
+          "source": {
+            "language": "en",
+            "text": "F.1 Benchmark Solver System Prompts"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "F.1 基准求解器系统提示词"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-p02",
+          "kind": "paragraph",
+          "pdf_page": 30,
+          "source": {
+            "language": "en",
+            "text": "All memory methods (including MemCon ) share the identical solver system prompt per benchmark, so that differences in reported performance isolate the memory component."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "所有记忆方法（包括 MemCon）在每个基准上共享完全相同的求解器系统提示词，从而将性能差异隔离在记忆组件本身。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-prompt-alf",
+          "kind": "prompt",
+          "pdf_page": 30,
+          "source": {
+            "language": "en",
+            "text": "You are now in a household environment called Alfworld, and your tasks include locating objects, heating or cooling items, and other similar activities.\nNOTE:\n- You must strictly follow the syntactic structure of the steps (where 'a' and 'b' are variables):\n1. take a from b.\n2. go to a.\n3. open a.\n4. put a in/on b. (always write \"in/on\" together, never \"in\" or \"on\" alone.)\n5. clean a with b.\n6. heat a with b.\n7. cool a with b.\n8. use a.\n9. think: xxx\n- You must check carefully whether your output command is consistent with the allowed commands above. Any output not among the listed commands is rejected."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "ALFWorld 系统提示词（英文原指令见左栏，要求严格遵守 9 条动作句法格式，put 必须写作 \"in/on\"，非法命令将被环境拒绝）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-prompt-sci",
+          "kind": "prompt",
+          "pdf_page": 30,
+          "source": {
+            "language": "en",
+            "text": "You are a helpful assistant to do scientific experiments in a text-based environment. In the environment, there are several rooms: kitchen, foundry, workshop, bathroom, outside, living room, bedroom, greenhouse, art studio, hallway. You should explore the environment and find the items you need to complete the experiment. You can teleport to any room in one step.\nFor each turn, choose \"Thought\" or \"Action\". If \"Thought\", output \"Thought: ...\\nAction: ...\". If \"Action\", output only \"Action: ...\". Only one Action per response.\nAvailable actions: open / close / activate / deactivate / connect / disconnect / use / look around / examine / look at / read / move / pick up / pour / mix / teleport to / focus on / wait / wait1.\nCRITICAL RULES: use EXACT object names as shown in observations; \"focus on OBJ\" is typically required at the end; read the task description literally."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "ScienceWorld 系统提示词（英文原指令见左栏，限定每轮仅输出一个 Action，必须精确复用观测中的物体名称并在结尾执行 \"focus on OBJ\"）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-prompt-pddl",
+          "kind": "prompt",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "You are a robot with four actions: pickup, putdown, stack, and unstack. Blocks can be stacked on top of each other; the arm holds at most one block; the table holds the rest.\nActions:\n- think: xxx (format: `think: ...`)\n- pickup <block>: pick up a clear block from the table if the arm is empty.\n- putdown <block>: put the held block on the table.\n- stack <block> <block>: stack held top-block onto a clear bottom-block.\n- unstack <block> <block>: pick the top-block off a bottom-block when the arm is empty.\nYou must strictly follow these actions; no other actions are allowed."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "PDDL Blocksworld 系统提示词（英文原指令见左栏，仅允许 think/pickup/putdown/stack/unstack 动作）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-p03",
+          "kind": "paragraph",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "Analogous solver system prompts are used for barman , gripper , and tyreworld (see tasks/prompts/pddl_prompt.py in the released code)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "barman、gripper 与 tyreworld 使用类似的求解器系统提示词（见开源代码中的 tasks/prompts/pddl_prompt.py）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-p04",
+          "kind": "paragraph",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "The QA harness requests concise final answers (“Answer: X” for multiple choice, a single string for open-answer tasks). These output conventions do not by themselves specify the complete system prompts, tool prompts, or task preprocessing."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "QA 测试框架要求输出简洁最终答案（选择题输出 \"Answer: X\"，开放式问答输出单个字符串）。这些输出约定本身并不构成完整的系统提示词、工具提示词或任务预处理流程。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-2-h",
+          "kind": "heading",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "F.2 MemCon-Specific Prompt Fragments"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "F.2 MemCon 专用提示词片段"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-p05",
+          "kind": "paragraph",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "The following augmentation fragments are assembled from stored trajectories and concatenated to retrieved context without a separate LLM call to generate them."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "以下增强片段直接从已存轨迹组装并拼接到检索上下文中，无需单独调用 LLM 生成。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-prompt-plan",
+          "kind": "prompt",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "[Proven plan for '{goal_type}' tasks]\n1. {step_1_generalized}\n2. {step_2_generalized}\n...\nk. {step_k_generalized}\nAdapt object/location names to your current task."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "PLANINJECT / RETRIEVE 注入模板：前置经正则泛化的历史成功计划步骤，并提示智能体将物体与位置名称适配到当前任务。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-p06",
+          "kind": "paragraph",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "Here each step is produced by generalizing a successful trajectory: numbered location and object instances are replaced with categorical placeholders (e.g., \"go to shelf 3\" \\(\\to\\) \"go to [shelf]\" , \"take mug 1 from diningtable 2\" \\(\\to\\) \"take [mug] from [diningtable]\" ). The regular-expression rewriter covers the standard ALFWorld/ScienceWorld vocabulary (shelves, cabinets, drawers, containers, common foods, tools, etc.)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "此处每一步均由泛化成功轨迹生成：带编号的位置与物体实例被替换为类别占位符（如 \"go to shelf 3\" → \"go to [shelf]\"）。正则改写器覆盖 ALFWorld/ScienceWorld 标准词表。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-prompt-puttwo",
+          "kind": "prompt",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "[TWO-OBJECT TASK: Complete all steps for object 1 first, then repeat for object 2]\n1. Find & take first object → put it at target.\n2. Find & take second object → put it at target.\n\n[Reference: single-put plan]\n1. {step_1}\n2. {step_2}\n..."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "ALFWorld puttwo 及类似复合目标注入模板：提示先完成物体 1 的全部步骤再重复物体 2，并在已学得单物体计划时附上参考模板。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-p07",
+          "kind": "paragraph",
+          "pdf_page": 31,
+          "source": {
+            "language": "en",
+            "text": "The second block reuses the generalized plan for the simpler single-object variant ( put ) when one has been learned, providing an additional hint to the LLM agent."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "第二部分在已学得更简单的单物体变体（put）泛化计划时直接复用，为 LLM 智能体提供额外提示。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-3-h",
+          "kind": "heading",
+          "pdf_page": 32,
+          "source": {
+            "language": "en",
+            "text": "F.3 Baseline Memory-Module Prompts"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "F.3 基线记忆模块提示词"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-p08",
+          "kind": "paragraph",
+          "pdf_page": 32,
+          "source": {
+            "language": "en",
+            "text": "We summarize the memory-write/re-rank prompts used by the baselines we re-implemented on top of the shared two-method memory interface. Full text of these prompts is in the released code. These templates document adapted modules; they do not establish reproduction of every learned component or prompt in the cited systems."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们汇总了构建在共享双方法记忆接口之上的适配基线所用的写入/重排序提示词。完整文本见开源代码。这些模板仅记录适配模块，不代表完整复现了所引系统的全部学习组件或提示词。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-prompt-sum",
+          "kind": "prompt",
+          "pdf_page": 32,
+          "source": {
+            "language": "en",
+            "text": "You are a helpful assistant that writes a description of the task resolution trajectory.\n1) Try to summarize the trajectory in no more than 6 sentences.\n2) Your response should be a single line of text."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "轨迹摘要系统提示词：要求用不超过 6 句话、单行文本概括任务解决轨迹。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-prompt-rel",
+          "kind": "prompt",
+          "pdf_page": 32,
+          "source": {
+            "language": "en",
+            "text": "System: You are an agent designed to score the relevance between two pieces of text.\nUser: You will be given a successful case and an ongoing task. Do not summarize either case; evaluate how relevant and helpful the successful case is for the ongoing task, on a scale of 1--10.\nSuccess Case: {trajectory}\nOngoing task: {query}\nScore:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "相关性打分系统/用户提示词：要求对成功案例与当前任务的相关性与帮助程度按 1–10 分直接打分。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-prompt-phase",
+          "kind": "prompt",
+          "pdf_page": 32,
+          "source": {
+            "language": "en",
+            "text": "You are an agent skilled in summarization. Your task is to generate phase-based summaries from given execution records of an agent's task. These summaries help the agent efficiently utilize existing information, avoid redundant computations, and ensure task continuity.\n1. Phase-based summarization: organize records into logical phases and extract key steps.\n2. Task relevance: explain what has been completed and what remains.\n3. Clarity and conciseness: precise language, no unnecessary details.\nIf intermediate states are incorrect or irrelevant, filter or correct them to make the summary more accurate."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "分阶段摘要系统提示词：要求按逻辑阶段组织执行记录、说明已完成与待办事项、保持精炼并过滤错误中间状态。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-f-prompt-oagent",
+          "kind": "prompt",
+          "pdf_page": 32,
+          "source": {
+            "language": "en",
+            "text": "You are an advanced reasoning agent that derives general rules from examples. You will receive one successful trial and one failed trial. Goal: compare the positive and negative examples to extract insights. The insights must be concise and expressed as high-level reasoning principles.\nOutput format: each line is one of\nAGREE <EXISTING RULE NUMBER>: <EXISTING RULE>\nREMOVE <EXISTING RULE NUMBER>: <EXISTING RULE>\nEDIT <EXISTING RULE NUMBER>: <NEW MODIFIED RULE>\nADD: <NEW RULE>"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "适配 OAgent 模块的规则对比提示词：通过对比正负轨迹提炼高层推理规则，并按 AGREE/REMOVE/EDIT/ADD 格式逐行输出。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        }
+      ]
+    }
+  ]
+}

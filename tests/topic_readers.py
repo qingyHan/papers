@@ -12,6 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PAPERS = {
     "value-of-memory-2610.31303": {"pages": 35, "figures": 4, "tables": 16, "references": 35, "tag_count": 14},
     "retrieval-as-traversal-2610.40545": {"pages": 7, "figures": 0, "tables": 1, "references": 12, "tag_count": 16},
+    "xmemory-2602.02007": {"pages": 26, "figures": 7, "tables": 10, "references": 26, "tag_count": 9},
+    "forget-to-improve-2606.25115": {"pages": 11, "figures": 9, "tables": 8, "references": 67, "tag_count": 8},
+    "zero-mem-2607.29377": {"pages": 9, "figures": 4, "tables": 3, "references": 30, "tag_count": 16},
+    "memcon-2607.13591": {"pages": 32, "figures": 7, "tables": 25, "references": 39, "tag_count": 11},
 }
 
 
@@ -82,7 +86,7 @@ def check_paper(browser, base, slug, evidence):
                 if slug == "value-of-memory-2610.31303":
                     expect(page.locator("#table-11 table")).to_have_count(2)
                     expect(page.locator("#table-12 tbody")).to_have_count(2)
-                else:
+                elif slug == "retrieval-as-traversal-2610.40545":
                     expect(page.locator('#toc a[href="#sec-experiment"]')).to_have_text(
                         "3 一项高度简化的固定 Φ 原理验证"
                     )

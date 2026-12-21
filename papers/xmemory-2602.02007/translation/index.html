@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Beyond RAG for Agent Memory: Retrieval by Decoupling and Aggregation（arXiv:2602.02007v4）双语逐段对照翻译">
+<title>xMemory · 双语对照翻译</title>
+
+<!-- MathJax 数学公式配置与异步加载 -->
+<script>
+window.MathJax = {
+  tex: {
+    packages: {'[+]': ['ams']},
+    tags: 'ams',
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  chtml: { scale: 1.02 }
+};
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+
+<!-- 公共统一阅读器与翻译规范样式 -->
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<link rel="stylesheet" href="../../../_shared/css/translation-page.css?v=20261119-6">
+<style>
+@media (max-width: 1050px) { main { min-width: 0; } }
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css">
+<script src="../../../_shared/js/inline-notation.js?v=20261119-4"></script>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="eyebrow">Agent Memory Paper Library · Bilingual Translation</div>
+  <h1>Beyond RAG for Agent Memory: Retrieval by Decoupling and Aggregation</h1>
+  <p class="subtitle">超越 RAG 的智能体记忆：通过解耦与聚合实现检索 · 双语逐段对照</p>
+
+  <div class="meta">
+    Zhanghao Hu、Qinglin Zhu、Runcong Zhao、Di Liang、Hanqi Yan、Yulan He、Lin Gui<br>
+    King’s College London · Tencent, Yuanbao Team · arXiv 2602.02007v4 · 26 pages
+  </div>
+
+  <p class="subtitle">完整覆盖正文 §1–§6、附录 A–G（含 Algorithm 1 与全部 6 个 Prompt）、Eq. (1)–(9)、Figure 1–7、Table 1–10 与全部 26 条参考文献（共 194 块）。宽屏左英文、右中文；窄屏先英文、后中文。</p>
+
+  <!-- 机器可读状态契约：在双语翻译阅读页面默认由 translation-page.css 隐藏 -->
+  <div class="paper-delivery-status" data-paper-id="xmemory-2602.02007" data-block-count="194" role="group" aria-label="统一交付状态">
+    <span class="paper-status-pill"><strong>原文身份与版本</strong>：PDF 及 arXiv v4 版本已核对（26 页）</span>
+    <span class="paper-status-pill"><strong>深度解读</strong>：完成并已对照原文核验（14 节）</span>
+    <span class="paper-status-pill"><strong>双语翻译</strong>：全文完成并已对照核验（26 页，194/194 块，含附录 A–G 与图 1–7）</span>
+    <span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span>
+    <span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：未运行</span>
+  </div>
+
+  <nav class="paper-nav-links" aria-label="论文交付入口">
+    <a href="../source/original.pdf">原始 PDF</a>
+    <a href="../translation/index.html">完整双语翻译</a>
+    <a href="../analysis/index.html">深度解读报告</a>
+    <a href="QA_REPORT.md">质量审查报告</a>
+    <a href="../../../index.html?topic=memory-complementarity-cost">返回论文库</a>
+  </nav>
+
+  <div class="paper-external-links" aria-label="外部资源链接">
+    <a href="https://arxiv.org/abs/2602.02007v4" target="_blank" rel="noopener noreferrer">arXiv 摘要</a>
+    <a href="https://github.com/HU-xiaobai/xMemory" target="_blank" rel="noopener noreferrer">开源代码</a>
+  </div>
+</header>
+
+<div class="wrap" id="reader-layout">
+  <aside class="sidebar" aria-label="章节目录">
+    <div class="sidebar-head">
+      <span class="side-title">章节目录</span>
+    </div>
+    <nav class="sidebar-nav"><ul id="toc"></ul></nav>
+  </aside>
+
+  <main id="paper-main">
+    <div id="content">
+      <div class="loading">正在加载逐段双语内容……</div>
+    </div>
+    <footer><p>arXiv 2602.02007v4 · xMemory 完整双语翻译（194 块；含附录 A–G 与 Figure 1–7） · 锁定 PDF 共 26 页</p></footer>
+  </main>
+</div>
+
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel"><span aria-hidden="true">☷</span><span>目录</span></button>
+<aside id="floating-toc-panel" class="floating-toc-panel" hidden aria-label="浮动章节目录">
+  <div class="floating-toc-head">
+    <strong>页面目录</strong>
+    <button id="toc-close" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <nav><ul id="floating-toc"></ul></nav>
+</aside>
+
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部"><svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle><circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle></svg><span id="progress-label" class="progress-label">↑</span></button>
+
+<script>
+(function() {
+  "use strict";
+
+  var files = [
+    "blocks/01-frontmatter.json",
+    "blocks/02-related-and-method.json",
+    "blocks/03-experiments-and-analysis.json",
+    "blocks/04-conclusion-limitations-references.json",
+    "blocks/05-appendices.json"
+  ];
+  var root = document.getElementById("content");
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function createCell(content, extraClass) {
+    var d = el("div", "cell" + (extraClass ? " " + extraClass : ""));
+    if (content instanceof Node) {
+      d.appendChild(content);
+    } else {
+      var p = el("p", "");
+      p.textContent = String(content);
+      if (typeof window.formatInlineNotation === "function") {
+        p.innerHTML = window.formatInlineNotation(String(content));
+      }
+      d.appendChild(p);
+    }
+    return d;
+  }
+
+  function pairBlock(b) {
+    var isRef = (b.kind === "reference" || (b.id && b.id.indexOf("ref-") === 0));
+    var isCode = (b.kind === "code" || b.kind === "prompt");
+    var d = el("div", "pair" + (isRef ? " reference" : "") + (isCode ? " code-pair" : ""));
+    d.dataset.blockId = b.id;
+    d.id = b.id;
+
+    var srcText = b.en || (b.source && b.source.text) || "";
+    var trnText = b.zh || (b.translation && b.translation.text) || "";
+
+    if (isCode) {
+      d.appendChild(createCell(el("pre", "", srcText), "source"));
+      d.appendChild(createCell(el("pre", "", trnText), "translation"));
+    } else {
+      d.appendChild(createCell(srcText, "source"));
+      d.appendChild(createCell(trnText, "translation"));
+    }
+    return d;
+  }
+
+  function headingBlock(b) {
+    var d = el("h3", "heading-pair");
+    d.id = b.id;
+    d.dataset.blockId = b.id;
+
+    var enText = b.en || (b.source && b.source.text) || "";
+    var zhText = b.zh || (b.translation && b.translation.text) || "";
+    d.setAttribute("aria-label", enText + " / " + zhText);
+
+    var left = el("div", "heading-en");
+    left.appendChild(document.createTextNode(enText));
+    if (b.pdf_page) {
+      left.appendChild(el("span", "heading-page-ref", "PDF p. " + b.pdf_page));
+    }
+    var right = el("div", "heading-zh", zhText);
+
+    d.appendChild(left);
+    d.appendChild(right);
+    return d;
+  }
+
+  function equationBlock(b) {
+    var d = el("div", "equation-block");
+    d.dataset.blockId = b.id;
+    d.id = b.id;
+
+    var latex = b.latex || b.math_latex;
+    if (!latex) {
+      d.appendChild(el("p", "error", "公式缺少已核对的 LaTeX，需回到原始 PDF 检查。"));
+      return d;
+    }
+    var m = el("div", "math-display");
+    m.textContent = "\\[" + latex + "\\]";
+    m.dataset.latex = latex;
+    d.appendChild(m);
+    return d;
+  }
+
+  function tableBlock(b) {
+    var d = el("div", "table-block");
+    d.dataset.blockId = b.id;
+    d.id = b.id;
+
+    var caps = el("div", "table-captions");
+    var capEn = el("div");
+    var labelEn = "TABLE " + (b.number || "") + " · ORIGINAL";
+    if (b.pdf_page) labelEn += " (PDF p. " + b.pdf_page + ")";
+    capEn.appendChild(el("div", "figure-label", labelEn));
+    capEn.appendChild(el("p", "", b.title_en || ""));
+
+    var capZh = el("div");
+    capZh.appendChild(el("div", "figure-label", "表 " + (b.number || "") + " · 中文标题"));
+    capZh.appendChild(el("p", "", b.title_zh || ""));
+
+    caps.appendChild(capEn);
+    caps.appendChild(capZh);
+    d.appendChild(caps);
+
+    var wrap = el("div", "table-single-display");
+    var sc = el("div", "table-scroll");
+    var t = el("table");
+    var thead = el("thead");
+    var tr = el("tr");
+
+    (b.headers_en || []).forEach(function(h) {
+      tr.appendChild(el("th", "", h));
+    });
+    thead.appendChild(tr);
+    t.appendChild(thead);
+
+    var tb = el("tbody");
+    (b.rows_en || []).forEach(function(row) {
+      var r = el("tr");
+      if (Array.isArray(row)) {
+        row.forEach(function(v) {
+          r.appendChild(el("td", "", String(v)));
+        });
+      }
+      tb.appendChild(r);
+    });
+    t.appendChild(tb);
+    sc.appendChild(t);
+    wrap.appendChild(sc);
+    d.appendChild(wrap);
+    return d;
+  }
+
+  function figureBlock(b) {
+    var d = el("figure", "figure-block");
+    d.dataset.blockId = b.id;
+    d.id = b.id;
+
+    var img = el("img");
+    img.src = b.src || b.asset_url || b.image;
+    img.alt = "Figure " + (b.number || "") + " from paper";
+    img.loading = "lazy";
+    d.appendChild(img);
+
+    var caps = el("div", "figure-captions");
+    var left = el("div");
+    var labelEn = "FIGURE " + (b.number || "") + " · ORIGINAL CAPTION";
+    if (b.pdf_page) labelEn += " (PDF p. " + b.pdf_page + ")";
+    left.appendChild(el("div", "figure-label", labelEn));
+    left.appendChild(el("p", "", b.caption_en || ""));
+
+    var right = el("div");
+    right.appendChild(el("div", "figure-label", "图 " + (b.number || "") + " · 中文图注"));
+    right.appendChild(el("p", "", b.caption_zh || ""));
+
+    caps.appendChild(left);
+    caps.appendChild(right);
+    d.appendChild(caps);
+    return d;
+  }
+
+  function render(sections) {
+    root.innerHTML = "";
+    sections.forEach(function(s) {
+      var sec = el("section", "paper-section");
+      sec.id = s.id;
+
+      var h = el("h2", "");
+      h.appendChild(el("span", "sec-en", s.title_en || ""));
+      if (s.title_zh) {
+        h.appendChild(el("span", "sec-zh", " / " + s.title_zh));
+      }
+      if (s.pdf_pages) {
+        h.appendChild(el("span", "sec-page-badge", "PDF p. " + s.pdf_pages));
+      }
+      sec.appendChild(h);
+
+      (s.blocks || []).forEach(function(b) {
+        if (b.kind === "heading") {
+          sec.appendChild(headingBlock(b));
+        } else if (b.kind === "figure" || b.kind === "fig") {
+          sec.appendChild(figureBlock(b));
+        } else if (b.kind === "table") {
+          sec.appendChild(tableBlock(b));
+        } else if (b.kind === "equation") {
+          sec.appendChild(equationBlock(b));
+        } else {
+          sec.appendChild(pairBlock(b));
+        }
+      });
+      root.appendChild(sec);
+    });
+
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      window.MathJax.typesetPromise([root]).catch(function(e) {
+        console.warn("MathJax typeset error:", e);
+      });
+    }
+  }
+
+  Promise.all(files.map(function(f) {
+    return fetch(f).then(function(r) {
+      if (!r.ok) throw new Error("Cannot load " + f);
+      return r.json();
+    });
+  })).then(function(data) {
+    render(data.reduce(function(a, d) {
+      return a.concat(d.sections || []);
+    }, []));
+  }).catch(function(err) {
+    root.innerHTML = "";
+    root.appendChild(el("div", "error", "翻译内容加载失败：" + err.message + "。请通过本地 HTTP 服务访问页面，并检查 blocks/ 下的 JSON 文件。"));
+  });
+})();
+</script>
+<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/report-navigation.js"></script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+<script defer src="../../../_shared/js/citation-links.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Agent Memory Paper Lab
 
-面向中文研究者的学术论文**双语翻译、深度解读与可追溯档案**工作流。输入用户提供的论文 PDF，产出可逐段核对的双语翻译、基于证据的深度解读、质量记录与统一状态。当前有 11 篇档案，“记忆互补性与执行成本”主题收录 2 篇，原有“Agent Memory 系统与综述”主题收录 9 篇。
+面向中文研究者的学术论文**双语翻译、深度解读与可追溯档案**工作流。输入用户提供的论文 PDF，产出可逐段核对的双语翻译、基于证据的深度解读、质量记录与统一状态。当前有 15 篇档案，“记忆互补性与执行成本”主题收录 6 篇，原有“Agent Memory 系统与综述”主题收录 9 篇。
 
 ## 快速开始
 
@@ -61,7 +61,7 @@ python tools/validate_docs.py
 
 ## 当前状态
 
-本批两篇 PDF 已锁定。The Value of Memory（35 页，v4）和 Retrieval as Traversal（7 页，v1）已完成全文双语翻译、深度解读、原文核验与桌面和窄屏读页验收。
+“记忆互补性与执行成本”主题的六篇论文均已锁定 PDF，并提供全文双语翻译、深度解读和质量记录。首批为 The Value of Memory 和 Retrieval as Traversal，第二批为 xMemory、Forget to Improve、Zero-Mem 和 MemCon。
 
 既有九篇的 metadata 声明翻译与解读完成，历史核验范围和已知忠实性问题应结合逐篇记录判断。八篇记录浏览器验收通过，Memory-R1 为 `not_run`；MemGPT 仅翻译记录了人工审校，其余独立学术签字仍待进行。全部实验复现为 `not_run`。逐篇状态见 [`PROJECT_STATUS.md`](PROJECT_STATUS.md)。
 

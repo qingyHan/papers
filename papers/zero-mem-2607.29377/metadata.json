@@ -1,0 +1,90 @@
+{
+  "paper_id": "zero-mem-2607.29377",
+  "topic_id": "memory-complementarity-cost",
+  "reading_order": 3,
+  "short_title": "Zero-Mem",
+  "title": "Zero-Mem: Zero-Token Memory Operations for LLM Agents",
+  "title_zh": "Zero-Mem：面向 LLM 智能体的零 Token 记忆操作",
+  "authors": [
+    "Yilin Xiao",
+    "Zhehan Zhu",
+    "Yujing Zhang",
+    "Jin Chen",
+    "Zijin Hong",
+    "Luyao Zhuang",
+    "Qinggang Zhang",
+    "Shengyuan Chen",
+    "Xiaocao Ouyang",
+    "Lingfei Ren",
+    "Xiao Huang"
+  ],
+  "affiliations": [
+    "The Hong Kong Polytechnic University, Hong Kong SAR",
+    "School of Computing and Artificial Intelligence, Southwestern University of Finance and Economics",
+    "School of Artificial Intelligence, Jilin University"
+  ],
+  "source": {
+    "type": "arXiv",
+    "id": "2607.29377",
+    "version": "v2",
+    "date": "2026-11-30",
+    "url": "https://arxiv.org/abs/2607.29377v2",
+    "code_url": "https://github.com/Zero-Mem/Zero-mem",
+    "venue_note": "Preprint (cs.CL); v1 submitted 2026-07-31, v2 revised 2026-11-30.",
+    "verification": "已对照下载的 arXiv v2 锁定 PDF（9 页）与官方 arXiv HTML v2 页面核验。"
+  },
+  "source_pdf": {
+    "path": "source/original.pdf",
+    "original_filename": "2607.29377v2.pdf",
+    "pages": 9,
+    "size_bytes": 739307,
+    "sha256": "58bc02aa7cccfe59a0b21704b49dd20605f51a330989c001462f043de25c88f7",
+    "preservation": "直接从 https://arxiv.org/pdf/2607.29377 下载并核验 %PDF- 文件头与 SHA-256。"
+  },
+  "provenance": {
+    "downloaded_from": "https://arxiv.org/pdf/2607.29377",
+    "downloaded_on": "2026-12-20",
+    "copy_verified_sha256": "58bc02aa7cccfe59a0b21704b49dd20605f51a330989c001462f043de25c88f7"
+  },
+  "deliverables": {
+    "source_pdf": "source/original.pdf",
+    "translation_qa": "translation/QA_REPORT.md",
+    "intake": "drafts/00-intake.md",
+    "translation": "translation/index.html",
+    "translation_blocks": "translation/blocks/",
+    "analysis": "analysis/index.html",
+    "figures": "assets/figures/"
+  },
+  "workflow_status": {
+    "schema_version": 2,
+    "source_identity": {
+      "state": "verified"
+    },
+    "analysis": {
+      "completion": "complete",
+      "evidence_review": "cross_checked"
+    },
+    "translation": {
+      "completion": "complete",
+      "total_blocks": 115,
+      "reviewed_blocks": 115,
+      "review_level": "cross_checked"
+    },
+    "human_academic_review": {
+      "state": "pending_independent_signoff",
+      "scope": "已对照锁定 arXiv v2 PDF 与官方 HTML v2 复核双语翻译与深度解读，待独立人工学术签字。"
+    },
+    "browser_acceptance": {
+      "state": "not_run",
+      "workflow": "尚未在本环境中运行 Playwright/Chromium 桌面与窄屏浏览器回归验收。"
+    },
+    "benchmark_reproduction": "not_run",
+    "display": {
+      "source": "PDF 及 arXiv v2 版本已核对（9 页）",
+      "analysis": "完成并已对照原文核验",
+      "translation": "全文完成并已对照核验（9 页，115/115 块）",
+      "human_review": "待独立学术签字",
+      "browser": "未运行（需 Chromium 浏览器验收）"
+    }
+  }
+}

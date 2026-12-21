@@ -1,0 +1,1036 @@
+{
+  "sections": [
+    {
+      "id": "sec-4",
+      "title_en": "4 Experiments",
+      "title_zh": "4 实验",
+      "pdf_pages": "5–7",
+      "blocks": [
+        {
+          "id": "sec-4-b-001",
+          "kind": "heading",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "4.1 Experimental Setup"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "4.1 实验设置"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-b-002",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "We evaluate long-term agent memory on two complementary benchmarks: LoCoMo [ 18 ] and PerLTQA [ 19 ]. LoCoMo contains 50 multi-session dialogues, with an average of \\(\\sim\\) 18K tokens and \\(\\sim\\) 300 turns. Following prior work, we report results on its four answerable categories and omit the adversarial subset, which does not provide gold answers for the metrics used here. PerLTQA evaluates personalised long-term memory over longer contexts (around 25K tokens on average), with answers that are often sentence-style rather than short spans. We report BLEU-1 [ 20 ] and token-level F1 on both datasets, and additionally ROUGE-L [ 21 ] on PerLTQA to better capture sequence-level overlap for longer-form answers."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们在两个互补基准上评估长期智能体记忆：LoCoMo [18] 与 PerLTQA [19]。LoCoMo 包含 50 段多会话对话，平均约 18K token、约 300 轮。遵循先前工作，我们在其四个可回答类别上报告结果，省略未为本文所用指标提供标准答案的对抗子集（adversarial subset）。PerLTQA 评估更长上下文（平均约 25K token）下的个性化长期记忆，其答案通常为句子风格而非短片段。我们在两个数据集上报告 BLEU-1 [20] 和 token 级 F1，并在 PerLTQA 上额外报告 ROUGE-L [21] 以更好捕捉长答案的序列级重叠度。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-b-003",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "We compare against six baselines, grouped by how they access and organise memory. These baselines cover full-context reading, flat similarity retrieval, post-retrieval compression, and representative structured-memory designs. Flat or minimally structured baselines include (1) Full Memory, which provides the complete available history to the reader model without retrieval; (2) Naive RAG, which chunks original messages and retrieves the top- \\(20\\) chunks by vector similarity; and (3) LightMem, which reduces retrieval cost through multi-stage filtering and compression [ 6 ]. Structured memory baselines include (4) Nemori, which builds a hierarchical memory from episodic memories to higher-level semantic memories for long-term recall [ 15 ]; (5) A-Mem, which stores memory as structured notes connected by dynamic links [ 8 ]; and (6) MemoryOS, which organises memory into temporally layered storage with lifecycle management [ 7 ]."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们将 xMemory 与六种基线进行比较，按访问与组织记忆的方式分组，覆盖全上下文阅读、扁平相似度检索、检索后压缩以及代表性结构化记忆设计。扁平或极简结构基线包括：（1）Full Memory，不进行检索而向读取器提供完整可用历史；（2）Naive RAG，将原始消息分块并按向量相似度检索 top-\\(20\\) 个文本块；（3）LightMem，通过多阶段过滤与压缩降低检索成本 [6]。结构化记忆基线包括：（4）Nemori，构建从情景记忆到高层语义记忆的层次化记忆以实现长期召回 [15]；（5）A-Mem，将记忆存储为由动态链接相连的结构化笔记 [8]；（6）MemoryOS，将记忆组织为具备生命周期管理的时间分层存储 [7]。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-b-004",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "We evaluate all compared methods with three reader LLMs: two recent open-source models, Qwen3-8B [ 22 ] and Llama-3.1-8B-Instruct [ 23 ], and one closed-source model, GPT-5 nano. Final answers are generated with greedy decoding (temperature \\(=0.0\\)) for deterministic evaluation [ 24 ]. All retrieval and memory construction embeddings use text-embedding-3-small, and each method uses the same backbone model for memory construction and answer generation. Since LoCoMo and PerLTQA require different answer formats, we use dataset-specific answer prompts within each dataset. For GPT-5 nano, which does not expose token-level logits, we estimate uncertainty with GPT-4.1-mini. All xMemory hyperparameters are fixed across datasets and backbone models; their values and implementation details are reported in Appendix B for reproducibility."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们在三个读取器 LLM 上评估所有对比方法：两个近期开源模型 Qwen3-8B [22] 和 Llama-3.1-8B-Instruct [23]，以及一个闭源模型 GPT-5 nano。最终答案采用贪婪解码（temperature \\(=0.0\\)）生成以确保评测可确定性 [24]。所有检索与记忆构建嵌入均使用 text-embedding-3-small，且每种方法使用同一骨干模型进行记忆构建与答案生成。由于 LoCoMo 与 PerLTQA 要求不同的答案格式，我们在每个数据集内使用特定于该数据集的答题提示词。对于不暴露 token 级 logits 的 GPT-5 nano，我们使用 GPT-4.1-mini 估计不确定性。xMemory 的所有超参数在各数据集与骨干模型之间保持固定；具体数值与实现细节见附录 B 以便复现。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-b-005",
+          "kind": "heading",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "4.2 Main Results"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "4.2 主要结果"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-b-006",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Table 1 reports results on LoCoMo. Across all three backbones, xMemory achieves the best average performance, with especially clear gains on multi-hop and temporal questions. For example, with Qwen3-8B, average BLEU/F1 improves from 31.44/40.88 for Nemori to 34.48 / 43.98; with GPT-5 nano, it improves from 36.65/48.17 to 38.71 / 50.00 while reducing token usage from 9155 to 6581 per query."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 1 报告了 LoCoMo 上的结果。在全部三个骨干模型上，xMemory 均取得最佳平均性能，在多跳（Multi-hop）与时间（Temporal）问题上的提升尤为明显。例如，在 Qwen3-8B 上，平均 BLEU/F1 从 Nemori 的 31.44/40.88 提升至 34.48 / 43.98；在 GPT-5 nano 上，从 36.65/48.17 提升至 38.71 / 50.00，同时每次查询的 token 用量从 9155 降至 6581。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-b-007",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Compared with both flat retrieval and structured memory baselines, these results suggest that agent memory benefits from decoupling decisive evidence before high-level organisation and retrieval. Full Memory and Naive RAG preserve large amounts of raw context but often return redundant or weakly discriminative evidence, while LightMem reduces cost mainly through post-retrieval compression and performs worse on multi-hop and temporal questions. Structured baselines introduce higher-level organisation, but their memory structures are not explicitly centred on decoupled evidence units and revisable grouping. By contrast, xMemory first decouples distinctive evidence into memory components, organises them into revisable groups, and retrieves top-down over this structure."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "与扁平检索和结构化记忆基线相比，这些结果表明智能体记忆受益于在高层组织与检索之前先解耦决定性证据。Full Memory 和 Naive RAG 保留了大量原始上下文，但往往返回冗余或区分度弱的证据；LightMem 主要通过检索后压缩降低成本，在多跳和时间问题上表现较差。结构化基线引入了高层组织，但其记忆结构并未显式围绕解耦后的证据单元与可修订分组构建。相比之下，xMemory 首先将区分性证据解耦为记忆组件，将其组织为可修订的组，并在该结构上自顶向下检索。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-b-008",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "Table 2 reports results on PerLTQA, which contains longer contexts and more sentence-style answers than LoCoMo. xMemory remains consistently effective across all three backbone models, showing that the proposed retrieval principle transfers beyond multi-session dialogue recall to longer personalised memory reasoning. With Qwen3-8B, it achieves the best BLEU/F1/ROUGE-L at 36.24 / 47.08 / 42.50 while using the fewest tokens; with Llama-3.1-8B-Instruct, it reaches 42.68 / 52.37 / 47.84. These gains suggest that xMemory improves selective evidence access while preserving the information needed for coherent sentence-level reconstruction."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 2 报告了上下文更长、答案更偏向句子风格的 PerLTQA 结果。xMemory 在全部三个骨干模型上保持一致的有效性，说明所提出的检索原则能够从多会话对话召回迁移到更长的个性化记忆推理。在 Qwen3-8B 上，它以最少的 token 用量取得了 36.24 / 47.08 / 42.50 的最佳 BLEU/F1/ROUGE-L；在 Llama-3.1-8B-Instruct 上达到 42.68 / 52.37 / 47.84。这些提升表明 xMemory 在改善选择性证据访问的同时，保留了连贯句子级重建所需的信息。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-b-009",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "We report tokens per query as the average end-to-end inference cost, including retrieval, answer generation, and auxiliary calls. Across both datasets, xMemory achieves better answer quality with competitive or fewer tokens than strong memory baselines, indicating that its gains come from delivering more concentrated evidence rather than exposing more history. For example, on LoCoMo with Qwen3-8B, xMemory reduces token usage from 7755 for Nemori to 4711 while also improving average BLEU/F1 from 31.44/40.88 to 34.48 / 43.98. These results suggest that token efficiency in agent memory should be measured by evidence utility rather than context reduction alone."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们将每查询 token 数报告为平均端到端推理成本，包含检索、答案生成及辅助调用。在两个数据集上，xMemory 均以与强记忆基线相当或更少的 token 取得更高答案质量，说明其增益来自提供更浓缩的证据，而非暴露更多历史。例如，在 LoCoMo（Qwen3-8B）上，xMemory 将 token 用量从 Nemori 的 7755 降至 4711，同时将平均 BLEU/F1 从 31.44/40.88 提升至 34.48 / 43.98。这些结果表明，智能体记忆中的 token 效率应以证据效用而非单纯的上下文缩减来衡量。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-1",
+          "kind": "table",
+          "number": "1",
+          "pdf_page": 6,
+          "title_en": "Main results on LoCoMo (Qwen3-8B, Llama-3.1-8B-Instruct, GPT-5 nano). F = flat baseline, S = structured baseline.",
+          "title_zh": "LoCoMo 主实验结果（Qwen3-8B、Llama-3.1-8B-Instruct、GPT-5 nano）。F = 扁平基线，S = 结构化基线。",
+          "headers_en": [
+            "Model",
+            "Method",
+            "Multi-hop BLEU",
+            "Multi-hop F1",
+            "Temporal BLEU",
+            "Temporal F1",
+            "Open-domain BLEU",
+            "Open-domain F1",
+            "Single-hop BLEU",
+            "Single-hop F1",
+            "Avg BLEU",
+            "Avg F1",
+            "Token/query"
+          ],
+          "rows_en": [
+            [
+              "Qwen3-8B",
+              "Full Memory (F)",
+              "24.63",
+              "31.66",
+              "10.02",
+              "12.58",
+              "12.48",
+              "17.59",
+              "33.80",
+              "44.00",
+              "25.83",
+              "33.54",
+              "18535.90"
+            ],
+            [
+              "Qwen3-8B",
+              "Naive RAG (F)",
+              "22.46",
+              "34.28",
+              "17.21",
+              "21.32",
+              "12.35",
+              "17.08",
+              "35.68",
+              "45.22",
+              "27.95",
+              "36.48",
+              "8633.28"
+            ],
+            [
+              "Qwen3-8B",
+              "LightMem (F)",
+              "19.63",
+              "26.23",
+              "22.67",
+              "27.61",
+              "9.83",
+              "14.37",
+              "31.34",
+              "40.66",
+              "26.04",
+              "33.66",
+              "5545.35"
+            ],
+            [
+              "Qwen3-8B",
+              "Nemori (S)",
+              "24.68",
+              "36.82",
+              "25.78",
+              "33.76",
+              "12.71",
+              "18.48",
+              "38.02",
+              "47.52",
+              "31.44",
+              "40.88",
+              "7754.66"
+            ],
+            [
+              "Qwen3-8B",
+              "A-Mem (S)",
+              "23.32",
+              "33.26",
+              "22.29",
+              "32.53",
+              "9.08",
+              "16.72",
+              "33.61",
+              "42.52",
+              "27.84",
+              "37.13",
+              "9103.46"
+            ],
+            [
+              "Qwen3-8B",
+              "MemoryOS (S)",
+              "17.12",
+              "21.74",
+              "26.84",
+              "32.26",
+              "14.53",
+              "16.25",
+              "35.83",
+              "40.37",
+              "29.20",
+              "33.76",
+              "7234.66"
+            ],
+            [
+              "Qwen3-8B",
+              "xMemory (Ours)",
+              "27.24",
+              "38.57",
+              "29.58",
+              "37.46",
+              "15.55",
+              "20.69",
+              "40.94",
+              "50.94",
+              "34.48",
+              "43.98",
+              "4711.29"
+            ],
+            [
+              "Llama-3.1-8B-Ins",
+              "Full Memory (F)",
+              "15.11",
+              "21.52",
+              "6.06",
+              "8.06",
+              "7.78",
+              "11.13",
+              "23.29",
+              "35.13",
+              "17.23",
+              "25.50",
+              "18524.70"
+            ],
+            [
+              "Llama-3.1-8B-Ins",
+              "Naive RAG (F)",
+              "13.77",
+              "19.40",
+              "6.20",
+              "8.61",
+              "6.99",
+              "10.22",
+              "21.90",
+              "35.37",
+              "16.21",
+              "25.30",
+              "11522.60"
+            ],
+            [
+              "Llama-3.1-8B-Ins",
+              "LightMem (F)",
+              "16.43",
+              "23.76",
+              "12.44",
+              "15.61",
+              "9.83",
+              "13.70",
+              "21.68",
+              "25.08",
+              "18.05",
+              "22.15",
+              "5708.11"
+            ],
+            [
+              "Llama-3.1-8B-Ins",
+              "Nemori (S)",
+              "18.18",
+              "26.30",
+              "19.23",
+              "26.09",
+              "9.24",
+              "12.06",
+              "26.19",
+              "40.18",
+              "22.21",
+              "32.95",
+              "9802.69"
+            ],
+            [
+              "Llama-3.1-8B-Ins",
+              "A-Mem (S)",
+              "15.88",
+              "20.90",
+              "19.92",
+              "24.91",
+              "9.92",
+              "11.34",
+              "24.86",
+              "39.90",
+              "21.52",
+              "31.51",
+              "10268.77"
+            ],
+            [
+              "Llama-3.1-8B-Ins",
+              "MemoryOS (S)",
+              "13.26",
+              "17.83",
+              "19.88",
+              "23.95",
+              "11.48",
+              "12.92",
+              "24.76",
+              "28.67",
+              "20.81",
+              "24.72",
+              "7212.07"
+            ],
+            [
+              "Llama-3.1-8B-Ins",
+              "xMemory (Ours)",
+              "22.21",
+              "30.99",
+              "21.20",
+              "27.42",
+              "11.58",
+              "14.61",
+              "28.43",
+              "41.15",
+              "24.73",
+              "34.77",
+              "5539.97"
+            ],
+            [
+              "GPT-5 nano",
+              "Full Memory (F)",
+              "22.95",
+              "34.07",
+              "20.02",
+              "23.50",
+              "21.61",
+              "26.42",
+              "32.71",
+              "46.97",
+              "27.58",
+              "38.44",
+              "18544.25"
+            ],
+            [
+              "GPT-5 nano",
+              "Naive RAG (F)",
+              "21.34",
+              "32.31",
+              "28.43",
+              "29.05",
+              "22.63",
+              "26.56",
+              "36.68",
+              "46.35",
+              "31.28",
+              "38.94",
+              "7531.46"
+            ],
+            [
+              "GPT-5 nano",
+              "LightMem (F)",
+              "23.13",
+              "32.07",
+              "41.06",
+              "55.23",
+              "21.27",
+              "26.38",
+              "37.52",
+              "44.31",
+              "34.60",
+              "43.23",
+              "6850.04"
+            ],
+            [
+              "GPT-5 nano",
+              "Nemori (S)",
+              "24.80",
+              "37.11",
+              "41.56",
+              "54.25",
+              "22.61",
+              "29.29",
+              "40.35",
+              "51.67",
+              "36.65",
+              "48.17",
+              "9154.76"
+            ],
+            [
+              "GPT-5 nano",
+              "A-Mem (S)",
+              "24.12",
+              "35.88",
+              "40.87",
+              "54.67",
+              "20.83",
+              "27.61",
+              "38.42",
+              "46.13",
+              "35.22",
+              "44.88",
+              "9610.94"
+            ],
+            [
+              "GPT-5 nano",
+              "MemoryOS (S)",
+              "24.47",
+              "36.13",
+              "39.78",
+              "55.34",
+              "21.45",
+              "28.71",
+              "39.39",
+              "48.68",
+              "35.62",
+              "46.53",
+              "7029.02"
+            ],
+            [
+              "GPT-5 nano",
+              "xMemory (Ours)",
+              "27.56",
+              "39.97",
+              "46.10",
+              "57.62",
+              "25.53",
+              "30.92",
+              "41.14",
+              "52.63",
+              "38.71",
+              "50.00",
+              "6581.20"
+            ]
+          ],
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-2",
+          "kind": "table",
+          "number": "2",
+          "pdf_page": 7,
+          "title_en": "Main results on PerLTQA (BLEU, F1, ROUGE-L, Tok.).",
+          "title_zh": "PerLTQA 主实验结果（BLEU、F1、ROUGE-L、每查询 token 数）。",
+          "headers_en": [
+            "Method",
+            "Qwen3-8B BLEU",
+            "Qwen3-8B F1",
+            "Qwen3-8B R-L",
+            "Qwen3-8B Tok.",
+            "Llama-3.1 BLEU",
+            "Llama-3.1 F1",
+            "Llama-3.1 R-L",
+            "Llama-3.1 Tok.",
+            "GPT-5 nano BLEU",
+            "GPT-5 nano F1",
+            "GPT-5 nano R-L",
+            "GPT-5 nano Tok."
+          ],
+          "rows_en": [
+            [
+              "Full Memory (F)",
+              "32.73",
+              "42.15",
+              "36.65",
+              "25045",
+              "33.00",
+              "44.40",
+              "39.43",
+              "25098",
+              "24.37",
+              "34.97",
+              "29.81",
+              "25212"
+            ],
+            [
+              "Naive RAG (F)",
+              "32.08",
+              "41.37",
+              "35.95",
+              "6274",
+              "33.67",
+              "44.84",
+              "39.65",
+              "9531",
+              "27.35",
+              "37.76",
+              "32.35",
+              "10756"
+            ],
+            [
+              "LightMem (F)",
+              "29.12",
+              "40.21",
+              "34.67",
+              "7692",
+              "31.83",
+              "42.33",
+              "38.37",
+              "5452",
+              "24.84",
+              "34.51",
+              "29.33",
+              "7579"
+            ],
+            [
+              "Nemori (S)",
+              "32.55",
+              "42.80",
+              "38.05",
+              "9092",
+              "41.01",
+              "49.62",
+              "44.65",
+              "11440",
+              "33.44",
+              "41.79",
+              "38.43",
+              "11883"
+            ],
+            [
+              "A-Mem (S)",
+              "31.36",
+              "40.92",
+              "36.45",
+              "9864",
+              "35.56",
+              "45.79",
+              "41.38",
+              "7707",
+              "33.12",
+              "41.17",
+              "37.94",
+              "14718"
+            ],
+            [
+              "MemoryOS (S)",
+              "35.14",
+              "42.35",
+              "38.48",
+              "6499",
+              "34.79",
+              "42.03",
+              "38.22",
+              "6511",
+              "27.66",
+              "33.83",
+              "31.44",
+              "12669"
+            ],
+            [
+              "xMemory (Ours)",
+              "36.24",
+              "47.08",
+              "42.50",
+              "5087",
+              "42.68",
+              "52.37",
+              "47.84",
+              "6066",
+              "36.79",
+              "46.23",
+              "41.25",
+              "7307"
+            ]
+          ],
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "sec-5",
+      "title_en": "5 Analysis",
+      "title_zh": "5 分析",
+      "pdf_pages": "7–9",
+      "blocks": [
+        {
+          "id": "sec-5-b-001",
+          "kind": "heading",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "5.1 Ablation Studies"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "5.1 消融实验"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-b-002",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "We first ablate memory structuring and the two retrieval stages on LoCoMo with Qwen3-8B. As shown in Figure 3 (a), Memory-only improves average BLEU/F1 from 27.95/36.48 for Naive RAG to 31.81/40.77, showing that retrieval over decoupled memory units is more effective than retrieval over flat raw chunks, even with basic similarity matching. Adding Stage I improves selection over groups and components, while Stage II improves uncertainty guided expansion to segments and messages. Combining both stages gives the best trade-off, with the highest average BLEU/F1 and the lowest token usage."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们首先在 LoCoMo 上以 Qwen3-8B 对记忆结构化与两个检索阶段进行消融。如图 3(a) 所示，仅使用记忆结构（Memory-only）就将平均 BLEU/F1 从 Naive RAG 的 27.95/36.48 提升至 31.81/40.77，表明即使采用基础相似度匹配，在解耦记忆单元上检索也比在扁平原始分块上检索更有效。加入 Stage I 改进了对组和组件的选择，加入 Stage II 改进了不确定性引导的片段与消息展开。结合两个阶段实现了最佳权衡，获得最高平均 BLEU/F1 与最低 token 用量。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-b-003",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "We next study the upper bound on the number of memory components per group. This parameter controls routing arity: a larger candidate set within each group makes decisive evidence harder to identify in dialogue memory with high semantic similarity, while an overly small group size scatters related facts. Guided by a Fano style lower bound, which shows that routing error increases with candidate size when discriminative information is bounded, we choose 12 as a practical threshold and then validate it empirically. Figure 3 (b) shows that this setting performs best, reaching 34.48 BLEU and 43.98 F1 with 4.48 components per group on average. Larger groups weaken discrimination, while smaller groups fragment the hierarchy. Full results and the detailed theoretical motivation are provided in Appendix C.1 and Appendix C.2."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "接下来我们研究每个组内记忆组件数量上限。该参数控制路由扇出（routing arity）：在语义高度相似的对话记忆中，组内候选集越大，决定性证据越难识别；而组过大或过小又会分别削弱区分度或打散相关事实。在费诺（Fano）风格下界的引导下（该下界表明在区分性信息有限时，路由误差随候选规模增大而上升），我们选择 12 作为实用阈值并进行实证验证。图 3(b) 显示该设置表现最佳，平均每组 4.48 个组件时达到 34.48 BLEU 和 43.98 F1。更大的组削弱区分度，更小的组则使层次结构碎片化。完整结果与理论动机见附录 C.1 与附录 C.2。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-b-004",
+          "kind": "heading",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "5.2 Retroactive Restructuring in Memory Construction"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "5.2 记忆构建中的回溯性重组"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-b-005",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Unlike standard RAG, where the retrieval corpus is usually fixed, agent memory evolves as new interactions arrive. In xMemory, later insertions can trigger split or merge operations over high-level groups, thereby revising the assignment of previously created memory components. We measure this effect with the dynamic reassignment ratio, defined as the fraction of existing components whose group assignment changes during later insertions."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "与检索语料通常固定的标准 RAG 不同，智能体记忆随新交互到达而演化。在 xMemory 中，后续插入会触发对高层组的拆分或合并操作，从而修订先前创建的记忆组件所属的组。我们用“动态重分配比率”（dynamic reassignment ratio）衡量这一效应，即在后续插入期间其所属组发生变化的既有组件比例。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-b-006",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Figure 4 shows that such retroactive restructuring improves downstream QA. Disabling both split and merge freezes the structure, yields 0% reassignment, and reduces average F1 to 38.59, whereas the full system reaches the highest reassignment ratio (44.91%) and the best average F1 (43.98). The structure statistics in Appendix C.4 further show that split and merge play complementary roles: split enables revision by repartitioning broad groups, while merge prevents the high-level index from becoming unnecessarily fragmented. These results support our claim that revisability is not merely an implementation detail, but a useful property for memory organisation under evolving evidence."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 4 显示这种回溯性重组提升了下游 QA 表现。同时禁用拆分与合并会冻结结构，重分配比率为 0%，平均 F1 降至 38.59；而完整系统取得最高重分配比率（44.91%）与最佳平均 F1（43.98）。附录 C.4 中的结构统计进一步表明，拆分与合并起互补作用：拆分通过重新划分宽泛的组实现修订，而合并防止高层索引变得不必要地碎片化。这些结果支持了我们的主张：可修订性不仅是一个实现细节，更是证据演化下记忆组织的有益属性。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-b-007",
+          "kind": "heading",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "5.3 Retrieval Efficiency and Cost Performance Trade-off"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "5.3 检索效率与成本—性能权衡"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-b-008",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "To understand why xMemory improves answer quality while reducing inference-time context cost, we compare three retrieval settings on LoCoMo with Qwen3-8B: (1) Naive RAG with top- \\(20\\) chunks; (2) RAG with the LLMLingua-2 pruning module [ 25 ] as in LightMem [ 6 ]; and (3) xMemory. For each query, we remove stopwords from the reference answer and treat the remaining content words as answer evidence units. A retrieved block is counted as 1-hit, 2-hit, or multi-hit if it contains one, two, or at least three distinct answer evidence units, respectively. Figure 5 shows that xMemory retrieves denser evidence across all question categories, with consistently higher 2-hit and multi-hit proportions than both RAG baselines. This suggests that decoupling memory into finer-grained components helps concentrate answer-relevant evidence before retrieval, rather than leaving it dispersed across redundant raw chunks. By contrast, pruning shifts mass from 2-hit and multi-hit blocks toward 1-hit blocks, suggesting that post-retrieval compression can fragment entangled evidence even when the remaining context is broadly relevant. For example, on multi-hop questions, xMemory increases the 2-hit and multi-hit proportions to 13.14% and 12.19%, compared with 7.82% and 6.53% for Naive RAG."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "为了理解为何 xMemory 能在降低推理时上下文成本的同时提升答案质量，我们在 LoCoMo（Qwen3-8B）上比较三种检索设置：（1）top-\\(20\\) 分块的 Naive RAG；（2）与 LightMem [6] 相同、配备 LLMLingua-2 剪枝模块 [25] 的 RAG；（3）xMemory。对于每个查询，我们去除参考答案中的停用词，将剩余实词视为答案证据单元。若检索块包含 1 个、2 个或至少 3 个不同的答案证据单元，则分别计为 1-hit、2-hit 或 multi-hit。图 5 显示 xMemory 在所有问题类别上都检索到更密集的证据，其 2-hit 和 multi-hit 占比持续高于两个 RAG 基线。这表明将记忆解耦为更细粒度的组件有助于在检索前浓缩答案相关证据，而非任其分散在冗余的原始分块中。相比之下，剪枝将分布从 2-hit 和 multi-hit 推向 1-hit，说明检索后压缩可能将纠缠的证据打碎，即便剩余上下文大体相关。例如，在多跳问题上，xMemory 将 2-hit 与 multi-hit 占比提高至 13.14% 和 12.19%，而 Naive RAG 仅为 7.82% 和 6.53%。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-b-009",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "We further evaluate coverage efficiency by comparing how many retrieved blocks and tokens are needed to cover all answer evidence units. Table 3 shows that pruning reduces token cost relative to Naive RAG, but requires more blocks and yields lower accuracy, consistent with fragmented evidence after compression. In contrast, xMemory achieves the best BLEU/F1 while covering answer evidence with substantially fewer blocks and tokens. This suggests that xMemory improves not simply by retrieving less context, but by concentrating more answer-relevant evidence into a smaller retrieval budget."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们进一步通过比较覆盖全部答案证据单元所需的检索块数与 token 数来评估覆盖效率。表 3 显示剪枝相对 Naive RAG 降低了 token 成本，但需要更多检索块且准确率更低，这与压缩后证据碎片化一致。相反，xMemory 在取得最佳 BLEU/F1 的同时，以显著更少的检索块和 token 覆盖答案证据。这表明 xMemory 的提升并非仅仅因为检索了更少的上下文，而是因为在更小的检索预算内浓缩了更多答案相关证据。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-b-010",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "The above analysis focuses on inference-time retrieval efficiency. We next examine whether this advantage remains after accounting for memory construction cost. Following the LightMem-style reporting setup [ 6 ], we calculate construction tokens and compute total token cost as average construction cost plus average inference tokens per query multiplied by the corresponding query count. The exact statistics used for this analysis are reported in Appendix C.5."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "上述分析关注的是推理时检索效率。接下来我们考察计入记忆构建成本后这一优势是否依然成立。遵循 LightMem 风格的报告设置 [6]，我们计算构建 token，并将总 token 成本定义为平均构建成本加上平均每查询推理 token 乘以相应查询数。用于该分析的精确统计数据见附录 C.5。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-b-011",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "As shown in Figure 6, xMemory achieves the most favourable trade-off. Flat baselines such as Naive RAG and LightMem use relatively low or moderate token budgets, but obtain lower answer quality. Structured memory baselines improve over flat retrieval in some cases, but usually incur higher construction and inference costs. In contrast, xMemory attains the highest average BLEU while using a lower total token cost than Nemori, MemoryOS, and A-Mem. This suggests that the denser evidence retrieved by xMemory not only improves local coverage efficiency, but also translates into a better end-to-end efficiency–quality balance after amortising construction cost."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "如图 6 所示，xMemory 取得了最有利的权衡。Naive RAG 与 LightMem 等扁平基线使用较低或中等的 token 预算，但答案质量较低。结构化记忆基线在某些情况下优于扁平检索，但通常带来更高的构建和推理成本。相比之下，xMemory 取得最高平均 BLEU，且总 token 成本低于 Nemori、MemoryOS 和 A-Mem。这表明 xMemory 检索到的更密集证据不仅提升了局部覆盖效率，而且在摊销构建成本后也转化为更优的端到端效率—质量平衡。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "figure-3",
+          "kind": "figure",
+          "number": "3",
+          "pdf_page": 8,
+          "src": "../assets/figures/figure-3.png",
+          "caption_en": "Figure 3: Ablation studies on LoCoMo with Qwen3-8B. (a) Retrieval-stage ablation summarising the effect of memory structuring, Stage I, and Stage II on average BLEU/F1 and token usage. (b) Effect of the upper bound (UB) of memory components per group, showing average BLEU/F1 and the resulting average number of components per group.",
+          "caption_zh": "图 3：LoCoMo 上以 Qwen3-8B 进行的消融实验。(a) 检索阶段消融，总结记忆结构化、Stage I 与 Stage II 对平均 BLEU/F1 和 token 用量的影响。(b) 组内记忆组件数量上限敏感性分析（8–14）。",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "figure-4",
+          "kind": "figure",
+          "number": "4",
+          "pdf_page": 8,
+          "src": "../assets/figures/figure-4.png",
+          "caption_en": "Figure 4: Retroactive restructuring. Freezing high-level restructuring yields 0% reassignment and lower QA performance, while the full system performs substantial reassignment and achieves the best Avg. BLEU/F1.",
+          "caption_zh": "图 4：回溯性重组。冻结高层重组会产生 0% 的重分配比率与更低的 QA 表现，而完整系统产生 44.91% 的重分配比率与最佳平均 BLEU/F1。",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "figure-5",
+          "kind": "figure",
+          "number": "5",
+          "pdf_page": 9,
+          "src": "../assets/figures/figure-5.png",
+          "caption_en": "Figure 5: Evidence hit distribution by question category. Each subplot shows the proportions of retrieved blocks that are 1-hit, 2-hit, or multi-hit, comparing Naive RAG, RAG with pruning, and xMemory. Higher 2-hit and multi-hit proportions indicate denser evidence retrieval.",
+          "caption_zh": "图 5：按问题类别划分的证据命中分布。各子图展示了被检索块中 1-hit、2-hit 与 multi-hit 的占比，对比 Naive RAG、RAG + 剪枝与 xMemory。",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "figure-6",
+          "kind": "figure",
+          "number": "6",
+          "pdf_page": 9,
+          "src": "../assets/figures/figure-6.png",
+          "caption_en": "Figure 6: Cost–performance trade-off on LoCoMo. Total token cost is plotted against average BLEU with Qwen3-8B.",
+          "caption_zh": "图 6：LoCoMo 上的成本—性能权衡。横轴为端到端总 token 成本（k），纵轴为 Qwen3-8B 下的平均 BLEU。",
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-3",
+          "kind": "table",
+          "number": "3",
+          "pdf_page": 9,
+          "title_en": "Average evidence coverage efficiency on LoCoMo (Qwen3-8B).",
+          "title_zh": "LoCoMo 平均证据覆盖效率（Qwen3-8B）。",
+          "headers_en": [
+            "Method",
+            "BLEU",
+            "F1",
+            "Blocks ↓",
+            "Tokens ↓"
+          ],
+          "rows_en": [
+            [
+              "Naive RAG",
+              "27.95",
+              "36.48",
+              "10.81",
+              "1979.26"
+            ],
+            [
+              "RAG + Pruning",
+              "26.55",
+              "34.58",
+              "13.31",
+              "1587.99"
+            ],
+            [
+              "xMemory",
+              "34.48",
+              "43.98",
+              "5.66",
+              "974.56"
+            ]
+          ],
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-5",
+          "kind": "table",
+          "number": "5",
+          "pdf_page": 18,
+          "title_en": "Retrieval-stage ablation on LoCoMo with Qwen3-8B.",
+          "title_zh": "LoCoMo 检索阶段消融结果（Qwen3-8B）。",
+          "headers_en": [
+            "Setting",
+            "Avg BLEU",
+            "Avg F1",
+            "Token/query"
+          ],
+          "rows_en": [
+            [
+              "Naive RAG",
+              "27.95",
+              "36.48",
+              "8633.28"
+            ],
+            [
+              "Memory-only",
+              "31.81",
+              "40.77",
+              "7235.56"
+            ],
+            [
+              "+Stage I",
+              "32.55",
+              "40.64",
+              "6320.72"
+            ],
+            [
+              "+Stage II",
+              "33.23",
+              "42.55",
+              "6556.58"
+            ],
+            [
+              "xMemory (Full)",
+              "34.48",
+              "43.98",
+              "4711.29"
+            ]
+          ],
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-8",
+          "kind": "table",
+          "number": "8",
+          "pdf_page": 20,
+          "title_en": "Retroactive restructuring on LoCoMo (Qwen3-8B).",
+          "title_zh": "LoCoMo 回溯性重组消融结果（Qwen3-8B）。",
+          "headers_en": [
+            "Setting",
+            "Avg BLEU",
+            "Avg F1",
+            "Reassign ratio"
+          ],
+          "rows_en": [
+            [
+              "w/o merge&split",
+              "31.30",
+              "38.59",
+              "0.00%"
+            ],
+            [
+              "w/o split",
+              "31.73",
+              "39.18",
+              "17.33%"
+            ],
+            [
+              "w/o merge",
+              "32.54",
+              "40.33",
+              "26.23%"
+            ],
+            [
+              "xMemory (Full)",
+              "34.48",
+              "43.98",
+              "44.91%"
+            ]
+          ],
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-10",
+          "kind": "table",
+          "number": "10",
+          "pdf_page": 21,
+          "title_en": "Construction and inference token statistics on LoCoMo (Qwen3-8B).",
+          "title_zh": "LoCoMo 构建与推理 token 成本统计（Qwen3-8B）。",
+          "headers_en": [
+            "Method",
+            "Construction Token (k)",
+            "Token/query",
+            "Avg BLEU",
+            "Avg F1"
+          ],
+          "rows_en": [
+            [
+              "Full Memory (F)",
+              "0.00",
+              "18535.90",
+              "25.83",
+              "33.54"
+            ],
+            [
+              "Naive RAG (F)",
+              "0.00",
+              "8633.28",
+              "27.95",
+              "36.48"
+            ],
+            [
+              "LightMem (F)",
+              "125.95",
+              "5545.35",
+              "26.04",
+              "33.66"
+            ],
+            [
+              "Nemori (S)",
+              "381.29",
+              "7754.66",
+              "31.44",
+              "40.88"
+            ],
+            [
+              "A-Mem (S)",
+              "1008.55",
+              "9103.46",
+              "27.84",
+              "37.13"
+            ],
+            [
+              "MemoryOS (S)",
+              "481.89",
+              "7234.66",
+              "29.20",
+              "33.76"
+            ],
+            [
+              "xMemory (Ours)",
+              "421.91",
+              "4711.29",
+              "34.48",
+              "43.98"
+            ]
+          ],
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    }
+  ]
+}

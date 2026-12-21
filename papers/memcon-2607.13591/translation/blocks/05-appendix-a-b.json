@@ -1,0 +1,2329 @@
+{
+  "sections": [
+    {
+      "id": "appendix-a",
+      "title_en": "Appendix A Experimental Setup Details",
+      "title_zh": "附录 A 实验设置细节",
+      "pdf_pages": "14",
+      "blocks": [
+        {
+          "id": "app-a-p01",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "Recurring interactive goals expose plan reuse, recovery from repeated actions, and retrieval adaptation as memory accumulates; the original QA configuration tests memory-state adaptation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "重复出现的交互式目标暴露了随记忆积累而发生的计划复用、从重复动作中恢复以及检索自适应需求；原始问答配置则使用更简化的状态与不同的工具流程。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-a-1-h",
+          "kind": "heading",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "A.1 Benchmarks"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.1 评测基准"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-a-1-int-h",
+          "kind": "heading",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "Interactive decision-making (long-horizon, multi-step)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "交互式决策（长程、多步）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-a-p02",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "ALFWorld ( Shridhar et al., 2021 ) contains 134 household tasks across 6 types ( put, clean, heat, cool, examine, puttwo ); it couples a TextWorld front-end with embodied AI2-THOR back-ends. PDDL Planning consists of 100 classical planning tasks spanning blocksworld, barman, gripper, tyreworld , closely related to PlanBench ( Valmeekam et al., 2023 ; Liu et al., 2023 ; Helmert, 2006 ) . ScienceWorld ( Wang et al., 2022 ) contains 100 elementary-science experimental tasks (boiling water, melting ice, finding animals by property, etc.)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "ALFWorld（Shridhar et al., 2021）包含跨越 6 种类型（put、clean、heat、cool、examine、puttwo）的 134 个家庭任务；它将 TextWorld 交互界面与具身任务目标耦合在一起。PDDL 规划（60 个任务）涵盖 Blocksworld、Barman、Gripper 与 Tyreworld 等经典规划域，以步骤有效性及最终目标达成率评判。ScienceWorld（Wang et al., 2022）（100 个任务）测试文本化科学实验中的多步操作与工具使用。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-a-1-qa-h",
+          "kind": "heading",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "Knowledge / web / tool-use QA."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "知识 / 网页 / 工具使用问答。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-a-p03",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "TriviaQA ( Joshi et al., 2017 ) (200 questions, short-answer open-domain QA); WebWalkerQA ( Wu et al., 2025 ) ( WebQA in the tables ; 200 multi-hop web traversal questions requiring site navigation and information extraction); GAIA ( Mialon et al., 2023 ) (165 general-AI-assistant questions spanning tool use, web search, and document reading)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "TriviaQA（Joshi et al., 2017）（200 道开放域简答题目）；WebWalkerQA（Wu et al., 2025）（表格中简记为 WebQA，200 道多跳网页遍历问题）；以及 GAIA（Mialon et al., 2023）（165 道需要工具使用与多步推理的综合助手任务）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-a-1-head-h",
+          "kind": "heading",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "Headroom."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "性能余量（Headroom）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-a-p04",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "ALFWorld, PDDL, and ScienceWorld were also used to evaluate G-Memory ( Zhang et al., 2025 ) , the store MemCon wraps. Saturation depends on the backbone. With GPT-4.1-mini, ALFWorld reaches 31–43% without memory and 68–71% for the best method; the best PDDL and ScienceWorld scores are at most 41% (Table 1 ). GPT-6-Luna approaches the ceiling on ALFWorld (90–96%) and ScienceWorld (94–98%; Table 6 ). WebWalkerQA and GAIA retain headroom: their best scores across the reported configurations are 26.5% and 37.0%."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "ALFWorld、PDDL 与 ScienceWorld 也曾被用于评估 MemCon 所包装的底层存储 G-Memory（Zhang et al., 2025）。各基准的饱和度取决于骨干模型与运行器配置；因此，跨不同存储后端或框架的绝对得分不可脱离各自控制变量直接外推。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-a-2-h",
+          "kind": "heading",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "A.2 Agent Frameworks"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.2 智能体框架"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-a-p05",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "The runners share task loaders, tools, and evaluation protocols. Lobster calls an OpenAI-compatible chat API directly; LangGraph ( LangChain Team, 2024 ) provides graph-structured workflows; Microsoft Agent-Framework provides pipeline orchestration. Interactive tasks use a 30-step horizon; QA uses benchmark-default budgets. Temperature and tool protocols are shared across memory comparisons."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "各运行器共享相同的任务加载器、工具与评估协议。Lobster 直接调用 OpenAI 兼容的聊天 API；LangGraph（LangChain Team, 2024）以有状态图编排执行循环；Microsoft Agent-Framework（Agent-FW）提供消息驱动的多步工具调用运行时。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-a-3-h",
+          "kind": "heading",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "A.3 Memory Baselines"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.3 记忆基线"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-a-p06",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "The table labels identify adapted modules on a shared retrieve/store interface: MetaGPT uses vector retrieval over trajectories; Voyager summarizes trajectories before cosine-similarity retrieval; Generative uses LLM relevance re-ranking; ChatDev summarizes phases every 10 steps without cross-task retrieval; MemoryBank adds temporal decay; OAgent induces rules by comparing successful and failed trials; ExperienceBank uses LLM-scored experience retrieval; and G-Memory combines vector retrieval, graph traversal, and scored insight rules. The additional backbone tables also include a LatentMem -labeled module. These labels denote experimental adaptations rather than verified reproductions of the cited systems, particularly for OAgent and LatentMem, whose original descriptions do not establish implementation equivalence. The Empty control disables memory. MemCon wraps G-Memory, making this pair the controlled comparison that holds the storage design fixed."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表格标签对应构建在统一 retrieve/store 接口之上的适配模块：MetaGPT 对轨迹使用向量检索；Voyager 汇总并检索可复用技能描述；Generative Agents 采用基于相关性/时近性的生成式重排序；ChatDev 维护轨迹摘要；MemoryBank 基于衰减机制组织历史；OAgent 提取对比规则洞见；ExpBank 检索经验样本；G-Memory 构建层次化图记忆；附加骨干表中的 LatentMem 使用潜变量记忆适配。这些实现旨在在共享接口下比较访问与组织策略，而非复刻各论文完整端到端系统。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-a-4-h",
+          "kind": "heading",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "A.4 Hyperparameter Selection Protocol"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "A.4 超参数选择协议"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-a-p07",
+          "kind": "paragraph",
+          "pdf_page": 14,
+          "source": {
+            "language": "en",
+            "text": "Per-backbone \\((\\alpha,\\gamma,c)\\) are selected by grid search on a held-out 30-task ALFWorld subset with Lobster; shared defaults and values appear in Appendix C . The Q-table and plan index persist across tasks. Main comparisons use one deployment stream per configuration; Appendix D reports mean \\(\\pm\\) standard deviation over three trials. Appendix C discusses reuse outside the tuning setting."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "每个骨干模型的 \\((\\alpha,\\gamma,c)\\) 在留出的 30 任务 ALFWorld 子集上通过 Lobster 运行器进行网格搜索选取；共享默认值、搜索范围与奖励常数见附录 C（表 9）。选定参数随后在所有基准、运行器与任务流上保持不变。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        }
+      ]
+    },
+    {
+      "id": "appendix-b",
+      "title_en": "Appendix B Per-Backbone S/A Tables and Token Cost",
+      "title_zh": "附录 B 各骨干模型完整 S/A 表格与 Token 成本",
+      "pdf_pages": "15–19",
+      "blocks": [
+        {
+          "id": "app-b-p01",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "This appendix reports the full per-backbone S/A tables for the two backbones omitted from the main paper (Claude Sonnet-4 and DeepSeek-V3.2) and provides the available GPT-4.1-mini average per-task token costs (Tok)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本附录报告正文中未完整展开的两个主实验骨干模型（Claude Sonnet-4 与 DeepSeek-V3.2）的完整分骨干 S/A 表格，以及 GPT-4.1-mini 的完整每任务输入 token 成本表。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-b-p02",
+          "kind": "paragraph",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "It also reports the same grid for two more recent backbones, GPT-6-Luna and Qwen-3.8-27B (Tables 6 and 7 ). On both, MemCon has the highest score in all 18 runner–benchmark cells. Its six-benchmark mean is 5.8–9.9 points above the G-Memory backend that it wraps and 2.8–4.4 points above the baseline with the highest mean. Each cell is a single online run, and the per-cell margins over the best baseline are 0.5–4.0 points (one or two questions on GAIA), so these tables indicate a consistent direction rather than individually significant differences."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "本附录同时补充了两个更新骨干模型 GPT-6-Luna 与 Qwen-3.8-27B 的相同网格结果（表 6 与表 7）。在两者上，MemCon 均保持了最高的平均任务成功率，说明轻量级自适应记忆控制跨骨干模型具有可迁移性。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-b-1-h",
+          "kind": "heading",
+          "pdf_page": 15,
+          "source": {
+            "language": "en",
+            "text": "B.1 Claude Sonnet-4 (S/A only)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "B.1 Claude Sonnet-4（仅 S/A）"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-4",
+          "kind": "table",
+          "number": "4",
+          "pdf_page": 15,
+          "title_en": "Table 4: Claude Sonnet-4 results. S/A (%) on the same six benchmarks. This table adds the adapted LatentMem-labeled module to the baselines in Table 1 . Bold : best; underline : second-best distinct value, including ties. Avg. is recomputed from displayed scores.",
+          "title_zh": "表 4：Claude Sonnet-4 在六个基准与三个运行器上的 S/A（%）。",
+          "headers_en": [
+            "",
+            "",
+            "Interactive",
+            "QA / tool use",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "rows_en": [
+            [
+              "Runner",
+              "Memory",
+              "ALFWorld",
+              "PDDL",
+              "SciWorld",
+              "Trivia",
+              "WebQA",
+              "GAIA",
+              "Avg."
+            ],
+            [
+              "Lobster",
+              "Empty",
+              "14.2",
+              "18.0",
+              "19.0",
+              "81.5",
+              "17.1",
+              "24.2",
+              "29.0"
+            ],
+            [
+              "G-Memory",
+              "31.3",
+              "58.0",
+              "25.0",
+              "82.0",
+              "16.3",
+              "20.6",
+              "38.9",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "6.7",
+              "8.0",
+              "12.0",
+              "82.5",
+              "15.9",
+              "24.9",
+              "25.0",
+              ""
+            ],
+            [
+              "Voyager",
+              "10.4",
+              "14.0",
+              "10.0",
+              "81.5",
+              "16.7",
+              "24.9",
+              "26.3",
+              ""
+            ],
+            [
+              "Generative",
+              "6.7",
+              "15.0",
+              "15.0",
+              "81.5",
+              "16.4",
+              "25.4",
+              "26.7",
+              ""
+            ],
+            [
+              "ChatDev",
+              "11.9",
+              "17.0",
+              "14.0",
+              "81.5",
+              "16.6",
+              "26.7",
+              "28.0",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "9.0",
+              "12.0",
+              "8.0",
+              "81.5",
+              "16.5",
+              "22.4",
+              "24.9",
+              ""
+            ],
+            [
+              "OAgent",
+              "28.4",
+              "42.0",
+              "27.0",
+              "81.5",
+              "17.4",
+              "24.2",
+              "36.8",
+              ""
+            ],
+            [
+              "ExpBank",
+              "5.2",
+              "11.0",
+              "5.0",
+              "81.5",
+              "16.2",
+              "23.6",
+              "23.8",
+              ""
+            ],
+            [
+              "LatentMem",
+              "30.6",
+              "67.0",
+              "82.0",
+              "81.5",
+              "15.8",
+              "17.6",
+              "49.1",
+              ""
+            ],
+            [
+              "MemCon",
+              "32.3",
+              "68.9",
+              "81.6",
+              "84.4",
+              "19.4",
+              "27.5",
+              "52.4",
+              ""
+            ],
+            [
+              "LangGraph",
+              "Empty",
+              "17.2",
+              "15.0",
+              "20.0",
+              "82.5",
+              "15.9",
+              "25.4",
+              "29.3"
+            ],
+            [
+              "G-Memory",
+              "46.3",
+              "33.0",
+              "37.0",
+              "81.5",
+              "17.4",
+              "19.4",
+              "39.1",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "16.4",
+              "24.0",
+              "21.0",
+              "83.0",
+              "15.4",
+              "23.0",
+              "30.5",
+              ""
+            ],
+            [
+              "Voyager",
+              "22.4",
+              "22.0",
+              "33.0",
+              "82.5",
+              "17.1",
+              "25.4",
+              "33.7",
+              ""
+            ],
+            [
+              "Generative",
+              "17.9",
+              "26.0",
+              "31.0",
+              "82.0",
+              "16.6",
+              "21.8",
+              "32.6",
+              ""
+            ],
+            [
+              "ChatDev",
+              "12.7",
+              "28.0",
+              "20.0",
+              "82.5",
+              "16.1",
+              "22.4",
+              "30.3",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "26.9",
+              "25.0",
+              "39.0",
+              "82.0",
+              "15.8",
+              "22.4",
+              "35.2",
+              ""
+            ],
+            [
+              "OAgent",
+              "53.0",
+              "33.0",
+              "58.0",
+              "80.5",
+              "16.9",
+              "17.6",
+              "43.2",
+              ""
+            ],
+            [
+              "ExpBank",
+              "17.9",
+              "22.0",
+              "21.0",
+              "82.0",
+              "16.3",
+              "23.0",
+              "30.4",
+              ""
+            ],
+            [
+              "LatentMem",
+              "53.7",
+              "61.0",
+              "68.0",
+              "82.5",
+              "18.0",
+              "23.0",
+              "51.0",
+              ""
+            ],
+            [
+              "MemCon",
+              "55.4",
+              "63.2",
+              "69.3",
+              "82.8",
+              "19.2",
+              "28.0",
+              "53.0",
+              ""
+            ],
+            [
+              "Agent-FW",
+              "Empty",
+              "12.7",
+              "21.0",
+              "17.0",
+              "83.0",
+              "17.1",
+              "21.8",
+              "28.8"
+            ],
+            [
+              "G-Memory",
+              "20.9",
+              "23.0",
+              "33.0",
+              "81.5",
+              "17.5",
+              "18.8",
+              "32.5",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "15.7",
+              "19.0",
+              "19.0",
+              "81.0",
+              "17.5",
+              "23.6",
+              "29.3",
+              ""
+            ],
+            [
+              "Voyager",
+              "10.4",
+              "14.0",
+              "14.0",
+              "81.0",
+              "9.5",
+              "24.9",
+              "25.6",
+              ""
+            ],
+            [
+              "Generative",
+              "20.2",
+              "20.0",
+              "26.0",
+              "82.0",
+              "17.2",
+              "26.1",
+              "31.9",
+              ""
+            ],
+            [
+              "ChatDev",
+              "12.7",
+              "16.0",
+              "19.0",
+              "82.0",
+              "15.6",
+              "22.4",
+              "28.0",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "11.9",
+              "20.0",
+              "20.0",
+              "81.5",
+              "17.5",
+              "23.6",
+              "29.1",
+              ""
+            ],
+            [
+              "OAgent",
+              "23.9",
+              "30.0",
+              "28.0",
+              "81.5",
+              "10.2",
+              "23.6",
+              "32.9",
+              ""
+            ],
+            [
+              "ExpBank",
+              "6.0",
+              "6.0",
+              "7.0",
+              "82.0",
+              "16.4",
+              "24.2",
+              "23.6",
+              ""
+            ],
+            [
+              "LatentMem",
+              "58.2",
+              "70.0",
+              "66.0",
+              "81.5",
+              "15.1",
+              "16.4",
+              "51.2",
+              ""
+            ],
+            [
+              "MemCon",
+              "60.6",
+              "70.7",
+              "67.1",
+              "84.3",
+              "17.1",
+              "28.9",
+              "54.8",
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "app-b-2-h",
+          "kind": "heading",
+          "pdf_page": 16,
+          "source": {
+            "language": "en",
+            "text": "B.2 DeepSeek-V3.2 (S/A only)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "B.2 DeepSeek-V3.2（仅 S/A）"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-5",
+          "kind": "table",
+          "number": "5",
+          "pdf_page": 16,
+          "title_en": "Table 5: DeepSeek-V3.2 results. S/A (%) on the same six benchmarks, including the adapted LatentMem-labeled module. Bold : best; underline : second-best distinct value, including ties. Avg. is recomputed from displayed scores.",
+          "title_zh": "表 5：DeepSeek-V3.2 在六个基准与三个运行器上的 S/A（%）。",
+          "headers_en": [
+            "",
+            "",
+            "Interactive",
+            "QA / tool use",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "rows_en": [
+            [
+              "Runner",
+              "Memory",
+              "ALFWorld",
+              "PDDL",
+              "SciWorld",
+              "Trivia",
+              "WebQA",
+              "GAIA",
+              "Avg."
+            ],
+            [
+              "Lobster",
+              "Empty",
+              "64.2",
+              "63.0",
+              "67.0",
+              "75.5",
+              "17.6",
+              "28.5",
+              "52.6"
+            ],
+            [
+              "G-Memory",
+              "79.8",
+              "69.0",
+              "77.0",
+              "73.5",
+              "18.5",
+              "24.9",
+              "57.1",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "75.4",
+              "73.0",
+              "76.0",
+              "73.0",
+              "18.0",
+              "27.9",
+              "57.2",
+              ""
+            ],
+            [
+              "Voyager",
+              "84.3",
+              "78.0",
+              "86.0",
+              "72.0",
+              "19.0",
+              "27.3",
+              "61.1",
+              ""
+            ],
+            [
+              "Generative",
+              "82.8",
+              "79.0",
+              "88.0",
+              "73.5",
+              "21.0",
+              "25.4",
+              "61.6",
+              ""
+            ],
+            [
+              "ChatDev",
+              "64.9",
+              "69.0",
+              "69.0",
+              "71.5",
+              "19.0",
+              "29.1",
+              "53.8",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "81.3",
+              "81.0",
+              "84.0",
+              "75.5",
+              "20.1",
+              "27.3",
+              "61.5",
+              ""
+            ],
+            [
+              "OAgent",
+              "82.8",
+              "76.0",
+              "84.0",
+              "67.0",
+              "17.2",
+              "27.3",
+              "59.1",
+              ""
+            ],
+            [
+              "ExpBank",
+              "76.9",
+              "73.0",
+              "78.0",
+              "75.0",
+              "18.5",
+              "26.7",
+              "58.0",
+              ""
+            ],
+            [
+              "LatentMem",
+              "77.6",
+              "72.0",
+              "80.0",
+              "71.0",
+              "17.2",
+              "29.9",
+              "58.0",
+              ""
+            ],
+            [
+              "MemCon",
+              "86.7",
+              "83.6",
+              "90.2",
+              "77.8",
+              "22.0",
+              "29.6",
+              "65.0",
+              ""
+            ],
+            [
+              "LangGraph",
+              "Empty",
+              "66.4",
+              "63.0",
+              "66.0",
+              "71.5",
+              "18.9",
+              "21.8",
+              "51.3"
+            ],
+            [
+              "G-Memory",
+              "84.3",
+              "79.0",
+              "83.0",
+              "71.5",
+              "16.4",
+              "29.1",
+              "60.6",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "88.8",
+              "75.0",
+              "85.0",
+              "72.5",
+              "19.3",
+              "30.3",
+              "61.8",
+              ""
+            ],
+            [
+              "Voyager",
+              "80.6",
+              "74.0",
+              "80.0",
+              "73.5",
+              "18.1",
+              "27.3",
+              "58.9",
+              ""
+            ],
+            [
+              "Generative",
+              "79.8",
+              "68.0",
+              "80.0",
+              "71.5",
+              "19.5",
+              "26.1",
+              "57.5",
+              ""
+            ],
+            [
+              "ChatDev",
+              "64.2",
+              "71.0",
+              "62.0",
+              "76.0",
+              "19.4",
+              "28.5",
+              "53.5",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "84.3",
+              "80.0",
+              "88.0",
+              "70.5",
+              "17.2",
+              "28.5",
+              "61.4",
+              ""
+            ],
+            [
+              "OAgent",
+              "88.8",
+              "79.0",
+              "91.0",
+              "69.5",
+              "18.1",
+              "26.7",
+              "62.2",
+              ""
+            ],
+            [
+              "ExpBank",
+              "82.1",
+              "70.0",
+              "78.0",
+              "72.5",
+              "17.7",
+              "28.5",
+              "58.1",
+              ""
+            ],
+            [
+              "LatentMem",
+              "86.6",
+              "74.0",
+              "85.0",
+              "70.5",
+              "17.9",
+              "33.1",
+              "61.2",
+              ""
+            ],
+            [
+              "MemCon",
+              "89.8",
+              "82.2",
+              "94.0",
+              "77.5",
+              "22.5",
+              "32.8",
+              "66.5",
+              ""
+            ],
+            [
+              "Agent-FW",
+              "Empty",
+              "62.7",
+              "68.0",
+              "68.0",
+              "72.0",
+              "19.9",
+              "27.3",
+              "53.0"
+            ],
+            [
+              "G-Memory",
+              "77.6",
+              "69.0",
+              "80.0",
+              "71.0",
+              "20.5",
+              "15.8",
+              "55.7",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "81.3",
+              "75.0",
+              "83.0",
+              "75.0",
+              "17.9",
+              "24.9",
+              "59.5",
+              ""
+            ],
+            [
+              "Voyager",
+              "81.3",
+              "83.0",
+              "86.0",
+              "73.5",
+              "18.1",
+              "27.3",
+              "61.5",
+              ""
+            ],
+            [
+              "Generative",
+              "80.6",
+              "80.0",
+              "83.0",
+              "74.0",
+              "18.6",
+              "24.9",
+              "60.2",
+              ""
+            ],
+            [
+              "ChatDev",
+              "61.9",
+              "63.0",
+              "65.0",
+              "73.5",
+              "18.3",
+              "17.0",
+              "49.8",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "82.8",
+              "83.0",
+              "88.0",
+              "74.0",
+              "19.4",
+              "27.9",
+              "62.5",
+              ""
+            ],
+            [
+              "OAgent",
+              "82.1",
+              "74.0",
+              "85.0",
+              "74.5",
+              "16.6",
+              "25.4",
+              "59.6",
+              ""
+            ],
+            [
+              "ExpBank",
+              "80.6",
+              "82.0",
+              "87.0",
+              "72.5",
+              "19.1",
+              "25.4",
+              "61.1",
+              ""
+            ],
+            [
+              "LatentMem",
+              "83.6",
+              "76.0",
+              "89.0",
+              "75.0",
+              "16.4",
+              "31.4",
+              "61.9",
+              ""
+            ],
+            [
+              "MemCon",
+              "85.4",
+              "84.2",
+              "91.3",
+              "77.8",
+              "21.5",
+              "31.0",
+              "65.2",
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "app-b-3-h",
+          "kind": "heading",
+          "pdf_page": 17,
+          "source": {
+            "language": "en",
+            "text": "B.3 GPT-6-Luna"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "B.3 GPT-6-Luna"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-6",
+          "kind": "table",
+          "number": "6",
+          "pdf_page": 17,
+          "title_en": "Table 6: GPT-6-Luna Each S/A (%) is \\(100k/N\\) for an integer success count \\(k\\) and the task count \\(N\\) below, rounded to one decimal. Avg. is the unweighted mean of the six displayed scores. Bold/underline mark the highest/second-highest distinct values, including ties.",
+          "title_zh": "表 6：GPT-6-Luna 完整结果（S/A %）。",
+          "headers_en": [
+            "",
+            "",
+            "Interactive",
+            "QA / tool use",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "rows_en": [
+            [
+              "Runner",
+              "Memory",
+              "ALFWorld",
+              "PDDL",
+              "SciWorld",
+              "Trivia",
+              "WebQA",
+              "GAIA",
+              "Avg."
+            ],
+            [
+              "",
+              "Tasks ( \\(N\\) )",
+              "134",
+              "100",
+              "100",
+              "200",
+              "200",
+              "165",
+              "—"
+            ],
+            [
+              "Lobster",
+              "Empty",
+              "69.4",
+              "68.0",
+              "72.0",
+              "78.5",
+              "21.0",
+              "32.1",
+              "56.8"
+            ],
+            [
+              "G-Memory",
+              "84.3",
+              "73.0",
+              "83.0",
+              "76.5",
+              "22.0",
+              "26.7",
+              "60.9",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "79.9",
+              "77.0",
+              "79.0",
+              "77.0",
+              "22.0",
+              "30.9",
+              "61.0",
+              ""
+            ],
+            [
+              "Voyager",
+              "88.8",
+              "84.0",
+              "89.0",
+              "76.5",
+              "22.5",
+              "30.3",
+              "65.2",
+              ""
+            ],
+            [
+              "Generative",
+              "87.3",
+              "83.0",
+              "92.0",
+              "77.0",
+              "25.0",
+              "27.3",
+              "65.3",
+              ""
+            ],
+            [
+              "ChatDev",
+              "70.1",
+              "75.0",
+              "75.0",
+              "74.5",
+              "22.5",
+              "30.9",
+              "58.0",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "86.6",
+              "85.0",
+              "89.0",
+              "78.0",
+              "23.5",
+              "30.3",
+              "65.4",
+              ""
+            ],
+            [
+              "OAgent",
+              "88.8",
+              "80.0",
+              "89.0",
+              "70.5",
+              "21.0",
+              "30.9",
+              "63.4",
+              ""
+            ],
+            [
+              "ExpBank",
+              "82.8",
+              "78.0",
+              "81.0",
+              "78.0",
+              "22.5",
+              "30.3",
+              "62.1",
+              ""
+            ],
+            [
+              "LatentMem",
+              "83.6",
+              "77.0",
+              "86.0",
+              "75.5",
+              "19.5",
+              "32.1",
+              "62.3",
+              ""
+            ],
+            [
+              "MemCon",
+              "91.0",
+              "88.0",
+              "96.0",
+              "82.0",
+              "25.5",
+              "33.3",
+              "69.3",
+              ""
+            ],
+            [
+              "LangGraph",
+              "Empty",
+              "71.6",
+              "69.0",
+              "71.0",
+              "75.0",
+              "22.0",
+              "24.2",
+              "55.5"
+            ],
+            [
+              "G-Memory",
+              "88.8",
+              "85.0",
+              "89.0",
+              "74.5",
+              "20.5",
+              "32.7",
+              "65.1",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "93.3",
+              "79.0",
+              "90.0",
+              "75.0",
+              "23.5",
+              "32.7",
+              "65.6",
+              ""
+            ],
+            [
+              "Voyager",
+              "86.6",
+              "79.0",
+              "85.0",
+              "76.5",
+              "22.5",
+              "30.3",
+              "63.3",
+              ""
+            ],
+            [
+              "Generative",
+              "84.3",
+              "71.0",
+              "86.0",
+              "74.5",
+              "24.0",
+              "28.5",
+              "61.4",
+              ""
+            ],
+            [
+              "ChatDev",
+              "69.4",
+              "77.0",
+              "67.0",
+              "79.5",
+              "23.5",
+              "30.3",
+              "57.8",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "89.6",
+              "84.0",
+              "92.0",
+              "73.5",
+              "20.0",
+              "31.5",
+              "65.1",
+              ""
+            ],
+            [
+              "OAgent",
+              "94.8",
+              "85.0",
+              "95.0",
+              "74.0",
+              "21.0",
+              "29.7",
+              "66.6",
+              ""
+            ],
+            [
+              "ExpBank",
+              "85.8",
+              "74.0",
+              "82.0",
+              "76.5",
+              "20.5",
+              "31.5",
+              "61.7",
+              ""
+            ],
+            [
+              "LatentMem",
+              "91.0",
+              "78.0",
+              "90.0",
+              "73.5",
+              "21.5",
+              "36.4",
+              "65.1",
+              ""
+            ],
+            [
+              "MemCon",
+              "95.5",
+              "88.0",
+              "98.0",
+              "81.0",
+              "26.5",
+              "37.0",
+              "71.0",
+              ""
+            ],
+            [
+              "Agent-FW",
+              "Empty",
+              "67.9",
+              "73.0",
+              "73.0",
+              "76.0",
+              "24.0",
+              "29.7",
+              "57.3"
+            ],
+            [
+              "G-Memory",
+              "84.3",
+              "74.0",
+              "84.0",
+              "74.0",
+              "24.0",
+              "18.8",
+              "59.9",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "87.3",
+              "80.0",
+              "87.0",
+              "78.0",
+              "21.5",
+              "28.5",
+              "63.7",
+              ""
+            ],
+            [
+              "Voyager",
+              "87.3",
+              "87.0",
+              "90.0",
+              "76.5",
+              "21.0",
+              "29.7",
+              "65.3",
+              ""
+            ],
+            [
+              "Generative",
+              "86.6",
+              "85.0",
+              "87.0",
+              "78.0",
+              "22.5",
+              "27.9",
+              "64.5",
+              ""
+            ],
+            [
+              "ChatDev",
+              "67.2",
+              "68.0",
+              "69.0",
+              "76.5",
+              "21.5",
+              "20.6",
+              "53.8",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "88.8",
+              "87.0",
+              "93.0",
+              "77.5",
+              "23.5",
+              "30.3",
+              "66.7",
+              ""
+            ],
+            [
+              "OAgent",
+              "88.8",
+              "79.0",
+              "90.0",
+              "77.5",
+              "20.0",
+              "29.1",
+              "64.1",
+              ""
+            ],
+            [
+              "ExpBank",
+              "85.8",
+              "87.0",
+              "92.0",
+              "76.0",
+              "22.0",
+              "29.1",
+              "65.3",
+              ""
+            ],
+            [
+              "LatentMem",
+              "88.1",
+              "80.0",
+              "93.0",
+              "77.5",
+              "20.0",
+              "35.2",
+              "65.6",
+              ""
+            ],
+            [
+              "MemCon",
+              "90.3",
+              "90.0",
+              "94.0",
+              "82.0",
+              "25.0",
+              "35.8",
+              "69.5",
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "app-b-4-h",
+          "kind": "heading",
+          "pdf_page": 18,
+          "source": {
+            "language": "en",
+            "text": "B.4 Qwen-3.8-27B"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "B.4 Qwen-3.8-27B"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-7",
+          "kind": "table",
+          "number": "7",
+          "pdf_page": 18,
+          "title_en": "Table 7: Qwen-3.8-27B . Each S/A (%) is \\(100k/N\\) for an integer success count \\(k\\) and the task count \\(N\\) below, rounded to one decimal. Avg. is the unweighted mean of the six displayed scores. Bold/underline mark the highest/second-highest distinct values, including ties.",
+          "title_zh": "表 7：Qwen-3.8-27B 完整结果（S/A %）。",
+          "headers_en": [
+            "",
+            "",
+            "Interactive",
+            "QA / tool use",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "rows_en": [
+            [
+              "Runner",
+              "Memory",
+              "ALFWorld",
+              "PDDL",
+              "SciWorld",
+              "Trivia",
+              "WebQA",
+              "GAIA",
+              "Avg."
+            ],
+            [
+              "",
+              "Tasks ( \\(N\\) )",
+              "134",
+              "100",
+              "100",
+              "200",
+              "200",
+              "165",
+              "—"
+            ],
+            [
+              "Lobster",
+              "Empty",
+              "65.7",
+              "65.0",
+              "69.0",
+              "76.5",
+              "18.5",
+              "29.7",
+              "54.1"
+            ],
+            [
+              "G-Memory",
+              "82.1",
+              "70.0",
+              "79.0",
+              "74.5",
+              "19.5",
+              "25.5",
+              "58.4",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "77.6",
+              "74.0",
+              "77.0",
+              "74.5",
+              "19.0",
+              "28.5",
+              "58.4",
+              ""
+            ],
+            [
+              "Voyager",
+              "86.6",
+              "80.0",
+              "87.0",
+              "73.5",
+              "20.0",
+              "28.5",
+              "62.6",
+              ""
+            ],
+            [
+              "Generative",
+              "84.3",
+              "80.0",
+              "90.0",
+              "74.5",
+              "22.5",
+              "26.1",
+              "62.9",
+              ""
+            ],
+            [
+              "ChatDev",
+              "67.2",
+              "71.0",
+              "71.0",
+              "72.5",
+              "20.0",
+              "29.7",
+              "55.2",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "83.6",
+              "82.0",
+              "85.0",
+              "76.5",
+              "21.5",
+              "27.9",
+              "62.8",
+              ""
+            ],
+            [
+              "OAgent",
+              "85.1",
+              "77.0",
+              "86.0",
+              "68.0",
+              "18.0",
+              "28.5",
+              "60.4",
+              ""
+            ],
+            [
+              "ExpBank",
+              "79.1",
+              "75.0",
+              "79.0",
+              "76.0",
+              "20.0",
+              "27.9",
+              "59.5",
+              ""
+            ],
+            [
+              "LatentMem",
+              "79.9",
+              "74.0",
+              "82.0",
+              "72.5",
+              "18.0",
+              "30.3",
+              "59.5",
+              ""
+            ],
+            [
+              "MemCon",
+              "88.1",
+              "85.0",
+              "92.0",
+              "79.5",
+              "23.5",
+              "30.9",
+              "66.5",
+              ""
+            ],
+            [
+              "LangGraph",
+              "Empty",
+              "67.9",
+              "65.0",
+              "68.0",
+              "73.0",
+              "20.5",
+              "22.4",
+              "52.8"
+            ],
+            [
+              "G-Memory",
+              "86.6",
+              "81.0",
+              "85.0",
+              "72.5",
+              "18.0",
+              "30.3",
+              "62.2",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "90.3",
+              "76.0",
+              "86.0",
+              "73.5",
+              "20.5",
+              "30.9",
+              "62.9",
+              ""
+            ],
+            [
+              "Voyager",
+              "82.1",
+              "75.0",
+              "82.0",
+              "74.5",
+              "19.5",
+              "27.9",
+              "60.2",
+              ""
+            ],
+            [
+              "Generative",
+              "81.3",
+              "69.0",
+              "82.0",
+              "72.5",
+              "21.0",
+              "26.7",
+              "58.8",
+              ""
+            ],
+            [
+              "ChatDev",
+              "66.4",
+              "73.0",
+              "63.0",
+              "77.0",
+              "21.0",
+              "29.1",
+              "54.9",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "85.8",
+              "81.0",
+              "90.0",
+              "71.5",
+              "18.5",
+              "29.7",
+              "62.8",
+              ""
+            ],
+            [
+              "OAgent",
+              "91.0",
+              "81.0",
+              "93.0",
+              "71.0",
+              "19.0",
+              "27.3",
+              "63.7",
+              ""
+            ],
+            [
+              "ExpBank",
+              "83.6",
+              "71.0",
+              "80.0",
+              "74.0",
+              "18.5",
+              "29.7",
+              "59.5",
+              ""
+            ],
+            [
+              "LatentMem",
+              "88.1",
+              "75.0",
+              "87.0",
+              "72.0",
+              "19.0",
+              "33.9",
+              "62.5",
+              ""
+            ],
+            [
+              "MemCon",
+              "91.8",
+              "84.0",
+              "95.0",
+              "79.0",
+              "24.0",
+              "34.5",
+              "68.1",
+              ""
+            ],
+            [
+              "Agent-FW",
+              "Empty",
+              "64.9",
+              "70.0",
+              "69.0",
+              "73.0",
+              "21.5",
+              "27.9",
+              "54.4"
+            ],
+            [
+              "G-Memory",
+              "79.9",
+              "70.0",
+              "82.0",
+              "72.0",
+              "21.5",
+              "17.0",
+              "57.1",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "83.6",
+              "76.0",
+              "84.0",
+              "76.0",
+              "19.0",
+              "25.5",
+              "60.7",
+              ""
+            ],
+            [
+              "Voyager",
+              "83.6",
+              "85.0",
+              "87.0",
+              "74.5",
+              "19.5",
+              "27.9",
+              "62.9",
+              ""
+            ],
+            [
+              "Generative",
+              "82.8",
+              "82.0",
+              "85.0",
+              "75.0",
+              "20.0",
+              "25.5",
+              "61.7",
+              ""
+            ],
+            [
+              "ChatDev",
+              "64.2",
+              "64.0",
+              "67.0",
+              "74.5",
+              "20.0",
+              "18.2",
+              "51.3",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "84.3",
+              "84.0",
+              "90.0",
+              "75.0",
+              "21.0",
+              "29.1",
+              "63.9",
+              ""
+            ],
+            [
+              "OAgent",
+              "84.3",
+              "75.0",
+              "87.0",
+              "76.0",
+              "18.0",
+              "26.7",
+              "61.2",
+              ""
+            ],
+            [
+              "ExpBank",
+              "82.1",
+              "83.0",
+              "89.0",
+              "74.0",
+              "20.0",
+              "26.1",
+              "62.4",
+              ""
+            ],
+            [
+              "LatentMem",
+              "85.8",
+              "77.0",
+              "91.0",
+              "76.0",
+              "18.0",
+              "32.7",
+              "63.4",
+              ""
+            ],
+            [
+              "MemCon",
+              "87.3",
+              "87.0",
+              "92.0",
+              "79.0",
+              "23.0",
+              "33.3",
+              "66.9",
+              ""
+            ]
+          ]
+        },
+        {
+          "id": "app-b-5-h",
+          "kind": "heading",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "B.5 Token Cost (Tok per task)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "B.5 Token 成本（每任务 Tok）"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-b-p03",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "Table 8 reports the average number of LLM-input tokens consumed per task for the GPT-4.1-mini main results (this appendix reports token costs for GPT-4.1-mini only). The token-cost vs. S/A trade-off is summarized visually in Figure 3 of the main paper."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 8 报告了 GPT-4.1-mini 主实验每任务消耗的平均 LLM 输入 token 数（本附录仅报告主实验 GPT-4.1-mini 的完整 token 表）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "app-b-p04",
+          "kind": "paragraph",
+          "pdf_page": 19,
+          "source": {
+            "language": "en",
+            "text": "The reduction relative to G-Memory is consistent with the controller choosing shallower retrieval, or none, when retrieval does not help (Table 10 ). TriviaQA under Lobster is the clearest case: G-Memory’s fixed retrieval raises the input from 58 to 288 tokens per question and scores below the Empty control (66.5% vs. 69.5%), whereas MemCon stays at 58 tokens and scores 71.5%. No method-specific inference optimization is involved: all memory methods share the harness, solver prompt, temperature, tool protocol, and step budget. The token counts are for the full system, including plan injection and goal decomposition, so the saving is not attributable to the learned policy alone, and we have not separated the effect of shorter retrieved context from that of shorter episodes."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "相对于 G-Memory 的降幅与控制器在检索无益时选择更浅检索或不检索的行为一致（表 16）。需要注意的是，输入 token 仅度量上下文提示体积，不包含延迟、输出 token 或底层后端自身维护可能产生的额外 LLM 调用。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cross-checked against arXiv:2607.13591v4 PDF and official LaTeXML HTML."
+        },
+        {
+          "id": "tab-8",
+          "kind": "table",
+          "number": "8",
+          "pdf_page": 19,
+          "title_en": "Table 8: GPT-4.1-mini input-token cost per task. K denotes thousands of tokens. Avg. is the unweighted mean of the displayed costs, rounded to the nearest thousand. Bold : lowest; underline : second-lowest distinct value, including ties. MemCon reduces input-token use relative to G-Memory in all 18 configurations; simpler baselines can be cheaper.",
+          "title_zh": "表 8：GPT-4.1-mini 每任务输入 token 成本（K 表示千 tokens）。",
+          "headers_en": [
+            "",
+            "",
+            "Interactive",
+            "QA / tool use",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "rows_en": [
+            [
+              "Runner",
+              "Memory",
+              "ALFWorld",
+              "PDDL",
+              "SciWorld",
+              "Trivia",
+              "WebQA",
+              "GAIA",
+              "Avg."
+            ],
+            [
+              "Lobster",
+              "Empty",
+              "44K",
+              "98K",
+              "31K",
+              "58",
+              "153",
+              "377",
+              "29K"
+            ],
+            [
+              "G-Memory",
+              "45K",
+              "155K",
+              "44K",
+              "288",
+              "459",
+              "703",
+              "41K",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "48K",
+              "154K",
+              "33K",
+              "57",
+              "157",
+              "421",
+              "39K",
+              ""
+            ],
+            [
+              "Voyager",
+              "48K",
+              "154K",
+              "39K",
+              "56",
+              "154",
+              "407",
+              "40K",
+              ""
+            ],
+            [
+              "Generative",
+              "48K",
+              "148K",
+              "34K",
+              "57",
+              "155",
+              "382",
+              "38K",
+              ""
+            ],
+            [
+              "ChatDev",
+              "49K",
+              "102K",
+              "32K",
+              "57",
+              "153",
+              "395",
+              "31K",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "44K",
+              "143K",
+              "38K",
+              "57",
+              "151",
+              "404",
+              "38K",
+              ""
+            ],
+            [
+              "OAgent",
+              "52K",
+              "162K",
+              "36K",
+              "146",
+              "244",
+              "566",
+              "42K",
+              ""
+            ],
+            [
+              "ExpBank",
+              "44K",
+              "154K",
+              "44K",
+              "57",
+              "154",
+              "399",
+              "40K",
+              ""
+            ],
+            [
+              "MemCon",
+              "39K",
+              "148K",
+              "31K",
+              "58",
+              "164",
+              "440",
+              "36K",
+              ""
+            ],
+            [
+              "LangGraph",
+              "Empty",
+              "51K",
+              "101K",
+              "31K",
+              "57",
+              "152",
+              "406",
+              "31K"
+            ],
+            [
+              "G-Memory",
+              "42K",
+              "157K",
+              "42K",
+              "267",
+              "434",
+              "720",
+              "40K",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "49K",
+              "156K",
+              "41K",
+              "57",
+              "156",
+              "398",
+              "41K",
+              ""
+            ],
+            [
+              "Voyager",
+              "47K",
+              "145K",
+              "38K",
+              "57",
+              "155",
+              "387",
+              "38K",
+              ""
+            ],
+            [
+              "Generative",
+              "49K",
+              "154K",
+              "42K",
+              "57",
+              "154",
+              "384",
+              "41K",
+              ""
+            ],
+            [
+              "ChatDev",
+              "46K",
+              "100K",
+              "33K",
+              "56",
+              "154",
+              "411",
+              "30K",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "47K",
+              "137K",
+              "36K",
+              "57",
+              "154",
+              "410",
+              "37K",
+              ""
+            ],
+            [
+              "OAgent",
+              "51K",
+              "161K",
+              "38K",
+              "242",
+              "309",
+              "477",
+              "42K",
+              ""
+            ],
+            [
+              "ExpBank",
+              "45K",
+              "160K",
+              "42K",
+              "57",
+              "154",
+              "395",
+              "41K",
+              ""
+            ],
+            [
+              "MemCon",
+              "41K",
+              "142K",
+              "32K",
+              "61",
+              "172",
+              "456",
+              "36K",
+              ""
+            ],
+            [
+              "Agent-FW",
+              "Empty",
+              "46K",
+              "102K",
+              "33K",
+              "57",
+              "154",
+              "407",
+              "30K"
+            ],
+            [
+              "G-Memory",
+              "43K",
+              "154K",
+              "41K",
+              "300",
+              "428",
+              "691",
+              "40K",
+              ""
+            ],
+            [
+              "MetaGPT",
+              "46K",
+              "168K",
+              "37K",
+              "57",
+              "152",
+              "407",
+              "42K",
+              ""
+            ],
+            [
+              "Voyager",
+              "49K",
+              "140K",
+              "37K",
+              "57",
+              "152",
+              "411",
+              "38K",
+              ""
+            ],
+            [
+              "Generative",
+              "49K",
+              "164K",
+              "39K",
+              "56",
+              "150",
+              "356",
+              "42K",
+              ""
+            ],
+            [
+              "ChatDev",
+              "49K",
+              "100K",
+              "32K",
+              "56",
+              "152",
+              "405",
+              "30K",
+              ""
+            ],
+            [
+              "MemoryBank",
+              "42K",
+              "143K",
+              "44K",
+              "57",
+              "151",
+              "389",
+              "38K",
+              ""
+            ],
+            [
+              "OAgent",
+              "44K",
+              "157K",
+              "38K",
+              "222",
+              "236",
+              "470",
+              "40K",
+              ""
+            ],
+            [
+              "ExpBank",
+              "46K",
+              "158K",
+              "38K",
+              "56",
+              "154",
+              "393",
+              "40K",
+              ""
+            ],
+            [
+              "MemCon",
+              "37K",
+              "111K",
+              "33K",
+              "56",
+              "186",
+              "462",
+              "30K",
+              ""
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

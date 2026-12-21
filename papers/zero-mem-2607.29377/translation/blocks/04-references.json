@@ -1,0 +1,462 @@
+{
+  "sections": [
+    {
+      "id": "references",
+      "title_en": "References",
+      "title_zh": "参考文献",
+      "pdf_pages": "8–9",
+      "blocks": [
+        {
+          "id": "ref-001",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Anokhin et al. (2025) P. Anokhin, N. Semenov, A. Sorokin, D. Evseev, A. Kravchenko, M. Burtsev, and E. Burnaev AriGraph: learning knowledge graph world models with episodic memory for llm agents . In Proceedings of the Thirty-Fourth International Joint Conference on Artificial Intelligence , IJCAI ’25 . External Links: ISBN 978-1-956792-06-5 , Link , Document Cited by: Introduction ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [1]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-002",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Chhikara et al. (2025) P. Chhikara, D. Khant, S. Aryan, T. Singh, and D. Yadav Mem0: building production-ready ai agents with scalable long-term memory . External Links: 2504.19413 , Link Cited by: Related Work , Baselines. ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [2]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-003",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Du et al. (2026) S. Du, J. Zhao, J. Shi, Z. Xie, X. Jiang, Y. Bai, and L. He A survey on the optimization of large language model-based agents . ACM Comput. Surv. 58 ( 9 ). External Links: ISSN 0360-0300 , Link , Document Cited by: Introduction ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [3]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-004",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Fang et al. (2026) J. Fang, X. Deng, H. Xu, Z. Jiang, Y. Tang, Z. Xu, S. Deng, Y. Yao, M. Wang, S. Qiao, H. Chen, and N. Zhang LightMem: lightweight and efficient memory-augmented generation . In The Fourteenth International Conference on Learning Representations , External Links: Link Cited by: Introduction , Related Work , Baselines. ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [4]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-005",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Gutierrez et al. (2024) B. J. Gutierrez, Y. Shu, Y. Gu, M. Yasunaga, and Y. Su HippoRAG: neurobiologically inspired long-term memory for large language models . In The Thirty-eighth Annual Conference on Neural Information Processing Systems , External Links: Link Cited by: Introduction ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [5]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-006",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Hu et al. (2026a) Y. Hu, J. Liu, J. Tan, Y. Zhu, and Z. Dou Memory matters more: event-centric memory as a logic map for agent searching and reasoning . External Links: 2601.04726 , Link Cited by: Related Work , Baselines. ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [6]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-007",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Hu et al. (2026b) Y. Hu, S. Liu, Y. Yue, G. Zhang, B. Liu, F. Zhu, J. Lin, H. Guo, S. Dou, Z. Xi, S. Jin, J. Tan, Y. Yin, J. Liu, Z. Zhang, Z. Sun, Y. Zhu, H. Sun, B. Peng, Z. Cheng, X. Fan, J. Guo, X. Yu, Z. Zhou, Z. Hu, J. Huo, J. Wang, Y. Niu, Y. Wang, Z. Yin, X. Hu, Y. Liao, Q. Li, K. Wang, W. Zhou, Y. Liu, D. Cheng, Q. Zhang, T. Gui, S. Pan, Y. Zhang, P. Torr, Z. Dou, J. Wen, X. Huang, Y. Jiang, and S. Yan Memory in the age of ai agents . External Links: 2512.13564 , Link Cited by: Introduction ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [7]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-008",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Kang et al. (2025) J. Kang, M. Ji, Z. Zhao, and T. Bai Memory OS of AI agent . In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing , C. Christodoulopoulos, T. Chakraborty, C. Rose, and V. Peng (Eds.) , Suzhou, China , pp. 25961–25970 . External Links: Link , Document , ISBN 979-8-89176-332-6 Cited by: Related Work , Baselines. ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [8]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-009",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Liu et al. (2026) J. Liu, Y. Su, P. Xia, S. Han, Z. Zheng, C. Xie, M. Ding, and H. Yao SimpleMem: efficient lifelong memory for LLM agents . In Forty-third International Conference on Machine Learning , External Links: Link Cited by: Introduction , Related Work , Baselines. , Implementation Details. ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [9]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-010",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Luo et al. (2025) J. Luo, W. Zhang, Y. Yuan, Y. Zhao, J. Yang, Y. Gu, B. Wu, B. Chen, Z. Qiao, Q. Long, R. Tu, X. Luo, W. Ju, Z. Xiao, Y. Wang, M. Xiao, C. Liu, J. Yuan, S. Zhang, Y. Jin, F. Zhang, X. Wu, H. Zhao, D. Tao, P. S. Yu, and M. Zhang Large language model agent: a survey on methodology, applications and challenges . External Links: 2503.21460 , Link Cited by: Introduction ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [10]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-011",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Maharana et al. (2024) A. Maharana, D. Lee, S. Tulyakov, M. Bansal, F. Barbieri, and Y. Fang Evaluating very long-term conversational memory of LLM agents . In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) , L. Ku, A. Martins, and V. Srikumar (Eds.) , Bangkok, Thailand , pp. 13851–13870 . External Links: Link , Document Cited by: Datasets. ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [11]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-012",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Park et al. (2023) J. S. Park, J. O’Brien, C. J. Cai, M. R. Morris, P. Liang, and M. S. Bernstein Generative agents: interactive simulacra of human behavior . In Proceedings of the 36th Annual ACM Symposium on User Interface Software and Technology , UIST ’23 , New York, NY, USA . External Links: ISBN 9798400701320 , Link , Document Cited by: Related Work ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [12]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-013",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Rasmussen et al. (2025) P. Rasmussen, P. Paliychuk, T. Beauvais, J. Ryan, and D. Chalef Zep: a temporal knowledge graph architecture for agent memory . External Links: 2501.13956 , Link Cited by: Related Work ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [13]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-014",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Salama et al. (2025) R. Salama, J. Cai, M. Yuan, A. Currey, M. Sunkara, Y. Zhang, and Y. Benajiba MemInsight: autonomous memory augmentation for LLM agents . In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing , C. Christodoulopoulos, T. Chakraborty, C. Rose, and V. Peng (Eds.) , Suzhou, China , pp. 33136–33152 . External Links: Link , Document , ISBN 979-8-89176-332-6 Cited by: Introduction ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [14]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-015",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Schick et al. (2023) T. Schick, J. Dwivedi-Yu, R. Dessi, R. Raileanu, M. Lomeli, E. Hambro, L. Zettlemoyer, N. Cancedda, and T. Scialom Toolformer: language models can teach themselves to use tools . In Thirty-seventh Conference on Neural Information Processing Systems , External Links: Link Cited by: Related Work ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [15]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-016",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Shinn et al. (2023) N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan, and S. Yao Reflexion: language agents with verbal reinforcement learning . In Proceedings of the 37th International Conference on Neural Information Processing Systems , NIPS ’23 , Red Hook, NY, USA . Cited by: Related Work ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [16]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-017",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Sun et al. (2026) H. Sun, S. Zeng, and B. Zhang H-MEM: hierarchical memory for high-efficiency long-term reasoning in LLM agents . In Proceedings of the 19th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers) , V. Demberg, K. Inui, and L. Marquez (Eds.) , Rabat, Morocco , pp. 341–350 . External Links: Link , Document , ISBN 979-8-89176-380-7 Cited by: Introduction ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [17]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-018",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Wang et al. (2024) G. Wang, Y. Xie, Y. Jiang, A. Mandlekar, C. Xiao, Y. Zhu, L. Fan, and A. Anandkumar Voyager: an open-ended embodied agent with large language models . Transactions on Machine Learning Research . Note: External Links: ISSN 2835-8856 , Link Cited by: Related Work ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [18]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-019",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Wu et al. (2025) Y. Wu, S. Liang, C. Zhang, Y. Wang, Y. Zhang, H. Guo, R. Tang, and Y. Liu From human memory to ai memory: a survey on memory mechanisms in the era of llms . External Links: 2504.15965 , Link Cited by: Introduction ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [19]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-020",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Xi et al. (2025) Z. Xi, Y. Ding, W. Chen, B. Hong, H. Guo, J. Wang, X. Guo, D. Yang, C. Liao, W. He, S. Gao, L. Chen, R. Zheng, Y. Zou, T. Gui, Q. Zhang, X. Qiu, X. Huang, Z. Wu, and Y. Jiang AgentGym: evaluating and training large language model-based agents across diverse environments . In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) , W. Che, J. Nabende, E. Shutova, and M. T. Pilehvar (Eds.) , Vienna, Austria , pp. 27914–27961 . External Links: Link , Document , ISBN 979-8-89176-251-0 Cited by: Introduction ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [20]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-021",
+          "kind": "reference",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Xu et al. (2022) J. Xu, A. Szlam, and J. Weston Beyond goldfish memory: long-term open-domain conversation . In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) , S. Muresan, P. Nakov, and A. Villavicencio (Eds.) , Dublin, Ireland , pp. 5180–5197 . External Links: Link , Document Cited by: Introduction ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [21]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-022",
+          "kind": "reference",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Xu et al. (2025) W. Xu, Z. Liang, K. Mei, H. Gao, J. Tan, and Y. Zhang A-mem: agentic memory for LLM agents . In The Thirty-ninth Annual Conference on Neural Information Processing Systems , External Links: Link Cited by: Related Work , Baselines. ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [22]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-023",
+          "kind": "reference",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Yan et al. (2025) B. Y. Yan, C. Li, H. Qian, S. Lu, and Z. Liu General agentic memory via deep research . External Links: 2511.18423 , Link Cited by: Introduction , Related Work , Datasets. , Baselines. , Implementation Details. ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [23]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-024",
+          "kind": "reference",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Yang et al. (2026) C. Yang, C. Zhou, Y. Xiao, S. Dong, L. Zhuang, Y. Zhang, Z. Wang, Z. Hong, Z. Yuan, Z. Xiang, S. Chen, H. Zhou, Q. Zhang, N. Liu, J. Su, X. Wang, Y. Chang, and X. Huang Graph-based agent memory: taxonomy, techniques, and applications . External Links: 2602.05665 , Link Cited by: Introduction ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [24]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-025",
+          "kind": "reference",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Yang et al. (2018) Z. Yang, P. Qi, S. Zhang, Y. Bengio, W. Cohen, R. Salakhutdinov, and C. D. Manning HotpotQA: a dataset for diverse, explainable multi-hop question answering . In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing , E. Riloff, D. Chiang, J. Hockenmaier, and J. Tsujii (Eds.) , Brussels, Belgium , pp. 2369–2380 . External Links: Link , Document Cited by: Datasets. ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [25]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-026",
+          "kind": "reference",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Yao et al. (2023) S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. R. Narasimhan, and Y. Cao ReAct: synergizing reasoning and acting in language models . In The Eleventh International Conference on Learning Representations , External Links: Link Cited by: Related Work ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [26]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-027",
+          "kind": "reference",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Yu et al. (2026) H. Yu, T. Chen, J. Feng, J. Chen, W. Dai, Q. Yu, Y. Zhang, W. Ma, J. Liu, M. Wang, and H. Zhou MemAgent: reshaping long-context LLM with multi-conv RL-based memory agent . In The Fourteenth International Conference on Learning Representations , External Links: Link Cited by: Datasets. ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [27]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-028",
+          "kind": "reference",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Zhang et al. (2025a) G. Zhang, M. Fu, K. Wang, G. Wan, M. Yu, and S. YAN G-memory: tracing hierarchical memory for multi-agent systems . In The Thirty-ninth Annual Conference on Neural Information Processing Systems , External Links: Link Cited by: Introduction ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [28]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-029",
+          "kind": "reference",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Zhang et al. (2025b) Z. Zhang, Q. Dai, X. Bo, C. Ma, R. Li, X. Chen, J. Zhu, Z. Dong, and J. Wen A survey on the memory mechanism of large language model-based agents . ACM Trans. Inf. Syst. 43 ( 6 ). External Links: ISSN 1046-8188 , Link , Document Cited by: Introduction ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [29]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "ref-030",
+          "kind": "reference",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "Zhong et al. (2024) W. Zhong, L. Guo, Q. Gao, H. Ye, and Y. Wang MemoryBank: enhancing large language models with long-term memory . In Proceedings of the Thirty-Eighth AAAI Conference on Artificial Intelligence and Thirty-Sixth Conference on Innovative Applications of Artificial Intelligence and Fourteenth Symposium on Educational Advances in Artificial Intelligence , AAAI’24/IAAI’24/EAAI’24 . External Links: ISBN 978-1-57735-887-9 , Link , Document Cited by: Introduction ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "参考文献条目 [30]，原始书目信息见左栏。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "paper_id": "zero-mem-2607.29377",
+  "source_pdf": "source/original.pdf",
+  "source_pdf_sha256": "58bc02aa7cccfe59a0b21704b49dd20605f51a330989c001462f043de25c88f7",
+  "extraction_method": "pdftoppm 150 DPI page render + Pillow crop (excluding formal captions)",
+  "figures": [
+    {
+      "figure": 1,
+      "file": "fig1-regimes.png",
+      "pdf_page": 1,
+      "crop_box_px": [
+        656,
+        462,
+        1166,
+        742
+      ],
+      "width": 510,
+      "height": 280,
+      "sha256": "8d8fb470d54dda28ca008f5ee3d47721607067ca61c7cc19ae7d71732eea18b0",
+      "description": "Comparison of different agent-memory operating regimes."
+    },
+    {
+      "figure": 2,
+      "file": "fig2-overview.png",
+      "pdf_page": 3,
+      "crop_box_px": [
+        104,
+        105,
+        1170,
+        622
+      ],
+      "width": 1066,
+      "height": 517,
+      "sha256": "88ca04a5032d84eabc456978ab29bce6ecb916ad389d4ac51ac435bb5f9a4e60",
+      "description": "Overview of Zero-Mem."
+    },
+    {
+      "figure": 3,
+      "file": "fig3-ablation.png",
+      "pdf_page": 7,
+      "crop_box_px": [
+        108,
+        112,
+        612,
+        325
+      ],
+      "width": 504,
+      "height": 213,
+      "sha256": "1a01f61f370090bf77d9b30bf29bdb314bc7ab01687bd380187678ba9a946707",
+      "description": "Ablation study on HotpotQA with 56K-token contexts and GPT-4o-mini."
+    },
+    {
+      "figure": 4,
+      "file": "fig4-budget.png",
+      "pdf_page": 7,
+      "crop_box_px": [
+        660,
+        112,
+        1170,
+        338
+      ],
+      "width": 510,
+      "height": 226,
+      "sha256": "5c5099d32dc7611cc7bb4fffa69dc1a977fc25b720173a306577d0a0fca94473",
+      "description": "Effect of the retrieval budget on LoCoMo with GPT-4o-mini."
+    }
+  ]
+}

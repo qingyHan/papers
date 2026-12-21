@@ -19,7 +19,14 @@ existing_papers = {
     slug for slug, meta in archives.items()
     if meta.get("topic_id", "agent-memory-systems") == "agent-memory-systems"
 }
-assert {"value-of-memory-2610.31303", "retrieval-as-traversal-2610.40545"} <= new_papers
+assert {
+    "value-of-memory-2610.31303",
+    "retrieval-as-traversal-2610.40545",
+    "xmemory-2602.02007",
+    "forget-to-improve-2606.25115",
+    "zero-mem-2607.29377",
+    "memcon-2607.13591",
+} <= new_papers
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -58,9 +65,11 @@ try:
             assert page.locator(f'[data-count="{key}"]').inner_text() == caption
         for card in page.locator(".paper-card:visible").all():
             slug = card.get_attribute("data-paper-id")
-            assert card.locator(".venue-tag").inner_text() == (
-                "NeurIPS 2026 Workshop" if slug == "retrieval-as-traversal-2610.40545" else "arXiv 2026"
-            )
+            expected_venues = {
+                "retrieval-as-traversal-2610.40545": "NeurIPS 2026 Workshop",
+                "xmemory-2602.02007": "NeurIPS 2026",
+            }
+            assert card.locator(".venue-tag").inner_text() == expected_venues.get(slug, "arXiv 2026")
             for key, label in [("translation", "双语翻译"), ("analysis", "深度解读")]:
                 status = states[slug][key]["completion"]
                 link = card.locator(f'a[href="papers/{slug}/{key}/index.html"]')

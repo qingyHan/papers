@@ -1,0 +1,239 @@
+{
+  "sections": [
+    {
+      "id": "frontmatter",
+      "title_en": "Front matter",
+      "title_zh": "论文信息与摘要",
+      "pdf_pages": 1,
+      "blocks": [
+        {
+          "id": "title",
+          "kind": "title",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Memory as a Controlled Process: Learned Adaptive Memory Management for LLM Agents"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "作为受控过程的记忆：面向 LLM 智能体的学习型自适应记忆管理"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "authors",
+          "kind": "author",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Eric Hanchen Jiang¹*, Zhi Zhang¹*, Yuchen Wu², Levina Li¹, Dong Liu¹, Xiao Liang¹, Rui Sun¹, Yubei Li¹, Edward Sun¹, Haozheng Luo³, Zhaolu Kang, Aylin Caliskan², Kai-Wei Chang¹, Ying Nian Wu¹†. ¹ University of California Los Angeles, ² University of Washington, ³ Northwestern University."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Eric Hanchen Jiang¹*、Zhi Zhang¹*、Yuchen Wu²、Levina Li¹、Dong Liu¹、Xiao Liang¹、Rui Sun¹、Yubei Li¹、Edward Sun¹、Haozheng Luo³、Zhaolu Kang、Aylin Caliskan²、Kai-Wei Chang¹、Ying Nian Wu¹†。¹ 加州大学洛杉矶分校（UCLA），² 华盛顿大学（UW），³ 西北大学（Northwestern University）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "pub-note",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Preprint. arXiv:2607.13591v4 [cs.CL] 7 Dec 2026. *Equal contribution. †Corresponding author: Ying Nian Wu (ywu@stat.ucla.edu). Code: https://github.com/ericjiang18/MemCon/"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "预印本。arXiv:2607.13591v4 [cs.CL]，2026 年 12 月 7 日。*共同第一作者。†通讯作者：Ying Nian Wu（ywu@stat.ucla.edu）。官方代码：https://github.com/ericjiang18/MemCon/"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "abstract-h",
+          "kind": "heading",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Abstract"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "摘要"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "abstract-p",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Large Language Models (LLM) agents increasingly rely on external memory systems to accumulate experience across tasks. Yet many existing approaches, from graph-structured memories to reflective insight stores, access memory through fixed, hand-designed heuristics. We argue that this static view of memory is a core bottleneck for agentic learning because optimal memory behavior is fundamentally context-dependent. The early stages of tasks benefit from minimal retrieval because memory is sparse; recurring goal types benefit from plan reuse rather than generic nearest-neighbor lookup; stuck agents benefit from re-retrieval with alternative queries; and across long task streams, the memory store itself must be consolidated and pruned to remain useful. We present MemCon (Memory as a Controlled Process), a framework that models memory operations as a Markov Decision Process and learns an online policy that adaptively decides when, what, and how much to retrieve, when to inject a distilled plan, and when to consolidate or forget. MemCon is backend-agnostic: it wraps compatible memory implementations through a common interface, learns from task-by-task binary feedback with no controller pretraining or additional LLM calls for policy selection, and uses a lightweight tabular contextual bandit with UCB exploration that adapts during deployment. Across 6 benchmarks, 3 agent frameworks, and 3 LLM backbones, MemCon improves average performance over the evaluated memory baselines; on GPT-4.1-mini, it raises six-benchmark mean success by 2.6–4.2 points over G-Memory while reducing mean input-token use by 10.9–24.1%. Our code is available at https://github.com/ericjiang18/MemCon/"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "大型语言模型（LLM）智能体越来越依赖外部记忆系统来跨任务积累经验。然而，从图结构记忆到反思洞见库，许多现有方法仍通过固定的人工设计启发式规则来访问记忆。我们认为，这种静态的记忆视角是智能体学习的核心瓶颈，因为最优记忆行为本质上是上下文相关的：任务早期记忆稀疏，受益于极少检索；重复出现的目标类型受益于计划复用而非通用最近邻查找；陷入停滞的智能体受益于使用备选查询的重新检索；而在长任务流中，记忆库本身必须经过整合与剪枝才能保持有用。我们提出 MemCon（Memory as a Controlled Process），一个将记忆操作建模为马尔可夫决策过程（MDP）并在线学习策略的框架，能够自适应地决定何时检索、检索什么、检索多少、何时注入蒸馏计划以及何时整合或遗忘。MemCon 与后端无关：它通过统一接口包装兼容的记忆实现，基于逐任务二元反馈进行学习，无需控制器预训练，也无需为策略选择增加额外的 LLM 调用，并使用带 UCB 探索的轻量级表格型上下文强盗在部署期间自适应调整。在 6 个基准、3 个智能体框架和 3 个 LLM 骨干模型上，MemCon 相比所评估的记忆基线提升了平均性能；在 GPT-4.1-mini 上，它将六项基准的平均成功率相比 G-Memory 提高了 2.6–4.2 个百分点，同时将平均输入 token 使用量降低了 10.9–24.1%。代码地址：https://github.com/ericjiang18/MemCon/"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "sec-1",
+      "title_en": "1 Introduction",
+      "title_zh": "1 引言",
+      "pdf_pages": "1–3",
+      "blocks": [
+        {
+          "id": "sec1-p01",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Large Language Models (LLMs) deployed as autonomous agents have demonstrated remarkable capabilities in interactive environments, multi-step planning, and tool use ( Yao et al., 2023b ; Yao et al., 2023a ; Wang et al., 2024b ; Xi et al., 2023 ) . A critical enabler of this progress is memory , the ability to store experiences from solved tasks and retrieve them on future ones, so that an agent can avoid repeating past mistakes, reuse working strategies, and incrementally accumulate domain knowledge rather than starting from scratch on every episode ( Park et al., 2023 ; Shinn et al., 2023 ; Zhao et al., 2024 ; Wang et al., 2024a ; Zhang et al., 2025 ) ."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "部署为自主智能体的大型语言模型（LLM）在交互式环境、多步规划与工具使用中展现了卓越能力（Yao et al., 2023b；Yao et al., 2023a；Wang et al., 2024b；Xi et al., 2023）。推动这一进展的关键因素是记忆（memory），即存储已解决任务中的经验并在未来任务中加以检索的能力，使智能体能够避免重复过去的错误、复用有效策略，并逐步积累领域知识，而不必在每个回合都从零开始（Park et al., 2023；Shinn et al., 2023；Zhao et al., 2024；Wang et al., 2024a；Zhang et al., 2025）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec1-p02",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Despite rapid progress in what to store (trajectories, reflections, insights, skills, graphs, latent tokens ( Zhang et al., 2025 ; Fu et al., 2026 ; Packer et al., 2023 ; Chhikara et al., 2025 ; Fang et al., 2025 ; Park et al., 2023 ) ), many existing memory systems treat memory access as a static pipeline: a single global retriever is called once per step with a hard-coded top - \\(k\\) , a hard-coded graph hop depth, and a hard-coded query template, and uses the same configuration whether memory is empty or contains thousands of trajectories, whether the task is familiar or novel, and whether the agent is progressing or has been executing the same action for five steps. A complementary line of work—most prominently MemGPT ( Packer et al., 2023 ) —makes memory access adaptive by promoting the LLM itself to the role of memory controller (paginating, formulating queries, and deciding when to recall), using LLM inference to select memory operations. MemCon occupies a third design point: a learned but lightweight controller that is adaptive without any extra LLM calls. This static-pipeline view can be a bottleneck for agentic memory systems: static memory systems can either retrieve too aggressively (inflating context and cost while hurting accuracy on simple queries) or too conservatively (missing key reusable plans and reflections), because any single setting is miscalibrated for at least one of the regimes above."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "尽管在“存储什么”（轨迹、反思、洞见、技能、图结构、潜变量 token（Zhang et al., 2025；Fu et al., 2026；Packer et al., 2023；Chhikara et al., 2025；Fang et al., 2025；Park et al., 2023））方面取得了迅速进展，许多现有记忆系统仍将记忆访问视为静态流水线：每一步只调用一次全局检索器，使用硬编码的 top-\\(k\\)、硬编码的图跳数深度和硬编码的查询模板；无论记忆库为空还是包含数千条轨迹，无论任务熟悉还是陌生，也无论智能体正在推进还是已连续五步执行同一动作，都沿用同一配置。另一条互补的研究路线——以 MemGPT（Packer et al., 2023）最为突出——通过将 LLM 本身提升为记忆控制器（分页管理、构造查询并决定何时召回），借助 LLM 推理来选择记忆操作，从而实现自适应访问。MemCon 占据了第三种设计位置：一个轻量级且可学习的控制器，无需任何额外的 LLM 调用即可实现自适应。静态流水线视角可能成为智能体记忆系统的瓶颈：静态系统要么检索过于激进（膨胀上下文与成本，并在简单查询上损害准确率），要么过于保守（漏掉关键的可复用计划与反思），因为任何单一固定设置至少会在上述某一种情境中失配。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec1-p03",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "We argue that effective agent memory requires an adaptive control layer sitting on top of the storage backend. Concretely: (i) Early tasks should retrieve less , because there is little useful experience to draw on and indiscriminate retrieval only dilutes the prompt. (ii) Recurring goal types should prefer plan reuse , replaying a distilled, object-generalized template of a prior success, rather than nearest-neighbor retrieval over raw trajectories. (iii) Stuck agents that repeat actions should trigger re-retrieval with an alternative query rather than re-reading the same top- \\(k\\) that already failed to help. (iv) Long task streams require consolidation and forgetting so that a growing, noisy memory remains useful rather than overwhelming. These regimes motivate a policy rather than one global setting; the right memory operation is a function of task progress, memory state, and the agent’s learning phase."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们认为，有效的智能体记忆需要在存储后端之上构建自适应控制层。具体而言：（i）早期任务应减少检索，因为可用经验有限，不加区分的检索只会稀释提示词；（ii）重复出现的目标类型应偏好计划复用（plan reuse），即回放先前成功经验的蒸馏且物体泛化模板，而非对原始轨迹进行最近邻检索；（iii）重复执行相同动作而陷入停滞的智能体应触发使用备选查询的重新检索（re-retrieval），而非重读已经未能提供帮助的同一批 top-\\(k\\) 结果；（iv）长任务流需要整合（consolidation）与遗忘（forgetting），以使不断增长且充满噪声的记忆保持有用，而非令人不堪重负。这些情境催生了“策略”而非“单一全局设置”的需求：正确的记忆操作取决于任务进度、记忆状态以及智能体的学习阶段。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec1-p04",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "We introduce MemCon ( Mem ory as a Con trolled Process), a framework that reformulates memory access as a sequential decision problem . MemCon casts the choice of memory operation ( Retrieve , PlanInject , Re-Retrieve , Consolidate , Forget , NoOp ) together with its parameters ( top_k , insight_k , graph hop ) as actions in a Memory MDP , whose state captures both task progress (goal type, step phase, stuck indicator, locations visited) and memory status (size, plan availability, learning phase). MemCon learns a policy over this MDP online, during deployment, using a lightweight tabular contextual bandit with UCB exploration ( Auer et al., 2002 ; Li et al., 2010 ; Sutton and Barto, 2018 ) . The policy is warm-started from human-readable priors, updated via reverse-discounted credit assignment from binary task success, and persists to disk between tasks. Crucially, MemCon adds zero additional LLM calls : policy selection uses a table lookup and does not invoke the backbone."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们提出 MemCon（Memory as a Controlled Process，作为受控过程的记忆），一个将记忆访问重新表述为序贯决策问题的框架。MemCon 将记忆操作的选择（Retrieve、PlanInject、Re-Retrieve、Consolidate、Forget、NoOp）及其参数（top_k、insight_k、graph hop）建模为记忆马尔可夫决策过程（Memory MDP）中的动作，其状态同时捕获任务进度（目标类型、步骤阶段、停滞指示器、已访问位置）和记忆状态（记忆规模、计划可用性、学习阶段）。MemCon 在部署期间使用带置信上界（UCB）探索的轻量级表格型上下文强盗（tabular contextual bandit）（Auer et al., 2002；Li et al., 2010；Sutton and Barto, 2018）在线学习该 MDP 的策略。策略由人类可读的先验进行热启动，基于二元任务成功信号通过反向折扣信用分配（reverse-discounted credit assignment）进行更新，并在任务之间持久化到磁盘。关键的是，MemCon 增加的额外 LLM 调用为零：策略选择仅使用查表操作，不调用骨干模型。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec1-p05",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "MemCon is not a new memory store. It is a thin wrapper that intercepts the abstract retrieve and store entry points of any existing memory backend and decides how to call them. The interface is designed to support flat vector stores, skill libraries ( Wang et al., 2024a ) , summarisation-based memories ( Zhong et al., 2024 ) , latent-memory systems ( Fu et al., 2026 ) , and graph-structured memories ( Zhang et al., 2025 ) , cleanly separating what is stored (backend) from how it is accessed (controller) while requiring an adapter for backend-specific capabilities."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "MemCon 并非新的记忆存储系统。它是一个轻量级包装器（wrapper），拦截任何现有记忆后端的抽象检索（retrieve）和存储（store）入口，并决定如何调用它们。该接口旨在支持扁平向量存储、技能库（Wang et al., 2024a）、基于摘要的记忆（Zhong et al., 2024）、潜变量记忆系统（Fu et al., 2026）以及图结构记忆（Zhang et al., 2025），清晰地分离了“存储什么”（后端）与“如何访问”（控制器），同时针对后端特定能力只需提供适配器。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec1-p06",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "We evaluate MemCon across 6 benchmarks covering both interactive decision-making (ALFWorld ( Shridhar et al., 2021 ) , PDDL planning, ScienceWorld ( Wang et al., 2022 ) ) and knowledge / web / tool-use QA (TriviaQA ( Joshi et al., 2017 ) , WebWalkerQA ( Wu et al., 2025 ) , GAIA ( Mialon et al., 2023 ) ); 3 agent frameworks (Lobster, LangGraph ( LangChain Team, 2024 ) , Microsoft Agent-Framework); 3 LLM backbones (GPT-4.1-mini, Claude Sonnet-4, DeepSeek-V3.2); and compare against memory baselines spanning vector retrieval (MetaGPT ( Hong et al., 2024 ) , MemoryBank ( Zhong et al., 2024 ) ), skill libraries (Voyager ( Wang et al., 2024a ) ), trajectory summarization (ChatDev ( Qian et al., 2024 ) ), generative re-ranking (Generative ( Park et al., 2023 ) , ExperienceBank), an adapted rule-memory module (OAgent), graph-based hierarchical memory (G-Memory ( Zhang et al., 2025 ) ), and latent memory (LatentMem ( Fu et al., 2026 ) ). Across all configurations, MemCon achieves the best or near-best task success—e.g., \\(67.9\\%\\) ALFWorld on GPT-4.1-mini (Lobster), the top score among all 10 memories evaluated in that cell—and improves six-benchmark mean S/A over G-Memory by 2.6–4.2 points on GPT-4.1-mini while reducing mean input-token consumption by 10.9–24.1%."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们在 6 个基准测试（涵盖交互式决策：ALFWorld（Shridhar et al., 2021）、PDDL 规划、ScienceWorld（Wang et al., 2022），以及知识/网页/工具使用问答：TriviaQA（Joshi et al., 2017）、WebWalkerQA（Wu et al., 2025）、GAIA（Mialon et al., 2023））、3 个智能体框架（Lobster、LangGraph（LangChain Team, 2024）、Microsoft Agent-Framework）以及 3 个 LLM 骨干模型（GPT-4.1-mini、Claude Sonnet-4、DeepSeek-V3.2）上评估 MemCon；并将其与涵盖向量检索（MetaGPT（Hong et al., 2024）、MemoryBank（Zhong et al., 2024））、技能库（Voyager（Wang et al., 2024a））、轨迹摘要（ChatDev（Qian et al., 2024））、生成式重排序（Generative（Park et al., 2023）、ExperienceBank）、改编规则记忆模块（OAgent）、基于图的层次化记忆（G-Memory（Zhang et al., 2025））和潜变量记忆（LatentMem（Fu et al., 2026））的记忆基线进行比较。在所有配置中，MemCon 取得了最优或接近最优的任务成功率——例如在 GPT-4.1-mini（Lobster）的 ALFWorld 上达到 \\(67.9\\%\\)，是该单元中全部 10 种记忆方法的最高分——并且在 GPT-4.1-mini 上将六项基准的平均 S/A 相比 G-Memory 提高了 2.6–4.2 个百分点，同时将平均输入 token 消耗降低了 10.9–24.1%。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec1-p07",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "We formalize agent memory management as a Memory MDP and introduce a backend-agnostic wrapper that decouples the memory control policy from the memory storage backend , with a small interface for integrating compatible backends (§ 3.1 , § 3.3 )."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们将智能体记忆管理形式化为 Memory MDP，并引入了将记忆控制策略与记忆存储后端解耦的后端无关包装器，提供用于集成兼容后端的小型接口（§3.1，§3.3）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec1-p08",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "We propose an online contextual bandit policy with UCB exploration, warm-start priors, and reverse-discounted credit assignment that learns during deployment using zero controller pretraining and zero extra LLM calls for policy selection, together with augmented memory operations (§ 3.2 , § 3.3 )."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们提出一种结合 UCB 探索、热启动先验和反向折扣信用分配的在线上下文强盗策略，在零控制器预训练、零额外策略选择 LLM 调用的条件下于部署期间在线学习，并配套提出了增强记忆操作（§3.2，§3.3）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec1-p09",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "We conduct an extensive evaluation of agent memory on six benchmarks and three agent frameworks, showing consistent accuracy gains and token savings, including a component ablation that isolates the learned controller’s contribution (§ 4 )."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们在六个基准和三个智能体框架上对智能体记忆进行了广泛评估，展示了持续的准确率提升与 token 节省，并通过组件消融分离出学习控制器的独立贡献（§4）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "fig-1",
+          "kind": "figure",
+          "number": "1",
+          "pdf_page": 2,
+          "src": "../assets/figures/memcon_main.png",
+          "caption_en": "Overview of MemCon. (Left) Task streams from ALFWorld, PDDL, and ScienceWorld are executed through a shared backend-agnostic wrapper. (Middle) The lightweight online UCB controller observes task and memory state and selects a discrete memory operation and parameters with zero additional LLM calls. (Right) Terminal task feedback updates Q-values via reverse-discounted credit assignment and persists to disk across tasks.",
+          "caption_zh": "MemCon 总览。（左）来自 ALFWorld、PDDL 和 ScienceWorld 的任务流通过共享的后端无关包装器执行。（中）轻量级在线 UCB 控制器观测任务与记忆状态，在零额外 LLM 调用的条件下选择离散记忆操作及其参数。（右）终止任务反馈通过反向折扣信用分配更新 Q 值，并在任务间持久化至磁盘。"
+        }
+      ]
+    }
+  ]
+}

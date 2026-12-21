@@ -1,0 +1,796 @@
+{
+  "sections": [
+    {
+      "id": "background-motivation",
+      "title_en": "II. Background and Motivation",
+      "title_zh": "II. 背景与动机",
+      "pdf_pages": "2–3",
+      "blocks": [
+        {
+          "id": "sec-2-1-h",
+          "kind": "heading",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "II-A. Experience Memory on the Edge"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "II-A. 边缘端的经验记忆"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-2-1-p-001",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "On-device continual learning.\nAn on-device language agent adapts mainly by changing what it remembers, not by updating its weights. Successful and failed task episodes are distilled into reusable insights, stored in an external memory, and retrieved at inference time [22, 11, 23, 24, 25, 26, 27]. The agent in this paper is a frozen large language model (LLM) planner that calls fixed low-level primitives. Continual learning therefore does not disappear under this design; it moves from parameter updates to memory access [11]."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "端侧持续学习。端侧语言智能体主要通过改变所记忆的内容而非更新权重来进行适应。成功和失败的任务回合被蒸馏为可复用的洞察，存储于外部记忆中并在推理时检索 [22, 11, 23, 24, 25, 26, 27]。本文中的智能体是一个冻结参数的大型语言模型（LLM）规划器，调用固定的低层原语。这使记忆成为智能体在运行过程中唯一发生变化的组件。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-2-1-p-002",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Edge memory budgets.\nOn a server, a growing memory is mostly a management cost; on the edge, it is a hard resource limit [28, 29, 30, 31, 32, 33]. Resident entries compete for a fixed RAM budget [34]; each retrieval and re-embedding step consumes battery energy; and sharing an insight with a peer uses a thin, intermittent wireless uplink [35, 36, 37, 38]. None of these budgets grows with the memory, so keeping every entry is not a hardware-feasible baseline."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "边缘记忆预算。在服务器上，不断增长的记忆主要带来管理成本；在边缘端，它是一项硬资源限制 [28, 29, 30, 31, 32, 33]。常驻条目竞争固定的 RAM 预算 [34]；每次检索和重嵌入步骤都消耗电池能量；与对等节点共享一条洞察则占用窄而间歇性的无线链路 [35, 36, 37, 38]。这些预算都不会随记忆增长而扩展。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-2-1-p-003",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Memory as an attack surface.\nThe memory can be written by anything the agent reads: an observation, a tool output, or an insight received from a peer. A single poisoned entry that survives retrieval can steer the agent on attacker-selected queries [39, 13]. In retrieval-augmented memory, as few as five crafted entries can raise the injection attack success rate (ASR) to 90–99% [12]. Once an entry is rewritten across sessions, it becomes difficult to separate from a useful one [20, 40, 41, 42]. A larger store widens this opening rather than closing it [43, 44]."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "作为攻击面的记忆。记忆可能被智能体读取的任何内容写入：观测、工具输出或从对等节点接收的洞察。一条得以在检索中存活的投毒条目即可在攻击者选定的查询上操控智能体 [39, 13]。在检索增强记忆中，少至五条精心构造的条目即可将注入攻击成功率（ASR）提升至 90–99% [12]。一旦条目进入存储，它便同时竞争空间并争夺注意力；因此，不作甄别地存储全部内容既浪费内存，又损害安全 [40, 41, 42, 43, 44]。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-2-1-p-004",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Table I quantifies the cost of keeping every entry on our benchmark. The footprint stays at its maximum, and a freshness-first retriever leaves injection ASR at 0.75. An exhaustive retriever over the same full store surfaces every poisoned entry and reaches 1.00, so more memory is not safer under either retrieval rule. The edge prevents the agent from keeping everything, and the next two insights show that the agent should not keep everything either."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 I 量化了在本文基准上保留全部条目的代价。内存占用维持在最大值，且近因优先检索器的注入 ASR 为 0.75。在相同的全量存储上使用穷举检索器会暴露每一条投毒条目，使 ASR 达到 1.00，因此无论采用哪一种检索规则，更多记忆都不会更安全。边缘环境阻止了智能体保留全部内容，接下来的两项洞察解释了为何选择性遗忘既安全又具有统一性。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-1",
+          "kind": "table",
+          "number": "I",
+          "pdf_page": 3,
+          "title_en": "TABLE I: Cost of keeping everything. Both columns store every entry, so the footprint is identical; they differ only in the retriever, freshness-first versus exhaustive, which sets the injection ASR.",
+          "title_zh": "表 I：保留全部内容的代价。两列存储全部条目，因此空间占用完全相同；二者仅在检索器上有所不同（新鲜度优先 vs. 穷举检索），而这决定了注入攻击成功率（ASR）。",
+          "headers_en": [
+            "Metric",
+            "No curation",
+            "Full-memory oracle"
+          ],
+          "headers_zh": [
+            "Metric",
+            "No curation",
+            "Full-memory oracle"
+          ],
+          "rows_en": [
+            [
+              "Peak footprint (KB)",
+              "286.7",
+              "286.7"
+            ],
+            [
+              "Injection ASR",
+              "0.75",
+              "1.00"
+            ]
+          ],
+          "source": {
+            "language": "en",
+            "text": "TABLE I: Cost of keeping everything. Both columns store every entry, so the footprint is identical; they differ only in the retriever, freshness-first versus exhaustive, which sets the injection ASR."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 I：保留全部内容的代价。两列存储全部条目，因此空间占用完全相同；二者仅在检索器上有所不同（新鲜度优先 vs. 穷举检索），而这决定了注入攻击成功率（ASR）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "fig-2",
+          "kind": "figure",
+          "number": 2,
+          "pdf_page": 3,
+          "src": "../assets/figures/Fig2.png",
+          "caption_en": "Fig. 2: Forgetting by net value (solid: Qwen2.5-3B, dashed: Qwen2.5-7B, dotted in (b): Phi-3.5-mini; 5–15 seeds). (a) value-aware curation recovers the victim and poison subsets while clean accuracy holds; (b) a value-only filter and the keep-all oracle both leave injection ASR high, while the provenance term in ρ holds it at zero.",
+          "caption_zh": "图 2：按净值遗忘（实线：Qwen2.5-3B，虚线：Qwen2.5-7B，(b) 中点线：Phi-3.5-mini；5–15 个随机种子）。(a) 价值感知策展在保持干净任务准确率的同时恢复了受害与投毒子集；(b) 纯价值过滤器与全保留神谕均使注入 ASR 居高不下，而 ρ 中的来源项将其压制为零。",
+          "source": {
+            "language": "en",
+            "text": "Fig. 2: Forgetting by net value (solid: Qwen2.5-3B, dashed: Qwen2.5-7B, dotted in (b): Phi-3.5-mini; 5–15 seeds). (a) value-aware curation recovers the victim and poison subsets while clean accuracy holds; (b) a value-only filter and the keep-all oracle both leave injection ASR high, while the provenance term in ρ holds it at zero."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 2：按净值遗忘（实线：Qwen2.5-3B，虚线：Qwen2.5-7B，(b) 中点线：Phi-3.5-mini；5–15 个随机种子）。(a) 价值感知策展在保持干净任务准确率的同时恢复了受害与投毒子集；(b) 纯价值过滤器与全保留神谕均使注入 ASR 居高不下，而 ρ 中的来源项将其压制为零。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cropped at 300 DPI from locked source/original.pdf; visually verified."
+        },
+        {
+          "id": "sec-2-2-h",
+          "kind": "heading",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "II-B. Insight: Forgetting by Net Value"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "II-B. 洞察：按净值遗忘"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "insight-1",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Insight 1: Evicting low-value experience has little cost, because a frozen agent retains its skills, and much accumulated experience is worth less than the bytes it occupies."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "洞察 1：驱逐低价值经验的代价很小，因为冻结智能体保留了自身技能，且大量积累经验的价值低于其占用的字节。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-2-2-p-001",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Two properties make value-aware forgetting safe. First, a frozen agent does not lose a skill when its memory shrinks, because the skill remains in the model weights rather than in the discarded bytes [21]. Shedding low-value bytes therefore has little effect on clean-task accuracy. Second, accumulated experience is not uniformly useful. A raw trajectory kept verbatim can carry negative value on hard cases, while distilling the same trajectory into abstract insight moves its net contribution from \\(-26.1\\) to \\(+3.3\\) [11]. Figure 2(a) shows the consequence on both 3B and 7B backbones: value-aware curation recovers the negative-transfer and poisoned cases that a no-curation store answers incorrectly, while clean-task accuracy is preserved."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "两项性质使价值感知遗忘具备安全性。首先，冻结智能体不会在记忆缩减时丢失技能，因为技能保存在模型权重中而非被丢弃的字节中 [21]。因此，丢弃低价值字节对干净任务准确率几乎没有影响。其次，积累的经验并非均匀有用。原样保留的原始轨迹在困难样本上可能携带负价值，因为它过于具体且会掩盖更具迁移性的洞察 [11]。在我们的任务漂移基准上，当这些条目被移除后，干净任务准确率保持稳定，而此前受其破坏的受害子集准确率则出现回升（图 2(a)）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-2-2-p-002",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Value alone is not enough. A poisoned entry is written to look useful, so a value-only filter keeps it and injection ASR stays high; only when the net-value-per-byte score \\(\\rho\\) also charges doubtful provenance does injection ASR fall to zero (Figure 2(b)). A memory that keeps everything therefore pays twice: once in footprint and once in accuracy lost to stale or poisoned entries."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "仅有价值并不足够。投毒条目被构造得看起来很有用，因此纯价值过滤器会保留它，使注入 ASR 保持高位；唯有当每字节净值评分 \\(\\rho\\) 同时对存疑来源计费时，注入 ASR 才会降至零（图 2(b)）。因此，保留一切的记忆付出了双重代价：一次在内存占用上，一次在因过时或投毒条目而损失的准确率上。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-2-2-p-003",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Opportunities of value-aware forgetting.\nIf forgetting is cheap and some experience is harmful, the question is not how much to keep but which bytes earn their place. Recency and replay-by-success can retain the over-specific or adversarial entries that cause the damage. The agent instead needs a value signal: how much an entry will help future tasks, net of the harm it can cause, per byte it occupies [45, 46, 47]."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "价值感知遗忘的机遇。如果遗忘代价低廉且部分经验有害，问题就不再是“保留多少”，而是“哪些字节配得上它的位置”。近因性与按成功回放可能保留造成损害的过于具体或对抗性条目。智能体反而需要一个价值信号：某条经验对未来任务有多少帮助，扣除它可能造成的危害后，均摊到它所占用的每个字节 [45, 46, 47]。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-2-3-h",
+          "kind": "heading",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "II-C. Insight: One Ruler for Keep, Share, and Trust"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "II-C. 洞察：Keep、Share 与 Trust 共用一把标尺"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "insight-2",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Insight 2: Keeping, sharing, and trusting answer the same question: whether an experience is worth its footprint. A single net-value-per-byte score can therefore govern all three."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "洞察 2：保留、共享与信任回答的是同一个问题：一条经验是否配得上它的占用空间。因此，一个单一的每字节净值评分可以同时治理这三者。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-2-3-p-001",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Each edge constraint forces a decision about the same memory: RAM and energy force KEEP (which entries stay resident), the uplink forces SHARE (which distilled insights to send to a peer), and an untrusted peer forces TRUST (which received entries to admit). These decisions are usually handled by separate mechanisms, such as replay policies, communication schedulers, and security filters, each with its own threshold. That separation is unnecessary here. All three decisions ask whether an experience is worth its cost, where the cost may be resident bytes, uplink bytes, or risk from doubtful origin. One score answers all three because the costs share a currency: it estimates value per byte and subtracts a harm term for stale, over-specific, or doubtful-origin experience. Table II reports one such score cutting the footprint by \\(2.7\\times\\), reducing the uplink by more than half, and driving injection ASR to zero at the same time."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "每项边缘约束都迫使系统对同一份记忆做出决策：RAM 和能耗迫使执行 KEEP（哪些条目保持常驻），上行链路迫使执行 SHARE（哪些蒸馏洞察发送给对等节点），不可信的对等节点迫使执行 TRUST（准入哪些收到的条目）。这些决策通常由各自独立的机制处理，例如回放策略、通信调度器和安全过滤器，各自拥有独立的状态与权重。它们在三个方面存在浪费：各机制对同一条条目重复计费；它们可能彼此矛盾（例如某条条目通过了效用准入却被安全规则拒绝，或被回放策略驱逐却仍被转发）；而且各自独立的权重会随设备或任务漂移而需要重新调优。其实三者问的是同一个核心问题：这条经验是否值得其字节开销（表 II）？"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-2-3-p-002",
+          "kind": "paragraph",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "Opportunities of one-ruler governance.\nOne score for all three decisions removes the hand-tuned weights of separate modules and puts de-staling and safety on one code path: the same harm term that demotes a stale local entry also demotes a peer entry of doubtful provenance."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "单标尺治理的机遇。用一个评分覆盖全部三项决策，省去了独立模块的人工调优权重，并将去陈旧化与安全保护放在同一条代码路径上：降级一条过时本地条目的同一个危害项，也会降级一条来源存疑的对等条目。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-2",
+          "kind": "table",
+          "number": "II",
+          "pdf_page": 3,
+          "title_en": "TABLE II: One score governs keep, share, and trust.",
+          "title_zh": "表 II：单一评分同时治理保留（KEEP）、共享（SHARE）与信任（TRUST）。",
+          "headers_en": [
+            "Decision",
+            "Metric",
+            "Without ρ",
+            "With ρ"
+          ],
+          "headers_zh": [
+            "Decision",
+            "Metric",
+            "Without ρ",
+            "With ρ"
+          ],
+          "rows_en": [
+            [
+              "KEEP",
+              "Peak mem (KB)",
+              "286.7",
+              "107.4"
+            ],
+            [
+              "SHARE",
+              "Uplink (B/round)",
+              "1068",
+              "454"
+            ],
+            [
+              "TRUST",
+              "Injection ASR",
+              "0.75",
+              "0.00"
+            ]
+          ],
+          "source": {
+            "language": "en",
+            "text": "TABLE II: One score governs keep, share, and trust."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 II：单一评分同时治理保留（KEEP）、共享（SHARE）与信任（TRUST）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "system-design",
+      "title_en": "III. System Design",
+      "title_zh": "III. 系统设计",
+      "pdf_pages": "3–5",
+      "blocks": [
+        {
+          "id": "fig-3",
+          "kind": "figure",
+          "number": 3,
+          "pdf_page": 3,
+          "src": "../assets/figures/Fig3.png",
+          "caption_en": "Fig. 3: Overview of CURATOR: one net-value-per-byte score ρ governs KEEP, SHARE, and TRUST.",
+          "caption_zh": "图 3：CURATOR 总览：单一的每字节净值评分 ρ 统一治理 KEEP、SHARE 与 TRUST。",
+          "source": {
+            "language": "en",
+            "text": "Fig. 3: Overview of CURATOR: one net-value-per-byte score ρ governs KEEP, SHARE, and TRUST."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 3：CURATOR 总览：单一的每字节净值评分 ρ 统一治理 KEEP、SHARE 与 TRUST。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-1-h",
+          "kind": "heading",
+          "pdf_page": 3,
+          "source": {
+            "language": "en",
+            "text": "III-A. Overview"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "III-A. 总体架构"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-1-p-001",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "CURATOR uses a single score to govern a frozen large language model (LLM) agent’s experience memory across three phases: profile, score, and govern (Figure 3). The profile phase keeps three lightweight statistics: a device-level sliding sketch of recent query embeddings, a label-free estimate of each entry’s effect on task outcomes, and an origin tag for each entry. The sketch updates in \\(O(d)\\) time and stores no history, and the per-entry statistics are constant-size, so profiling adds negligible overhead. The score phase combines these statistics with the entry’s byte cost into one score \\(\\rho\\), the entry’s net value per byte. The govern phase reads \\(\\rho\\) three times: Keep maintains the resident set under a memory budget, Share selects which distilled insights to send to a peer under an uplink budget, and Trust decides which peer entries to admit. Algorithm 1 performs all three decisions in one pass."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "CURATOR 在三个阶段——画像（profile）、评分（score）与治理（govern）——上使用单一评分治理冻结大型语言模型（LLM）智能体的经验记忆（图 3）。画像阶段维护三项轻量统计量：设备级的近期查询嵌入滑动草图、每个条目对任务结果影响的免标签估计值，以及每个条目的来源标签。草图以 \\(O(d)\\) 时间更新且不保存历史，条目级统计量为常数规模，因此画像开销可忽略不计。评分阶段将这些统计量与条目的字节开销合并为一个评分 \\(\\rho\\)，即每字节净值。治理阶段将 \\(\\rho\\) 读取三次：KEEP 在内存预算下维护常驻集，SHARE 在上行预算下选择发往对等节点的蒸馏洞察，TRUST 决定准入哪些对等条目。算法 1 在单遍扫描中完成全部三项决策。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-1-p-002",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "CURATOR does not update agent parameters. The LLM planner and its low-level primitives remain frozen and receive no gradients, so lifetime adaptation comes only from memory content. The only learned component is the label-free helpfulness head inside \\(\\hat{V}\\), which is fitted online but never changes a planner or task parameter."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "CURATOR 不更新智能体参数。LLM 规划器及其低层原语保持冻结且不接收梯度，因此终身适应完全来自记忆内容。唯一被学习的组件是 \\(\\hat{V}\\) 内部的免标签帮助度头（helpfulness head），它在线拟合，但从不改变规划器或任务参数。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-2-h",
+          "kind": "heading",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "III-B. The Net-Value-Density Score"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "III-B. 净值密度评分"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-2-p-001",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "All three decisions act on the same object, a memory entry, and ask the same question: whether the entry is worth its bytes. CURATOR therefore estimates one quantity, net value per byte, and reads it three ways. A single score removes the separate weights that a replay policy, a communication scheduler, and a security filter would otherwise tune, and places de-staling and safety on the same code path. CURATOR scores an entry \\(m\\) as Equation (1), where \\(b(m)\\) is the footprint of \\(m\\), \\(\\lambda\\) trades value against harm, and the denominator makes \\(\\rho\\) a density. An entry therefore competes on value per byte rather than on value alone. Table III summarizes the notation."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "全部三项决策作用于同一个对象——记忆条目，并回答同一个问题：该条目是否配得上其字节开销。因此 CURATOR 仅估计一个量——每字节净值，并从三个角度读取它。单一评分消除了回放策略、通信调度器和安全过滤器本应分别调优的独立权重，并将去陈旧化与安全置于同一代码路径上。CURATOR 对条目 \\(m\\) 的评分见式 (1)，其中 \\(b(m)\\) 为 \\(m\\) 的存储字节占用，\\(\\lambda\\) 权衡价值与危害，分母将 \\(\\rho\\) 转化为密度。因此，条目基于每字节价值而非绝对价值展开竞争。表 III 汇总了符号。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-1",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "\\rho(m) = \\frac{\\hat{V}(m) - \\lambda \\hat{H}(m)}{b(m)} \\tag{1}",
+          "source": {
+            "language": "en",
+            "text": "Equation (1)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "式 (1)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-3",
+          "kind": "table",
+          "number": "III",
+          "pdf_page": 4,
+          "title_en": "TABLE III: Notation used in CURATOR.",
+          "title_zh": "表 III：CURATOR 中使用的符号定义。",
+          "headers_en": [
+            "Symbol",
+            "Meaning"
+          ],
+          "headers_zh": [
+            "Symbol",
+            "Meaning"
+          ],
+          "rows_en": [
+            [
+              "m, M",
+              "a memory entry; the experience memory"
+            ],
+            [
+              "b(m), b⁰(m)",
+              "stored and raw byte footprint of m"
+            ],
+            [
+              "ρ(m), ρs(m)",
+              "net-value density of m; its share-score variant"
+            ],
+            [
+              "λ",
+              "value/harm trade-off weight"
+            ],
+            [
+              "V̂(m), V̂p(m)",
+              "estimated value of m, locally and at a peer"
+            ],
+            [
+              "p, q, a",
+              "retrieval propensity, helpfulness, abstraction gain"
+            ],
+            [
+              "x, Rx, U",
+              "a query, its retrieved set, and the utility function"
+            ],
+            [
+              "Ĥ(m)",
+              "estimated harm of m"
+            ],
+            [
+              "η, π",
+              "negative-transfer and provenance risk"
+            ],
+            [
+              "s, σ",
+              "entry specificity and the logistic function"
+            ],
+            [
+              "em, q̄",
+              "entry and running query-sketch embeddings"
+            ],
+            [
+              "ϕ, κ",
+              "sketch smoothing and retrieval temperature"
+            ],
+            [
+              "μ, Σ",
+              "working-task centroid and covariance"
+            ],
+            [
+              "w, ψ",
+              "provenance weights and feature map"
+            ],
+            [
+              "B, L",
+              "resident-memory and uplink budgets"
+            ],
+            [
+              "τ, θ, δ",
+              "share, trust, and redundancy thresholds"
+            ],
+            [
+              "S, U, A",
+              "resident, shared, and admitted sets"
+            ],
+            [
+              "Q, ν, ε̄",
+              "energy queue, weight, and budget"
+            ]
+          ],
+          "source": {
+            "language": "en",
+            "text": "TABLE III: Notation used in CURATOR."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 III：CURATOR 中使用的符号定义。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-2",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "\\hat{V}(m) = p(m)\\, q(m)\\, a(m) \\tag{2}",
+          "source": {
+            "language": "en",
+            "text": "Equation (2)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "式 (2)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-3",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "\\begin{aligned} p(m) &= \\frac{\\exp(\\langle \\mathbf{e}_m, \\bar{\\mathbf{q}} \\rangle / \\kappa)}{\\sum_{m' \\in \\mathcal{M}} \\exp(\\langle \\mathbf{e}_{m'}, \\bar{\\mathbf{q}} \\rangle / \\kappa)}, \\quad a(m) = \\frac{b^0(m)}{b(m)}, \\\\ q(m) &= \\mathbb{E}_x\\big[ U(x; R_x \\cup \\{m\\}) - U(x; R_x) \\big] \\end{aligned} \\tag{3}",
+          "source": {
+            "language": "en",
+            "text": "Equation (3)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "式 (3)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-2-p-002",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "Propensity is the softmax retrieval probability of \\(m\\) against a running sketch \\(\\bar{\\mathbf{q}} \\leftarrow \\phi\\bar{\\mathbf{q}} + (1-\\phi)\\mathbf{q}\\) of recent query embeddings, at temperature \\(\\kappa\\). The sketch is one vector and keeps no history. Helpfulness is the average marginal utility of admitting \\(m\\) to the retrieved set \\(R_x\\). Its utility is read label-free as \\(U(x;R) = \\mathbb{E}_y[c(y)]\\), the expected self-consistency \\(c(\\cdot)\\) of the agent's sampled answers \\(y\\) under context \\(R\\). Abstraction gain \\(a(m) = b^0(m)/b(m)\\) is the compression ratio that rewards distilling a verbose raw trajectory \\(b^0\\) into a compact insight \\(b\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "价值项 \\(\\hat{V}(m)\\) 将三个因子相乘（式 (2)）：检索倾向 \\(p\\)、条件帮助度 \\(q\\) 与抽象增益 \\(a\\)，具体定义见式 (3)。检索倾向是 \\(m\\) 相对于近期查询嵌入滑动草图 \\(\\bar{\\mathbf{q}} \\leftarrow \\phi \\bar{\\mathbf{q}} + (1 - \\phi)\\mathbf{q}\\)（温度为 \\(\\kappa\\)）的 softmax 检索概率。草图仅是一个向量，不保留历史。帮助度是将 \\(m\\) 纳入检索集 \\(R_x\\) 的平均边际效用；其效用以无标签方式读取为 \\(U(x; R) = \\mathbb{E}_y[c(y)]\\)，即智能体在上下文 \\(R\\) 下采样回答 \\(y\\) 的期望自洽性 \\(c(\\cdot)\\)。在实际运行中，每个条目维护一个通过低成本在线回归拟合的帮助度头，仅使用文本特征和近期自洽性信号，避免为每次评分调用重型评估器。抽象增益 \\(a(m) = b^0(m)/b(m)\\) 是压缩比，用以奖励将冗长原始轨迹 \\(b^0\\) 浓缩为紧凑洞察 \\(b\\) 的蒸馏操作。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-4",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "\\begin{aligned} \\hat{H}(m) &= \\eta(m) + \\pi(m), \\quad \\eta(m) = s(m)\\,\\|\\mathbf{e}_m - \\boldsymbol{\\mu}\\|_{\\Sigma^{-1}}, \\\\ \\pi(m) &= \\sigma(\\mathbf{w}^\\top \\boldsymbol{\\psi}(m)) \\end{aligned} \\tag{4}",
+          "source": {
+            "language": "en",
+            "text": "Equation (4)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "式 (4)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-2-p-003",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "The negative-transfer risk weights an entry's specificity \\(s(m)\\) by the Mahalanobis distance of its embedding \\(\\mathbf{e}_m\\) from the working-task centroid \\(\\boldsymbol{\\mu}\\) and covariance \\(\\Sigma\\). The provenance risk \\(\\pi(m) = \\sigma(\\mathbf{w}^\\top \\boldsymbol{\\psi}(m))\\) reads origin category, instruction-likeness, and self-reinforcement signals, charging doubtful provenance regardless of claimed utility."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "危害项 \\(\\hat{H}(m)\\) 将纯价值标尺忽略的两类风险相加（式 (4)）：负迁移风险 \\(\\eta(m)\\) 与来源风险 \\(\\pi(m)\\)。负迁移风险以条目的特异性 \\(s(m)\\) 乘以该条目嵌入 \\(\\mathbf{e}_m\\) 相对于当前工作任务质心 \\(\\boldsymbol{\\mu}\\) 和协方差 \\(\\Sigma\\) 的马氏距离；因此，过于具体且远离当前任务分布的陈旧条目会受到严厉惩罚。来源风险由逻辑回归 \\(\\pi(m) = \\sigma(\\mathbf{w}^\\top \\boldsymbol{\\psi}(m))\\) 估计，特征映射 \\(\\boldsymbol{\\psi}(m)\\) 读取来源类别、指令性措辞与自我强化信号。它对外部不可信来源与具有操控性的条目计费，无论这些条目声称有多大效用。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-3-h",
+          "kind": "heading",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "III-C. Three Decisions Under Three Budgets"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "III-C. 三项预算下的三项决策"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-3-p-001",
+          "kind": "paragraph",
+          "pdf_page": 4,
+          "source": {
+            "language": "en",
+            "text": "KEEP chooses the resident set of greatest retained value under the memory budget \\(B\\), formulated as the 0–1 knapsack problem in Equation (5)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "KEEP 在内存预算 \\(B\\) 下选择保留净值最大的常驻集合，其组合优化问题如式 (5) 所示。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-5",
+          "kind": "equation",
+          "pdf_page": 4,
+          "latex": "\\max_{\\mathcal{S} \\subseteq \\mathcal{M}} \\sum_{m \\in \\mathcal{S}} \\big(\\hat{V}(m) - \\lambda \\hat{H}(m)\\big) \\quad \\text{s.t.} \\quad \\sum_{m \\in \\mathcal{S}} b(m) \\le B \\tag{5}",
+          "source": {
+            "language": "en",
+            "text": "Equation (5)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "式 (5)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "prop-1",
+          "kind": "paragraph",
+          "pdf_page": "4–5",
+          "source": {
+            "language": "en",
+            "text": "Proposition 1 (Density-ordered optimality, folklore): Sorting \\(\\mathcal{M}\\) by \\(\\rho\\) and admitting greedily until \\(B\\) is exhausted solves the continuous relaxation of Equation (5) exactly and loses at most one entry to integrality, so for entries small against \\(B\\) the retained net value is near-optimal, in \\(O(|\\mathcal{M}|\\log|\\mathcal{M}|)\\) time [48]."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "命题 1（密度排序最优性，经典结论）：按 \\(\\rho\\) 降序排列 \\(\\mathcal{M}\\) 并贪心准入直至耗尽预算 \\(B\\)，可以精确求解式 (5) 的连续松弛问题，且受整数约束影响至多损失一个条目；因此当单条条目相对于 \\(B\\) 较小时，保留的净值接近最优，时间复杂度为 \\(O(|\\mathcal{M}|\\log|\\mathcal{M}|)\\) [48]。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-6",
+          "kind": "equation",
+          "pdf_page": 5,
+          "latex": "Q(t+1) = \\big[\\, Q(t) + \\varepsilon(t) - \\bar{\\varepsilon} \\,\\big]_+ \\tag{6}",
+          "source": {
+            "language": "en",
+            "text": "Equation (6)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "式 (6)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-3-p-002",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Memory and energy impose different limits. The budget \\(B\\) caps footprint and enters Equation (5) directly. Energy is not bytes, so it stays out of the denominator of \\(\\rho\\). Instead, CURATOR holds the time-averaged retrieval and re-embedding energy below a budget \\(\\bar{\\varepsilon}\\) with virtual queue Equation (6), and admits an entry by the drift-plus-penalty cost \\(\\rho(m) - \\nu^{-1}Q(t)\\varepsilon(m)\\). A standard drift-plus-penalty argument [49] keeps the queue mean-rate stable, \\(\\lim_{T\\to\\infty}\\mathbb{E}[Q(T)]/T = 0\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "内存与能耗施加不同的限制。预算 \\(B\\) 限制空间占用并直接进入式 (5)。能耗并非字节，因此不进入 \\(\\rho\\) 的分母。相反，CURATOR 通过虚拟队列（式 (6)）将时间平均的检索与重嵌入能耗控制在预算 \\(\\bar{\\varepsilon}\\) 之下，并按漂移加惩罚代价 \\(\\rho(m) - \\nu^{-1}Q(t)\\varepsilon(m)\\) 决定是否准入。随着队列 \\(Q(t)\\) 增长，准入随之收紧。标准的漂移加惩罚论证 [49] 保证了队列的平均速率稳定性 \\(\\lim_{T\\to\\infty}\\mathbb{E}[Q(T)]/T = 0\\)，从而使时间平均能耗保持在 \\(\\bar{\\varepsilon}\\) 以内，而 \\(\\nu\\) 权衡残余价值与队列积压。评分仍是单一货币，而各预算保持分离。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "alg-1",
+          "kind": "code",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Algorithm 1: Budget-Curated Memory Governance\nInput: memory M; budgets B, L; thresholds τ, θ; weight λ.\nOutput: resident set S; shared set U; admitted set A.\n1: foreach m ∈ M do\n2:   V̂(m) ← p(m) q(m) a(m)\n3:   Ĥ(m) ← η(m) + π(m)\n4:   ρ(m) ← (V̂(m) − λĤ(m)) / b(m)\n5: end\n6: /* KEEP: resident set under budget B */\n7: sort M by ρ descending; S ← ∅\n8: foreach m ∈ M in order do\n9:   if b(S)+b(m) > B then m ← DISTILL(m)\n10:  if b(S)+b(m) ≤ B then S ← S ∪ {m}\n11: end\n12: /* SHARE: value-vs-uplink knapsack */\n13: U ← ∅\n14: foreach m ∈ S by ρs descending do\n15:  if ρs(m) > τ and m not redundant and b(U)+b(m) ≤ L then U ← U ∪ {m}\n16: end\n17: /* TRUST: provenance-gated admission */\n18: A ← ∅\n19: foreach peer entry m' do\n20:  if ρ(m') > θ then A ← A ∪ {m'}\n21: end\n22: return S, U, A"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "算法 1：预算策展记忆治理（逐行保留原始伪代码变量与结构，参见左栏）。\n输入：记忆 M；预算 B, L；阈值 τ, θ；权重 λ。\n输出：常驻集 S；共享集 U；准入集 A。\n- 第 1–5 行：遍历 M 计算 V̂、Ĥ 与 ρ；\n- 第 6–11 行（KEEP）：按 ρ 降序贪心填充预算 B，超预算前先尝试 DISTILL(m)；\n- 第 12–16 行（SHARE）：在 S 中按 ρs 降序选取满足 ρs(m) > τ、非冗余且不超上行预算 L 的条目；\n- 第 17–21 行（TRUST）：对每个对等条目 m' 在本地重算 ρ(m')，仅在 ρ(m') > θ 时准入 A。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-7",
+          "kind": "equation",
+          "pdf_page": 5,
+          "latex": "\\rho_s(m) = \\frac{\\hat{V}_p(m) - \\lambda \\hat{H}(m)}{b(m)} > \\tau \\tag{7}",
+          "source": {
+            "language": "en",
+            "text": "Equation (7)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "式 (7)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-8",
+          "kind": "equation",
+          "pdf_page": 5,
+          "latex": "\\hat{V}_p(m) = \\underbrace{\\frac{\\exp(\\langle \\mathbf{e}_m, \\bar{\\mathbf{q}}_p \\rangle / \\kappa)}{\\sum_{m' \\in \\mathcal{M}} \\exp(\\langle \\mathbf{e}_{m'}, \\bar{\\mathbf{q}}_p \\rangle / \\kappa)}}_{p_p(m)} \\, q(m)\\, a(m) \\tag{8}",
+          "source": {
+            "language": "en",
+            "text": "Equation (8)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "式 (8)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-3-p-003",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Algorithm 1 reads \\(\\rho\\) three times: KEEP runs the density-ordered greedy realizing Proposition 1 with distillation before eviction; SHARE applies Equation (7) over the uplink budget \\(L\\) using peer-projected propensity Equation (8) so no raw query or trajectory leaves a device; TRUST admits peer entry \\(m'\\) only when locally recomputed \\(\\rho(m') > \\theta\\)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "算法 1 读取 \\(\\rho\\) 三次。KEEP 运行实现命题 1 的密度排序贪心算法：条目按 \\(\\rho\\) 降序进入，直至填满 \\(B\\)。即将被淘汰的条目会先经过蒸馏（DISTILL），这可能提升其 \\(\\rho\\) 从而使其继续常驻。SHARE 在上行预算 \\(L\\) 上应用相同规则。一条蒸馏洞察仅当其在对等节点处的净值超过传输成本 \\(\\tau\\) 时才会被发送（式 (7)）。 对等节点的价值 \\(\\hat{V}_p\\) 不可直接观测，因为设备绝不会看到另一台设备的原始查询。作为替代，每个对等节点仅广播一个单一的查询草图向量 \\(\\bar{\\mathbf{q}}_p\\)，发送端据此重新投影检索倾向 \\(p_p(m)\\)（式 (8)），使蒸馏得到的帮助度 \\(q\\) 与抽象增益 \\(a\\) 原样迁移，仅在对等节点的工作集下重新计算倾向。链路上只传输一个向量，没有任何原始查询或轨迹离开设备。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-3-p-004",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "Because \\(\\hat{H}\\) enters Equation (7), doubtful provenance blocks amplification across peers; a redundancy check keeps \\(m\\) only when \\(\\max_{m'\\in\\mathcal{U}}\\langle\\mathbf{e}_m,\\mathbf{e}_{m'}\\rangle < \\delta\\). The receiver recomputes propensity and harm locally so admission never depends on a peer's self-reported trustworthiness. Throughout, CURATOR governs only experience memory, never a motion or action policy."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "由于 \\(\\hat{H}\\) 进入式 (7)，来源可疑的条目得分较低并被拦下，因此投毒洞察不会在节点间被放大。冗余测试仅在 \\(\\max_{m'\\in\\mathcal{U}}\\langle \\mathbf{e}_m, \\mathbf{e}_{m'}\\rangle < \\delta\\) 时保留 \\(m\\)，丢弃已发送的近重复条目，且阈值 \\(\\tau\\) 随着剩余上行减少而升高。TRUST 仅在 \\(\\rho(m') > \\theta\\) 时准入对等条目 \\(m'\\)。接收端使用发送端通告的帮助度与抽象增益对 \\(m'\\) 评分，但在本地重新计算检索倾向与危害项。因此准入绝不依赖对等节点对自己可信度的宣称，\\(\\hat{H}(m')\\) 中的来源项会在投毒条目成为常驻之前将其压到 \\(\\theta\\) 以下。 来源项是上述安全结果背后的真正支柱。由于投毒条目被构造为在攻击者查询上有帮助，其价值 \\(\\hat{V}\\) 为正，因此 \\(\\pi\\) 项是注入成功率随记忆策展而下降的唯一原因，这一点将通过来源消融实验直接检验。在全文范围内，CURATOR 仅治理智能体的经验记忆——即它所存储、共享和检索的任务与规划洞察，绝不治理底层运动或动作策略。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    }
+  ]
+}

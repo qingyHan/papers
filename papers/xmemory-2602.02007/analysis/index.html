@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Beyond RAG for Agent Memory: Retrieval by Decoupling and Aggregation（arXiv:2602.02007v4）深度学术论文阅读与实验分析报告">
+<title>xMemory · 深度解读报告</title>
+
+<!-- 统一引入公共学术排版与导航控制样式表 -->
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<link rel="stylesheet" href="../../../_shared/css/analysis-page.css?v=20261119-4">
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style id="paper-library-standard">
+@media (max-width: 640px) {
+  .paper-delivery-status { gap: 6px; margin: 10px 0 16px; }
+  .paper-status-pill { font-size: 11px; padding: 5px 9px; }
+}
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css?v=20261119-2">
+</head>
+<body>
+
+<div class="wrap" id="reader-layout">
+  <aside class="sidebar" id="sidebar-toc" aria-label="章节目录">
+    <div class="sidebar-head">
+      <p class="side-title">章节目录</p>
+    </div>
+    <nav class="sidebar-nav" aria-label="章节目录">
+      <ul id="toc"></ul>
+    </nav>
+  </aside>
+
+  <main id="report">
+    <header class="cover" id="top">
+      <div class="kicker">Agent Memory Paper Lab · 深度解读</div>
+      <h1>Beyond RAG for Agent Memory: Retrieval by Decoupling and Aggregation</h1>
+      <p class="cn-title">超越 RAG 的智能体记忆：通过解耦与聚合实现检索</p>
+      <p class="authors">Zhanghao Hu、Qinglin Zhu、Runcong Zhao、Di Liang、Hanqi Yan、Yulan He、Lin Gui<br>King’s College London · Tencent, Yuanbao Team</p>
+
+      <div class="cover-grid">
+        <div class="cover-meta"><b>ARXIV ID</b><span>2602.02007v4</span></div>
+        <div class="cover-meta"><b>版本日期</b><span>2026-05-12</span></div>
+        <div class="cover-meta"><b>原文页数</b><span>26 页</span></div>
+        <div class="cover-meta"><b>文献来源</b><span>arXiv 2026 / NeurIPS 2026</span></div>
+      </div>
+
+      <nav class="paper-nav-links" aria-label="论文交付入口">
+        <a href="../source/original.pdf">原始 PDF</a>
+        <a href="../translation/index.html">完整双语翻译</a>
+        <a href="../analysis/index.html">深度解读报告</a>
+        <a href="../translation/QA_REPORT.md">质量审查报告</a>
+        <a href="../../../index.html?topic=memory-complementarity-cost">返回论文库</a>
+      </nav>
+      <div class="paper-external-links" aria-label="外部资源">
+        <a href="https://arxiv.org/abs/2602.02007v4" target="_blank" rel="noopener noreferrer">arXiv 摘要</a>
+        <a href="https://github.com/HU-xiaobai/xMemory" target="_blank" rel="noopener noreferrer">官方代码仓库</a>
+      </div>
+    </header>
+
+    <div class="paper-delivery-status" data-paper-id="xmemory-2602.02007" data-block-count="194" role="group" aria-label="统一交付状态">
+      <span class="paper-status-pill"><strong>原文身份与版本</strong>：PDF 及 arXiv v4 版本已核对（26 页）</span>
+      <span class="paper-status-pill"><strong>深度解读</strong>：完成并已对照原文核验（14 节）</span>
+      <span class="paper-status-pill"><strong>双语翻译</strong>：全文完成并已对照核验（26 页，194/194 块，含附录 A–G 与图 1–7）</span>
+      <span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span>
+      <span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：未运行</span>
+    </div>
+
+    <!-- 1. 论文档案与资源入口 -->
+    <section class="section" id="identity">
+      <h2>1. 论文档案与资源入口</h2>
+      <p>本报告依据 <strong>arXiv:2602.02007v4</strong> 的锁定 PDF（<code>source/original.pdf</code>，共 26 页，2,141,574 bytes，SHA-256：<code>dab7e73744bbf87bb27ba8b53258270775767057c759d623086e5ffbd6d44180</code>）与官方 HTML v4 版本（修订日期 2026-05-12）核验撰写。官方 GitHub 仓库标注该工作已被 NeurIPS 2026 接收。</p>
+      <h3>官方资源与复现入口</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>资源类型</th><th>名称与链接</th><th>所有者</th><th>证据出处与版本</th><th>复现状态</th></tr></thead>
+          <tbody>
+            <tr><td>论文版本页</td><td><a href="https://arxiv.org/abs/2602.02007v4" target="_blank" rel="noopener noreferrer">arXiv:2602.02007v4</a> · <a href="../source/original.pdf">锁定 PDF</a></td><td>Zhanghao Hu 等</td><td>2026-05-12 v4（v1: 2026-02-02）</td><td>已核验（2026-12-20）</td></tr>
+            <tr><td>官方 HTML</td><td><a href="https://arxiv.org/html/2602.02007v4" target="_blank" rel="noopener noreferrer">arXiv HTML v4</a></td><td>arXiv / LaTeXML</td><td>与 26 页 v4 正文与公式一致</td><td>已核验</td></tr>
+            <tr><td>官方代码仓库</td><td><a href="https://github.com/HU-xiaobai/xMemory" target="_blank" rel="noopener noreferrer">HU-xiaobai/xMemory</a></td><td>HU-xiaobai（第一作者 Zhanghao Hu）</td><td>README 标注 MIT 协议、NeurIPS 2026</td><td>未克隆/未运行</td></tr>
+            <tr><td>评测基准 1</td><td><a href="https://github.com/snap-research/locomo" target="_blank" rel="noopener noreferrer">LoCoMo</a></td><td>Snap Research</td><td>§4.1（PDF p.5）：50 段多会话对话，4 个可回答类别</td><td>未运行</td></tr>
+            <tr><td>评测基准 2</td><td><a href="https://github.com/Elvin-Yiming-Du/PerLTQA" target="_blank" rel="noopener noreferrer">PerLTQA</a></td><td>Elvin-Yiming-Du 等</td><td>§4.1（PDF p.5）：长上下文个性化问答（官方仓库用 <code>en_v2</code>）</td><td>未运行</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. 执行摘要 -->
+    <section class="section" id="summary">
+      <h2>2. 执行摘要</h2>
+      <p class="lead"><strong>一句话定位：</strong>针对长期智能体对话流高度相关、近似重复且细节决定成败的特性，xMemory 提出“先解耦、后聚合”的可修订层次化记忆结构，并结合次模覆盖骨架选择与不确定性门控展开，在 LoCoMo 与 PerLTQA 上同时提升答案质量与推理 token 效率。</p>
+      <div class="kpi">
+        <div><b>34.48 / 43.98</b><span>LoCoMo 平均 BLEU/F1（Qwen3-8B，表 1）</span></div>
+        <div><b>4,711 tok</b><span>LoCoMo 每查询平均推理 token（vs. Nemori 7,755）</span></div>
+        <div><b>44.91%</b><span>动态重分配比率（回溯性重组，表 8）</span></div>
+      </div>
+      <div class="fact"><strong>论文事实（§§1、3–5，PDF pp.1–9）：</strong>xMemory 将原始消息切分为片段（segments），解耦为记忆组件（memory components），再基于稀疏性—语义忠实度目标（Eq. 1–3）聚合为可修订的组（groups）并维护组间 kNN 链接。检索分两阶段：Stage I 贪心选择兼具结构覆盖与查询相关性的互补组与组件骨架（Eq. 4）；Stage II 仅当片段或原始消息能带来正的边际预测熵下降（Eq. 5）时才将其展开。</div>
+      <div class="interpret"><strong>研究者解读：</strong>xMemory 的核心贡献不是“再造一个摘要树”，而是将<strong>冗余控制前移到检索前结构化阶段</strong>，同时在读取阶段用<strong>结构覆盖（近似次模）+ 不确定性门控</strong>避免重复抓取近似记忆。这直接对应 <code>memory-complementarity-cost</code> 主题中的“互补信息选择”与“读取 token 成本权衡”。</div>
+      <div class="warn"><strong>重要边界：</strong>论文仅在 LoCoMo（去除 adversarial 子集）与 PerLTQA 上评测，未测试工具调用、代码仓库或跨项目执行记忆；且构建阶段仍需约 421.91k tokens（LoCoMo，表 10），在“建后极少查询”场景下不占优（附录 E，PDF p.22）。</div>
+    </section>
+
+    <!-- 3. 研究背景与问题缺口 -->
+    <section class="section" id="gap">
+      <h2>3. 研究背景与问题缺口</h2>
+      <div class="fact"><strong>作者声称的 gap（§§1–2，PDF pp.1–3）：</strong>标准 RAG 假设语料库庞大且异构，但智能体记忆是一条有界、连贯的交互流，事件与措辞高度重叠。因此：（1）扁平 top-\(k\) 相似度检索返回大量冗余片段，漏掉细微更新与时间区分；（2）以摘要为中心的层次结构逐层压缩，会模糊区分不同候选记忆的关键细节；（3）多数现有系统把记忆视作静态语料，即便支持增量插入，也缺乏回溯性重组（split/merge）能力。</div>
+      <div class="interpret"><strong>报告者判断的 gap：</strong>在“记忆互补性与执行成本”视角下，xMemory 解决的是<strong>读取端（retrieval-time）的互补证据选择与展开成本控制</strong>；但对<strong>存储容量受限下的写入/驱逐端（eviction-time）互补包保留（complementarity-aware bundle eviction）</strong>，本文并未建模，也未评估“一旦某记忆组件或原始片段被永久驱逐后的不可逆信息损失”。</div>
+    </section>
+
+    <!-- 4. 问题形式化与任务定义 -->
+    <section class="section" id="formalization">
+      <h2>4. 问题形式化与任务定义</h2>
+      <p class="fact"><strong>论文事实（§3，PDF p.3）：</strong>给定交互历史 \(H = \{m_1, \dots, m_T\}\) 和查询 \(q\)，任务是构造上下文 \(C\) 以回答 \(q\)。记忆系统先将 \(H\) 组织为四层结构：原始消息（raw messages）→ 局部片段（segments）→ 记忆组件（memory components）→ 高层组（groups），并保留从高层单元指回源片段与原始消息的链接。</p>
+      <ul>
+        <li><strong>划分变量：</strong>\(\mathcal{P} = \{C_k\}_{k=1}^{K}\) 为 \(N\) 个记忆组件划分为 \(K\) 个组的集合，\(n_k = |C_k|\)。</li>
+        <li><strong>检索骨架：</strong>\(V\) 为初始组池、其 kNN 邻居及关联组件构成的候选集；\(R \subseteq V\) 为选中的互补证据骨架。</li>
+        <li><strong>不确定性代理：</strong>\(U(C, q)\) 为读取器在上下文 \(C\) 下回答 \(q\) 的预测熵（开源模型直接取 logits；闭源 GPT-5 nano 由 GPT-4.1-mini 估计）。</li>
+        <li><strong>论文未报告：</strong>原文未给出显式的存储容量上限约束（memory budget constraint）、驱逐策略定义，也未将构建成本与查询延迟纳入统一的在线决策目标函数。</li>
+      </ul>
+    </section>
+
+    <!-- 5. 核心贡献与创新性核验 -->
+    <section class="section" id="contributions">
+      <h2>5. 核心贡献与创新性核验</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>作者主张</th><th>原文证据</th><th>与最近工作的区别</th><th>实验是否支撑</th></tr></thead>
+          <tbody>
+            <tr><td>提出“先解耦、后聚合”原则</td><td>§1, §3.1（PDF pp.1–4）</td><td>区别于 LightMem 的检索后剪枝及摘要中心层次结构，先提取可复用组件再分组</td><td>支撑（表 3：覆盖所需块数从 10.81 降至 5.66；表 5：Memory-only 已超 Naive RAG）</td></tr>
+            <tr><td>基于稀疏性—语义忠实度的可修订层次结构</td><td>Eq. (1)–(3), §5.2（PDF pp.4, 8）</td><td>对比 A-Mem/Nemori 的静态链接或增量追加，引入 split/merge 回溯性重组</td><td>支撑（表 8：冻结结构 F1 降至 38.59，完整系统 43.98，重分配率 44.91%）</td></tr>
+            <tr><td>自顶向下自适应检索（Stage I 覆盖 + Stage II 不确定性门控）</td><td>Eq. (4)–(5), §5.1（PDF pp.5, 7–8）</td><td>结合 kNN 图邻域覆盖与预测熵边际下降，避免重复展开冗余原始文本</td><td>支撑（表 5：双阶段叠加实现最低 4,711 tok/query 与最高 43.98 F1）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. 方法原理与系统架构 -->
+    <section class="section" id="architecture">
+      <h2>6. 方法原理与系统架构</h2>
+      <figure class="figure">
+        <img src="../assets/figures/figure-2.png" alt="Figure 2: Overview of xMemory">
+        <figcaption><strong>Figure 2（PDF p.3）：</strong>xMemory 总体架构与流水线，涵盖 (1) 记忆结构化、(2) 动态维护（attach/split/merge）与 (3) 两阶段自顶向下检索。</figcaption>
+      </figure>
+      <div class="flow">
+        <div class="step"><b>① 分段（Segmentation）</b>将连续消息流按局部事件切分为 segments，保留跨轮次的指代与时间上下文。</div>
+        <div class="step"><b>② 解耦（Decoupling）</b>从每个 segment 提取可复用的 memory components（事实/约束/属性/关系/更新），保留回源链接。</div>
+        <div class="step"><b>③ 可修订聚合（Aggregation）</b>按 Eq. (1)–(3) 将组件聚合成 groups，并通过 attach / split / merge 维护组间 kNN 链接。</div>
+        <div class="step"><b>④ 两阶段检索（Retrieval）</b>Stage I 用 Eq. (4) 选互补骨架；Stage II 用 Eq. (5) 按预测熵边际下降展开片段与消息。</div>
+      </div>
+
+      <h3>6.1 组织引导目标（PDF p.4）</h3>
+      <p class="formula-caption">整体划分评分函数：</p>
+      <div class="formula">\[f(\mathcal{P})=\mathrm{SparsityScore}(\mathcal{P})+\mathrm{SemScore}(\mathcal{P}) \tag{1}\]</div>
+      <p class="formula-source">来源：§3.1，Eq. (1)，PDF p.4。</p>
+
+      <p class="formula-caption">组规模均衡稀疏性项：</p>
+      <div class="formula">\[\mathrm{SparsityScore}(\mathcal{P})=\frac{N^{2}}{K\sum_{k=1}^{K}n_{k}^{2}} \tag{2}\]</div>
+      <p class="formula-source">来源：§3.1，Eq. (2)，PDF p.4。</p>
+
+      <p class="formula-caption">组内一致性与组间几何分布语义项：</p>
+      <div class="formula">\[\mathrm{SemScore}(\mathcal{P})=\frac{1}{K}\sum_{k=1}^{K}\left(\frac{1}{n_{k}}\sum_{i\in C_{k}}\cos(\mathbf{x}_{i},\boldsymbol{\mu}_{k})\right)\cdot g(s_{k}) \tag{3}\]</div>
+      <p class="formula-source">来源：§3.1，Eq. (3)，PDF p.4；其中 \(g(s_k)=\exp\big(-(s_k-\bar{s})^2/(2\sigma^2)\big)\)，避免近似重复质心与“语义孤岛”。</p>
+
+      <h3>6.2 两阶段自顶向下检索（PDF p.5）</h3>
+      <p class="formula-caption">Stage I：结构覆盖与查询相关性贪心选择：</p>
+      <div class="formula">\[i^{\star}=\arg\max_{i\in V\setminus R}\left[\frac{\sum_{u\in\Delta(i;R)}w_{iu}}{Z}+\tilde{s}(q,i)\right] \tag{4}\]</div>
+      <p class="formula-source">来源：§3.2，Eq. (4)，PDF p.5。</p>
+
+      <p class="formula-caption">Stage II：边际不确定性降低量门控：</p>
+      <div class="formula">\[\Delta U(s\mid C,q)=U(C,q)-U(C\cup\{s\},q) \tag{5}\]</div>
+      <p class="formula-source">来源：§3.2，Eq. (5)，PDF p.5；仅当 \(\Delta U &gt; 0\) 时纳入候选片段 \(s\) 或消息 \(m\)。</p>
+    </section>
+
+    <!-- 7. 实现与工程细节 -->
+    <section class="section" id="implementation">
+      <h2>7. 实现与工程细节</h2>
+      <ul>
+        <li><strong>超参数固定（附录 B，PDF p.16–17）：</strong>每组组件上限为 12；挂载阈值（attachment threshold）为 0.6；拆分后聚类阈值（post-split clustering threshold）为 0.65；合并阈值（merge threshold）为 0.65；kNN 邻居数为 10；Stage I 候选池大小为 20。</li>
+        <li><strong>嵌入与解码（§4.1，PDF p.5）：</strong>所有检索与记忆构建嵌入统一使用 <code>text-embedding-3-small</code>；答案生成使用贪婪解码（temperature = 0.0）。</li>
+        <li><strong>闭源不确定性代理（§4.1，PDF p.5）：</strong>由于 <code>GPT-5 nano</code> 不暴露 token 级 logits，作者用 <code>GPT-4.1-mini</code> 估计不确定性。</li>
+        <li><strong>官方仓库结构（GitHub <code>HU-xiaobai/xMemory</code>）：</strong>README 显示构建产物包含 <code>chroma_db</code>、<code>episodes</code>、<code>graph</code>、<code>semantic</code>、<code>semantic-knn</code>、<code>themes</code>，实验硬件备注为单卡 A100 80G GPU。</li>
+        <li><strong>论文未报告：</strong>端到端墙钟延迟（wall-clock latency）、Stage II 逐候选熵评估的额外 LLM 前向/调用次数、以及精确的随机种子敏感性区间。</li>
+      </ul>
+    </section>
+
+    <!-- 8. 实验设计与可复现性 -->
+    <section class="section" id="experiments">
+      <h2>8. 实验设计与可复现性</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>维度</th><th>LoCoMo</th><th>PerLTQA</th></tr></thead>
+          <tbody>
+            <tr><td>规模与特点</td><td>50 段多会话对话，平均约 18K token、约 300 轮</td><td>更长上下文（平均约 25K token），句子风格答案</td></tr>
+            <tr><td>划分与过滤</td><td>4 个可回答类别；省略无金标的 adversarial 子集</td><td>官方仓库使用 <code>en_v2</code></td></tr>
+            <tr><td>评估指标</td><td>BLEU-1、token-level F1、Token/query</td><td>BLEU-1、token-level F1、ROUGE-L、Token/query</td></tr>
+            <tr><td>对比基线</td><td colspan="2">Full Memory (F)、Naive RAG (F, top-20)、LightMem (F)、Nemori (S)、A-Mem (S)、MemoryOS (S)</td></tr>
+            <tr><td>读取器 LLM</td><td colspan="2">Qwen3-8B、Llama-3.1-8B-Instruct、GPT-5 nano</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn"><strong>公平性备注（论文事实 + 批判）：</strong>所有方法共享同一骨干模型做记忆构建与答题，且统一使用 <code>text-embedding-3-small</code>，这一点较为公平；但 GPT-5 nano 实验中 xMemory 额外借助 <code>GPT-4.1-mini</code> 估计不确定性，虽计入 Token/query，仍引入了异构辅助模型依赖。</div>
+    </section>
+
+    <!-- 9. 实验结果与证据解释 -->
+    <section class="section" id="results">
+      <h2>9. 实验结果与证据解释</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 1 · LoCoMo 平均结果与推理 token 成本（PDF p.6）</caption>
+          <thead><tr><th>Model</th><th>Method</th><th>Multi-hop F1</th><th>Temporal F1</th><th>Avg BLEU</th><th>Avg F1</th><th>Token/query</th></tr></thead>
+          <tbody>
+            <tr><td>Qwen3-8B</td><td>Full Memory (F)</td><td class="num">31.66</td><td class="num">12.58</td><td class="num">25.83</td><td class="num">33.54</td><td class="num">18535.90</td></tr>
+            <tr><td>Qwen3-8B</td><td>Naive RAG (F)</td><td class="num">34.28</td><td class="num">21.32</td><td class="num">27.95</td><td class="num">36.48</td><td class="num">8633.28</td></tr>
+            <tr><td>Qwen3-8B</td><td>LightMem (F)</td><td class="num">26.23</td><td class="num">27.61</td><td class="num">26.04</td><td class="num">33.66</td><td class="num">5545.35</td></tr>
+            <tr><td>Qwen3-8B</td><td>Nemori (S)</td><td class="num">36.82</td><td class="num">33.76</td><td class="num">31.44</td><td class="num">40.88</td><td class="num">7754.66</td></tr>
+            <tr><td>Qwen3-8B</td><td>A-Mem (S)</td><td class="num">33.26</td><td class="num">32.53</td><td class="num">27.84</td><td class="num">37.13</td><td class="num">9103.46</td></tr>
+            <tr><td>Qwen3-8B</td><td>MemoryOS (S)</td><td class="num">21.74</td><td class="num">32.26</td><td class="num">29.20</td><td class="num">33.76</td><td class="num">7234.66</td></tr>
+            <tr><td>Qwen3-8B</td><td><strong>xMemory (Ours)</strong></td><td class="num"><strong>38.57</strong></td><td class="num"><strong>37.46</strong></td><td class="num"><strong>34.48</strong></td><td class="num"><strong>43.98</strong></td><td class="num"><strong>4711.29</strong></td></tr>
+            <tr><td>GPT-5 nano</td><td>Nemori (S)</td><td class="num">37.11</td><td class="num">54.25</td><td class="num">36.65</td><td class="num">48.17</td><td class="num">9154.76</td></tr>
+            <tr><td>GPT-5 nano</td><td><strong>xMemory (Ours)</strong></td><td class="num"><strong>39.97</strong></td><td class="num"><strong>57.62</strong></td><td class="num"><strong>38.71</strong></td><td class="num"><strong>50.00</strong></td><td class="num"><strong>6581.20</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Table 3 · LoCoMo 证据覆盖效率（Qwen3-8B，PDF p.9）</caption>
+          <thead><tr><th>Method</th><th>BLEU</th><th>F1</th><th>Blocks ↓</th><th>Tokens ↓</th></tr></thead>
+          <tbody>
+            <tr><td>Naive RAG</td><td class="num">27.95</td><td class="num">36.48</td><td class="num">10.81</td><td class="num">1979.26</td></tr>
+            <tr><td>RAG + Pruning</td><td class="num">26.55</td><td class="num">34.58</td><td class="num">13.31</td><td class="num">1587.99</td></tr>
+            <tr><td><strong>xMemory</strong></td><td class="num"><strong>34.48</strong></td><td class="num"><strong>43.98</strong></td><td class="num"><strong>5.66</strong></td><td class="num"><strong>974.56</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Table 10 · LoCoMo 构建与推理 token 成本（Qwen3-8B，PDF p.21）</caption>
+          <thead><tr><th>Method</th><th>Construction Token (k)</th><th>Token/query</th><th>Avg BLEU</th><th>Avg F1</th></tr></thead>
+          <tbody>
+            <tr><td>Full Memory (F)</td><td class="num">0.00</td><td class="num">18535.90</td><td class="num">25.83</td><td class="num">33.54</td></tr>
+            <tr><td>Naive RAG (F)</td><td class="num">0.00</td><td class="num">8633.28</td><td class="num">27.95</td><td class="num">36.48</td></tr>
+            <tr><td>LightMem (F)</td><td class="num">125.95</td><td class="num">5545.35</td><td class="num">26.04</td><td class="num">33.66</td></tr>
+            <tr><td>Nemori (S)</td><td class="num">381.29</td><td class="num">7754.66</td><td class="num">31.44</td><td class="num">40.88</td></tr>
+            <tr><td>A-Mem (S)</td><td class="num">1008.55</td><td class="num">9103.46</td><td class="num">27.84</td><td class="num">37.13</td></tr>
+            <tr><td>MemoryOS (S)</td><td class="num">481.89</td><td class="num">7234.66</td><td class="num">29.20</td><td class="num">33.76</td></tr>
+            <tr><td><strong>xMemory (Ours)</strong></td><td class="num"><strong>421.91</strong></td><td class="num"><strong>4711.29</strong></td><td class="num"><strong>34.48</strong></td><td class="num"><strong>43.98</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="../assets/figures/figure-5.png" alt="Figure 5: Evidence hit distribution">
+        <figcaption><strong>Figure 5（PDF p.9）：</strong>按问题类别展示的 1-hit / 2-hit / multi-hit 证据命中分布；xMemory 在多跳类别上将 2-hit/multi-hit 提升至 13.14% / 12.19%。</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="../assets/figures/figure-6.png" alt="Figure 6: Cost-performance trade-off">
+        <figcaption><strong>Figure 6（PDF p.9）：</strong>LoCoMo 端到端总 token 成本（含构建与推理）对平均 BLEU 的权衡（Qwen3-8B）。</figcaption>
+      </figure>
+      <div class="interpret"><strong>结果解读：</strong>与 Naive RAG 相比，xMemory 在 Qwen3-8B 上用 <strong>54.6%</strong> 的推理 token（4711.29 vs. 8633.28）取得 +7.50 F1 的提升；在 PerLTQA（表 2）上同样以最低或极低 token 成本在全部三个骨干上排名第一。</div>
+    </section>
+
+    <!-- 10. 消融、敏感性与案例分析 -->
+    <section class="section" id="ablation">
+      <h2>10. 消融、敏感性与案例分析</h2>
+      <figure class="figure">
+        <img src="../assets/figures/figure-3.png" alt="Figure 3: Ablation studies on LoCoMo">
+        <figcaption><strong>Figure 3（PDF p.8）：</strong>(a) 检索阶段消融；(b) 组内记忆组件上限敏感性分析（8–14）。</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="../assets/figures/figure-4.png" alt="Figure 4: Retroactive restructuring">
+        <figcaption><strong>Figure 4（PDF p.8）：</strong>回溯性重组动态重分配比率与平均 BLEU/F1 对比。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <caption>Table 5 &amp; Table 8 · 检索阶段与回溯性重组消融（LoCoMo，Qwen3-8B）</caption>
+          <thead><tr><th>实验组</th><th>Setting</th><th>Avg BLEU</th><th>Avg F1</th><th>Token/query / Reassign</th></tr></thead>
+          <tbody>
+            <tr><td>阶段消融（表 5）</td><td>Memory-only</td><td class="num">31.81</td><td class="num">40.77</td><td class="num">7235.56 tok</td></tr>
+            <tr><td>阶段消融（表 5）</td><td>+Stage I</td><td class="num">32.55</td><td class="num">40.64</td><td class="num">6320.72 tok</td></tr>
+            <tr><td>阶段消融（表 5）</td><td>+Stage II</td><td class="num">33.23</td><td class="num">42.55</td><td class="num">6556.58 tok</td></tr>
+            <tr><td>阶段消融（表 5）</td><td><strong>xMemory (Full)</strong></td><td class="num"><strong>34.48</strong></td><td class="num"><strong>43.98</strong></td><td class="num"><strong>4711.29 tok</strong></td></tr>
+            <tr><td>重组消融（表 8）</td><td>w/o merge&amp;split</td><td class="num">31.30</td><td class="num">38.59</td><td class="num">0.00%</td></tr>
+            <tr><td>重组消融（表 8）</td><td>w/o split</td><td class="num">31.73</td><td class="num">39.18</td><td class="num">17.33%</td></tr>
+            <tr><td>重组消融（表 8）</td><td>w/o merge</td><td class="num">32.54</td><td class="num">40.33</td><td class="num">26.23%</td></tr>
+            <tr><td>重组消融（表 8）</td><td><strong>xMemory (Full)</strong></td><td class="num"><strong>34.48</strong></td><td class="num"><strong>43.98</strong></td><td class="num"><strong>44.91%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fact"><strong>关键观察：</strong>仅把扁平 chunk 换成解耦 memory component（Memory-only）就贡献了 +4.29 F1；而回溯性重组（split + merge）贡献了 +5.39 F1（vs. w/o merge&amp;split），使组数从 1,114 收敛至 642（表 9）。附录 B 表 4 的单因素敏感性测试显示默认阈值（attach 0.6 / post-split 0.65 / merge 0.65）在各自测试点均为最优；附录 C.2.3 的 Fano 风格下界给出 \(n_k \le 2^{3.529} \approx 11.5 \to 12\)，实证（表 6）在上限 12（平均每组 4.48 个组件）处达到峰值。</p>
+      <figure class="figure">
+        <img src="../assets/figures/figure-7.png" alt="Figure 7: Case study on LoCoMo">
+        <figcaption><strong>Figure 7（PDF p.22）：</strong>定性案例“Gina 何时失去 DoorDash 工作？”（标准答案：January 2023）。扁平 top-k 误命中 3 月 16 日的回顾性表述，而 xMemory 借助解耦与聚合正确回溯到 1 月 20 日。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 11. 批判性评价与局限 -->
+    <section class="section" id="critique">
+      <h2>11. 批判性评价与局限</h2>
+      <div class="note warn">
+        <ul>
+          <li><strong>统计检验缺失（论文未报告）：</strong>主表均报告单次贪婪解码（temperature = 0.0）点估计值，未给出显著性检验、置信区间或多次构建方差。</li>
+          <li><strong>指标局限：</strong>LoCoMo 与 PerLTQA 主要依赖词面重叠指标（BLEU-1、token F1、ROUGE-L），缺少对事实矛盾、时间幻觉与遗忘错误的专门判定指标，也省略了 LoCoMo 的 adversarial（拒答）子集。</li>
+          <li><strong>Stage II 的在线开销：</strong>论文虽然汇报了 Token/query，但未拆分汇报“逐候选计算 \(\Delta U\) 带来的延迟/KV cache 开销”。若在生产系统中对大量候选做前向熵评估，端到端时延可能高于静态 RAG。</li>
+          <li><strong>构建错误传播（附录 E，PDF p.22–23）：</strong>组件提取依赖 LLM 生成；若上游漏提或误提关键约束，即便保留了回源链接，Stage I 仍可能无法命中对应组件。</li>
+          <li><strong>未建模驱逐/遗忘：</strong>xMemory 假设全部原始消息与片段永久保留以供 Stage II 回溯展开，因此未解决“存储预算刚性受限”下的驱逐与不可逆损失问题。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 12. 复现指南与验证计划 -->
+    <section class="section" id="reproduce">
+      <h2>12. 复现指南与验证计划</h2>
+      <p>以下仅记录官方仓库 README 披露的复现路径；本档案<strong>未实际运行</strong>复现实验。</p>
+      <ul>
+        <li>仓库入口：<code>https://github.com/HU-xiaobai/xMemory</code>（A100 80G GPU 环境，需配置 <code>src/config.py</code> 与 <code>evaluation/locomo/config.json</code>）。</li>
+        <li>数据准备：LoCoMo 见官方仓库 <code>evaluation/dataset</code>；PerLTQA 使用 <code>en_v2</code>。</li>
+        <li>推荐最小复现验证：先复现表 5（Qwen3-8B 上 Naive RAG → Memory-only → +Stage I → +Stage II → Full），验证解耦收益与双阶段互补性。</li>
+      </ul>
+    </section>
+
+    <!-- 13. 研究启发与可验证问题 -->
+    <section class="section" id="research-value">
+      <h2>13. 研究启发与可验证问题（专题：次模检索 vs. 互补感知捆绑驱逐）</h2>
+      <p class="interpret"><strong>为什么本文属于 <code>memory-complementarity-cost</code> 主题？</strong>xMemory 的核心洞察是：<em>在高度相关的记忆流中，按单条相关性独立排序（top-k）会失败，必须把“互补覆盖”显式放进选择目标，并以成本（token / 熵下降）作为展开门槛。</em></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>对比维度</th><th>xMemory（次模骨干检索）</th><th>互补感知捆绑驱逐（Complementarity-Aware Bundle Eviction）</th></tr></thead>
+          <tbody>
+            <tr><td>作用时机</td><td><strong>读取端（Query-time）</strong>：原始记录仍保留，决定本次上下文读什么</td><td><strong>写入/存储端（Eviction-time）</strong>：受刚性容量限制，决定永久丢弃哪个记忆包</td></tr>
+            <tr><td>互补性来源</td><td>组间 kNN 图覆盖 \(\Delta(i;R)\) + 归一化查询相关性 \(\tilde{s}(q,i)\)</td><td>未来未知任务分布下的联合效用（\(V(A\cup B) &gt; V(A)+V(B)\)）</td></tr>
+            <tr><td>成本单位</td><td>推理时 token 成本 + 边际预测熵 \(\Delta U(s\mid C,q)\)</td><td>存储字节/槽位预算 + 驱逐后不可逆任务损失 + 重建/校验成本</td></tr>
+            <tr><td>失败模式</td><td>查询时漏选（可被回溯修复），或上游解耦漏提</td><td>一旦驱逐了某个低独立分但高互补价值的“指针/约束”，后续查询永久失能</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ol>
+        <li><strong>可验证问题 1（双向桥接）：</strong>能否将 xMemory 的 <code>group → component → segment → message</code> 链接结构改造为“分层驱逐对象”——即在存储紧张时先驱逐低 \(\Delta U\) 边际收益的原始消息，而保留高覆盖度的组件与回源指针？</li>
+        <li><strong>可验证问题 2（构建摊销阈值）：</strong>LoCoMo 上 xMemory 需 421.91k 构建 token，每次查询较 Naive RAG 节省约 3,922 token；若仅考虑 token 数量（不计质量收益），大约需要 <strong>108 次查询</strong> 才能摊平构建成本。在真实多会话场景下，查询—更新比如何影响选型？</li>
+        <li><strong>可验证问题 3（对抗与矛盾鲁棒性）：</strong>在 LoCoMo adversarial 或动态事实冲突场景下，Eq. (1) 的 <code>split/merge</code> 是否会把新旧矛盾事实强行合并进同一组质心，从而加重误答？</li>
+      </ol>
+    </section>
+
+    <!-- 14. 术语表、知识关联与参考资料 -->
+    <section class="section" id="glossary">
+      <h2>14. 术语表、知识关联与参考资料</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>术语 (English)</th><th>统一中文译法</th><th>本文定义</th></tr></thead>
+          <tbody>
+            <tr><td>Decoupling before aggregation</td><td>先解耦、后聚合</td><td>先从局部事件分离出可复用证据单元，再聚合成高层索引结构</td></tr>
+            <tr><td>Segment</td><td>片段</td><td>连续消息流中的局部事件单元，保留跨轮次完整上下文</td></tr>
+            <tr><td>Memory component</td><td>记忆组件</td><td>从片段解耦出的可复用事实、约束、属性、关系或状态更新</td></tr>
+            <tr><td>Group</td><td>组</td><td>聚合相关记忆组件的高层访问单元，维护质心与组间 kNN 链接</td></tr>
+            <tr><td>Retroactive restructuring</td><td>回溯性重组</td><td>新记忆到达时通过 split/merge 修订既有组件的分组归属</td></tr>
+            <tr><td>Dynamic reassignment ratio</td><td>动态重分配比率</td><td>后续插入期间所属组发生变化的既有记忆组件占比</td></tr>
+            <tr><td>Predictive entropy</td><td>预测熵</td><td>Stage II 中用于衡量读取器在当前上下文下不确定性 \(U(C,q)\) 的代理</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>知识关联：</strong>与本仓库 <code>memory-complementarity-cost</code> 主题中的 <a href="../../value-of-memory-2610.31303/analysis/index.html">The Value of Memory</a> 形成“理论框架（何时值得保存/恢复）— 系统实现（如何解耦聚合与两阶段检索）”的互补阅读对。完整 26 条参考文献见<a href="../translation/index.html#references">双语翻译页参考文献节</a>。</p>
+    </section>
+
+    <footer class="footer" style="text-align:center;color:var(--muted);font-size:12px;padding:24px 0;">
+      <p>xMemory（arXiv:2602.02007v4）深度解读报告 · 依据归档 <code>source/original.pdf</code> 与官方 HTML v4 核验撰写</p>
+    </footer>
+  </main>
+</div>
+
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel">
+  <span aria-hidden="true">☷</span><span>目录</span>
+</button>
+<aside id="floating-toc-panel" class="floating-toc-panel" aria-label="浮动章节目录" hidden>
+  <div class="floating-toc-head">
+    <strong>页面目录</strong>
+    <button id="toc-close" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <nav aria-label="浮动章节目录"><ul id="floating-toc"></ul></nav>
+</aside>
+
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部">
+  <svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true">
+    <circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle>
+    <circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle>
+  </svg>
+  <span id="progress-label" class="progress-label">↑</span>
+</button>
+
+<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/report-navigation.js"></script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+{
+  "paper_id": "forget-to-improve-2606.25115",
+  "source_pdf_sha256": "df95a0d59628055bf15a6edf873c670f80de7d8ba9c1edf29aa9e41b3f21371f",
+  "extraction_status": "complete_all_9_figures",
+  "note": "Fig. 1, Fig. 3, and Fig. 4 downloaded directly as original PNGs from arXiv HTML (2606.25115v1). Fig. 2, 5, 6, 7, 8, and 9 rasterized and cropped cleanly at 300 DPI from locked source/original.pdf with formal captions excluded and subfigure labels preserved.",
+  "figures": [
+    {
+      "figure_number": 1,
+      "pdf_page": 1,
+      "filename": "Fig1.png",
+      "path": "Fig1.png",
+      "width_px": 717,
+      "height_px": 547,
+      "size_bytes": 310973,
+      "sha256": "4de5d2eb3c05775244398941a3572183050fe89d647d86e76e0639e0b63ac8ea",
+      "source": "https://arxiv.org/html/2606.25115v1/Fig1.png"
+    },
+    {
+      "figure_number": 2,
+      "pdf_page": 3,
+      "filename": "Fig2.png",
+      "path": "Fig2.png",
+      "width_px": 1068,
+      "height_px": 472,
+      "size_bytes": 78160,
+      "sha256": "1e2a95b842fd6247b561d217b5f986fda58b4783a822396ec79383b1a1efa604",
+      "source": "Cropped at 300 DPI from source/original.pdf p.3 Rect(46,143,302,256)"
+    },
+    {
+      "figure_number": 3,
+      "pdf_page": 3,
+      "filename": "Fig3.png",
+      "path": "Fig3.png",
+      "width_px": 853,
+      "height_px": 486,
+      "size_bytes": 158307,
+      "sha256": "f9f183cb619c5731ac606a99746b78f784121c1f41cbbc3fb622ba3d1911c467",
+      "source": "https://arxiv.org/html/2606.25115v1/Fig3.png"
+    },
+    {
+      "figure_number": 4,
+      "pdf_page": 6,
+      "filename": "Fig4.png",
+      "path": "Fig4.png",
+      "width_px": 910,
+      "height_px": 1099,
+      "size_bytes": 1169869,
+      "sha256": "ac8ec17728516f0f9d39ac0c9607efb27b3fc3524da61c8f748e6670b9984b12",
+      "source": "https://arxiv.org/html/2606.25115v1/Fig4.png"
+    },
+    {
+      "figure_number": 5,
+      "pdf_page": 7,
+      "filename": "Fig5.png",
+      "path": "Fig5.png",
+      "width_px": 1068,
+      "height_px": 463,
+      "size_bytes": 47993,
+      "sha256": "08a9c267af348c0ce79b8c3e3f8dc149912d1094281f4c93f3892b7a19a7b37e",
+      "source": "Cropped at 300 DPI from source/original.pdf p.7 Rect(309,290,565,401)"
+    },
+    {
+      "figure_number": 6,
+      "pdf_page": 8,
+      "filename": "Fig6.png",
+      "path": "Fig6.png",
+      "width_px": 1068,
+      "height_px": 475,
+      "size_bytes": 88022,
+      "sha256": "e9b5d3f3063c5be618356dc216791de4eacbd2a60b55f7abaf3ba302e89d9529",
+      "source": "Cropped at 300 DPI from source/original.pdf p.8 Rect(46,48,302,162)"
+    },
+    {
+      "figure_number": 7,
+      "pdf_page": 8,
+      "filename": "Fig7.png",
+      "path": "Fig7.png",
+      "width_px": 1068,
+      "height_px": 475,
+      "size_bytes": 88081,
+      "sha256": "a20ce64cd7bdb7635aed117051cc6fe3a4248e8bead54780dbd5a8890ac36823",
+      "source": "Cropped at 300 DPI from source/original.pdf p.8 Rect(309,48,565,162)"
+    },
+    {
+      "figure_number": 8,
+      "pdf_page": 8,
+      "filename": "Fig8.png",
+      "path": "Fig8.png",
+      "width_px": 1068,
+      "height_px": 476,
+      "size_bytes": 78082,
+      "sha256": "a7d88124574457c19293c028b6499d28d00b20bf1b28ea8e93ba43b279d46e68",
+      "source": "Cropped at 300 DPI from source/original.pdf p.8 Rect(309,241,565,355)"
+    },
+    {
+      "figure_number": 9,
+      "pdf_page": 9,
+      "filename": "Fig9.png",
+      "path": "Fig9.png",
+      "width_px": 1068,
+      "height_px": 475,
+      "size_bytes": 50296,
+      "sha256": "9c717422eeaced737a52583bd294008d490562405fada07f77518eefe9fa905e",
+      "source": "Cropped at 300 DPI from source/original.pdf p.9 Rect(46,48,302,162)"
+    }
+  ]
+}

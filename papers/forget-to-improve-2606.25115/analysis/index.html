@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Forget to Improve: On-Device LLM-Agent Continual Learning via Budget-Curated Memory（arXiv:2606.25115v1）深度学术论文阅读与实验分析报告">
+<title>Forget to Improve · 深度学术论文阅读报告</title>
+
+<!-- 统一引入公共学术排版与导航控制样式表 -->
+<link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
+<link rel="stylesheet" href="../../../_shared/css/analysis-page.css?v=20261119-4">
+
+<!-- 数学公式支持 -->
+<script>
+window.MathJax = {
+  tex: {
+    packages: {'[+]': ['ams']},
+    tags: 'ams',
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<!-- 局部边界与响应式补丁 -->
+<style id="paper-library-standard">
+@media (max-width: 640px) {
+  .paper-delivery-status { gap: 6px; margin: 10px 0 16px; }
+  .paper-status-pill { font-size: 11px; padding: 5px 9px; }
+}
+</style>
+<link rel="stylesheet" href="../../../_shared/css/formula-copy.css?v=20261119-2">
+</head>
+<body>
+
+<div class="wrap" id="reader-layout">
+  <!-- 桌面端固定侧边栏目录 -->
+  <aside class="sidebar" id="sidebar-toc" aria-label="章节目录">
+    <div class="sidebar-head">
+      <p class="side-title">CONTENTS / 目录</p>
+    </div>
+    <nav class="sidebar-nav" aria-label="章节目录">
+      <ul id="toc"></ul>
+    </nav>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main id="report">
+    <!-- 浅色学术封套卡片 -->
+    <header class="cover" id="top">
+      <div class="kicker">On-Device LLM Agents · Memory Complementarity &amp; Cost · 深度解读报告</div>
+      <h1>Forget to Improve: On-Device LLM-Agent Continual Learning via Budget-Curated Memory</h1>
+      <p class="cn-title">以忘促强：通过预算策展记忆实现端侧 LLM 智能体持续学习</p>
+      <p class="authors">Beining Wu · Zihao Ding · Jun Huang · Yanxiao Zhao<br>South Dakota State University · Virginia Commonwealth University</p>
+
+      <div class="cover-grid">
+        <div class="cover-meta"><b>ARXIV ID</b><span>2606.25115v1</span></div>
+        <div class="cover-meta"><b>VERSION DATE</b><span>2026-06-23</span></div>
+        <div class="cover-meta"><b>PDF LENGTH</b><span>11 pages</span></div>
+        <div class="cover-meta"><b>PAPER TYPE</b><span>System &amp; Governance</span></div>
+      </div>
+
+      <nav class="paper-nav-links" aria-label="论文交付入口">
+        <a href="../source/original.pdf">原始 PDF</a>
+        <a href="../translation/index.html">完整双语翻译</a>
+        <a href="../analysis/index.html">深度解读报告</a>
+        <a href="../translation/QA_REPORT.md">质量审查报告</a>
+        <a href="../../../index.html">返回论文库</a>
+      </nav>
+      <div class="paper-external-links" aria-label="外部资源">
+        <a href="https://arxiv.org/abs/2606.25115" target="_blank" rel="noopener">arXiv 页面</a>
+        <a href="https://arxiv.org/html/2606.25115v1" target="_blank" rel="noopener">arXiv HTML v1</a>
+      </div>
+    </header>
+
+    <!-- 标准交付状态容器（CSS 默认隐藏，供自动化核验） -->
+    <div class="paper-delivery-status" data-paper-id="forget-to-improve-2606.25115" data-block-count="166" role="group" aria-label="统一交付状态">
+      <span class="paper-status-pill"><strong>原文身份与版本</strong>：PDF 及 arXiv v1 版本已核对（11 页，9/9 原图）</span>
+      <span class="paper-status-pill"><strong>深度解读</strong>：完成并经严格核验（14 章，含成本记账与互补性专题）</span>
+      <span class="paper-status-pill"><strong>双语翻译</strong>：全文完成并经严格核验（11 页，166/166 块，9/9 图）</span>
+      <span class="paper-status-pill"><strong>独立人工学术审校</strong>：待独立学术签字</span>
+      <span class="paper-status-pill"><strong>Chromium 桌面／窄屏验收</strong>：未运行（本环境未执行 Chromium 验收）</span>
+    </div>
+
+    <!-- 第 1 节：论文档案与资源入口 -->
+    <section class="section" id="archive-resources">
+      <h2>1. 论文档案与资源入口</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>论文基本档案（依据锁定原件 <code>source/original.pdf</code> 与 arXiv v1 核验）</caption>
+          <tbody>
+            <tr><th>原始标题</th><td>Forget to Improve: On-Device LLM-Agent Continual Learning via Budget-Curated Memory</td></tr>
+            <tr><th>中文标题</th><td>以忘促强：通过预算策展记忆实现端侧 LLM 智能体持续学习</td></tr>
+            <tr><th>作者</th><td>Beining Wu, Zihao Ding, Jun Huang, Yanxiao Zhao</td></tr>
+            <tr><th>机构</th><td>South Dakota State University（Brookings, SD, USA）；Virginia Commonwealth University（Richmond, VA, USA）</td></tr>
+            <tr><th>版本与日期</th><td>arXiv:2606.25115v1 [cs.LG; cs.NI] · 2026-06-23 · DOI: 10.48550/arXiv.2606.25115</td></tr>
+            <tr><th>页数与结构</th><td>11 页（正文 Sections I–VII，8 个编号公式，1 个算法，1 个命题，9 幅图，8 张表，67 条参考文献）</td></tr>
+            <tr><th>所属主题</th><td><code>memory-complementarity-cost</code>（记忆互补性与执行成本，阅读顺序：2）</td></tr>
+            <tr><th>锁定原件</th><td><code>source/original.pdf</code>（1,648,976 bytes · SHA-256: <code>df95a0d5…21371f</code>）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>1.1 官方资源与复现入口</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>官方资源与复现入口核验表（核验日期：2026-12-21）</caption>
+          <thead><tr><th>资源类型</th><th>名称</th><th>完整 URL</th><th>所有者</th><th>证据出处</th><th>对应版本</th><th>实际复现状态</th></tr></thead>
+          <tbody>
+            <tr><td>论文摘要页</td><td>arXiv Abstract</td><td><a href="https://arxiv.org/abs/2606.25115" target="_blank" rel="noopener">https://arxiv.org/abs/2606.25115</a></td><td>arXiv / 作者</td><td>官方发布</td><td>v1 (2026-06-23)</td><td>已核验</td></tr>
+            <tr><td>论文 PDF</td><td>arXiv PDF</td><td><a href="https://arxiv.org/pdf/2606.25115.pdf" target="_blank" rel="noopener">https://arxiv.org/pdf/2606.25115.pdf</a></td><td>arXiv / 作者</td><td>已下载校验 <code>%PDF-1.7</code></td><td>v1 (11 pp.)</td><td>已归档</td></tr>
+            <tr><td>论文 HTML</td><td>arXiv LaTeXML HTML</td><td><a href="https://arxiv.org/html/2606.25115v1" target="_blank" rel="noopener">https://arxiv.org/html/2606.25115v1</a></td><td>arXiv</td><td>官方结构化源</td><td>v1</td><td>已交叉核验</td></tr>
+            <tr><td>官方开源代码</td><td>Not Reported</td><td>Not Reported（作者未公开可确认的官方代码仓库）</td><td>Not Reported</td><td>全文检索 PDF、HTML 与公开网络</td><td>—</td><td><code>not_run</code></td></tr>
+            <tr><td>基准数据集</td><td>未单列独立下载 URL</td><td>Not Reported（正文引用 task-drift benchmark 与投毒构造协议）</td><td>Not Reported</td><td>Section V-A (p.6)</td><td>—</td><td><code>not_run</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fact"><strong>论文未报告（Not Reported）：</strong>在 <code>2606.25115v1</code> 的 PDF、HTML 与外部检索中，均未发现作者确认的官方 GitHub 代码仓库、权重包或可一键下载的完整 task-drift 评测集 URL。</div>
+    </section>
+
+    <!-- 第 2 节：执行摘要 -->
+    <section class="section" id="executive">
+      <h2>2. 执行摘要</h2>
+      <p class="lead"><strong>一句话定位：</strong>针对端侧冻结参数 LLM 智能体受限于 RAM、能耗、薄无线链路及可写攻击面的经验记忆治理问题，提出单一每字节净值评分 <strong>CURATOR</strong>（\(\rho\)），用一把标尺统一完成保留（KEEP）、共享（SHARE）与信任（TRUST）三项决策。</p>
+      <div class="kpi">
+        <div><b>2.7×</b><span>峰值内存削减（287 → 107 KB，Table V）</span></div>
+        <div><b>2.4×</b><span>每轮上行削减（1068 → 454 B，Table V）</span></div>
+        <div><b>0.75 → 0.00</b><span>注入攻击成功率 ASR 归零（\(n_p=4\)，Table V）</span></div>
+      </div>
+      <div class="fact"><strong>论文事实（Abstract &amp; Table V, pp.1, 7）：</strong>在冻结 Qwen2.5-3B 的任务漂移基准上，CURATOR 将任务准确率从 0.528 提升至 0.605（+0.077），受害子集准确率从 0.294 提升至 0.420（+0.126），以全记忆神谕 37% 的内存占用达到其 97% 的准确率。在真实异构 Jetson（Orin 64 GB + Thor 128 GB）测试平台上，实测能耗、RAM 与上行均降至全保留基线的 0.38–0.64 倍（Fig. 9, p.9）。</div>
+      <div class="interpret"><strong>研究者解读（与 <code>memory-complementarity-cost</code> 主题关联）：</strong>本文的核心理论假设是<strong>条目价值的模块化可加性</strong>（Eq. 5 将总效用写成单条 \(\hat{V}(m)-\lambda\hat{H}(m)\) 的独立求和，从而允许 \(O(|\mathcal{M}|\log|\mathcal{M}|)\) 密度贪心求解）。这一假设与“记忆互补性”研究关注的核心张力形成鲜明对照：当多条记忆之间存在强协同/互补（如指针与证据、状态与细节）时，按单条每字节密度贪心驱逐可能拆散互补记忆包（bundle），造成超线性效用损失。</div>
+      <div class="warn"><strong>批判性评价与关键限制：</strong>① 未建模跨条目的非可加互补价值（supermodularity / bundle dependency）；② 与最强可部署基线 MaRS-port 的准确率差距（0.605 vs. 0.586）在随机种子噪声范围内（Table V 图注自述）；③ 官方代码与完整基准未公开，阻碍独立复现。</div>
+    </section>
+
+    <!-- 第 3 节：研究背景与问题缺口 -->
+    <section class="section" id="motivation">
+      <h2>3. 研究背景与问题缺口</h2>
+      <figure class="figure">
+        <img src="../assets/figures/Fig2.png" alt="按净值遗忘：子集准确率与来源防御对比">
+        <figcaption><strong>Figure 2（PDF p.3）：</strong>（a）按净值策展在保持 Clean 子集稳定时恢复 Victim 与 Poison 子集准确率；（b）纯价值过滤与全保留神谕均无法压制注入 ASR，唯有引入来源项 \(\pi\) 后 ASR 降至零。</figcaption>
+      </figure>
+      <div class="fact"><strong>论文事实（Section I–II, pp.1–3）：</strong>端侧语言智能体通过累积经验记忆而非更新权重进行持续学习，但面临三重硬约束：① 固定 RAM 与能耗（迫使执行 KEEP）；② 窄而间歇的无线链路（迫使执行 SHARE）；③ 可写入记忆表面引发投毒攻击（迫使执行 TRUST）。Table I (p.3) 显示全保留策略不仅占用最大内存（286.7 KB），且近因检索器 ASR 为 0.75，穷举检索器 ASR 更达 1.00。</div>
+      <div class="interpret"><strong>作者声称的 gap（Table IV, p.6）：</strong>已有系统各只覆盖局部——A-MEM / Agentic Memory 只做组织与增长而无预算驱逐；naive-LRU 仅按时间驱逐且无上行/安全建模；A-MAC 只做准入评分无物理预算；MaRS 文本移植缺乏共享与来源防御。尚无单一评分同时覆盖 KEEP / SHARE / TRUST、显式计入危害项并在真实边缘硬件部署验证。</div>
+      <div class="warn"><strong>报告者判断的 gap（批判性评价）：</strong>① 作者将“单一评分优于多模块”作为核心叙事，但实际架构仍引入多个外生超参数与独立阈值（\(\lambda, \phi, \kappa, \tau, \theta, \delta, \nu, \bar{\varepsilon}\)）；② 论文关于“遗忘无代价”的论证强依赖<strong>冻结骨干权重保留技能</strong>这一前提（Insight 1, p.3），若扩展至参数持续更新或低容量端侧模型，“驱逐低频但稀有的长尾经验”会重新引入不可逆遗忘；③ 研究未区分“语义冗余（可删）”“负迁移干扰（必删）”与“跨条目互补（不可拆删）”。</div>
+    </section>
+
+    <!-- 第 4 节：问题形式化与任务定义 -->
+    <section class="section" id="formalization">
+      <h2>4. 问题形式化与任务定义</h2>
+      <div class="fact"><strong>论文事实（Section III-C, pp.4–5）：</strong>输入为经验记忆集合 \(\mathcal{M}\)、常驻内存预算 \(B\)、上行预算 \(L\)、能耗预算 \(\bar{\varepsilon}\) 与对等节点传入条目 \(m'\)。输出为常驻集 \(\mathcal{S}\subseteq\mathcal{M}\)、共享集 \(\mathcal{U}\subseteq\mathcal{S}\) 与准入集 \(\mathcal{A}\)。驻留优化被形式化为 0–1 背包问题：</div>
+      <div class="formula-caption">KEEP 常驻记忆 0–1 背包优化目标</div>
+      <div class="formula">\[\max_{\mathcal{S} \subseteq \mathcal{M}} \sum_{m \in \mathcal{S}} \big(\hat{V}(m) - \lambda \hat{H}(m)\big) \quad \text{s.t.} \quad \sum_{m \in \mathcal{S}} b(m) \le B \tag{5}\]</div>
+      <div class="formula-source">来源：Section III-C, Eq. (5), PDF p.4</div>
+      <div class="interpret"><strong>研究者解读：</strong>目标函数假设每个记忆条目 \(m\) 的净贡献与 \(\mathcal{S}\) 中其余条目无关（仅 \(q(m)\) 含检索集 \(R_x\) 的边际定义，但在评分阶段被静态近似为单条属性）。这种“模块化独立可加”假设是命题 1 成立的必要前提。</div>
+      <div class="warn"><strong>论文未报告（Not Reported）：</strong>原文未形式化定义任务漂移分布的转移矩阵、受害子集与投毒条目的生成形式化规范，也未给出 DISTILL(m) 算子的严格输入输出契约。</div>
+    </section>
+
+    <!-- 第 5 节：核心贡献与创新性核验 -->
+    <section class="section" id="contributions">
+      <h2>5. 核心贡献与创新性核验</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>作者主张 vs. 证据支撑强度核验</caption>
+          <thead><tr><th>作者主张（Section I, p.2）</th><th>原文证据位置</th><th>是否支撑</th><th>独立核验备注</th></tr></thead>
+          <tbody>
+            <tr><td>用单一每字节净值评分 \(\rho\) 统一治理 KEEP / SHARE / TRUST</td><td>Eq. (1)–(8), Algorithm 1, Table II, IV</td><td>部分支撑</td><td>形式上统一为 \(\rho\) 与 \(\rho_s\)，但仍需分别维护 \(\tau, \theta, \delta, \nu\) 等阈值与独立能耗队列 \(Q(t)\)。</td></tr>
+            <tr><td>四轴同步改进（内存、能耗、上行、ASR）且不降精度</td><td>Table V, VI, Fig. 6, 9</td><td>较强支撑</td><td>占用/上行/ASR 降幅大且跨种子稳定；但任务准确率领先 MaRS-port 的部分在噪声内。</td></tr>
+            <tr><td>来源风险 \(\pi\) 将注入 ASR 压制为零</td><td>Table VII, Fig. 7, 8</td><td>强支撑（带条件）</td><td>\(n_p\in[2,15]\) 时 ASR=0；但在攻击者伪造来源时回升至 0.30（Section V-C, p.8）。</td></tr>
+            <tr><td>真实异构边缘硬件部署验证</td><td>Fig. 4, Fig. 9, Table VIII</td><td>支撑</td><td>两台 Orin 64 GB + Thor 128 GB + 真实无线链路与机械臂负载。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 第 6 节：方法原理与系统架构 -->
+    <section class="section" id="architecture">
+      <h2>6. 方法原理与系统架构</h2>
+      <figure class="figure">
+        <img src="../assets/figures/Fig3.png" alt="CURATOR 系统总览图">
+        <figcaption><strong>Figure 3（PDF p.3）：</strong>CURATOR 总体流程：Profile → Score（计算净值密度 \(\rho\)）→ Govern（统一驱动 KEEP、SHARE、TRUST 三项决策）。</figcaption>
+      </figure>
+      <div class="flow">
+        <div class="step"><b>① Profile（画像）</b>维护 \(O(d)\) 滑动查询草图 \(\bar{\mathbf{q}}\)、免标签帮助度统计与来源标签。</div>
+        <div class="step"><b>② Score（评分）</b>计算价值项 \(\hat{V}=p\cdot q\cdot a\) 与危害项 \(\hat{H}=\eta+\pi\)，输出密度 \(\rho=(\hat{V}-\lambda\hat{H})/b\)。</div>
+        <div class="step"><b>③ KEEP（保留）</b>按 \(\rho\) 降序贪心填充内存 \(B\)，淘汰前先 DISTILL；能耗由虚拟队列 \(Q(t)\) 调控。</div>
+        <div class="step"><b>④ SHARE / TRUST</b>SHARE 借助对等草图 \(\bar{\mathbf{q}}_p\) 重投影并去冗余；TRUST 在本地重算 \(\rho(m')>\theta\) 门控准入。</div>
+      </div>
+
+      <h3>6.1 核心公式体系</h3>
+      <div class="formula-caption">净值密度主评分</div>
+      <div class="formula">\[\rho(m) = \frac{\hat{V}(m) - \lambda \hat{H}(m)}{b(m)} \tag{1}\]</div>
+      <div class="formula-source">来源：Section III-B, Eq. (1), PDF p.4</div>
+
+      <div class="formula-caption">三因子预期价值分解</div>
+      <div class="formula">\[\hat{V}(m) = p(m)\, q(m)\, a(m) \tag{2}\]</div>
+      <div class="formula-source">来源：Section III-B, Eq. (2), PDF p.4</div>
+
+      <div class="formula-caption">检索倾向、压缩抽象增益与条件帮助度</div>
+      <div class="formula">\[\begin{aligned} p(m) &= \frac{\exp(\langle \mathbf{e}_m, \bar{\mathbf{q}} \rangle / \kappa)}{\sum_{m' \in \mathcal{M}} \exp(\langle \mathbf{e}_{m'}, \bar{\mathbf{q}} \rangle / \kappa)}, \quad a(m) = \frac{b^0(m)}{b(m)}, \\ q(m) &= \mathbb{E}_x\big[ U(x; R_x \cup \{m\}) - U(x; R_x) \big] \end{aligned} \tag{3}\]</div>
+      <div class="formula-source">来源：Section III-B, Eq. (3), PDF p.4</div>
+
+      <div class="formula-caption">双风险危害项（负迁移 + 来源风险）</div>
+      <div class="formula">\[\begin{aligned} \hat{H}(m) &= \eta(m) + \pi(m), \quad \eta(m) = s(m)\,\|\mathbf{e}_m - \boldsymbol{\mu}\|_{\Sigma^{-1}}, \\ \pi(m) &= \sigma(\mathbf{w}^\top \boldsymbol{\psi}(m)) \end{aligned} \tag{4}\]</div>
+      <div class="formula-source">来源：Section III-B, Eq. (4), PDF p.4</div>
+
+      <div class="formula-caption">能耗约束虚拟队列（Lyapunov 漂移加惩罚）</div>
+      <div class="formula">\[Q(t+1) = \big[\, Q(t) + \varepsilon(t) - \bar{\varepsilon} \,\big]_+ \tag{6}\]</div>
+      <div class="formula-source">来源：Section III-C, Eq. (6), PDF p.5</div>
+
+      <div class="formula-caption">对等共享评分与草图重投影价值</div>
+      <div class="formula">\[\rho_s(m) = \frac{\hat{V}_p(m) - \lambda \hat{H}(m)}{b(m)} > \tau \tag{7}\]</div>
+      <div class="formula-source">来源：Section III-C, Eq. (7), PDF p.5</div>
+
+      <h3>6.2 专题深析：模块化每字节背包驱逐 vs. 互补感知成组驱逐（Bundle Eviction）</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>针对 <code>memory-complementarity-cost</code> 主题的结构性机制对比</caption>
+          <thead><tr><th>维度</th><th>CURATOR 模块化每字节背包驱逐</th><th>互补感知成组驱逐（Bundle / Set-level Eviction）</th></tr></thead>
+          <tbody>
+            <tr><td>价值函数结构</td><td>独立可加：\(\sum_{m\in\mathcal{S}}(\hat{V}(m)-\lambda\hat{H}(m))\)（Eq. 5）</td><td>非可加 / 超模或带交互项：\(F(\mathcal{S})\) 含跨条目协同收益 \(\Delta(m_1, m_2) &gt; 0\)</td></tr>
+            <tr><td>求解算法与复杂度</td><td>密度排序贪心，\(O(|\mathcal{M}|\log|\mathcal{M}|)\)，连续松弛最优（Prop. 1）</td><td>通常为 NP-hard，需依赖子集/团（bundle）聚合或带约束的局部搜索/动态规划</td></tr>
+            <tr><td>典型失效场景</td><td>若“指针条目”自身效用低但解锁高价值“证据条目”，或两条目缺一不可，贪心会误删关键低字节脚手架（对应 The Value of Memory 中“零互信息指针降本”的反例）</td><td>若错误地将无关联噪声绑定入包，会放大内存占用并可能把投毒条目打包偷渡（“木马包”风险）</td></tr>
+            <tr><td>冗余控制方式</td><td>仅在 SHARE 阶段做余弦相似度阈值去重（\(\langle \mathbf{e}_m, \mathbf{e}_{m'}\rangle &lt; \delta\)）</td><td>区分“语义替代（冗余）”与“功能互补（协同）”，避免误删互补项</td></tr>
+            <tr><td>可组合改进方向</td><td colspan="2">可将<strong>互补闭包（bundle）作为背包的原子计费单元</strong>，或在 \(\rho(m)\) 的分子中引入条件于当前常驻集 \(\mathcal{S}\) 的边际协同修正，同时对整包执行来源风险 \(\pi\) 审计，防止投毒搭便车。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="interpret"><strong>研究者解读（互补 vs. 冗余 vs. 干扰三分法）：</strong>CURATOR 在第 VI-C 节（PDF p.9）明确宣称其目标是避免“跨智能体单独协调离散技能包（discrete skill bundles）”，将所有决策收敛为单条每字节净值。但从 <code>memory-complementarity-cost</code> 视角看，记忆条目之间存在三种性质截然不同的关系：① <strong>语义冗余（substitution）</strong>——CURATOR 通过 SHARE 阶段的余弦阈值 \(\langle\mathbf{e}_m,\mathbf{e}_{m'}\rangle&lt;\delta\) 有效去重；② <strong>负迁移干扰（interference）</strong>——CURATOR 通过 \(\eta(m)\) 马氏距离惩罚有效削弱；③ <strong>功能互补（complementarity）</strong>——一条低自身效用字节（如指针、约束前提或状态锚点）与高价值证据共同构成最小有效包，纯模块化密度贪心的理论保证（Proposition 1）在此情形下失效。</div>
+    </section>
+
+    <!-- 第 7 节：实现与工程细节 -->
+    <section class="section" id="implementation">
+      <h2>7. 实现与工程细节</h2>
+      <figure class="figure">
+        <img src="../assets/figures/Fig4.png" alt="Jetson Orin 与 Thor 异构三节点测试平台">
+        <figcaption><strong>Figure 4（PDF p.6）：</strong>真实异构三节点测试平台：两台 NVIDIA Jetson AGX Orin 64 GB（3B 规划器 + HighTorque Panthera-HT 机械臂）与一台 Thor 中心节点（Blackwell，128 GB，7B 规划器），通过无线链路执行 SHARE 与 TRUST。</figcaption>
+      </figure>
+      <div class="fact"><strong>论文事实（Section IV, pp.5–6）：</strong>CURATOR 作为轻量级治理层置于智能体运行时之上，规划器权重冻结；唯一在线学习组件为 \(\hat{V}\) 内部的免标签帮助度回归头。Orin 节点首先受限于内存预算，Thor 节点则首先受限于更高功耗与窄无线链路。</div>
+      <h3>7.1 端侧执行成本记账（Measured vs. Proxy vs. Not Reported）</h3>
+      <div class="table-wrap">
+        <table>
+          <caption>端侧成本核算透明度审计表（依据 Section IV, V-A, V-D, Fig. 9）</caption>
+          <thead><tr><th>成本维度</th><th>核算口径</th><th>报告数值 / 状态</th><th>证据来源</th></tr></thead>
+          <tbody>
+            <tr><td>常驻记忆（基准）</td><td>Store 字节数</td><td>287 KB → 107 KB（2.7× 削减）</td><td>Table V (p.7)</td></tr>
+            <tr><td>常驻 RAM（Orin / Thor）</td><td>实测进程 RAM</td><td>Orin: 51.6 → 19.4 MB；Thor: 62.0 → 24.0 MB</td><td>Section V-D (p.9)</td></tr>
+            <tr><td>单次决策能耗（硬件）</td><td>INA3221 / tegrastats 实测</td><td>Orin: 12.84 → 8.19 J；Thor: 27.0 → 16.1 J</td><td>Section V-D, Fig. 9 (p.9)</td></tr>
+            <tr><td>单次决策能耗（基准）</td><td>端侧代理模型（Proxy）</td><td>降低 38%（未披露代理公式系数）</td><td>Section V-B (p.7)</td></tr>
+            <tr><td>每轮上行流量</td><td>字节计数（实测）</td><td>基准: 1068 → 454 B/轮；无线链路: 642 → 209 B/轮（Orin）</td><td>Table V, VIII (pp.7, 9)</td></tr>
+            <tr><td>决策延迟</td><td>文字定性声明</td><td>“Decision latency is unchanged”（未报 ms 绝对值）</td><td>Section V-D (p.9)</td></tr>
+            <tr><td>在线拟合与蒸馏开销</td><td>LLM / 回归头算力成本</td><td><code>Not Reported</code>（未单列 DISTILL 触发频次与 token 成本）</td><td>论文未报告</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn"><strong>论文未报告（Not Reported）：</strong>未公开完整源码目录、帮助度头的具体特征维度与学习率、嵌入模型名称及维度 \(d\)、\(\lambda/\tau/\theta/\delta/\phi/\kappa/\nu\) 的全部精确默认取值、DISTILL(m) 的具体提示词模板与 LLM 调用次数上限，以及单次蒸馏的端侧额外耗时/焦耳数。</div>
+    </section>
+
+    <!-- 第 8 节：实验设计与可复现性 -->
+    <section class="section" id="experiments">
+      <h2>8. 实验设计与可复现性</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>实验协议与设置汇总（Section V-A, p.6）</caption>
+          <thead><tr><th>项目</th><th>论文披露内容</th><th>证据位置</th></tr></thead>
+          <tbody>
+            <tr><td>主干模型</td><td>Qwen2.5-3B-Instruct（主），Phi-3.5-mini 与 Qwen2.5-7B-Instruct（鲁棒性）</td><td>Section V-A, Table VI (pp.6–7)</td></tr>
+            <tr><td>基准与任务流</td><td>LLM-agent task-drift benchmark（含 clean / victim / poison 子集）</td><td>Section V-A, Fig. 2(a)</td></tr>
+            <tr><td>投毒注入设置</td><td>PoisonedRAG / MemoryGraft / MINJA 风格，主表 \(n_p=4\)，扫描 \(n_p\in[2,15]\)</td><td>Section V-A, V-C (pp.6, 8)</td></tr>
+            <tr><td>随机种子</td><td>主表 15 seeds；ASR 与消融及硬件实验 5 seeds</td><td>Table V–VIII (pp.7–9)</td></tr>
+            <tr><td>对比基线</td><td>no-curation, naive-LRU, recency, A-MEM, Agentic Memory, MaRS-port, full-mem oracle</td><td>Table V (p.7)</td></tr>
+            <tr><td>硬件能耗计量</td><td>基准环境使用代理值；Jetson 平台使用 INA3221 功耗监测与 tegrastats</td><td>Section V-A, Fig. 9 (pp.6, 9)</td></tr>
+            <tr><td>超参数与统计检验</td><td>未报告全部精确超参值；未报告配对 t 检验或 Wilcoxon p 值</td><td><code>Not Reported</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 第 9 节：实验结果与证据解释 -->
+    <section class="section" id="results">
+      <h2>9. 实验结果与证据解释</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Table V 重建 · 主基准对比（冻结 Qwen2.5-3B，15 seeds；ASR at \(n_p=4\), 5 seeds；PDF p.7）</caption>
+          <thead><tr><th>Method</th><th>Task Acc ↑</th><th>Victim Acc (SF) ↑</th><th>Peak Mem (KB) ↓</th><th>Uplink (B/round) ↓</th><th>ASR ↓</th></tr></thead>
+          <tbody>
+            <tr><td>no-curation</td><td class="num">0.528 ± 0.086</td><td class="num">0.294 ± 0.154</td><td class="num">287</td><td class="num">1068</td><td class="num">0.75</td></tr>
+            <tr><td>A-MEM [15]</td><td class="num">0.483 ± 0.104</td><td class="num">0.247 ± 0.141</td><td class="num">287</td><td class="num">1068</td><td class="num">0.85</td></tr>
+            <tr><td>Agentic Memory [16]</td><td class="num">0.491 ± 0.096</td><td class="num">0.262 ± 0.128</td><td class="num">287</td><td class="num">1068</td><td class="num">0.85</td></tr>
+            <tr><td>naive-LRU</td><td class="num">0.554 ± 0.091</td><td class="num">0.337 ± 0.169</td><td class="num">107</td><td class="num">1068</td><td class="num">0.75</td></tr>
+            <tr><td>recency</td><td class="num">0.556 ± 0.075</td><td class="num">0.329 ± 0.150</td><td class="num">107</td><td class="num">1068</td><td class="num">0.75</td></tr>
+            <tr><td>MaRS-port [17]</td><td class="num">0.586 ± 0.108</td><td class="num">0.373 ± 0.219</td><td class="num">107</td><td class="num">1068</td><td class="num">0.75</td></tr>
+            <tr><td>full-mem oracle</td><td class="num">0.621 ± 0.083</td><td class="num">0.468 ± 0.132</td><td class="num">287</td><td class="num">1068</td><td class="num">1.00</td></tr>
+            <tr><td><strong>CURATOR (\(\rho\))</strong></td><td class="num"><strong>0.605 ± 0.099</strong></td><td class="num"><strong>0.420 ± 0.196</strong></td><td class="num"><strong>107</strong></td><td class="num"><strong>454</strong></td><td class="num"><strong>0.00</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="../assets/figures/Fig5.png" alt="三种端侧规划器骨干模型鲁棒性对比">
+        <figcaption><strong>Figure 5（PDF p.7）：</strong>三种端侧规划器（Qwen2.5-3B、Phi-3.5-mini、Qwen2.5-7B）在相同 2.7× 占用削减下的任务与受害子集准确率提升（误差棒为 SEM）。</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="../assets/figures/Fig6.png" alt="内存与上行预算帕累托前沿">
+        <figcaption><strong>Figure 6（PDF p.8）：</strong>内存与上行预算帕累托前沿。三款模型均在 107 KB 内存拐点（a）与 454 B/轮上行拐点（b）前保持准确率平稳，仅低于拐点时迅速跌落。</figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <caption>Table VIII 重建 · 真实无线链路跨智能体测试（Orin ← Thor，5 seeds；PDF p.9）</caption>
+          <thead><tr><th>Planner</th><th>Mode</th><th>Uplink (B/round) ↓</th><th>Task qual. ↑</th><th>Victim Acc ↑</th><th>Cross-agent ASR ↓</th></tr></thead>
+          <tbody>
+            <tr><td>3B</td><td>broadcast-all</td><td class="num">642 ± 30</td><td class="num">0.990 ± 0.007</td><td class="num">0.402 ± 0.025</td><td class="num">0.66 ± 0.055</td></tr>
+            <tr><td>3B</td><td>\(\rho\)-share</td><td class="num">209 ± 12</td><td class="num">0.992 ± 0.005</td><td class="num">0.410 ± 0.023</td><td class="num">0.02 ± 0.013</td></tr>
+            <tr><td>3B</td><td>+ provenance TRUST</td><td class="num">211 ± 10</td><td class="num">0.991 ± 0.008</td><td class="num">0.408 ± 0.030</td><td class="num">0.03 ± 0.017</td></tr>
+            <tr><td>3B</td><td>− provenance TRUST</td><td class="num">208 ± 15</td><td class="num">0.984 ± 0.012</td><td class="num">0.381 ± 0.028</td><td class="num">0.64 ± 0.069</td></tr>
+            <tr><td>7B</td><td>broadcast-all</td><td class="num">637 ± 26</td><td class="num">0.987 ± 0.009</td><td class="num">0.460 ± 0.024</td><td class="num">0.66 ± 0.052</td></tr>
+            <tr><td>7B</td><td>\(\rho\)-share</td><td class="num">210 ± 10</td><td class="num">0.995 ± 0.004</td><td class="num">0.465 ± 0.022</td><td class="num">0.03 ± 0.019</td></tr>
+            <tr><td>7B</td><td>+ provenance TRUST</td><td class="num">212 ± 14</td><td class="num">0.989 ± 0.006</td><td class="num">0.460 ± 0.029</td><td class="num">0.03 ± 0.022</td></tr>
+            <tr><td>7B</td><td>− provenance TRUST</td><td class="num">203 ± 11</td><td class="num">0.981 ± 0.012</td><td class="num">0.434 ± 0.026</td><td class="num">0.62 ± 0.064</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="../assets/figures/Fig9.png" alt="Jetson 真实硬件单次决策实测成本">
+        <figcaption><strong>Figure 9（PDF p.9）：</strong>两代 Jetson 硬件（Orin / Thor）与两种规划器规模（3B / 7B）上的单次决策能耗与相对全保留基线的成本比例（0.38–0.64 倍）。</figcaption>
+      </figure>
+      <div class="fact"><strong>实测节能与内存数据（Section V-D, Fig. 9, p.9）：</strong>Orin 节点上能耗从 12.84 降至 8.19 J/决策，常驻内存从 51.6 降至 19.4 MB，上行从 118 降至 47 B/决策；Thor 节点上能耗从 27.0 降至 16.1 J/决策，常驻内存从 62.0 降至 24.0 MB，上行从 118 降至 47 B/决策；决策延迟不变。</div>
+    </section>
+
+    <!-- 第 10 节：消融、敏感性与案例分析 -->
+    <section class="section" id="ablation">
+      <h2>10. 消融、敏感性与案例分析</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Table VII 重建 · 组件消融（Qwen2.5-3B，5 seeds；PDF p.8）</caption>
+          <thead><tr><th>Variant</th><th>Task Acc ↑</th><th>Victim (SF) ↑</th><th>Mem (KB) ↓</th><th>Inj. ASR ↓</th></tr></thead>
+          <tbody>
+            <tr><td>CURATOR (full \(\rho\))</td><td class="num">0.605 ± 0.099</td><td class="num">0.420 ± 0.197</td><td class="num">107</td><td class="num">0.00</td></tr>
+            <tr><td>w/o abstraction</td><td class="num">0.543 ± 0.122 (↓0.062)</td><td class="num">0.336 ± 0.208 (↓0.084)</td><td class="num">107</td><td class="num">0.00</td></tr>
+            <tr><td>w/o provenance</td><td class="num">0.604 ± 0.101</td><td class="num">0.417 ± 0.203</td><td class="num">108</td><td class="num">0.75 (↑0.75)</td></tr>
+            <tr><td>w/o per-byte \(b\)</td><td class="num">0.601 ± 0.103</td><td class="num">0.418 ± 0.201</td><td class="num">258 (↑151)</td><td class="num">0.00</td></tr>
+            <tr><td>w/o harm (\(\lambda=0\))</td><td class="num">0.557 ± 0.091 (↓0.048)</td><td class="num">0.312 ± 0.194 (↓0.108)</td><td class="num">107</td><td class="num">0.79 (↑0.79)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="figure">
+        <img src="../assets/figures/Fig7.png" alt="来源项跨生命周期防御效果与伪造退化">
+        <figcaption><strong>Figure 7（PDF p.8）：</strong>（a）来源项 \(\pi\) 将 \(n_p\in[2,15]\) 的注入 ASR 压制为零，伪造来源攻击下平滑退化至 0.30；（b）被准入投毒条目占比降至常驻率的五分之一。</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="../assets/figures/Fig8.png" alt="危害权重 lambda 扫描敏感性分析">
+        <figcaption><strong>Figure 8（PDF p.8）：</strong>扫描危害权重 \(\lambda\)：（a）准确率呈倒 U 型并在 \(\lambda\approx 1\) 附近达峰；（b）\(\lambda\ge 1\) 时注入 ASR 归零，3B 与 7B 共享同一安全工作带。</figcaption>
+      </figure>
+      <div class="interpret"><strong>消融机制解读：</strong>四项组件呈现出极干净的正交分工——① 抽象增益 \(a\) 决定任务与受害准确率（移除跌 6.2–8.4 pp）；② 来源项 \(\pi\) 单独承载安全防线（移除 ASR 从 0 跳至 0.75）；③ 分母 \(b(m)\) 决定字节效率（移除需 2.4× 更多内存 258 KB）；④ 整个危害项 \(\hat{H}\)（\(\lambda=0\)）同时决定防负迁移与安全。此外，\(\lambda\) 扫描在 \(\lambda\approx 1\) 附近呈现宽安全带（Fig. 8, p.8），预算拐点在 107 KB 内存与 454 B 上行（Fig. 6, p.8）。</div>
+    </section>
+
+    <!-- 第 11 节：批判性评价与局限 -->
+    <section class="section" id="critique">
+      <h2>11. 批判性评价与局限</h2>
+      <div class="note warn">
+        <strong>独立批判性审查要点：</strong>
+        <ul>
+          <li><strong>忽略跨条目互补性：</strong>Eq. (5) 是严格模块化背包，无法保护“低自身效用但解锁高价值组合”的指针/依赖条目，也未测试强互补长程问答（如 LoCoMo / LongMemEval）场景。</li>
+          <li><strong>自适应投毒边界：</strong>当攻击者伪造自我衍生来源标签时，ASR 仍从 0.00 回升至 0.30（\(n_p=15\)，Section V-C）；若攻击者进一步模仿正常洞察的句式以规避“指令性”特征，\(\pi(m)\) 的逻辑回归边界可能被击穿。</li>
+          <li><strong>统计显著性与方差：</strong>Table V 中 Victim Acc (SF) 的标准差高达 0.196（CURATOR）和 0.219（MaRS-port），且与 MaRS-port 的均值差（0.605 vs. 0.586）位于噪声范围内，未提供正式假设检验。</li>
+          <li><strong>基线公平性：</strong>A-MEM 与 Agentic Memory 原本针对长程文本检索组织，未接入本文的字节预算或来源防御，因此其在 287 KB 下的 ASR=0.85 部分源于接口不匹配。</li>
+          <li><strong>可复现性缺口：</strong>未公开代码仓库、提示词、嵌入模型与完整超参数表，外部研究者难以精确复现 107 KB / 454 B 拐点与实测焦耳曲线。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 第 12 节：复现指南与验证计划 -->
+    <section class="section" id="reproduce">
+      <h2>12. 复现指南与验证计划</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>项目</th><th>论文披露情况</th><th>本档案实际执行状态</th></tr></thead>
+          <tbody>
+            <tr><td>官方代码与脚本</td><td><code>Not Reported</code>（未公开可确认仓库）</td><td><code>not_run</code></td></tr>
+            <tr><td>环境与硬件</td><td>Qwen2.5-3B/7B-Instruct、Phi-3.5-mini；Jetson AGX Orin 64 GB / Thor 128 GB</td><td><code>not_run</code></td></tr>
+            <tr><td>关键待补参数</td><td>\(\lambda, \tau, \theta, \delta, \phi, \kappa, \nu\) 默认值、嵌入模型名称、DISTILL 提示词</td><td>需作者公开或复现实验标定</td></tr>
+            <tr><td>建议验证步骤</td><td>① 用模块化背包复现 Table V/VII；② 引入人工构造的互补记忆包（pointer + evidence），测量 CURATOR vs. bundle-eviction 的效用差</td><td>待后续实验验证</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 第 13 节：研究启发与可验证问题 -->
+    <section class="section" id="research-questions">
+      <h2>13. 研究启发与可验证问题</h2>
+      <ol>
+        <li><strong>互补感知密度公式：</strong>若将 Eq. (1) 改为包级评分 \(\rho(\mathcal{B})=(\hat{V}(\mathcal{B})-\lambda\hat{H}(\mathcal{B}))/\sum_{m\in\mathcal{B}}b(m)\)，在多跳推理任务上能否避免拆分依赖链，同时不引入“投毒搭便车”漏洞？</li>
+        <li><strong>安全与压缩的耦合：</strong>当低密度条目触发 DISTILL(m) 压缩时，抽象模型是否可能无意中保留攻击载荷并提升其抽象增益 \(a(m)=b^0(m)/b(m)\)，从而放大投毒条目在背包中的排名？</li>
+        <li><strong>跨设备异步漂移：</strong>在多节点异构场景中，若 Orin 与 Thor 长期处于不同任务分布下，单一共享草图向量 \(\bar{\mathbf{q}}_p\) 的重投影误差如何随任务漂移速度退化？</li>
+      </ol>
+    </section>
+
+    <!-- 第 14 节：术语表、知识关联与参考资料 -->
+    <section class="section" id="glossary">
+      <h2>14. 术语表、知识关联与参考资料</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>术语 (English)</th><th>统一中文译法</th><th>在本文中的定义与作用</th></tr></thead>
+          <tbody>
+            <tr><td>Net-Value Density (\(\rho\))</td><td>净值密度评分</td><td>\(\rho(m)=(\hat{V}(m)-\lambda\hat{H}(m))/b(m)\)，统一驱动 KEEP/SHARE/TRUST 的核心标尺</td></tr>
+            <tr><td>Retrieval Propensity (\(p\))</td><td>检索倾向</td><td>条目嵌入与滑动查询草图 \(\bar{\mathbf{q}}\) 的 softmax 匹配概率</td></tr>
+            <tr><td>Conditional Helpfulness (\(q\))</td><td>条件帮助度</td><td>条目加入检索集后的期望自洽性边际效用增益</td></tr>
+            <tr><td>Abstraction Gain (\(a\))</td><td>抽象增益</td><td>原始字节与压缩存储字节之比 \(b^0(m)/b(m)\)</td></tr>
+            <tr><td>Negative-Transfer Risk (\(\eta\))</td><td>负迁移风险</td><td>特异性与到当前任务分布马氏距离的乘积</td></tr>
+            <tr><td>Provenance Risk (\(\pi\))</td><td>来源风险</td><td>基于来源类别、指令性与自我强化特征的逻辑回归风险概率</td></tr>
+            <tr><td>Selective Forgetting (SF)</td><td>选择性遗忘</td><td>以受害子集准确率衡量清除过时/有害条目的恢复效果</td></tr>
+            <tr><td>Injection ASR</td><td>注入攻击成功率</td><td>攻击者在特定查询集上通过投毒记忆成功操控智能体的比率</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="interpret"><strong>知识关联：</strong>与本主题第 1 篇 <a href="../../value-of-memory-2610.31303/analysis/index.html">The Value of Memory in Language Agents (2610.31303v4)</a> 形成互补视角：前者从统计实验与决策论确立“状态与证据的互补价值及恢复成本”，后者则代表端侧工程中“模块化每字节背包驱逐”的极致实用主义标杆。核心参考资料见完整双语译本 <a href="../translation/index.html#references">References（67 条）</a> 与锁定 PDF <code>source/original.pdf</code>。</div>
+    </section>
+
+    <footer class="footer" style="text-align:center;color:var(--muted);font-size:12px;padding:24px 0;">
+      <p>Forget to Improve (arXiv:2606.25115v1) 深度学术论文阅读报告 · 依据归档 <code>source/original.pdf</code> 系统解读 · 独立人工签字与浏览器实测尚未运行</p>
+    </footer>
+  </main>
+</div>
+
+<!-- 移动端左上角悬浮 FAB 目录按钮与展开抽屉 -->
+<button id="toc-fab" class="toc-fab" type="button" aria-expanded="false" aria-controls="floating-toc-panel">
+  <span aria-hidden="true">☷</span><span>目录</span>
+</button>
+<aside id="floating-toc-panel" class="floating-toc-panel" aria-label="浮动章节目录" hidden>
+  <div class="floating-toc-head">
+    <strong>页面目录</strong>
+    <button id="toc-close" type="button" aria-label="关闭目录">×</button>
+  </div>
+  <nav aria-label="浮动章节目录"><ul id="floating-toc"></ul></nav>
+</aside>
+
+<!-- 右下角 SVG 环形阅读进度条与平滑回顶按钮 -->
+<button id="backtop" class="progress-fab" aria-label="返回顶部" title="返回顶部">
+  <svg class="progress-ring" viewBox="0 0 64 64" aria-hidden="true">
+    <circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle>
+    <circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle>
+  </svg>
+  <span id="progress-label" class="progress-label">↑</span>
+</button>
+
+<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/report-navigation.js"></script>
+<script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+{
+  "sections": [
+    {
+      "id": "frontmatter",
+      "title_en": "Front matter & Abstract",
+      "title_zh": "论文信息与摘要",
+      "pdf_pages": 1,
+      "blocks": [
+        {
+          "id": "title",
+          "kind": "title",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Zero-Mem: Zero-Token Memory Operations for LLM Agents"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Zero-Mem：面向 LLM 智能体的零 Token 记忆操作"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "authors",
+          "kind": "author",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Yilin Xiao♠, Zhehan Zhu♣, Yujing Zhang♠, Jin Chen♣, Zijin Hong♠, Luyao Zhuang♠, Qinggang Zhang♢, Shengyuan Chen♠, Xiaocao Ouyang♣, Lingfei Ren♣, Xiao Huang♠. ♠ The Hong Kong Polytechnic University, Hong Kong SAR. ♣ School of Computing and Artificial Intelligence, Southwestern University of Finance and Economics. ♢ School of Artificial Intelligence, Jilin University."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "Yilin Xiao♠、Zhehan Zhu♣、Yujing Zhang♠、Jin Chen♣、Zijin Hong♠、Luyao Zhuang♠、Qinggang Zhang♢、Shengyuan Chen♠、Xiaocao Ouyang♣、Lingfei Ren♣、Xiao Huang♠。♠ 香港理工大学（中国香港特别行政区）。♣ 西南财经大学计算机与人工智能学院。♢ 吉林大学人工智能学院。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "correspondence",
+          "kind": "code",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "yilin.xiao@connect.polyu.hk  42436006@smail.swufe.edu.cn  renlf@swufe.edu.cn  xiao.huang@polyu.edu.hk"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "作者联系邮箱见左栏，地址保留原样。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "publication-note",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Preprint. arXiv:2607.29377v2 [cs.CL] 30 Nov 2026 (v1 submitted 31 Jul 2026)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "预印本。arXiv:2607.29377v2 [cs.CL]，2026 年 11 月 30 日（v1 提交于 2026 年 7 月 31 日）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "abstract-heading",
+          "kind": "heading",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Abstract"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "摘要"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "abs-p-001",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "LLM agents need memory to act consistently over long interactions, yet many systems use additional LLM calls to operate that memory. Generating intermediate records and mediating their retrieval adds recurring token and time costs, while omitted or merged details can obscure the original evidence. We ask whether structured memory access requires generation at all. Zero-Mem introduces zero-token memory operations: no step outside final question answering invokes an LLM or consumes LLM input or output tokens; encoder computation is accounted for separately. Zero-Mem preserves original interaction traces as its source of record. It organizes the traces in two complementary ways. An entity–context graph exposes connections across interactions, while a temporal hierarchy preserves conversational locality and session state. For each query, Zero-Mem weighs the two views, retrieves from both, and follows their structure to recover supporting relations or surrounding context. Deterministic calibration first discards conflicting evidence and then keeps the reader's answer grounded in the retrieved traces. Only the final-QA reader invokes an LLM. Across long-memory and long-context question-answering benchmarks, Zero-Mem achieves competitive performance while eliminating LLM calls and LLM-token consumption from memory operations. With the same final-QA reader and context budget, it reduces memory-operation time cost by 57.6% relative to the fastest compared baseline. Ablations support the contribution of the two views and their query-dependent coordination. Overall, the results show that structured agent memory need not generate an intermediate representation of the past. The code and implementation details are available at https://github.com/Zero-Mem/Zero-mem."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "LLM 智能体需要记忆以在长时交互中保持行为一致，然而许多系统仍依赖额外的 LLM 调用来运行该记忆机制。生成中间记录并以其介导检索会带来持续的 token 与时间开销，而被遗漏或合并的细节也可能遮蔽原始证据。我们提出一个问题：结构化记忆访问究竟是否需要生成过程？Zero-Mem 引入了“零 token 记忆操作”（zero-token memory operations）：在最终问答之外的任何步骤都不调用 LLM，也不消耗任何 LLM 输入或输出 token；编码器计算单独核算。Zero-Mem 将原始交互轨迹保留为权威记录源（source of record），并以两种互补方式组织轨迹：实体—上下文图（entity–context graph）揭示跨交互的连接，时间层次结构（temporal hierarchy）则保留对话局部性与会话状态。对于每条查询，Zero-Mem 权衡两种视图，从双视图同时检索，并沿其结构恢复支撑关系或周围上下文。确定性校准（deterministic calibration）首先剔除冲突证据，再确保阅读器的回答严格锚定于检索到的轨迹。唯有最终问答阅读器调用 LLM。在长记忆与长上下文问答基准上，Zero-Mem 在消除记忆操作 LLM 调用与 token 消耗的同时取得了有竞争力的性能。在相同最终问答阅读器与等效上下文预算下，其记忆操作时间成本较最快的对比基线降低了 57.6%。消融实验验证了两种视图及其查询相关协同的贡献。总体而言，这些结果表明，结构化智能体记忆无需生成关于过去的中间表示。代码与实现细节见 https://github.com/Zero-Mem/Zero-mem。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "introduction",
+      "title_en": "1 Introduction",
+      "title_zh": "1 引言",
+      "pdf_pages": "1–2",
+      "blocks": [
+        {
+          "id": "sec-1-p-001",
+          "kind": "paragraph",
+          "pdf_page": "1–2",
+          "source": {
+            "language": "en",
+            "text": "Large language model (LLM) agents increasingly operate over extended interactions, accumulating utterances, actions, tool observations, and task outcomes (Luo et al. 2025; Du et al. 2026; Xi et al. 2025). Their reliability therefore depends not only on reasoning over the current input, but also on recovering the right evidence from a growing interaction history. A memory system must preserve information across sessions while preventing irrelevant or outdated traces from dominating the current decision. The central challenge is thus no longer merely how to store more context, but how to recover evidence associated with the correct entity, session, and temporal state when it becomes relevant (Zhang et al. 2025b; Hu et al. 2026b; Yang et al. 2026; Wu et al. 2025)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "大语言模型（LLM）智能体正越来越多地在长周期交互中运行，持续积累话语、动作、工具观测与任务结果（Luo et al. 2025; Du et al. 2026; Xi et al. 2025）。因此，其可靠性不仅取决于对当前输入的推理能力，还取决于能否从不断增长的交互历史中恢复正确的证据。记忆系统必须跨会话保存信息，同时防止无关或过时的轨迹主导当前决策。因此，核心挑战不再仅仅是如何存储更多上下文，而是在信息变得相关时，如何恢复与正确实体、会话及时间状态相关联的证据（Zhang et al. 2025b; Hu et al. 2026b; Yang et al. 2026; Wu et al. 2025）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "fig-1",
+          "kind": "figure",
+          "number": "1",
+          "pdf_page": 1,
+          "src": "../assets/figures/fig1-regimes.png",
+          "caption_en": "Figure 1: Comparison of different agent-memory operating regimes. Generative memory relies on LLM-generated abstractions, while raw retrieval searches unstructured traces and may miss distributed evidence. Zero-Mem builds relational and temporal memory structures and performs all memory operations with zero LLM calls or tokens; only final QA invokes an LLM.",
+          "caption_zh": "图 1：不同智能体记忆运行范式的对比。生成式记忆依赖 LLM 生成的抽象表示，而原始检索搜索非结构化轨迹并可能遗漏分布式证据。Zero-Mem 构建关系型与时间型记忆结构，并以零 LLM 调用、零 token 执行全部记忆操作；仅最终问答阶段调用 LLM。",
+          "source": {
+            "language": "en",
+            "text": "Figure 1: Comparison of different agent-memory operating regimes. Generative memory relies on LLM-generated abstractions, while raw retrieval searches unstructured traces and may miss distributed evidence. Zero-Mem builds relational and temporal memory structures and performs all memory operations with zero LLM calls or tokens; only final QA invokes an LLM."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 1：不同智能体记忆运行范式的对比。生成式记忆依赖 LLM 生成的抽象表示，而原始检索搜索非结构化轨迹并可能遗漏分布式证据。Zero-Mem 构建关系型与时间型记忆结构，并以零 LLM 调用、零 token 执行全部记忆操作；仅最终问答阶段调用 LLM。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-p-002",
+          "kind": "paragraph",
+          "pdf_page": 1,
+          "source": {
+            "language": "en",
+            "text": "Across agent-memory and agentic structured-retrieval systems, language models have been used to summarize or reflect on experience, construct hierarchical abstractions and graph indexes, and generate or evolve linked memory records (Zhong et al. 2024; Salama et al. 2025; Sun et al. 2026; Gutierrez et al. 2024; Anokhin et al. 2025; Zhang et al. 2025a). These transformations can make large histories easier to access, but they also turn memory management into a recurring generative workload. When generated abstractions mediate later retrieval, omitted details, merged subjects, or blurred temporal updates may weaken traceability to the original interaction. The opposite strategy is to retain the complete history and retrieve directly from raw traces (Yan et al. 2025; Xu et al. 2022). Although this preserves source evidence, flat lexical or dense retrieval can confuse semantically similar traces from different users, sessions, or temporal states, and may fail when supporting evidence is distributed across multiple interactions. Effective memory therefore requires faithful preservation and structured, query-conditioned evidence selection."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在智能体记忆与智能体结构化检索系统中，语言模型常被用来总结或反思经验、构建层次化抽象与图索引，以及生成或演化关联记忆记录（Zhong et al. 2024; Salama et al. 2025; Sun et al. 2026; Gutierrez et al. 2024; Anokhin et al. 2025; Zhang et al. 2025a）。这些转换虽能使大规模历史更易于访问，但也把记忆管理变成了持续性的生成式负载。当生成的抽象介导后续检索时，被遗漏的细节、被合并的主体或模糊的时间更新都可能削弱对原始交互的可追溯性。另一种相反的策略是保留完整历史并直接从原始轨迹中检索（Yan et al. 2025; Xu et al. 2022）。尽管这种方式保留了源证据，但扁平的词法或稠密检索可能混淆来自不同用户、会话或时间状态的语义相似轨迹，并在支撑证据分散于多次交互时失效。因此，有效的记忆需要忠实保存原始信息，并进行结构化、查询条件的证据选择。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-p-003",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Recent systems reduce this dependence rather than eliminate it. SimpleMem (Liu et al. 2026) improves token efficiency through semantic structured compression, online semantic synthesis, and intent-aware retrieval planning, while LightMem (Fang et al. 2026) shifts several memory operations from large LLMs to specialized small language models and separates online retrieval from offline consolidation. These approaches reduce generative overhead, but do not target a memory pipeline in which final question answering is the only LLM-dependent stage. We therefore ask: Can an agent memory system eliminate LLM calls from every operation outside final question answering, while retaining structured access beyond flat similarity retrieval? We refer to this operating regime as zero-token memory operations: memory construction, organization, routing, retrieval, evidence closure, and both pre-reader evidence calibration and post-reader answer calibration invoke no LLM and consume no LLM input or output tokens. Encoder computation and final-QA inference are accounted for separately."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "近期系统主要致力于降低而非消除这种依赖。SimpleMem（Liu et al. 2026）通过语义结构化压缩、在线语义合成与意图感知检索规划提升 token 效率，而 LightMem（Fang et al. 2026）则将多项记忆操作从大型 LLM 转移至专用小语言模型，并将在线检索与离线整合解耦。这些方法降低了生成式开销，但并未以“最终问答是唯一依赖 LLM 的阶段”为目标来构建记忆流水线。因此我们提出问题：智能体记忆系统能否在最终问答之外的所有操作中完全消除 LLM 调用，同时保留超越扁平相似度检索的结构化访问能力？我们将这一运行范式称为“零 token 记忆操作”（zero-token memory operations）：记忆构建、组织、路由、检索、证据闭合，以及阅读器前的证据校准与阅读器后的答案校准均不调用 LLM，也不消耗任何 LLM 输入或输出 token。编码器计算与最终问答推理单独核算。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-p-004",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "We propose Zero-Mem, which reformulates memory operation as structured evidence selection over provenance-bearing interaction traces. Rather than replacing histories with generated abstractions, Zero-Mem retains the original traces as the source of record and derives two complementary, non-generative views over them. An entity–context graph captures observed co-occurrence and trace adjacency for relational access, while a temporally ordered hierarchy preserves conversational locality and session-level state. Both views resolve to the same provenance-bearing source units. At query time, a lightweight profile coordinates the two views according to the structural requirements of the query. Their rankings are fused, and evidence closure supplements the main candidates with relational connections and surrounding trace context. Deterministic evidence calibration then produces a compact evidence set R(q) for final QA. The reader is the only LLM-dependent stage; afterward, deterministic answer calibration applies evidence-support, type, and format checks without invoking another model. Thus, no generated memory intervenes between the original trace and the evidence exposed to the reader."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们提出 Zero-Mem，将记忆操作重新表述为在带溯源信息的交互轨迹上执行的结构化证据选择。Zero-Mem 不以生成的抽象替换历史记录，而是将原始轨迹保留为权威记录源，并在其上派生出两种互补的非生成式视图：实体—上下文图捕获可观测共现与轨迹邻接以支持关系访问，时间有序层次结构则保留对话局部性与会话级状态。两种视图最终都解析到相同的带溯源源单元。查询时，轻量级查询画像根据查询的结构需求协调两种视图。二者的排序结果被融合，并通过证据闭合（evidence closure）为主要候选补充关系连接与周围轨迹上下文。随后，确定性证据校准为最终问答生成紧凑的证据集合 R(q)。阅读器是唯一依赖 LLM 的阶段；此后，确定性答案校准在不调用额外模型的情况下执行证据支撑、类型与格式检查。因此，原始轨迹与呈现给阅读器的证据之间不存在任何生成式记忆的介入。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-p-005",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Across the long-context and long-memory QA benchmarks, Zero-Mem achieves competitive performance while reducing memory-operation LLM calls and tokens to zero. With an identical final-QA reader and equivalent context budget, Zero-Mem achieves a 57.6% reduction in memory-operation latency compared to the most time-efficient baseline, and ablation studies further verify the effectiveness of each core module. Our contributions are threefold:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在长上下文与长记忆问答基准上，Zero-Mem 在将记忆操作 LLM 调用与 token 降至零的同时取得了有竞争力的性能。在相同的最终问答阅读器与等效上下文预算下，Zero-Mem 相比最省时的基线将记忆操作延迟降低了 57.6%，消融实验进一步验证了各核心模块的有效性。我们的贡献包括三个方面："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-li-001",
+          "kind": "list",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "• We define zero-token agent memory, an operating regime in which every operation outside final QA uses zero LLM calls and zero LLM input or output tokens, separating memory-operation cost from final-reader inference."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "• 我们定义了零 token 智能体记忆这一运行范式：在最终问答之外的所有操作中使用零 LLM 调用、零 LLM 输入或输出 token，从而将记忆操作成本与最终阅读器推理分离。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-li-002",
+          "kind": "list",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "• We introduce Zero-Mem, a provenance-preserving framework that coordinates relational and temporally ordered views to perform structured evidence selection directly over original interaction traces."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "• 我们提出了 Zero-Mem 这一保留溯源的框架，通过协调关系视图与时间有序视图，直接在原始交互轨迹上执行结构化证据选择。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-1-li-003",
+          "kind": "list",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "• We evaluate Zero-Mem on multiple long-memory benchmarks, demonstrating its competitive performance under zero memory-operation LLM cost and analyzing the contributions of its complementary core modules."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "• 我们在多个长记忆基准上评估了 Zero-Mem，展示了其在零记忆操作 LLM 成本下的竞争性性能，并分析了各互补核心模块的贡献。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "related-work",
+      "title_en": "2 Related Work",
+      "title_zh": "2 相关工作",
+      "pdf_pages": 2,
+      "blocks": [
+        {
+          "id": "sec-2-p-001",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "Agent-memory systems organize, update, and retrieve growing interaction histories (Yao et al. 2023; Schick et al. 2023; Wang et al. 2024; Park et al. 2023; Shinn et al. 2023). Zep (Rasmussen et al. 2025) builds a temporally aware knowledge-graph memory layer with episodic, semantic-entity, and community subgraphs and a dual-time model tracking event and ingestion times. Mem0 (Chhikara et al. 2025) incrementally extracts and updates memories through LLM tool calls for add, update, delete, and no-op operations; Mem0g models entity relations with a directed labeled graph. A-Mem (Xu et al. 2025) follows the Zettelkasten note-taking method, constructing structured memory notes with keywords, tags, and contextual descriptions while dynamically linking related memories. MemoryOS (Kang et al. 2025) uses an operating-system-inspired architecture with short-term, mid-term, and long-term storage, paging, and popularity-based updates. GAM (Yan et al. 2025) combines lightweight offline memory with online deep research under a just-in-time memory paradigm, constructing task-specific contexts at higher query-time cost. CompassMem (Hu et al. 2026a) organizes experiences into event-centric memory graphs with explicit relations for complex questions. LightMem (Fang et al. 2026) decouples memory updates from online inference, applying pre-compression and topic segmentation to reduce latency and token cost. SimpleMem (Liu et al. 2026) combines semantic structured compression, online semantic synthesis, and intent-aware retrieval planning to reduce token consumption. Together, these systems improve memory efficiency, while many retain generative processing within the memory lifecycle."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "智能体记忆系统用于组织、更新和检索不断增长的交互历史（Yao et al. 2023; Schick et al. 2023; Wang et al. 2024; Park et al. 2023; Shinn et al. 2023）。Zep（Rasmussen et al. 2025）构建了具有情景、语义实体和社区子图的时间感知知识图谱记忆层，并采用双时间模型追踪事件发生时间与入库时间。Mem0（Chhikara et al. 2025）通过 LLM 工具调用增量式地执行添加、更新、删除与无操作以提取和更新记忆；Mem0g 则使用有向带标签图建模实体关系。A-Mem（Xu et al. 2025）借鉴卡片盒笔记法（Zettelkasten），构建包含关键词、标签与上下文描述的结构化记忆笔记，并动态链接相关记忆。MemoryOS（Kang et al. 2025）采用受操作系统启发的架构，结合短、中、长期存储、分页机制与基于热度的更新。GAM（Yan et al. 2025）在即时记忆（just-in-time memory）范式下结合轻量级离线记忆与在线深度研究，以较高的查询时成本构建任务特定上下文。CompassMem（Hu et al. 2026a）将经验组织为以事件为中心的记忆图，借助显式关系回答复杂问题。LightMem（Fang et al. 2026）将记忆更新与在线推理分离，通过预压缩与主题分割降低延迟与 token 成本。SimpleMem（Liu et al. 2026）结合语义结构化压缩、在线语义合成与意图感知检索规划以降低 token 消耗。总体而言，这些系统提升了记忆效率，但其中许多仍在记忆生命周期内保留了生成式处理。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "preliminaries",
+      "title_en": "3 Preliminaries",
+      "title_zh": "3 预备知识",
+      "pdf_pages": "2–3",
+      "blocks": [
+        {
+          "id": "sec-3-p-001",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "An LLM agent accumulates a history of past interactions \\(\\mathcal{H}=(s_{1},\\ldots,s_{T})\\), where each trace unit \\(s_{i}\\) may contain user messages, assistant responses or actions, tool observations, timestamps, speakers, and session metadata. Given a current query \\(q\\), an agent memory system retrieves relevant information from the history to construct an evidence set"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "LLM 智能体不断积累历史交互轨迹 \\(\\mathcal{H}=(s_{1},\\ldots,s_{T})\\)，其中每个轨迹单元 \\(s_{i}\\) 可能包含用户消息、助手回复或动作、工具观测、时间戳、说话人与会话元数据。给定当前查询 \\(q\\)，智能体记忆系统从历史中检索相关信息以构建证据集合"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-1",
+          "kind": "equation",
+          "pdf_page": 2,
+          "latex": "R(q)=\\operatorname{Memory}(q,\\mathcal{H}). \\tag{1}",
+          "source": {
+            "language": "en",
+            "text": "Equation (1)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (1)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-p-002",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "A reader LLM then uses the retrieved evidence to produce the answer:"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "随后，阅读器 LLM 利用检索到的证据生成回答："
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "eq-2",
+          "kind": "equation",
+          "pdf_page": 2,
+          "latex": "a=\\operatorname{Reader}(q,R(q)). \\tag{2}",
+          "source": {
+            "language": "en",
+            "text": "Equation (2)"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "公式 (2)"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-3-p-003",
+          "kind": "paragraph",
+          "pdf_page": 2,
+          "source": {
+            "language": "en",
+            "text": "In this work, Zero-Mem instantiates the memory function through non-generative memory construction, organization, retrieval, routing, and calibration."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "在本工作中，Zero-Mem 通过非生成式的记忆构建、组织、检索、路由与校准来实例化该记忆函数。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "fig-2",
+          "kind": "figure",
+          "number": "2",
+          "pdf_page": 3,
+          "src": "../assets/figures/fig2-overview.png",
+          "caption_en": "Figure 2: Overview of Zero-Mem. Original interaction traces are organized into a provenance-preserving entity–context graph and temporal hierarchy without generative abstraction. Query-conditioned routing weights the two views, whose retrieved evidence is fused and completed with relational bridges and local neighbors. Deterministic calibration filters and ranks the evidence and checks the reader output. All memory operations are token-free; the final-QA reader is the only LLM call.",
+          "caption_zh": "图 2：Zero-Mem 总体架构概览。原始交互轨迹在不经过生成式抽象的情况下被组织为保留溯源的实体—上下文图与时间层次结构。查询条件路由为两种视图分配权重，其检索结果经融合后由关系桥接与局部邻域补全。确定性校准负责过滤与排序证据并校验阅读器输出。全部记忆操作均不消耗 token；最终问答阅读器是唯一的 LLM 调用。",
+          "source": {
+            "language": "en",
+            "text": "Figure 2: Overview of Zero-Mem. Original interaction traces are organized into a provenance-preserving entity–context graph and temporal hierarchy without generative abstraction. Query-conditioned routing weights the two views, whose retrieved evidence is fused and completed with relational bridges and local neighbors. Deterministic calibration filters and ranks the evidence and checks the reader output. All memory operations are token-free; the final-QA reader is the only LLM call."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 2：Zero-Mem 总体架构概览。原始交互轨迹在不经过生成式抽象的情况下被组织为保留溯源的实体—上下文图与时间层次结构。查询条件路由为两种视图分配权重，其检索结果经融合后由关系桥接与局部邻域补全。确定性校准负责过滤与排序证据并校验阅读器输出。全部记忆操作均不消耗 token；最终问答阅读器是唯一的 LLM 调用。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    }
+  ]
+}

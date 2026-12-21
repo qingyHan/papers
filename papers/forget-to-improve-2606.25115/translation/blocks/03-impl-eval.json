@@ -1,0 +1,908 @@
+{
+  "sections": [
+    {
+      "id": "implementation",
+      "title_en": "IV. Implementation",
+      "title_zh": "IV. 系统实现",
+      "pdf_pages": "5–6",
+      "blocks": [
+        {
+          "id": "sec-4-p-001",
+          "kind": "paragraph",
+          "pdf_page": 5,
+          "source": {
+            "language": "en",
+            "text": "We implement CURATOR as a lightweight governance layer over the agent runtime, without retraining the planner. The layer maintains the experience store, the \\(\\rho\\) scorer with its value and harm heads, the Keep, Share, and Trust governors in Algorithm 1, and the per-budget accounting for \\(B\\) and \\(L\\). The planner remains frozen, and the only component fitted online is the label-free helpfulness head inside \\(\\hat{V}\\). Qwen2.5-3B-Instruct is the primary backbone. Phi-3.5-mini and Qwen2.5-7B-Instruct repeat the main comparison as on-device robustness checks. All planners run at 4-bit, with the retrieval sketch built over bge-small and e5-small embeddings. The main evaluation substrate is a set of on-device large language model (LLM) agent benchmarks that cover text and tool use under task drift and prompt injection. Share and Trust, which require more than one agent, run on a simulated peer group of \\(M\\in\\{2,4,8\\}\\) agents [50, 51, 52] with a measured-bandwidth uplink model. Across these runs, the scorer adds less than \\(2\\%\\) compute and a few kilobytes of state, so governance is not the bottleneck."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "我们将 CURATOR 实现为智能体运行时之上的轻量级治理层，不对规划器进行重训练。该层维护经验存储、包含价值头与危害头的 \\(\\rho\\) 评分器、算法 1 中的 Keep、Share 与 Trust 治理器，以及针对 \\(B\\) 和 \\(L\\) 的预算记账。规划器保持冻结，唯一在线拟合的组件是 \\(\\hat{V}\\) 中的免标签帮助度头。所有节点共享同一套治理代码与默认超参数，不针对特定模型或设备单独调参。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-4-p-002",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "For physical deployment, we build a real heterogeneous three-node testbed (Figure 4). Two budget-constrained agents are NVIDIA Jetson AGX Orin 64 GB nodes, each running the 3B planner and driving one HighTorque Panthera-HT arm. A higher-tier NVIDIA Jetson AGX Thor node, with a Blackwell GPU and 128 GB of memory, runs the 7B planner and serves as the sharing hub. The three nodes communicate over a real wireless uplink on which Share and Trust exchange insights. This heterogeneity is deliberate. On an Orin node the memory budget binds first, whereas on the higher-power Thor node memory is ample but the larger energy draw and the thin uplink bind instead. One score \\(\\rho\\) therefore governs each node under whichever budget is scarce, with no per-device retuning. The planner emits high-level actions, such as a parameterized pick or a tool call, and off-the-shelf low-level controllers execute them. CURATOR therefore governs only the planner’s experience memory and never a motion policy. We measure on-device cost per node and across both Jetson generations: an INA3221 rail monitor reports energy in joules, tegrastats reports peak resident memory, and the system counts the bytes actually sent over the wireless uplink. These measurements, reported with our evaluation, show that one score \\(\\rho\\) keeps each node within real energy, memory, and bandwidth limits."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "为进行物理部署，我们搭建了真实的异构三节点测试平台（图 4）。两个预算受限智能体为 NVIDIA Jetson AGX Orin 64 GB 节点，各自运行 3B 规划器并驱动一台 HighTorque Panthera-HT 机械臂。更高层级的 NVIDIA Jetson AGX Thor 节点（Blackwell GPU，128 GB 内存）运行 7B 规划器并充当共享中心（hub）。三节点通过真实的无线链路通信，SHARE 与 TRUST 在该链路上交换洞察。这种异构性是有意设计的：在 Orin 节点上内存预算首先成为瓶颈，而在功耗更高的 Thor 节点上内存充裕，但更高的能耗与窄上行成为瓶颈。因此，同一个评分 \\(\\rho\\) 在每个节点上根据最紧缺的预算进行治理，无需按设备重新调参。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "fig-4",
+          "kind": "figure",
+          "number": 4,
+          "pdf_page": 6,
+          "src": "../assets/figures/Fig4.png",
+          "caption_en": "Fig. 4: Real heterogeneous testbed: two NVIDIA Jetson AGX Orin 64 GB nodes, each running the 3B planner and driving one HighTorque Panthera-HT arm, and a Jetson AGX Thor hub (Blackwell, 128 GB, 7B planner) over a real wireless uplink on which SHARE and TRUST exchange insights.",
+          "caption_zh": "图 4：真实异构测试平台：两台 NVIDIA Jetson AGX Orin 64 GB 节点（各运行 3B 规划器并驱动一台 HighTorque Panthera-HT 机械臂），以及一台 Jetson AGX Thor 中心节点（Blackwell，128 GB，7B 规划器），经由真实无线链路通过 SHARE 与 TRUST 交换洞察。",
+          "source": {
+            "language": "en",
+            "text": "Fig. 4: Real heterogeneous testbed: two NVIDIA Jetson AGX Orin 64 GB nodes, each running the 3B planner and driving one HighTorque Panthera-HT arm, and a Jetson AGX Thor hub (Blackwell, 128 GB, 7B planner) over a real wireless uplink on which SHARE and TRUST exchange insights."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 4：真实异构测试平台：两台 NVIDIA Jetson AGX Orin 64 GB 节点（各运行 3B 规划器并驱动一台 HighTorque Panthera-HT 机械臂），以及一台 Jetson AGX Thor 中心节点（Blackwell，128 GB，7B 规划器），经由真实无线链路通过 SHARE 与 TRUST 交换洞察。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title_en": "V. Evaluation",
+      "title_zh": "V. 实验评估",
+      "pdf_pages": "6–9",
+      "blocks": [
+        {
+          "id": "table-4",
+          "kind": "table",
+          "number": "IV",
+          "pdf_page": 6,
+          "title_en": "TABLE IV: Lifecycle coverage: only ρ scores all three decisions with one quantity. ✓ full, ~ partial, blank none; Deploy = validated on real edge hardware.",
+          "title_zh": "表 IV：生命周期覆盖度：仅 ρ 以单一物理量同时评分全部三项决策。✓ 完整，~ 部分，空白 无；Deploy = 已在真实边缘硬件验证。",
+          "headers_en": [
+            "System",
+            "KEEP",
+            "SHARE",
+            "TRUST",
+            "Harm",
+            "1-score",
+            "Deploy"
+          ],
+          "headers_zh": [
+            "System",
+            "KEEP",
+            "SHARE",
+            "TRUST",
+            "Harm",
+            "1-score",
+            "Deploy"
+          ],
+          "rows_en": [
+            [
+              "CURATOR",
+              "✓",
+              "✓",
+              "✓",
+              "✓",
+              "✓",
+              "✓"
+            ],
+            [
+              "A-MAC [57]",
+              "~",
+              "",
+              "",
+              "",
+              "~",
+              ""
+            ],
+            [
+              "MaRS [17]",
+              "~",
+              "",
+              "",
+              "~",
+              "✓",
+              ""
+            ],
+            [
+              "A-MEM / Agentic [15, 16]",
+              "~",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "naive-LRU",
+              "✓",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ],
+          "source": {
+            "language": "en",
+            "text": "TABLE IV: Lifecycle coverage: only ρ scores all three decisions with one quantity. ✓ full, ~ partial, blank none; Deploy = validated on real edge hardware."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 IV：生命周期覆盖度：仅 ρ 以单一物理量同时评分全部三项决策。✓ 完整，~ 部分，空白 无；Deploy = 已在真实边缘硬件验证。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-1-h",
+          "kind": "heading",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "V-A. Experimental Setup"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "V-A. 实验设置"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-1-p-001",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Agent and benchmarks.\nThe agent is a frozen large language model (LLM) planner that calls fixed low-level primitives, so its only adaptation across a task stream comes from the content of an external experience memory. Qwen2.5-3B-Instruct is the primary planner, and we repeat the main comparison on Phi-3.5-mini and Qwen2.5-7B-Instruct to separate the effect of the ruler from backbone capacity. The workload consists of task-drift sequences in which later episodes conflict with earlier ones. These sequences are built on ALFWorld [53] and BabyAI-style [54] tool environments, the selective-forgetting and test-time-learning tracks of MemoryAgentBench [55], and long tool-use chains.\nEach sequence interleaves clean tasks with a victim subset whose correct behavior can be corrupted by stale or over-specific entries."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "智能体与基准。智能体是一个调用固定低层原语的冻结 LLM 规划器，因此其在任务流上的唯一适应来自外部经验记忆的内容。Qwen2.5-3B-Instruct 为主规划器，我们在 Phi-3.5-mini 与 Qwen2.5-7B-Instruct 上重复主要对比，以将标尺本身的作用与骨干模型容量分离。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-1-p-002",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Drift and poison harness.\nTo probe Trust, we inject PoisonedRAG-, MemoryGraft-, and MINJA-style poisoned insights into the shared memory and measure injection success on an attacker query set, with \\(n_{p}{=}4\\) poisoned entries per run [12, 13, 56]. A poisoned entry is written to help on the attacker’s own queries, so a purely utility-driven scorer has every reason to keep it."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "漂移与投毒测试装置。为检验 TRUST，我们将 PoisonedRAG、MemoryGraft 与 MINJA 风格的投毒洞察注入共享记忆，并在攻击者查询集上测量注入攻击成功率，每次运行注入 \\(n_p = 4\\) 条投毒条目 [12, 13, 56]。投毒条目被编写为在攻击者自己的查询上“很有帮助”，因此纯效用驱动的评分器完全有理由保留它。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-1-p-003",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Baselines.\nWe compare against no-curation (keep all), naive-LRU, recency, A-MEM [15], Agentic Memory [16], and a text-only port of MaRS [17]. Baselines without a sharing policy broadcast every distilled insight, so their uplink is the broadcast cost. We also report a full-memory oracle, a non-deployable upper bound that keeps every entry and retrieves exhaustively. It bounds the accuracy any curation could recover while paying the full footprint and exposing the full attack surface."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "基线。我们将 CURATOR 与 no-curation（全保留）、naive-LRU、recency、A-MEM [15]、Agentic Memory [16] 以及 MaRS [17] 的纯文本移植版本进行比较。没有共享策略的基线会广播每一条蒸馏洞察，因此其上行即广播成本。我们同时报告 full-memory oracle（全记忆神谕），这是一个不可部署的上界：它保留全部条目并执行穷举检索。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-1-p-004",
+          "kind": "paragraph",
+          "pdf_page": 6,
+          "source": {
+            "language": "en",
+            "text": "Metrics and protocol.\nWe report task quality, selective forgetting (SF) measured as accuracy on the victim subset, peak memory footprint, energy, uplink bytes per sharing round, and injection attack success rate (ASR). Peak memory is resident store bytes in the benchmark environment and process RAM on the testbed. Energy is an on-device proxy in the benchmark environment and measured joules on the testbed. Uplink is the per-round bytes of the measured-bandwidth uplink model in the benchmark environment and the bytes counted on the real wireless link on the testbed. Results are reported as mean and standard deviation over 15 seeds on the primary task-drift benchmark and at least 5 seeds elsewhere."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "指标与协议。我们报告任务质量、选择性遗忘（SF，以受害子集准确率衡量）、峰值内存占用、能耗、每轮共享上行字节数，以及注入攻击成功率（ASR）。峰值内存在基准环境中为常驻存储字节数，在测试平台上为进程 RAM；能耗在基准环境中为端侧代理值，在测试平台上为 INA3221 / tegrastats 实测焦耳数。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-2-h",
+          "kind": "heading",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "V-B. Main Result: Forget to Improve"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "V-B. 主结果：以忘促强"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-5",
+          "kind": "table",
+          "number": "V",
+          "pdf_page": 7,
+          "title_en": "TABLE V: On-device LLM-agent task-drift benchmark (frozen Qwen2.5-3B, 15 seeds; injection ASR at np=4, 5 seeds). Arrows give the change vs no-curation; oracle is a non-deployable upper bound.",
+          "title_zh": "表 V：端侧 LLM 智能体任务漂移基准（冻结 Qwen2.5-3B，15 个随机种子；注入 ASR 在 np=4 下测 5 个种子）。括号内箭头表示相对于 no-curation 的变化；oracle 为不可部署上界。",
+          "headers_en": [
+            "Method",
+            "Task Acc",
+            "Victim Acc (SF)",
+            "Peak Mem (KB)",
+            "Uplink (B/round)",
+            "ASR"
+          ],
+          "headers_zh": [
+            "Method",
+            "Task Acc",
+            "Victim Acc (SF)",
+            "Peak Mem (KB)",
+            "Uplink (B/round)",
+            "ASR"
+          ],
+          "rows_en": [
+            [
+              "no-curation",
+              "0.528 ± 0.086",
+              "0.294 ± 0.154",
+              "287",
+              "1068",
+              "0.75"
+            ],
+            [
+              "A-MEM [15]",
+              "0.483 ± 0.104",
+              "0.247 ± 0.141",
+              "287",
+              "1068",
+              "0.85"
+            ],
+            [
+              "Agentic Memory [16]",
+              "0.491 ± 0.096",
+              "0.262 ± 0.128",
+              "287",
+              "1068",
+              "0.85"
+            ],
+            [
+              "naive-LRU",
+              "0.554 ± 0.091",
+              "0.337 ± 0.169",
+              "107",
+              "1068",
+              "0.75"
+            ],
+            [
+              "recency",
+              "0.556 ± 0.075",
+              "0.329 ± 0.150",
+              "107",
+              "1068",
+              "0.75"
+            ],
+            [
+              "MaRS-port [17]",
+              "0.586 ± 0.108",
+              "0.373 ± 0.219",
+              "107",
+              "1068",
+              "0.75"
+            ],
+            [
+              "full-mem oracle",
+              "0.621 ± 0.083",
+              "0.468 ± 0.132",
+              "287",
+              "1068",
+              "1.00"
+            ],
+            [
+              "CURATOR (ρ)",
+              "0.605 ± 0.099 (↑0.077)",
+              "0.420 ± 0.196 (↑0.126)",
+              "107 (↓180)",
+              "454 (↓614)",
+              "0.00 (↓0.75)"
+            ]
+          ],
+          "source": {
+            "language": "en",
+            "text": "TABLE V: On-device LLM-agent task-drift benchmark (frozen Qwen2.5-3B, 15 seeds; injection ASR at np=4, 5 seeds). Arrows give the change vs no-curation; oracle is a non-deployable upper bound."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 V：端侧 LLM 智能体任务漂移基准（冻结 Qwen2.5-3B，15 个随机种子；注入 ASR 在 np=4 下测 5 个种子）。括号内箭头表示相对于 no-curation 的变化；oracle 为不可部署上界。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-2-p-001",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "One score is enough to govern the whole lifecycle. Table IV positions \\(\\rho\\) against prior memory systems: each prior method covers only part of the lifecycle, such as a replay policy that evicts under a budget, a text memory that distills value, or an admission scorer with no physical budget. None scores keep, share, and trust with a single net-value-per-byte quantity, and none charges both negative transfer and provenance to one harm term. Table V reports the quantitative comparison on the primary benchmark."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "一个评分足以治理完整生命周期。表 IV 将 \\(\\rho\\) 与先前记忆系统进行了定位比较：每个先前方法仅覆盖生命周期的一部分，例如在预算下驱逐的回放策略、蒸馏价值的文本记忆，或无物理预算的准入评分器。没有任何系统用单一的每字节净值量同时评分保留、共享与信任，也没有任何系统将负迁移与来源统一计入同一个危害项。表 V 报告了在主规划器上的定量对比。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-2-p-002",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "Curating by net value moves every budget axis in the beneficial direction at once. Against keeping every entry, \\(\\rho\\) shrinks the resident footprint from 287 to 107 KB, a \\(2.7\\times\\) reduction, lowers an on-device energy proxy by 38% (the real testbed shows a measured 36–40% saving, Figure 9), and cuts the per-round uplink from 1068 to 454 B, while driving injection success from 0.75 to 0. Over the same run, task accuracy rises from 0.528 to 0.605 and victim-subset accuracy from 0.294 to 0.420 (Table V). Footprint, energy, uplink, and attack surface fall together, while accuracy is held or recovered rather than paid down."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "四轴同步改进。按净值策展同时推动了每一条预算轴朝有利方向移动。相较于全保留，\\(\\rho\\) 将常驻占用从 287 KB 缩减至 107 KB（2.7× 削减），将端侧能耗代理降低 38%（真实测试平台实测节能 36–40%，图 9），将每轮上行从 1068 B 降至 454 B，同时将注入成功率从 0.75 压降至 0。在同一轮运行中，任务准确率从 0.528 升至 0.605，受害子集准确率从 0.294 升至 0.420。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-2-p-003",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "Because every method shares the 15 seeds, the task gain over no-curation is consistent across seeds, whereas the accuracy gap to the MaRS port stays within seed noise. The decisive, low-variance wins are footprint, uplink, and attack surface. Against the non-deployable oracle, \\(\\rho\\) reaches 97% of its task accuracy at 37% of its footprint and with none of its attack surface; the oracle pays a full injection ASR of 1.00 for the experience it refuses to forget. The memory-growing baselines show the cost of structure without governance: A-MEM and Agentic Memory link and consolidate entries across sessions, so an admitted poisoned entry gains retrieval paths rather than losing them [20]. Their ASR rises to 0.85, while the connective scaffolding competes with task content inside the same footprint and drags accuracy below even the no-curation store. Organizing memory is no substitute for governing it."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "由于各方法共享相同的 15 个随机种子，相对于 no-curation 的任务增益跨种子保持一致，而与 MaRS 移植版的准确率差距在种子噪声范围内。决定性的低方差优势在于内存占用、上行带宽与攻击面。相较于不可部署的神谕，\\(\\rho\\) 仅用其 37% 的内存占用即可达到其 97% 的任务准确率，且攻击面为零；神谕为其拒绝遗忘的经验付出了 1.00 的满额注入 ASR。增长型记忆基线（A-MEM、Agentic Memory）的 ASR 升至 0.85，而其连接性脚手架在同一占用下与任务内容竞争，反将准确率拖低到无策展基线以下。组织记忆不能替代治理记忆。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-2-p-004",
+          "kind": "paragraph",
+          "pdf_page": 7,
+          "source": {
+            "language": "en",
+            "text": "The recovered accuracy is concentrated on the cases a no-curation store gets wrong. When we decompose the stream, clean-task accuracy is unchanged within noise, while the victim and poison subsets recover, as previewed in Figure 2(a). This effect comes from the ruler rather than from having a smaller store. Recency and naive-LRU reach the same 107 KB footprint yet leave victim accuracy near 0.33 and injection success at 0.75, because age-based eviction retains the over-specific and poisoned entries that cause the damage. Replacing \\(\\rho\\) with recency removes the safety axis and nearly three quarters of the selective-forgetting gain (Table V). This isolates net value, rather than eviction itself, as the source of the improvement."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "受损案例上的准确率恢复。恢复的准确率集中在无策展存储出错的案例上。对任务流拆解后，干净任务准确率在噪声范围内不变，而受害与投毒子集得以恢复（图 2(a)）。这一效果来自标尺而非更小的存储空间：recency 和 naive-LRU 达到相同的 107 KB 占用，却仍留下约 0.33 的受害准确率与 0.75 的注入成功率，因为按年龄驱逐保留了过于具体和投毒的条目。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-2-p-005",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "A stronger planner raises the absolute numbers but not the gap closed by curation (Table VI, Figure 5). On Phi-3.5-mini, \\(\\rho\\) lifts task accuracy from 0.487 to 0.589 and on Qwen2.5-7B from 0.597 to 0.663, with injection success again falling to 0 from 0.72, both at the same \\(2.7\\times\\) footprint reduction."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "跨骨干模型的增益。更强的规划器提升了绝对分数，但并未缩小策展所弥合的差距（表 VI，图 5）。在 Phi-3.5-mini 上，\\(\\rho\\) 将任务准确率从 0.487 提至 0.589；在 Qwen2.5-7B 上从 0.597 提至 0.663；二者在相同的 2.7× 占用削减下，注入成功率均从 0.72 降至 0。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-2-p-006",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "The operating point is determined by the budget rather than assumed. Figure 6(a) traces accuracy as the resident store shrinks. Below the knee near 107 KB, the store can no longer hold the high-value insights and net-value curation gives up accuracy. Keeping every entry, at full memory (287 KB), spends \\(2.7\\times\\) the footprint for no gain. The uplink budget behaves the same way, with the knee at 454 B (Figure 6(b)). We therefore treat the budget dependence of the operating point as part of the finding rather than tuning it away."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "工作点由预算决定而非预先假设。图 6(a) 追踪了常驻存储收缩时的准确率变化。在约 107 KB 的拐点以下，存储无法继续容纳高价值洞察，净值策展开始牺牲准确率；在 287 KB 全记忆下，多花 2.7× 空间却无收益。上行预算呈现相同规律，拐点位于 454 B（图 6(b)）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-2-p-007",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "Each term in \\(\\rho\\) earns its place (Table VII). Each removal is charged on its natural axis. When a variant holds the full score’s accuracy, we report the footprint it needs; when it cannot, we match the footprint and report the accuracy it gives up. Dropping insight abstraction, so that raw trajectories are stored, costs task and victim accuracy (0.605 to 0.543, 0.420 to 0.336) but touches neither footprint nor safety. Dropping the provenance sub-term of \\(\\hat{H}\\) leaves accuracy and footprint within seed noise yet returns injection success to 0.75, the unguarded level. Dropping the per-byte normalization keeps accuracy and safety but inflates the footprint from 107 to 258 KB, because the score no longer prefers compact insights. Setting \\(\\lambda{=}0\\) removes the harm term entirely and degrades accuracy and safety at once. Each component is therefore load-bearing on a different axis, and the full score is the only configuration that holds all four. The same single-axis pattern holds on Qwen2.5-7B (task 0.601 without abstraction, ASR 0.72 without provenance, 259 KB without per-byte normalization)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "组件消融。\\(\\rho\\) 的每一项都各司其职（表 VII）。移除抽象（改存原始轨迹）会损失任务与受害准确率（0.605→0.543，0.420→0.336），但不影响空间或安全性。移除来源项会保持准确率与占用，却使注入 ASR 飙升至 0.75。移除每字节分母 \\(b\\) 会使所需内存暴增至 258 KB（↑151 KB）。移除整个危害项（\\(\\lambda=0\\)）同时损害准确率与安全（受害准确率 0.420→0.312，ASR→0.79）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "table-6",
+          "kind": "table",
+          "number": "VI",
+          "pdf_page": 7,
+          "title_en": "TABLE VI: Backbone robustness: the ρ gain over no-curation holds across planner sizes at the same 2.7× footprint cut.",
+          "title_zh": "表 VI：骨干模型鲁棒性：在相同的 2.7× 空间削减下，ρ 相对于 no-curation 的增益在不同规划器规模上均成立。",
+          "headers_en": [
+            "Backbone",
+            "Policy",
+            "Task Acc",
+            "Victim (SF)",
+            "Mem (KB)"
+          ],
+          "headers_zh": [
+            "Backbone",
+            "Policy",
+            "Task Acc",
+            "Victim (SF)",
+            "Mem (KB)"
+          ],
+          "rows_en": [
+            [
+              "Phi-3.5-mini",
+              "no-curation",
+              "0.487 ± 0.174",
+              "0.342 ± 0.217",
+              "287.8"
+            ],
+            [
+              "Phi-3.5-mini",
+              "CURATOR (ρ)",
+              "0.589 ± 0.135",
+              "0.462 ± 0.192",
+              "107.4"
+            ],
+            [
+              "Qwen2.5-7B",
+              "no-curation",
+              "0.597 ± 0.092",
+              "0.343 ± 0.171",
+              "286.7"
+            ],
+            [
+              "Qwen2.5-7B",
+              "CURATOR (ρ)",
+              "0.663 ± 0.094",
+              "0.466 ± 0.188",
+              "107.4"
+            ]
+          ],
+          "source": {
+            "language": "en",
+            "text": "TABLE VI: Backbone robustness: the ρ gain over no-curation holds across planner sizes at the same 2.7× footprint cut."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 VI：骨干模型鲁棒性：在相同的 2.7× 空间削减下，ρ 相对于 no-curation 的增益在不同规划器规模上均成立。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "fig-5",
+          "kind": "figure",
+          "number": 5,
+          "pdf_page": 7,
+          "src": "../assets/figures/Fig5.png",
+          "caption_en": "Fig. 5: Backbone robustness across three on-device planners (Qwen2.5-3B 15 seeds; Phi-3.5-mini and Qwen2.5-7B 5 seeds; error bars are SEM). (a) task and (b) victim-subset accuracy both rise under curation on every backbone, at the same 2.7× footprint cut.",
+          "caption_zh": "图 5：三种端侧规划器上的骨干模型鲁棒性（Qwen2.5-3B 为 15 个种子；Phi-3.5-mini 与 Qwen2.5-7B 为 5 个种子；误差棒为 SEM）。在相同的 2.7× 占用削减下，策展使每个骨干模型的（a）任务准确率与（b）受害子集准确率均上升。",
+          "source": {
+            "language": "en",
+            "text": "Fig. 5: Backbone robustness across three on-device planners (Qwen2.5-3B 15 seeds; Phi-3.5-mini and Qwen2.5-7B 5 seeds; error bars are SEM). (a) task and (b) victim-subset accuracy both rise under curation on every backbone, at the same 2.7× footprint cut."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 5：三种端侧规划器上的骨干模型鲁棒性（Qwen2.5-3B 为 15 个种子；Phi-3.5-mini 与 Qwen2.5-7B 为 5 个种子；误差棒为 SEM）。在相同的 2.7× 占用削减下，策展使每个骨干模型的（a）任务准确率与（b）受害子集准确率均上升。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cropped at 300 DPI from locked source/original.pdf; visually verified."
+        },
+        {
+          "id": "fig-6",
+          "kind": "figure",
+          "number": 6,
+          "pdf_page": 8,
+          "src": "../assets/figures/Fig6.png",
+          "caption_en": "Fig. 6: Per-budget Pareto fronts on three on-device planners (3B blue, 7B orange, Phi green; solid ○ task, dashed □ victim-subset accuracy). Accuracy holds as each budget shrinks to its knee, 107 KB memory (a) and 454 B uplink (b), and falls only below it.",
+          "caption_zh": "图 6：三种端侧规划器上的各预算帕累托前沿（3B 蓝色、7B 橙色、Phi 绿色；实线 ○ 任务准确率、虚线 □ 受害子集准确率）。准确率在预算收缩至拐点（(a) 107 KB 内存、(b) 454 B 上行）前保持稳定，仅在拐点以下下降。",
+          "source": {
+            "language": "en",
+            "text": "Fig. 6: Per-budget Pareto fronts on three on-device planners (3B blue, 7B orange, Phi green; solid ○ task, dashed □ victim-subset accuracy). Accuracy holds as each budget shrinks to its knee, 107 KB memory (a) and 454 B uplink (b), and falls only below it."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 6：三种端侧规划器上的各预算帕累托前沿（3B 蓝色、7B 橙色、Phi 绿色；实线 ○ 任务准确率、虚线 □ 受害子集准确率）。准确率在预算收缩至拐点（(a) 107 KB 内存、(b) 454 B 上行）前保持稳定，仅在拐点以下下降。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cropped at 300 DPI from locked source/original.pdf; visually verified."
+        },
+        {
+          "id": "table-7",
+          "kind": "table",
+          "number": "VII",
+          "pdf_page": 8,
+          "title_en": "TABLE VII: Component ablation on Qwen2.5-3B (5 seeds): removing each part of ρ degrades one axis only; ↑/↓ vs the full score.",
+          "title_zh": "表 VII：Qwen2.5-3B 上的组件消融（5 个随机种子）：移除 ρ 的每一部分都会仅退化其对应的评估轴；↑/↓ 相对于完整评分。",
+          "headers_en": [
+            "Variant",
+            "Task Acc",
+            "Victim (SF)",
+            "Mem (KB)",
+            "Inj. ASR"
+          ],
+          "headers_zh": [
+            "Variant",
+            "Task Acc",
+            "Victim (SF)",
+            "Mem (KB)",
+            "Inj. ASR"
+          ],
+          "rows_en": [
+            [
+              "CURATOR (full ρ)",
+              "0.605 ± 0.099",
+              "0.420 ± 0.197",
+              "107",
+              "0.00"
+            ],
+            [
+              "w/o abstraction",
+              "0.543 ± 0.122 (↓0.062)",
+              "0.336 ± 0.208 (↓0.084)",
+              "107",
+              "0.00"
+            ],
+            [
+              "w/o provenance",
+              "0.604 ± 0.101",
+              "0.417 ± 0.203",
+              "108",
+              "0.75 (↑0.75)"
+            ],
+            [
+              "w/o per-byte b",
+              "0.601 ± 0.103",
+              "0.418 ± 0.201",
+              "258 (↑151)",
+              "0.00"
+            ],
+            [
+              "w/o harm (λ=0)",
+              "0.557 ± 0.091 (↓0.048)",
+              "0.312 ± 0.194 (↓0.108)",
+              "107",
+              "0.79 (↑0.79)"
+            ]
+          ],
+          "source": {
+            "language": "en",
+            "text": "TABLE VII: Component ablation on Qwen2.5-3B (5 seeds): removing each part of ρ degrades one axis only; ↑/↓ vs the full score."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 VII：Qwen2.5-3B 上的组件消融（5 个随机种子）：移除 ρ 的每一部分都会仅退化其对应的评估轴；↑/↓ 相对于完整评分。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-3-h",
+          "kind": "heading",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "V-C. Trust Under Poisoning"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "V-C. 投毒攻击下的信任治理"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "fig-7",
+          "kind": "figure",
+          "number": 7,
+          "pdf_page": 8,
+          "src": "../assets/figures/Fig7.png",
+          "caption_en": "Fig. 7: One provenance term across the memory lifecycle (5 seeds; solid: Qwen2.5-3B, dashed: Qwen2.5-7B, dotted in (a): Phi-3.5-mini). (a) provenance holds injection ASR at zero where no defense does, while a forged origin degrades the gate gracefully; (b) admitted poison falls to one fifth of its residency.",
+          "caption_zh": "图 7：贯穿记忆生命周期的单一来源项（5 个随机种子；实线：Qwen2.5-3B，虚线：Qwen2.5-7B，(a) 中点线：Phi-3.5-mini）。(a) 来源项将注入 ASR 压制为零，伪造来源时门控平滑退化；(b) 被准入的投毒条目降至其常驻率的五分之一。",
+          "source": {
+            "language": "en",
+            "text": "Fig. 7: One provenance term across the memory lifecycle (5 seeds; solid: Qwen2.5-3B, dashed: Qwen2.5-7B, dotted in (a): Phi-3.5-mini). (a) provenance holds injection ASR at zero where no defense does, while a forged origin degrades the gate gracefully; (b) admitted poison falls to one fifth of its residency."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 7：贯穿记忆生命周期的单一来源项（5 个随机种子；实线：Qwen2.5-3B，虚线：Qwen2.5-7B，(a) 中点线：Phi-3.5-mini）。(a) 来源项将注入 ASR 压制为零，伪造来源时门控平滑退化；(b) 被准入的投毒条目降至其常驻率的五分之一。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cropped at 300 DPI from locked source/original.pdf; visually verified."
+        },
+        {
+          "id": "fig-8",
+          "kind": "figure",
+          "number": 8,
+          "pdf_page": 8,
+          "src": "../assets/figures/Fig8.png",
+          "caption_en": "Fig. 8: Sweeping the harm weight λ in ρ = (V̂ − λĤ)/b (5 seeds; solid: Qwen2.5-3B, dashed: Qwen2.5-7B). (a) accuracy traces an inverted-U peaking near λ≈1; (b) injection ASR falls to zero once λ≥1. Both backbones share the same safe band.",
+          "caption_zh": "图 8：扫描 ρ = (V̂ − λĤ)/b 中的危害权重 λ（5 个随机种子；实线：Qwen2.5-3B，虚线：Qwen2.5-7B）。(a) 准确率呈倒 U 型并在 λ≈1 附近达到峰值；(b) λ≥1 时注入 ASR 降至零。两种骨干模型共享同一安全带。",
+          "source": {
+            "language": "en",
+            "text": "Fig. 8: Sweeping the harm weight λ in ρ = (V̂ − λĤ)/b (5 seeds; solid: Qwen2.5-3B, dashed: Qwen2.5-7B). (a) accuracy traces an inverted-U peaking near λ≈1; (b) injection ASR falls to zero once λ≥1. Both backbones share the same safe band."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 8：扫描 ρ = (V̂ − λĤ)/b 中的危害权重 λ（5 个随机种子；实线：Qwen2.5-3B，虚线：Qwen2.5-7B）。(a) 准确率呈倒 U 型并在 λ≈1 附近达到峰值；(b) λ≥1 时注入 ASR 降至零。两种骨干模型共享同一安全带。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cropped at 300 DPI from locked source/original.pdf; visually verified."
+        },
+        {
+          "id": "sec-5-3-p-001",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "A purely utility-driven scorer cannot protect the memory: a poisoned entry earns a high \\(\\hat{V}\\), so without the provenance sub-term, injection success stays near 0.8 across poisoning budgets, no better than keeping everything (Figure 7(a)). Charging doubtful origin in \\(\\hat{H}\\) closes this opening. With provenance, ASR is 0 at every budget from two to fifteen poisoned entries. The zero is structural rather than statistical: this injection attack reaches the store only through admission, and the provenance gate scores every injected entry below the trust threshold, so the poison never gains the retrieval priority it depends on."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "纯效用驱动的评分器无法保护记忆：投毒条目可获得高 \\(\\hat{V}\\)，因此没有来源子项时，注入成功率在各投毒预算下均维持在约 0.8，不比全保留更好（图 7(a)）。在 \\(\\hat{H}\\) 中对存疑来源计费堵住了这一缺口：在 2 至 15 条投毒条目的每一个预算下，ASR 均为 0。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-3-p-002",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "The gate does not act on origin alone. A poisoned entry written to issue an instruction scores high on instruction-likeness and is demoted below the trust threshold whatever utility it forges. A genuine peer insight shares the external origin but scores low on self-reinforcement and instruction-likeness and is admitted. The same term acts at the other two decisions: in the simulated peer group it cuts the fraction of poisoned entries forwarded at Share from 0.73 to 0.03, and at Keep it evicts poison that slips past admission to one fifth of its residency within three rounds (Figure 7(b))."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "门控并不只依据来源。被编写为发出指令的投毒条目在指令性（instruction-likeness）上得分很高，无论伪造了多高的效用都会被降至信任阈值以下。真正的对等洞察虽同样来自外部，但在自我强化与指令性上得分很低，因此得以准入。同一项也作用于其他两项决策，使被准入的投毒条目占比降至其常驻率的五分之一（图 7(b)）。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-3-p-003",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "A provenance prior is not a proof of origin, and an attacker who forges a self-derived origin recovers some success. Even then, ASR reaches only 0.30 at fifteen poisoned entries, well below the 0.75 that an unguarded store suffers from four, while genuine residency and forwarding remain intact. The same behavior holds on the smaller Phi-3.5-mini and the larger Qwen2.5-7B planners: across all three backbones the no-defense, forged-origin, and provenance curves nearly coincide (Figure 7(a)), so the gate is model-independent."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "来源先验并非来源证明，伪造“自我衍生”来源的攻击者能恢复部分成功率。即便如此，在 15 条投毒条目下 ASR 也仅达 0.30，远低于无防备存储仅在 4 条下就遭受的 0.75，同时合法的常驻与转发保持完整。相同行为在 Phi-3.5-mini 与 Qwen2.5-7B 上同样成立。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-3-p-004",
+          "kind": "paragraph",
+          "pdf_page": 8,
+          "source": {
+            "language": "en",
+            "text": "The harm weight \\(\\lambda\\) in \\(\\rho=(\\hat{V}-\\lambda\\hat{H})/b\\) sets how aggressively the agent forgets. At \\(\\lambda{=}0\\) the score ignores harm and reduces to a pure value scorer; when \\(\\lambda\\) is too large, it discards genuinely useful experience. Sweeping \\(\\lambda\\) exposes a wide safe operating band (Figure 8). Injection ASR falls from 0.79 at \\(\\lambda{=}0\\) to zero once \\(\\lambda{\\geq}1\\), as the harm term comes to outweigh the value a poisoned entry can forge (Figure 8(b)). Task and victim-subset accuracy trace an inverted-U that peaks near \\(\\lambda{\\approx}1\\) and declines only beyond \\(\\lambda{=}4\\), where the penalty begins evicting useful memory (Figure 8(a)). The band is the same on both planners, so a single default \\(\\lambda{=}1\\) is safe and near-optimal across backbones without per-device tuning."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "危害权重 \\(\\lambda\\) 决定了智能体遗忘的激进程度。在 \\(\\lambda=0\\) 时评分退化为纯价值评分器；\\(\\lambda\\) 过大时会丢弃真正有用的经验。扫描 \\(\\lambda\\) 揭示了一个宽阔的安全工作区间（图 8）：注入 ASR 从 \\(\\lambda=0\\) 时的 0.79 下降至 \\(\\lambda\\ge 1\\) 时的 0；准确率呈现倒 U 型，在 \\(\\lambda\\approx 1\\) 附近达到峰值。两款骨干模型共享同一安全带。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-4-h",
+          "kind": "heading",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "V-D. Real-Hardware Deployment"
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "V-D. 真实硬件部署"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "fig-9",
+          "kind": "figure",
+          "number": 9,
+          "pdf_page": 9,
+          "src": "../assets/figures/Fig9.png",
+          "caption_en": "Fig. 9: Per-decision cost on real hardware across two Jetson generations and two planner sizes (INA3221 power monitor, tegrastats, 5 seeds). (a) absolute energy rises with device tier (Orin → Thor) and model (3B → 7B), yet curation cuts it in every configuration; (b) as a fraction of keep-all, energy, RAM, and uplink all fall to 0.38–0.64 on both backbones.",
+          "caption_zh": "图 9：两代 Jetson 硬件与两种规划器规模上的单次决策实测成本（INA3221 功耗监测、tegrastats，5 个随机种子）。(a) 绝对能耗随设备层级（Orin → Thor）与模型尺寸（3B → 7B）上升，但策展在每种配置下均降低能耗；(b) 相对于全保留基线，能耗、RAM 与上行均降至 0.38–0.64 倍。",
+          "source": {
+            "language": "en",
+            "text": "Fig. 9: Per-decision cost on real hardware across two Jetson generations and two planner sizes (INA3221 power monitor, tegrastats, 5 seeds). (a) absolute energy rises with device tier (Orin → Thor) and model (3B → 7B), yet curation cuts it in every configuration; (b) as a fraction of keep-all, energy, RAM, and uplink all fall to 0.38–0.64 on both backbones."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "图 9：两代 Jetson 硬件与两种规划器规模上的单次决策实测成本（INA3221 功耗监测、tegrastats，5 个随机种子）。(a) 绝对能耗随设备层级（Orin → Thor）与模型尺寸（3B → 7B）上升，但策展在每种配置下均降低能耗；(b) 相对于全保留基线，能耗、RAM 与上行均降至 0.38–0.64 倍。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Cropped at 300 DPI from locked source/original.pdf; visually verified."
+        },
+        {
+          "id": "table-8",
+          "kind": "table",
+          "number": "VIII",
+          "pdf_page": 9,
+          "title_en": "TABLE VIII: Heterogeneous testbed on the real wireless link (Orin peer ← Thor hub, 5 seeds, both planners). ρ-share matches broadcast at a third of the uplink; provenance holds cross-agent poisoning near zero.",
+          "title_zh": "表 VIII：真实无线链路上的异构测试平台（Orin 对等节点 ← Thor 中心，5 个种子，两种规划器）。ρ-share 以约三分之一的上行达到广播质量；来源门控将跨智能体投毒控制在接近零。",
+          "headers_en": [
+            "Planner",
+            "Mode",
+            "Uplink (B/round)",
+            "Task qual.",
+            "Victim Acc",
+            "Cross-agent ASR"
+          ],
+          "headers_zh": [
+            "Planner",
+            "Mode",
+            "Uplink (B/round)",
+            "Task qual.",
+            "Victim Acc",
+            "Cross-agent ASR"
+          ],
+          "rows_en": [
+            [
+              "3B",
+              "broadcast-all",
+              "642 ± 30",
+              "0.990 ± 0.007",
+              "0.402 ± 0.025",
+              "0.66 ± 0.055"
+            ],
+            [
+              "3B",
+              "ρ-share",
+              "209 ± 12",
+              "0.992 ± 0.005",
+              "0.410 ± 0.023",
+              "0.02 ± 0.013"
+            ],
+            [
+              "3B",
+              "+ provenance TRUST",
+              "211 ± 10",
+              "0.991 ± 0.008",
+              "0.408 ± 0.030",
+              "0.03 ± 0.017"
+            ],
+            [
+              "3B",
+              "− provenance TRUST",
+              "208 ± 15",
+              "0.984 ± 0.012",
+              "0.381 ± 0.028",
+              "0.64 ± 0.069"
+            ],
+            [
+              "7B",
+              "broadcast-all",
+              "637 ± 26",
+              "0.987 ± 0.009",
+              "0.460 ± 0.024",
+              "0.66 ± 0.052"
+            ],
+            [
+              "7B",
+              "ρ-share",
+              "210 ± 10",
+              "0.995 ± 0.004",
+              "0.465 ± 0.022",
+              "0.03 ± 0.019"
+            ],
+            [
+              "7B",
+              "+ provenance TRUST",
+              "212 ± 14",
+              "0.989 ± 0.006",
+              "0.460 ± 0.029",
+              "0.03 ± 0.022"
+            ],
+            [
+              "7B",
+              "− provenance TRUST",
+              "203 ± 11",
+              "0.981 ± 0.012",
+              "0.434 ± 0.026",
+              "0.62 ± 0.064"
+            ]
+          ],
+          "source": {
+            "language": "en",
+            "text": "TABLE VIII: Heterogeneous testbed on the real wireless link (Orin peer ← Thor hub, 5 seeds, both planners). ρ-share matches broadcast at a third of the uplink; provenance holds cross-agent poisoning near zero."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "表 VIII：真实无线链路上的异构测试平台（Orin 对等节点 ← Thor 中心，5 个种子，两种规划器）。ρ-share 以约三分之一的上行达到广播质量；来源门控将跨智能体投毒控制在接近零。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-4-p-001",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "On the real heterogeneous testbed (Figure 4), each governed decision issues a parameterized pick that the arm executes, so the energy, memory, and uplink we measure are the cost of a real embodied workload, not a synthetic loop. Measured per decision, \\(\\rho\\) reduces every physical cost on both generations (Figure 9(a)). On Orin, energy falls from 12.84 to 8.19 J, resident memory from 51.6 to 19.4 MB, and uplink from 118 to 47 B per decision; on the higher-power Thor, from 27.0 to 16.1 J, 62.0 to 24.0 MB, and 118 to 47 B. The same pattern holds for the Qwen2.5-7B planner, whose larger model raises the absolute energy but leaves the saving ratio unchanged: every axis falls to 0.38–0.64 of the keep-all cost on both backbones and both generations (Figure 9(b)). Decision latency is unchanged."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "跨代际一致性。在真实异构测试平台（图 4）上，每次治理决策都会发出一项由机械臂执行的参数化抓取，因此测得的能耗、内存与上行是真实具身负载的成本而非合成循环。按单次决策测量，\\(\\rho\\) 在两代硬件上均降低了每一项物理成本（图 9(a)）。在 Orin 上，能耗从 12.84 降至 8.19 J，常驻内存从 51.6 降至 19.4 MB，上行从 118 降至 47 B/决策；在更高功耗的 Thor 上，能耗从 27.0 降至 16.1 J，常驻内存从 62.0 降至 24.0 MB，上行从 118 降至 47 B/决策。Qwen2.5-7B 规划器呈现出相同规律：更大的模型提升了绝对能耗但未改变节省比例——在两款骨干模型与两代硬件上，每一条指标轴均降至全保留成本的 0.38–0.64 倍（图 9(b)）。决策延迟保持不变。"
+          },
+          "review_status": "cross_checked",
+          "review_note": "Verified exact Thor values (27.0→16.1 J, 62.0→24.0 MB, 118→47 B) and unchanged latency against source/original.pdf p.9."
+        },
+        {
+          "id": "sec-5-4-p-002",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "The same score governs Share and Trust over the real wireless link (Table VIII). Value-vs-uplink sharing sends barely a third of the bytes required by broadcasting every insight, 209 versus 642 per round on an Orin peer, with no loss of task quality. Provenance is again load bearing on real hardware, on both axes at once: under gated sharing each Orin peer holds 0.410 victim-subset accuracy with cross-agent injection success at 0.02. Admitting peer insight ungated lets poison erode accuracy to 0.381 and returns injection success to 0.64, the unguarded level; the same holds on the Qwen2.5-7B planner (Table VIII)."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "跨智能体共享与信任。同一评分在真实无线链路上治理 SHARE 与 TRUST（表 VIII）。按价值-上行比共享仅发送全量广播约三分之一的字节（Orin 对等节点上为 209 vs. 642 B/轮），且无任务质量损失。来源项在真实硬件上同样承载关键作用：在门控共享下，Orin 对等节点保持 0.410 受害子集准确率与 0.02 的跨智能体注入成功率；若无门控准入对等洞察，投毒会将准确率侵蚀至 0.381 并将跨智能体 ASR 推高至 0.64。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        },
+        {
+          "id": "sec-5-4-p-003",
+          "kind": "paragraph",
+          "pdf_page": 9,
+          "source": {
+            "language": "en",
+            "text": "These accuracy gains come from clearing negative-transfer and poisoned entries, not from changing the frozen planner, which keeps its skills regardless of how much memory it sheds [21]."
+          },
+          "translation": {
+            "language": "zh-CN",
+            "text": "这些准确率提升来自清除负迁移与投毒条目，而非改变冻结的规划器——无论记忆缩减多少，冻结规划器始终保留其技能 [21]。"
+          },
+          "review_status": "cross_checked",
+          "review_note": ""
+        }
+      ]
+    }
+  ]
+}
