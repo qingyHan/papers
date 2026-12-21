@@ -1,12 +1,13 @@
 (function () {
   "use strict";
 
-  // 目录只展示中文标签：优先取双语块中的中文列，其次取显式 data-toc-label。
+  // 带公式的标题可提供适合纯文本目录的中文标签。
   function chineseLabel(node) {
+    var attr = node.getAttribute("data-toc-label");
+    if (attr && attr.trim()) return attr.trim();
     var zh = node.querySelector(".sec-zh, .heading-zh");
     if (zh) return (zh.textContent || "").replace(/^\s*\/\s*/, "").trim();
-    var attr = node.getAttribute("data-toc-label");
-    return attr ? attr.trim() : "";
+    return "";
   }
 
   function labelOf(node) {

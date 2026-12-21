@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-reader-math="dynamic">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,7 +19,8 @@ window.MathJax = {
   chtml: { scale: 1.02 }
 };
 </script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+<script src="../../../_shared/js/reader-math.js"></script>
+<script defer src="../../../_shared/vendor/mathjax-3.2.2/tex-mml-chtml.js"></script>
 
 <!-- 公共统一阅读器与翻译规范样式 -->
 <link rel="stylesheet" href="../../../_shared/css/report-navigation.css?v=20261119-1">
@@ -28,6 +29,7 @@ window.MathJax = {
 @media (max-width: 1050px) { main { min-width: 0; } }
 </style>
 <link rel="stylesheet" href="../../../_shared/css/formula-copy.css">
+<link rel="stylesheet" href="../../../_shared/css/reader-math.css">
 <script src="../../../_shared/js/inline-notation.js?v=20261119-4"></script>
 </head>
 <body>
@@ -307,11 +309,7 @@ window.MathJax = {
       root.appendChild(sec);
     });
 
-    if (window.MathJax && window.MathJax.typesetPromise) {
-      window.MathJax.typesetPromise([root]).catch(function(e) {
-        console.warn("MathJax typeset error:", e);
-      });
-    }
+    window.typesetReaderMath(root);
   }
 
   Promise.all(files.map(function(f) {
@@ -329,9 +327,9 @@ window.MathJax = {
   });
 })();
 </script>
-<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/toc-tree.js?v=20261221-1"></script>
 <script defer src="../../../_shared/js/report-navigation.js"></script>
 <script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
-<script defer src="../../../_shared/js/citation-links.js"></script>
+<script defer src="../../../_shared/js/citation-links.js?v=20261221-1"></script>
 </body>
 </html>

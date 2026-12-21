@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-reader-math="static">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,9 @@
 <!-- 数学公式渲染 -->
 <script>
 window.MathJax = {
+  loader: { load: ['[tex]/textmacros'] },
   tex: {
+    packages: {'[+]': ['textmacros']},
     inlineMath: [['\\(', '\\)']],
     displayMath: [['\\[', '\\]']],
     processEscapes: true
@@ -23,7 +25,8 @@ window.MathJax = {
   }
 };
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="../../../_shared/js/reader-math.js"></script>
+<script defer src="../../../_shared/vendor/mathjax-3.2.2/tex-mml-chtml.js"></script>
 
 <style id="paper-library-standard">
 @media (max-width: 640px) {
@@ -32,6 +35,7 @@ window.MathJax = {
 }
 </style>
 <link rel="stylesheet" href="../../../_shared/css/formula-copy.css?v=20261119-2">
+<link rel="stylesheet" href="../../../_shared/css/reader-math.css">
 </head>
 <body>
 
@@ -447,7 +451,7 @@ window.MathJax = {
   <span id="progress-label" class="progress-label">↑</span>
 </button>
 
-<script defer src="../../../_shared/js/toc-tree.js"></script>
+<script defer src="../../../_shared/js/toc-tree.js?v=20261221-1"></script>
 <script defer src="../../../_shared/js/report-navigation.js"></script>
 <script defer src="../../../_shared/js/formula-copy.js?v=20261119-1"></script>
 </body>
